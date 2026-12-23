@@ -1,0 +1,183 @@
+# Kiểm thử, công cụ debug và xuất bản build
+
+> **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
+> **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
+> **Cập nhật:** 17/12/2026
+
+## 1. Các tầng kiểm thử
+
+| Tầng | Kiểm cái gì | Công cụ | Khi nào |
+|---|---|---|---|
+| Test tự động | Công thức và logic không cần scene: cấp, giá, sát thương, rơi đồ, lưu và tải | GdUnit4 (từ S7) | Sau mỗi lần sửa công thức; trước khi gộp |
+| Cảnh thử | Cảm giác đánh và cơ chế: đòn, né, AI, boss | Scene trong `levels/test/` cùng phím debug | Hằng ngày |
+| Smoke test | Vòng chơi cơ bản vẫn chạy | Mục 5 | Trước mỗi lần gộp vào `main` |
+| Hồi quy | Hệ thống đã xong không bị hỏng | Mục 6 | Cuối sprint; trước khi xuất bản build |
+| Playtest | Người khác chơi | [playtest.md](playtest.md) | Cổng M1, M2 |
+
+## 2. Test tự động (GdUnit4, từ S7)
+
+- Cài addon GdUnit4 ([SETUP.md](SETUP.md), mục 12). Test đặt trong `tests/`, tên `test_<hệ thống>.gd`; file mẫu cho save trong `tests/fixtures/`.
+- Viết phần tính toán thành hàm không cần scene (`StatScaling`, `DamageCalculator`, hàm giá lên cấp…) để test gọi thẳng được.
+- Hàm có ngẫu nhiên nhận một `RandomNumberGenerator` từ ngoài vào, để test đặt `seed` cố định.
+- So số thực bằng `is_equal_approx` hoặc sai số 0,01, không so bằng `==`.
+
+**Các ca test tối thiểu** (số lấy từ [du-lieu.md](du-lieu.md) và các đặc tả):
+
+| Hàm | Đầu vào | Kết quả mong đợi |
+|---|---|---|
+| Cấp từ thuộc tính | Kiếm Khách; Vô Căn | 8; 1 |
+| Giá lên cấp C(L) | L = 1, 30, 60 | 302; 2.970; 9.270 |
+| Tổng giá lên cấp | 8 → 20 | 12.760 |
+| Chỉ số dẫn xuất | Kiếm Khách | Khí Huyết 510, Linh Lực 100, Thể Lực 106, Tải trọng 54 |
+| Đường cong ăn theo | 10, 16, 20, 30, 40, 60, 99 điểm | 0,25; 0,40; 0,50; 0,675; 0,85; 0,90; 1,00 |
+| Công vũ khí | Thanh Phong Kiếm Phàm +0, Thân Pháp 16, Lực Đạo 11 | 126,875 |
+| Công vũ khí | Cùng kiếm, Phàm +5; Linh +5 | 177,625; 261,625 |
+| Phạt thiếu yêu cầu | Khai Sơn Đao, Lực Đạo 11 | 78 |
+| Sau phòng ngự | Thô 100 với phòng 50, 100, 200; thô 160 với phòng 34 | 66,67; 50; 33,33; 131,96 |
+| Giá cường hóa | +1 … +5 | 100; 300; 600; 1.000; 1.500 (tổng 3.500) |
+| Giá bán | Giá 300 | 75 |
+| Modifier | Gốc 100, +10 phẳng, +20% và +30% | 165 |
+| Linh Thạch rơi | Hồi 1: quái thường; boss | 40; 1.600 |
+| Kiểu né theo tải trọng | Tỉ lệ 0,29; 0,30; 0,70; 0,71; 1,01 | nhanh; thường; thường; nặng; quá tải |
+| Ô vòng chọn | (0, −1); (1, 0); (0, 1); (−1, 0) | 0; 2; 4; 6 |
+| Bảng rơi có `group` | 10.000 lần, `seed` cố định | Không lần nào rơi 2 món cùng nhóm |
+| `InputBuffer` | push `attack`, tick 0,1 giây, consume; push rồi tick 0,25 giây, consume | `true`; `false` |
+| `TimeScale` | Yêu cầu 0,05 và 0,3 cùng lúc, tốc độ game 1,0; rồi nhả 0,05 | 0,05; 0,3 |
+| Lưu và tải | `GameState` mẫu → JSON → `GameState` | Giống hệt bản đầu |
+| Chuyển đổi save | Mọi file `tests/fixtures/save_v<N>.json` | Tải được, đúng `SAVE_VERSION` mới nhất |
+
+## 3. Cảnh thử
+
+| Scene | Có gì | Từ sprint |
+|---|---|---|
+| `levels/test/test_marsh.tscn` | Cảnh đầm khoảng 40×40 ô, camera, đi lại (S1-06) | S1 |
+| `levels/test/test_arena.tscn` | Bù nhìn (S3-08: hiện số sát thương, tự hồi máu), sau thêm 2 loại quái; về sau là đấu trường 10 phút của cổng M1 | S3 |
+| `levels/test/test_dodge.tscn` | Bù nhìn ra đòn đều mỗi 2 giây, có chớp trắng; xen kẽ đòn chớp đỏ. Dùng cho chỉ tiêu né ở [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
+| `levels/test/test_boss_ha_ba.tscn` | Đấu trường Hà Bá, Linh Đài ngay ngoài cửa sương | S5 |
+| `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
+
+## 4. Công cụ debug
+
+Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong editor hoặc bản xuất có "Export With Debug"). Riêng F8 có trong mọi bản build tới hết Demo, để người chơi thử tự báo lỗi (S6-01).
+
+| Phím | Việc | Từ sprint |
+|---|---|---|
+| F1 | Hiện hitbox (đỏ), hurtbox (xanh lam) và số sát thương nổi trên đầu địch. Mỗi `Hitbox`, `Hurtbox` có một `MeshInstance3D` con trong nhóm `debug_shape`; F1 bật tắt cả nhóm | S3 |
+| F2 | Trạng thái người chơi: tên state, khung bất tử (sprite ánh xanh lam), cửa sổ Né Chuẩn (ánh vàng), phím trong bộ đệm | S3 |
+| F3 | AI: trạng thái từng quái, vòng tầm phát hiện và tầm chiêu, vé tấn công, chiêu boss vừa chọn ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
+| F4 | Bất tử cho người chơi | S3 |
+| F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
+| F6 | +10.000 Linh Thạch | S5 |
+| F7 | Đổi camera orthographic ↔ perspective (S1-05) | S1 |
+| F8 | Báo lỗi: chụp màn hình kèm ghi chú (xem dưới) | S6 |
+| F9 | Tải nhanh từ `user://save_debug.json` | S12 |
+| F10 | FPS, thời gian khung hình, số quái đang hoạt động (S2-04) | S2 |
+| `` ` `` | Mở console | S5 |
+
+- Phím F do một node `DebugKeys` trong `main.tscn` xử lý; node tự xóa khi không phải bản debug (trừ phần F8).
+- Nếu chạy game nhúng trong editor mà phím F không tới được game, chạy game ở cửa sổ riêng.
+
+**Console** — `tools/debug_console.tscn`, gắn vào `main.tscn`, gõ `help` để xem lệnh. Mỗi lệnh thêm khi sprint tương ứng cần; tổng khoảng 3–4 giờ, lấy từ giờ dự phòng của sprint.
+
+| Lệnh | Ví dụ | Việc | Từ sprint |
+|---|---|---|---|
+| `help` | | Liệt kê lệnh | S5 |
+| `god` | | Bật tắt bất tử, như F4 | S5 |
+| `heal` | | Hồi đầy, nạp hồ lô | S5 |
+| `linh_thach <n>` | `linh_thach -500` | Cộng hoặc trừ Linh Thạch | S5 |
+| `kill_all` | | Hạ mọi quái trong khu (có phát `enemy_killed`) | S5 |
+| `speed <x>` | `speed 0.5` | Tốc độ thời gian 0,1–2, qua `TimeScale` | S5 |
+| `spawn <enemy_id>` | `spawn enm_thuy_tac` | Tạo quái trước mặt | S7 |
+| `attr <thuộc tính> <n>` | `attr than_phap 30` | Đặt thuộc tính, bỏ qua giá và trần | S8 |
+| `breakthrough` | | Đột phá cảnh giới kế tiếp, bỏ qua điều kiện | S8 |
+| `talent <id>` | `talent tln_bo_phap_nhe` | Thêm Thiên Phú | S8 |
+| `respec` | | Mở màn tẩy tủy | S8 |
+| `give <id> [n]` | `give mat_hac_thiet 10` | Thêm vật phẩm vào túi | S9 |
+| `flag <id> [true/false]` | `flag f_h1_trai_da_chiem true` | Đặt cờ | S11 |
+| `quest <id> start/complete/reset` | `quest qst_hd_thiet_ty start` | Điều khiển nhiệm vụ | S11 |
+| `dao_tam <n>` | `dao_tam 30` | Đặt Đạo Tâm | S11 |
+| `rep <faction_id> <bậc>` | `rep fac_tan_tu 2` | Đặt danh vọng | S11 |
+| `tp <linh_dai_id>` | `tp ld_test_02` | Truyền tống | S11 |
+| `save`, `load` | | Như F5, F9 | S12 |
+
+**Báo lỗi bằng F8**
+
+1. Chụp màn hình ngay khi bấm (trước khi hiện hộp ghi chú): `get_viewport().get_texture().get_image()`.
+2. Tạm dừng game, hiện hộp để người chơi gõ vài dòng mô tả.
+3. Ghi vào `user://bug_reports/<năm-tháng-ngày_giờ-phút-giây>/`:
+   - `screenshot.png`
+   - `note.txt`: lời người chơi
+   - `info.txt`: phiên bản game, hệ điều hành, tên GPU (`RenderingServer.get_video_adapter_name()`), scene, vị trí người chơi, state hiện tại, FPS
+   - `godot.log`: bản sao của `user://logs/godot.log`
+   - `save_snapshot.json`: trạng thái hiện tại (từ S12)
+4. Mở thư mục đó cho người chơi thấy (`OS.shell_open`), để họ nén lại gửi cho bạn.
+
+## 5. Smoke test (tối đa 10 phút)
+
+Chạy trước mỗi lần gộp vào `main`. Bỏ qua dòng của hệ thống chưa làm tới.
+
+- [ ] Chạy từ menu chính (từ S12; trước đó chạy `main.tscn`), không có lỗi đỏ mới trong Debugger → Errors.
+- [ ] Đi lại bằng bàn phím – chuột và bằng tay cầm.
+- [ ] Combo 3 đòn, tụ lực, né vào bù nhìn.
+- [ ] Hạ 1 quái; nghỉ Linh Đài; quái hồi sinh.
+- [ ] Chết một lần, quay lại nhặt Tàn Niệm.
+- [ ] (S8) Lên 1 cấp. (S9) Đổi vũ khí, mở vòng chọn. (S10) Cường hóa 1 lần. (S11) Nhận một nhiệm vụ. (S12) Lưu, thoát, tải lại.
+
+## 6. Kiểm thử hồi quy
+
+Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy lại chỉ tiêu của mọi hệ thống đã xong, ưu tiên những chỗ hay hỏng ngầm:
+
+| Hệ thống | Chỉ tiêu ở | Hay hỏng khi |
+|---|---|---|
+| Đòn, né, bộ đệm phím | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | Sửa animation, đổi thông số đòn, sửa `TimeScale` |
+| Kẻ địch, boss | [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 8 | Sửa navmesh, đổi level |
+| Nhân vật, Linh Đài | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 9 | Sửa `StatsComponent`, modifier |
+| Trang bị, chế tạo | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 14 | Nhập lại CSV, đổi công thức |
+| Nhiệm vụ, hội thoại | [dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 | Đổi tên ID, sửa file thoại |
+| Lưu game, cài đặt | [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 10 | Thêm hoặc đổi trường trong `GameState` |
+| Animation 3 hướng | [kien-truc.md](kien-truc.md), mục 8 | Thêm frame cho một hướng mà quên hướng khác |
+
+## 7. Xuất bản build
+
+- [ ] Tăng phiên bản (mục 9) và ghi [CHANGELOG.md](../CHANGELOG.md).
+- [ ] Test tự động chạy hết, không có test đỏ.
+- [ ] Project → Export → preset Windows Desktop. Bản cho người chơi thử: bỏ chọn "Export With Debug" (chỉ còn F8). Bản tự thử: chọn "Export With Debug" để có đủ phím debug.
+- [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
+- [ ] Từ S7: tab Resources của preset, ô lọc file loại trừ có `tests/*, addons/gdUnit4/*`, để test không nằm trong bản build.
+- [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
+- [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
+- [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`. Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).
+- [ ] Từ S12: gắn tag `v<phiên bản>` để GitHub Actions xuất ([dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 9).
+
+## 8. Báo lỗi
+
+| Mức | Nghĩa | Ví dụ | Xử lý |
+|---|---|---|---|
+| P0 | Chặn | Treo, văng game, mất hoặc hỏng save, kẹt không đi tiếp được | Sửa ngay; không xuất bản build khi còn lỗi P0 |
+| P1 | Nặng | Cơ chế chính sai (Né Chuẩn không kích hoạt), số sai làm hỏng cân bằng, kẹt nhưng có cách thoát | Sửa trong sprint |
+| P2 | Vừa | Lỗi có cách tránh, UI lệch, âm thanh sai | Sprint sau hoặc khi rảnh |
+| P3 | Nhẹ | Chính tả, lệch một pixel | Gom lại sửa một lượt |
+
+Mỗi lỗi là một thẻ trên board Kanban, nhãn "lỗi":
+
+```markdown
+**Mức:** P1 · **Phiên bản:** 0.1.3 · **Tần suất:** luôn / thỉnh thoảng / một lần
+**Các bước:** 1. … 2. … 3. …
+**Mong đợi:** …
+**Thực tế:** …
+**Đính kèm:** thư mục báo lỗi F8, đoạn video nếu có
+```
+
+## 9. Đánh số phiên bản
+
+- Dạng `0.<giai đoạn>.<n>`: Giai đoạn 0 là `0.0.n`, Giai đoạn 1 là `0.1.n`, Giai đoạn 2 là `0.2.n`, Demo là `0.3.n`. `n` tăng mỗi lần xuất bản build cho người khác chơi hoặc cuối sprint. `1.0.0` là bản đầy đủ.
+- Bản qua cổng M0, M1, M2 là bản `0.0.x`, `0.1.x`, `0.2.x` cuối cùng.
+- Ghi ở Project Settings → Application → Config → Version; hiện ở góc menu chính và trong báo lỗi F8.
+- Mỗi phiên bản một tag git `v<phiên bản>` và một mục trong [CHANGELOG.md](../CHANGELOG.md).
+
+## 10. Hiệu năng
+
+- Mục tiêu: [kien-truc.md](kien-truc.md), mục 16.
+- Đo bằng F10, Debugger → Monitors (FPS, Process, Physics, số draw call), Profiler và Visual Profiler.
+- **Khi nào:** S2-04 (2 preset trên cả GTX 1650 và GPU tích hợp); cổng M1 (đánh đông quái: 12 quái); cổng M2 (bản đồ thử).
+- Đo trên bản build đã xuất, vì editor tốn thêm tài nguyên. Ghi vào nhật ký sprint: GPU, preset, cảnh, FPS trung bình và thấp nhất.

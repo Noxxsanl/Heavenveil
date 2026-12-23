@@ -1,0 +1,51 @@
+# Ghi công và giấy phép
+
+> **Mục đích:** ghi mọi phần mềm, addon, font, hình ảnh, âm thanh của bên thứ ba có trong game, kèm giấy phép. Đây là nguồn để làm màn "Ghi công" trong menu chính ([docs/dac-ta/luu-game-va-cai-dat.md](docs/dac-ta/luu-game-va-cai-dat.md), mục 8).
+> **Quy tắc:** đưa asset nào vào dự án thì ghi vào đây **ngay lúc đó**, kèm link nguồn và giấy phép.
+> **Cập nhật:** 17/12/2026
+
+## 1. Engine
+
+| Tên | Giấy phép | Ghi chú |
+|---|---|---|
+| Godot Engine | MIT | Phải kèm văn bản giấy phép của Godot trong game |
+
+Godot còn chứa thư viện của bên thứ ba (FreeType, mbed TLS…), mỗi thư viện có thông báo bản quyền riêng. Cách làm đúng: xem trang "Complying with licenses" trong tài liệu Godot (https://docs.godotengine.org/en/stable/about/complying_with_licenses.html). Màn Ghi công lấy văn bản bằng code, không chép tay:
+
+- `Engine.get_license_text()`: giấy phép MIT của Godot.
+- `Engine.get_copyright_info()`: các thành phần và chủ sở hữu bản quyền.
+- `Engine.get_license_info()`: toàn văn các giấy phép kèm theo.
+
+## 2. Addon
+
+| Tên | Phiên bản | Tác giả | Giấy phép | Link | Ngày thêm | Ghi chú |
+|---|---|---|---|---|---|---|
+| Aseprite Wizard | | | MIT (kiểm tra lại file LICENSE khi cài) | | | Chỉ khi dùng Aseprite; chỉ chạy trong editor |
+| GdUnit4 | | | MIT (kiểm tra lại) | | | Từ S7; chỉ để test, loại khỏi bản xuất ([docs/kiem-thu.md](docs/kiem-thu.md), mục 7) |
+| Dialogue Manager | | | MIT (kiểm tra lại) | | | Từ S11 |
+
+## 3. Font
+
+| Font | Tác giả | Giấy phép | Link | Ngày thêm | Dùng cho |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## 4. Hình ảnh
+
+| File hoặc gói | Tác giả | Giấy phép | Link | Ngày thêm | Đã sửa? |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## 5. Âm thanh và nhạc
+
+| File hoặc gói | Tác giả | Giấy phép | Link | Ngày thêm | Đã sửa? |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## 6. Quy tắc giấy phép
+
+- **Dùng được:** CC0; MIT, BSD, Apache-2.0 (code, addon); SIL OFL (font); CC BY (phải ghi công đúng mẫu); asset đã mua giấy phép thương mại (hóa đơn lưu ngoài repo).
+- **Không dùng:** CC BY-NC (cấm thương mại), "chỉ dùng cá nhân", asset không rõ giấy phép ([docs/quyet-dinh.md](docs/quyet-dinh.md), CQ-07). CC BY-SA hỏi lại trước khi dùng, vì có thể buộc chia sẻ phần đã sửa theo cùng giấy phép.
+- **Ghi công CC BY** đủ bốn ý: tên tác phẩm, tác giả, link nguồn, tên giấy phép; ghi thêm "đã sửa" nếu có sửa.
+- Lưu bản sao giấy phép cạnh asset: `audio/licenses/`, `art/licenses/` (file `.txt`); addon tự có file LICENSE trong thư mục của nó.
+- Nhạc và âm thanh: [docs/am-thanh.md](docs/am-thanh.md), mục 13. Art: [docs/phong-cach-art.md](docs/phong-cach-art.md), mục 9.

@@ -1,0 +1,502 @@
+# Kiến trúc kỹ thuật
+
+> **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
+> **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
+> **Cập nhật:** 17/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+
+## 1. Nguyên tắc
+
+1. **Dữ liệu tách khỏi code.** Mọi con số cân bằng nằm trong bảng tính → CSV → `.tres` ([du-lieu.md](du-lieu.md)). Code chỉ chứa hằng số kỹ thuật (tên node, layer…).
+2. **Ghép từ component.** Player và Enemy là `CharacterBody3D` gắn các node component; mỗi component làm một việc.
+3. **AnimationPlayer làm nhạc trưởng** cho mọi đòn đánh: frame sprite, hitbox, âm thanh, cửa sổ combo nằm trên cùng một dòng thời gian.
+4. **Gọi xuống, báo lên.** Node cha gọi hàm của node con; node con báo cho cha bằng signal; hệ thống ở xa nhau nói chuyện qua `EventBus`.
+5. **`GameState` là nguồn sự thật cho mọi thứ cần lưu.** Scene đọc trạng thái từ `GameState` khi tải, không tự lưu chính nó.
+6. **Tốc độ thời gian chỉ đổi qua `TimeScale`.** Không node nào khác gán `Engine.time_scale`.
+7. **GDScript có kiểu tĩnh** ở mọi nơi.
+
+## 2. Cấu trúc thư mục
+
+Theo tài liệu thiết kế, bổ sung `combat/`, `objects/`, `tests/`, `data/csv/` và `main.tscn`.
+
+```text
+res://
+├─ main.tscn         # scene gốc khi đang chơi (mục 3)
+├─ addons/           # addon từ AssetLib, commit vào repo
+├─ autoload/         # singleton (mục 4)
+├─ data/
+│  ├─ classes/       # script các class Resource: item_data.gd, quest_data.gd…
+│  ├─ csv/           # CSV tải từ Google Sheets; có .gdignore để Godot không nhập
+│  ├─ index.tres     # bảng ID → đường dẫn, do importer tạo
+│  ├─ balance.tres   # hằng số cân bằng chung
+│  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
+│     skills/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
+│     factions/ quests/
+├─ dialogue/         # file .dialogue theo khu vực
+├─ actors/
+│  ├─ player/        # player.tscn, player.gd, states/
+│  ├─ enemies/       # enemy_base, boss_base, states/, mỗi loài một thư mục con
+│  └─ npcs/
+├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, StateMachine…
+├─ combat/           # DamageInfo, DamageCalculator, Targeting
+├─ objects/          # LinhDai, rương, lối tắt, điểm thu thập, Tàn Niệm
+├─ levels/           # test/, sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
+├─ ui/               # theme/, hud/, menus/, inventory/, forge/, star_chart/, dialogue/
+├─ vfx/  shaders/
+├─ audio/            # music/, sfx/, ambient/
+├─ art/              # characters/, enemies/, environment/, ui/, fonts/
+├─ tools/            # importer CSV, console debug
+├─ tests/            # test GdUnit4
+└─ docs/             # tài liệu (.gdignore)
+```
+
+- Scene và script chính cùng tên, cùng thư mục: `actors/player/player.tscn` + `player.gd`.
+- File gốc `.aseprite` và sprite sheet xuất ra nằm cùng thư mục trong `art/`.
+
+## 3. Scene gốc và chuyển khu vực
+
+```text
+Main (Node)                   main.gd
+├─ LevelRoot (Node3D)         level đang chơi được gắn vào đây
+├─ Player                     instance actors/player/player.tscn
+├─ CameraRig                  bám theo Player
+├─ HUD (CanvasLayer)
+├─ Menus (CanvasLayer)        tạm dừng, túi đồ, Tinh Đồ, Lò Rèn…
+└─ Fader (CanvasLayer)        màn đen khi chuyển khu
+```
+
+- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Chơi mới hoặc Tiếp tục → mở `main.tscn` → `SceneManager` gắn level.
+- Đổi khu vực chỉ thay con của `LevelRoot`; Player, camera, HUD giữ nguyên nên không mất trạng thái.
+- `SceneManager.load_level(level_path, spawn_id)`: làm tối → giải phóng level cũ → tạo level mới → đặt Player tại `spawn_id` (một Linh Đài hoặc `Marker3D`) → phát `EventBus.area_entered` → làm sáng.
+- Trước S11 (chưa có `SceneManager`), các bản thử chỉ có một level, đặt thẳng trong `main.tscn`.
+
+**Cấu trúc một level**
+
+```text
+TestMarsh (Node3D)            level.gd — export: area_id, nhạc, âm nền
+├─ WorldEnvironment
+├─ DirectionalLight3D
+├─ NavigationRegion3D
+│  └─ GridMap                 navmesh nướng từ collider của GridMap
+├─ Props (Node3D)             vật trang trí
+├─ LinhDai (Node3D)           các Linh Đài, mỗi cái một linh_dai_id
+├─ Spawns (Node3D)            EnemySpawner: tạo quái, hồi sinh khi nghỉ
+├─ Persistent (Node3D)        rương, lối tắt, Tinh Phách — mỗi cái một uid
+└─ Markers (Node3D)           Marker3D để đặt người chơi khi vào khu
+```
+
+## 4. Autoload
+
+Đăng ký theo **đúng thứ tự** dưới đây (Project Settings → Globals → Autoload); autoload đứng sau được dùng autoload đứng trước trong `_ready()`.
+
+| # | Tên | File | Việc | Từ sprint |
+|---|---|---|---|---|
+| 1 | `EventBus` | `autoload/event_bus.gd` | Chỉ khai báo signal (mục 5) | S5 |
+| 2 | `Database` | `autoload/database.gd` | Tra dữ liệu theo ID (mục 10) | S7 |
+| 3 | `Settings` | `autoload/settings.gd` | Đọc, ghi, áp dụng `user://settings.cfg` | S6 |
+| 4 | `TimeScale` | `autoload/time_scale.gd` | Mọi thay đổi tốc độ thời gian (mục 9) | S3 |
+| 5 | `GameState` | `autoload/game_state.gd` | Toàn bộ trạng thái cần lưu | S5 |
+| 6 | `QuestManager` | `autoload/quest_manager.gd` | Tiến độ nhiệm vụ | S11 |
+| 7 | `SaveManager` | `autoload/save_manager.gd` | `GameState` ↔ JSON | S12 |
+| 8 | `AudioManager` | `autoload/audio_manager.gd` | Nhạc, âm nền, SFX, bus | S5 |
+| 9 | `SceneManager` | `autoload/scene_manager.gd` | Chuyển khu vực, truyền tống | S11 |
+
+**Quy tắc**
+
+- Script autoload **không** khai báo `class_name` trùng tên autoload — Godot báo lỗi "hides an autoload singleton".
+- Autoload không giữ tham chiếu tới node trong level, vì level bị giải phóng khi chuyển khu. Cần biết gì thì nghe signal.
+- `EventBus` không chứa logic.
+- Các hàm của `GameState` là cách duy nhất để đổi trạng thái cần lưu; thoại, nhiệm vụ, UI đều gọi qua đây: `give_item()`, `remove_item()`, `add_linh_thach()`, `spend_linh_thach()`, `set_flag()`, `change_dao_tam()`, `change_reputation()`… Mỗi hàm tự phát signal tương ứng trên `EventBus`.
+
+## 5. EventBus
+
+Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần biết (nhiệm vụ, Vạn Thú Lục, Thiên Phú, HUD). Sự kiện nội bộ của chiến đấu (trúng đòn, mất Thể Lực, Né Chuẩn) là signal của component.
+
+| Signal | Phát bởi | Nghe bởi | Từ sprint |
+|---|---|---|---|
+| `player_died()` | Player | GameState (tạo Tàn Niệm), HUD | S5 |
+| `player_respawned(linh_dai_id)` | GameState | HUD, CameraRig | S5 |
+| `linh_dai_rested(linh_dai_id)` | LinhDai | EnemySpawner (hồi sinh quái), GameState (nạp hồ lô), SaveManager (tự lưu) | S5 |
+| `linh_dai_discovered(linh_dai_id)` | LinhDai | GameState (danh sách truyền tống) | S5 |
+| `enemy_killed(enemy_id, role)` | EnemyBase | GameState (Linh Thạch), Vạn Thú Lục, QuestManager | S5 |
+| `enemy_staggered(enemy_id)` | PoiseComponent của địch | Thiên Phú dạng hook | S8 |
+| `boss_defeated(boss_id)` | BossBase | GameState (cờ), QuestManager, AudioManager | S5 |
+| `linh_thach_changed(total)` | GameState | HUD | S5 |
+| `tan_niem_recovered(amount)` | Tàn Niệm | Thiên Phú dạng hook | S5 |
+| `item_collected(item_id, count)` | GameState | QuestManager, HUD (thông báo nhặt) | S9 |
+| `item_removed(item_id, count)` | GameState | QuestManager | S11 |
+| `level_up(new_level)` | GameState | HUD | S8 |
+| `realm_advanced(realm_id)` | GameState | HUD, QuestManager | S8 |
+| `npc_talked(npc_id)` | NPC | QuestManager | S11 |
+| `dialogue_choice(choice_id)` | File thoại (lệnh `do`) | QuestManager | S11 |
+| `area_entered(area_id)` | SceneManager, vùng kích hoạt | QuestManager, AudioManager | S11 |
+| `flag_changed(flag_id, value)` | GameState | Vật thể bền vững, QuestManager | S11 |
+| `quest_started(quest_id)`, `quest_updated(quest_id)`, `quest_completed(quest_id)` | QuestManager | HUD, nhật ký nhiệm vụ | S11 |
+| `reputation_changed(faction_id, rank)` | GameState | Màn danh vọng | S11 |
+| `dao_tam_changed(value)` | GameState | UI, NPC | S11 |
+| `game_saved(slot)`, `game_loaded(slot)` | SaveManager | HUD (biểu tượng đang lưu) | S12 |
+| `settings_changed(section, key)` | Settings | Hệ thống áp cài đặt | S12 |
+
+```gdscript
+# autoload/event_bus.gd — chỉ chứa signal, không chứa logic
+extends Node
+
+@warning_ignore("unused_signal")
+signal player_died()
+@warning_ignore("unused_signal")
+signal enemy_killed(enemy_id: StringName, role: StringName)
+# … thêm theo bảng trên, mỗi signal kèm một dòng @warning_ignore
+```
+
+Godot cảnh báo `unused_signal` vì signal được phát ở script khác; chú thích `@warning_ignore("unused_signal")` tắt cảnh báo đó.
+
+## 6. Component
+
+| Component | Gắn cho | Giữ gì | Signal chính | Từ sprint |
+|---|---|---|---|---|
+| `HealthComponent` | Player, Enemy | Khí Huyết tối đa và hiện tại | `damaged(info)`, `healed(amount)`, `died` | S3 |
+| `StaminaComponent` | Player | Thể Lực, tốc độ hồi, độ trễ hồi | `changed`, `depleted` | S3 |
+| `Hitbox` (Area3D) | Vũ khí, đòn của quái, đạn | `AttackData` đang dùng, `attack_id` | `hit(hurtbox, info)` | S3 |
+| `Hurtbox` (Area3D) | Thân Player, Enemy | Chất liệu (thịt, kim loại…), cờ bất tử, cờ Né Chuẩn | `hit_received(info)`, `perfect_dodged(info)` | S3–S4 |
+| `PoiseComponent` | Quái tinh anh, boss | Thế tối đa, hiện tại, giảm dần | `broken`, `recovered` | S4 |
+| `Targeting` | Player | Mục tiêu tự nhắm và khóa | `target_changed(target)` | S4 |
+| `ManaComponent` | Player | Linh Lực | `changed` | S5 |
+| `StatsComponent` | Player | 8 thuộc tính, modifier, chỉ số dẫn xuất | `stats_changed` | S7 |
+| `Interactable` | Linh Đài, rương, NPC, cửa | Chữ nhắc, hành động khi tương tác | `interacted(by)` | S5 |
+| `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
+| `StatusEffectComponent` | Player, Enemy | Thanh tích hiệu ứng ngũ hành | `status_triggered(id)` | Giai đoạn 3 |
+
+**Quy tắc**
+
+- Component không biết node cha là gì: nhận tham chiếu qua `@export`, báo ra bằng signal.
+- Số liệu lấy từ Resource hoặc `StatsComponent`, không viết hằng số cân bằng trong component.
+- Một component một file, cùng tên: `components/health_component.gd` → `class_name HealthComponent`.
+- Quái thường không có `StatsComponent`: chỉ số lấy thẳng từ `EnemyData`.
+
+## 7. State machine
+
+- Mỗi trạng thái là một node con của `StateMachine`, một file trong thư mục `states/` của nhân vật đó.
+- Chỉ đổi trạng thái qua `StateMachine.transition_to()`.
+- Input đi vào trạng thái hiện tại; trạng thái nào xử lý phím nào thì viết trong trạng thái đó.
+
+```gdscript
+# components/state.gd
+class_name State
+extends Node
+
+var machine: StateMachine   # gán bởi StateMachine
+var actor: Node             # nhân vật sở hữu (owner của scene)
+
+
+func enter(_msg: Dictionary = {}) -> void:
+	pass
+
+
+func exit() -> void:
+	pass
+
+
+func update(_delta: float) -> void:
+	pass
+
+
+func physics_update(_delta: float) -> void:
+	pass
+
+
+func handle_input(_event: InputEvent) -> void:
+	pass
+```
+
+```gdscript
+# components/state_machine.gd
+class_name StateMachine
+extends Node
+
+signal state_changed(from: StringName, to: StringName)
+
+@export var initial_state: State
+var current: State
+
+
+func _ready() -> void:
+	for child in get_children():
+		if child is State:
+			child.machine = self
+			child.actor = owner
+	# Chờ nhân vật sẵn sàng, để các biến @onready của nó đã có giá trị
+	await owner.ready
+	current = initial_state
+	current.enter()
+
+
+func transition_to(state_name: StringName, msg: Dictionary = {}) -> void:
+	var next := get_node_or_null(NodePath(state_name)) as State
+	if next == null:
+		push_error("Không có trạng thái %s" % state_name)
+		return
+	var from := current.name
+	current.exit()
+	current = next
+	current.enter(msg)
+	state_changed.emit(from, current.name)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	current.handle_input(event)
+
+
+func _process(delta: float) -> void:
+	current.update(delta)
+
+
+func _physics_process(delta: float) -> void:
+	current.physics_update(delta)
+```
+
+| Nhân vật | Trạng thái |
+|---|---|
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, Execution, Dead |
+| Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Return, Dead |
+| Quái tinh anh | Như quái thường, thêm Stagger |
+| Boss | Idle, Reposition, Attack, Recover, Stagger, PhaseChange, Dead |
+
+Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 2.
+
+## 8. Luồng một đòn đánh
+
+1. Trạng thái `Attack` chọn animation theo hướng nhìn rồi chạy AnimationPlayer. Các track: frame sprite, bật `CollisionShape3D` của `Hitbox` trong khung hiệu lực, âm thanh vung, method `open_combo_window()`.
+2. Mỗi lần bật, `Hitbox` nhận một `attack_id` mới. Khi `area_entered(hurtbox)`, bỏ qua nếu hurtbox đó đã trúng `attack_id` này.
+3. `DamageCalculator.compute()` tạo `DamageInfo` theo công thức ở [du-lieu.md](du-lieu.md), mục 5.
+4. `Hurtbox.receive(info)` quyết định: Né Chuẩn, bỏ qua (đang bất tử) hay nhận đòn.
+5. Bên nhận đòn: `HealthComponent.apply_damage()`, `PoiseComponent.add()`. Phản hồi: hitstop qua `TimeScale`, rung màn hình, chớp trắng, hạt, âm thanh theo chất liệu của hurtbox.
+
+```gdscript
+# combat/damage_info.gd
+class_name DamageInfo
+extends RefCounted
+
+var amount := 0.0                   # sát thương sau công thức
+var poise_damage := 0.0
+var element: StringName = &"vat_ly"
+var attack_id := 0                  # mỗi lần vung một id: một mục tiêu không trúng 2 lần
+var red := false                    # đòn chớp đỏ: không kích hoạt Né Chuẩn
+var is_counter := false
+var knockback := 0.0
+var source: Node3D                  # kẻ ra đòn
+```
+
+```gdscript
+# components/hurtbox.gd (rút gọn) — trạng thái Dodge bật, tắt hai cờ này theo thời gian
+var perfect_window := false
+var iframes := false
+var invulnerable := false           # Đoạt Mệnh, cảnh truyện…
+
+
+func receive(info: DamageInfo) -> void:
+	if perfect_window and not info.red:
+		perfect_dodged.emit(info)
+	elif iframes or invulnerable:
+		return
+	else:
+		hit_received.emit(info)
+```
+
+**Animation cho 3 hướng sprite**
+
+- AnimationPlayer chỉ khóa thuộc tính `frame` của `AnimatedSprite3D` (cùng hitbox, âm thanh, method). Trước khi chạy, code đặt `sprite.animation` theo hướng, ví dụ `attack1_down`, `attack1_up`, `attack1_side`.
+- Vì vậy **mọi hướng của một đòn phải có cùng số frame và cùng thời lượng từng frame**.
+- Không gọi `sprite.play()` cho những animation do AnimationPlayer điều khiển, nếu không sprite sẽ tự chạy frame.
+- Hitbox nằm dưới một node `HitboxPivot` xoay theo hướng nhìn, nên một bộ hitbox dùng cho mọi hướng.
+
+## 9. TimeScale
+
+**Vấn đề:** kế hoạch sprint có ba chỗ cùng gán `Engine.time_scale`: hitstop (S3), chậm thời gian của Né Chuẩn (S4) và vòng chọn Pháp (S9). Khi chồng lên nhau, hiệu ứng nào kết thúc trước sẽ trả tốc độ về bình thường và xóa luôn hiệu ứng còn lại — ví dụ hitstop hết giữa lúc đang slow-mo của Né Chuẩn.
+
+**Cách làm:** mọi chỗ cần đổi tốc độ đều xin qua `TimeScale`. Tốc độ thực = tốc độ game người chơi chọn × mức chậm nhất trong các yêu cầu đang chạy. File này **thay cho** `hit_stop.gd` trong ghi chú S3 của [kế hoạch sprint](sprint-gd0-gd2.md).
+
+```gdscript
+# autoload/time_scale.gd — đăng ký autoload tên TimeScale, không đặt class_name
+extends Node
+
+# id → {"scale": float, "until": int}; until = -1 nghĩa là giữ tới khi release()
+var _requests: Dictionary = {}
+
+# Tốc độ game do người chơi chọn trong Cài đặt (0,7–1,0)
+var base_time_scale := 1.0:
+	set(value):
+		base_time_scale = clampf(value, 0.7, 1.0)
+		_apply()
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# Xin chậm thời gian. duration tính bằng giây thực, không bị chậm theo.
+func request(id: StringName, scale: float, duration := -1.0) -> void:
+	var until := -1
+	if duration >= 0.0:
+		until = Time.get_ticks_msec() + int(duration * 1000.0)
+	_requests[id] = {"scale": scale, "until": until}
+	_apply()
+
+
+func release(id: StringName) -> void:
+	if _requests.erase(id):
+		_apply()
+
+
+func _process(_delta: float) -> void:
+	if _requests.is_empty():
+		return
+	var now := Time.get_ticks_msec()
+	var expired := false
+	for id in _requests.keys():
+		var until: int = _requests[id]["until"]
+		if until >= 0 and now >= until:
+			_requests.erase(id)
+			expired = true
+	if expired:
+		_apply()
+
+
+func _apply() -> void:
+	var scale := 1.0
+	for r in _requests.values():
+		scale = minf(scale, r["scale"])
+	Engine.time_scale = base_time_scale * scale
+```
+
+| Việc | Cách gọi |
+|---|---|
+| Hitstop khi đòn trúng | `TimeScale.request(&"hitstop", 0.05, 0.06)` |
+| Né Chuẩn | `TimeScale.request(&"perfect_dodge", 0.3, 0.5)` |
+| Mở vòng chọn Pháp | `TimeScale.request(&"radial", 0.2)`; đóng: `TimeScale.release(&"radial")` |
+| Người chơi đổi tốc độ game | `TimeScale.base_time_scale = 0.8` |
+
+- Gọi lại cùng `id` thì ghi đè (hitstop liên tiếp chỉ kéo dài, không cộng dồn).
+- Tạm dừng game dùng `get_tree().paused`, không dùng `TimeScale`.
+- Đo thời gian trong gameplay (bộ đệm phím, khung bất tử) bằng tổng `delta`, tức thời gian game, để hitstop không "ăn" mất các khoảng đó.
+
+## 10. Dữ liệu: Resource và bản thể
+
+- **`XxxData`** là mẫu gốc: Resource lưu thành `.tres`, chỉ đọc khi chạy.
+- **`ItemInstance`** là một món cụ thể người chơi đang có (`RefCounted`, lưu được): `uid`, `data_id`, `count`, `grade`, `enhance`, `affinity`, `art_id`, cùng hàm `to_dict()` và `from_dict()`.
+- Không sửa Resource dùng chung khi đang chạy, vì mọi nơi dùng chung một bản. Cần sửa thì `duplicate()`.
+- **`Database`** đọc `data/index.tres` (ID → đường dẫn) khi khởi động, `load()` khi cần rồi giữ cache. Gọi: `Database.get_data(&"wpn_thanh_phong_kiem")`.
+- **Vì sao dùng index thay vì quét thư mục:** trong bản build xuất ra, file `.tres` có thể thành `.tres.remap`, nên quét bằng `DirAccess` sẽ ra tên khác với khi chạy trong editor. Importer tạo sẵn index nên không cần quét.
+
+| Class | Kế thừa | Thư mục | Tab bảng tính | Từ sprint |
+|---|---|---|---|---|
+| `ItemData` | Resource | `materials/`, `key_items/` | `materials`, `key_items` | S7 |
+| `WeaponData` | ItemData | `weapons/` | `weapons` | S7 |
+| `ArmorData` | ItemData | `armors/` | `armors` | S7 |
+| `TalismanData` | ItemData | `talismans/` | `talismans` | S7 |
+| `CatalystData` | ItemData | `catalysts/` | `catalysts` | S9 |
+| `ToolData` | ItemData | `tools/` | `tools` | S9 |
+| `ConsumableData` | ItemData | `consumables/` | `consumables` | S10 |
+| `SkillData` | Resource | `skills/` | `skills` | S7 |
+| `AttackData` | Resource | `attacks/` | `attacks` | S7 |
+| `EnemyData` | Resource | `enemies/` | `enemies` | S7 |
+| `OriginData` | Resource | `origins/` | `origins` | S7 |
+| `TalentData` | Resource | `talents/` | `talents` | S8 |
+| `RealmData` | Resource | `realms/` | `realms` | S8 |
+| `RecipeData` | Resource | `recipes/` | `recipes` | S10 |
+| `LootTableData` | Resource | `loot/` | `loot` | S10 |
+| `VendorData` | Resource | `vendors/` | `vendors` | S10 |
+| `FactionData` | Resource | `factions/` | `factions` | S11 |
+| `QuestData` | Resource | `quests/` | Tạo trong editor | S11 |
+| `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S7 |
+
+S3–S6 chưa có importer: tạo `AttackData`, `EnemyData` bằng tay trong editor, **đúng tên trường** ở [du-lieu.md](du-lieu.md), để importer ở S7 ghi đè lên mà không phải sửa code.
+
+## 11. Chỉ số và modifier
+
+- Chỉ số cuối = (gốc + tổng cộng phẳng) × (1 + tổng phần trăm), như tài liệu thiết kế.
+- Một modifier gồm: tên chỉ số, loại (cộng phẳng hoặc phần trăm), giá trị, nguồn.
+- Trang bị, ngọc bội, Thiên Phú, buff đăng ký modifier kèm nguồn riêng, ví dụ `&"equip:weapon_1"`, `&"talent:tln_bo_phap_nhe"`, `&"buff:con_kim_cuong_dan"`. Gỡ thì gỡ theo nguồn.
+- Có thay đổi → `StatsComponent` tính lại → phát `stats_changed` → Health, Stamina, Mana cập nhật giá trị tối đa; giá trị hiện tại giữ nguyên, chỉ cắt bớt nếu vượt mức tối đa mới.
+- Danh sách tên chỉ số dùng được cho modifier: [du-lieu.md](du-lieu.md), mục 6.
+
+## 12. Physics layer
+
+Project Settings → Layer Names → 3D Physics:
+
+| Layer | Tên | Gắn cho | Mask (va chạm hoặc phát hiện) |
+|---|---|---|---|
+| 1 | world | GridMap, vật cản tĩnh | — |
+| 2 | player | CharacterBody3D của người chơi | world, enemy |
+| 3 | enemy | CharacterBody3D của quái | world, player, enemy |
+| 4 | player_hitbox | Area3D đòn đánh và đạn của người chơi | enemy_hurtbox (+ world với đạn) |
+| 5 | enemy_hitbox | Area3D đòn đánh và đạn của quái | player_hurtbox (+ world với đạn) |
+| 6 | player_hurtbox | Area3D nhận đòn của người chơi | — |
+| 7 | enemy_hurtbox | Area3D nhận đòn của quái | — |
+| 8 | interactable | Linh Đài, rương, NPC, cửa | — (vùng tương tác của người chơi có mask 8) |
+
+- Hitbox: `monitoring = true`. Hurtbox: `monitorable = true`, `monitoring = false`.
+- Đạn chạm world (mask 1) thì vỡ.
+- Thêm layer mới thì sửa bảng này trước.
+
+## 13. Input Map
+
+Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu.md); phím mặc định theo bảng điều khiển của tài liệu thiết kế.
+
+| Hành động | Bàn phím – chuột | Tay cầm Xbox | Trong Godot | Ghi chú |
+|---|---|---|---|---|
+| `move_left` | A | Cần trái ← | Joypad Axis 0 − | Deadzone 0,2 |
+| `move_right` | D | Cần trái → | Joypad Axis 0 + | Deadzone 0,2 |
+| `move_up` | W | Cần trái ↑ | Joypad Axis 1 − | Deadzone 0,2 |
+| `move_down` | S | Cần trái ↓ | Joypad Axis 1 + | Deadzone 0,2 |
+| `attack` | Chuột trái | X | Joypad Button 2 | Giữ quá 0,35 giây là tụ lực |
+| `dodge` | Space | A | Joypad Button 0 | |
+| `art` | Chuột phải | Y | Joypad Button 3 | Bí Kỹ |
+| `cast` | Q | B | Joypad Button 1 | Giữ quá 0,25 giây mở vòng chọn |
+| `flask` | R | LB | Joypad Button 9 | |
+| `interact` | E | RB | Joypad Button 10 | |
+| `lock_on` | Chuột giữa | R3 | Joypad Button 8 | Tùy chọn |
+| `swap_weapon` | 1, 2 | D-pad ←, → | Joypad Button 13, 14 | Tùy chọn |
+| `pause` | Esc | Start / Menu | Joypad Button 6 | |
+| `heavy_attack` | (chưa gán) | (chưa gán) | — | Chỉ dùng khi bật trợ năng "đòn nặng ở nút riêng" |
+| `aim_left`, `aim_right`, `aim_up`, `aim_down` | — (dùng vị trí con trỏ chuột) | Cần phải | Joypad Axis 2, 3 | Đổi mục tiêu khi khóa (S4), chọn ô vòng chọn (S9); deadzone 0,5 |
+
+- Không có hành động nào bắt bấm nhiều nút cùng lúc (yêu cầu trợ năng của tài liệu thiết kế).
+- Gợi ý nút trên màn hình đọc từ Input Map, nên đổi phím thì gợi ý đổi theo.
+- Lăn chuột để đổi mục tiêu khi khóa: `Targeting` đọc thẳng `InputEventMouseButton`, không qua Input Map.
+- Phím debug (F1–F10) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
+
+## 14. Lưu game
+
+- `SaveManager` chuyển `GameState` thành JSON và ngược lại; file `user://save_<ô>.json`, có `save_version`.
+- Scene không tự lưu: rương, lối tắt, Tinh Phách đọc cờ trong `GameState` khi vào khu.
+- Chi tiết cấu trúc file, cách chuyển đổi phiên bản, ghi an toàn: [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md).
+
+## 15. UI
+
+- Một Theme chung `ui/theme/main_theme.tres` với font pixel đủ dấu tiếng Việt.
+- **Dùng được bằng tay cầm:** mỗi màn hình đặt focus ban đầu (`grab_focus()`) và nối focus giữa các nút; không có nút nào chỉ bấm được bằng chuột.
+- Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm).
+- Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
+- So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
+
+## 16. Ngân sách hiệu năng
+
+| Hạng mục | Mức đề xuất |
+|---|---|
+| Khung hình | 60 FPS (16,6 ms) trên GTX 1650, 1080p, preset chuẩn |
+| Preset thấp (GPU tích hợp) | Đo ở S2-04 rồi đặt mục tiêu |
+| Quái hoạt động cùng lúc | Tối đa 12 trong một khu; quái cách người chơi trên 30 m thì tắt AI |
+| Đèn đổ bóng | 1 `DirectionalLight3D`; đèn lồng không đổ bóng ở preset thấp |
+| Sương thể tích | Chỉ ở preset chuẩn |
+| Hạt hiệu ứng | `GPUParticles3D` dùng lại, không tạo node mới cho mỗi đòn |
+
+Đo bằng Debugger → Monitors và Profiler của Godot; ghi kết quả vào nhật ký sprint ([nhat-ky/](nhat-ky/)).
+
+## 17. Những điều không làm
+
+- Dùng `get_node("../../…")` đường dẫn dài — dùng `@export` hoặc `%TenDuyNhat`.
+- Gán `Engine.time_scale` ở ngoài `TimeScale`.
+- Viết số cân bằng trong code.
+- Giữ tham chiếu node của level trong autoload.
+- Đặt `class_name` trùng tên autoload.
+- Sửa Resource dùng chung khi đang chạy.
+- Đo khoảng thời gian gameplay bằng đồng hồ thực (`Time.get_ticks_msec()`) — trừ trong `TimeScale`.

@@ -1,0 +1,222 @@
+# Đặc tả: Chiến đấu của người chơi
+
+> **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
+> **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
+> **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
+> **Cập nhật:** 17/12/2026
+
+## 1. Nguyên tắc
+
+- 5 nút là đủ chơi; không bắt bấm nhiều nút cùng lúc; thao tác giữ nút nào cũng có cách thay bằng nhấn.
+- Mọi đòn của địch đọc được trước. Người chơi chết phải thấy đó là lỗi của mình.
+- Chỉnh cảm giác (hitstop, âm thanh, rung) trước, chỉnh con số sát thương sau.
+- Né thường luôn có khung bất tử; Né Chuẩn là phần thưởng thêm, không bắt buộc.
+
+## 2. Trạng thái của người chơi
+
+| Trạng thái | Vào khi | Chuyển đi | Ghi chú |
+|---|---|---|---|
+| Idle, Move | Mặc định | Nhấn Đánh → Attack; giữ Đánh → Charge; Né → Dodge; Bí Kỹ → Art; nhấn Pháp → Cast; giữ Pháp → vòng chọn; Hồ lô → Drink; Tương tác → tương tác | Chạy 5 m/giây (`move_speed`); nghiêng cần ít thì đi chậm |
+| Attack (đòn 1 → 2 → 3) | Nhấn Đánh | Nhấn Đánh trong cửa sổ nối đòn → đòn kế; Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Đòn 3 kết thúc chuỗi |
+| Charge | Giữ Đánh quá 0,35 giây (`charge_threshold`) | Thả → đòn tụ lực; Né → hủy, không mất Thể Lực | Đi chậm còn 40% |
+| Dodge | Nhấn Né khi đủ Thể Lực | Từ 0,40 giây được Đánh hoặc Né tiếp; hết → Idle | Hướng né theo cần; không nghiêng cần thì lùi ra sau, quãng ngắn hơn 30% |
+| Hurt | Trúng đòn | Hết 0,30 giây (`player_hitstun`) → Idle | Được Né từ 0,15 giây |
+| Drink | Nhấn Hồ lô khi còn lượt | Mục 9 | |
+| Art | Nhấn Bí Kỹ khi đủ Linh Lực | Hết animation → Idle | |
+| Cast | Nhấn Pháp | Hết animation → Idle | |
+| Execution | Nhấn Đánh gần địch đang choáng | Hết animation → Idle | Bất tử suốt đòn |
+| Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài | |
+
+Sau khi hết choáng, có 0,5 giây (`stun_immunity`) trong đó đòn kế tiếp vẫn trừ máu nhưng không làm choáng lại — tránh bị khóa liên hoàn.
+
+## 3. Bộ đệm phím
+
+- Nhấn Đánh, Né hoặc Bí Kỹ khi chưa được phép thì phím được giữ 0,20 giây (`input_buffer`) và thực hiện ngay khi được phép.
+- Chỉ nhớ phím bấm sau cùng.
+- Đếm bằng thời gian game (cộng `delta`) để hitstop không ăn mất bộ đệm.
+
+```gdscript
+# actors/player/input_buffer.gd
+class_name InputBuffer
+extends RefCounted
+
+var _action: StringName = &""
+var _time_left := 0.0
+
+
+func push(action: StringName, buffer_time: float) -> void:
+	_action = action
+	_time_left = buffer_time
+
+
+# Gọi trong _physics_process; delta đã bị nhân theo tốc độ thời gian
+func tick(delta: float) -> void:
+	_time_left = maxf(_time_left - delta, 0.0)
+	if _time_left == 0.0:
+		_action = &""
+
+
+func consume(action: StringName) -> bool:
+	if _action == action:
+		_action = &""
+		_time_left = 0.0
+		return true
+	return false
+```
+
+## 4. Bảng thông số đòn — bộ chiêu kiếm (việc S3-10)
+
+Thời gian tính bằng khung hình ở 60 FPS (8 khung ≈ 0,13 giây). "Nối đòn từ" và "Né hủy từ" tính từ khung đầu tiên của đòn.
+
+| ID | Đòn | Khởi động | Hiệu lực | Hồi | Tổng | Nối đòn từ | Né hủy từ | Hệ số đòn | Thế | Thể Lực | Linh Lực hồi | Hitstop (giây) | Rung |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `atk_kiem_1` | Chém 1 | 8 | 4 | 15 | 27 | 12 | 12 | 1,00 | 10 | 0 | 4 | 0,05 | 0,15 |
+| `atk_kiem_2` | Chém 2 | 9 | 4 | 16 | 29 | 13 | 13 | 1,05 | 12 | 0 | 4 | 0,05 | 0,15 |
+| `atk_kiem_3` | Chém 3 (kết chuỗi) | 13 | 6 | 24 | 43 | — | 19 | 1,40 | 25 | 0 | 6 | 0,07 | 0,25 |
+| `atk_kiem_tu_luc` | Tụ lực (khi thả) | 7 | 6 | 27 | 40 | — | 13 | 1,60 → 2,20 | 35 → 50 | 25 | 8 | 0,08 | 0,30 |
+| `atk_kiem_phan_kich` | Phản kích | 5 | 6 | 21 | 32 | 11 (vào Chém 2) | 11 | 1,80 | 40 | 0 | 10 | 0,08 | 0,30 |
+| `atk_doat_menh` | Đoạt Mệnh | 12 | 6 | 36 | 54 | — | — | 4,00 | — | 0 | 15 | 0,10 | 0,50 |
+| `atk_nhat_thiem` | Bí Kỹ Nhất Thiểm | 6 | 9 | 24 | 39 | — | 15 | 1,50 | 30 | 0 | 0 | 0,06 | 0,25 |
+
+- Đánh thường không tốn Thể Lực (thiết kế).
+- Tụ lực: hệ số đòn và Thế tăng đều theo thời gian giữ, từ 0,35 đến 1,0 giây (`charge_max_time`). Thể Lực trừ lúc thả.
+- Nhất Thiểm tốn 20 Linh Lực (cột `mana_cost` của `SkillData`).
+- Đòn nào cũng phải có cùng số frame ở cả 3 hướng sprite ([kien-truc.md](../kien-truc.md), mục 8).
+
+## 5. Né
+
+| Tải trọng | Kiểu né | Thời lượng | Quãng | Khung bất tử |
+|---|---|---|---|---|
+| Dưới 30% | Nhanh | 0,45 giây | 4,0 m | 0,08–0,38 giây |
+| 30–70% | Thường | 0,50 giây | 3,5 m | 0,10–0,40 giây |
+| 70–100% | Nặng | 0,70 giây | 2,8 m | 0,12–0,40 giây |
+| Trên 100% | Không né được, chỉ đi bộ (thiết kế) | — | — | — |
+
+Dòng thời gian một cú né thường:
+
+```text
+0,00        0,10   0,15                         0,40       0,50
+|---Né Chuẩn--------|
+            |------------- bất tử -------------|
+                                                |---hồi---|   từ 0,40 được Đánh hoặc Né tiếp
+```
+
+- Né tốn 20 Thể Lực (`dodge_stamina`). Thiếu Thể Lực thì không né; thanh Thể Lực nháy và có âm báo.
+- Né hủy được giai đoạn hồi của đòn, từ khung `cancel_from_f`.
+- Trong 0,10 giây đầu chưa có khung bất tử, nhưng đòn trúng lúc đó rơi vào cửa sổ Né Chuẩn, nên đầu cú né không có khe hở.
+
+## 6. Né Chuẩn (S4)
+
+- **Điều kiện:** bị đánh trúng trong 0,15 giây đầu của cú né (`perfect_window`), và đòn không phải chớp đỏ.
+- **Kết quả:** không mất máu; thời gian chậm còn 0,3 trong 0,5 giây thực; đòn Đánh kế tiếp trong 1,0 giây (`counter_window`) thành Phản kích; có âm thanh và hiệu ứng riêng.
+- Mỗi cú né chỉ kích hoạt Né Chuẩn một lần. Đòn nhiều nhát chỉ tính nhát đầu; các nhát sau được khung bất tử che.
+- Đạn (tên, phù) cũng kích hoạt Né Chuẩn.
+- Độ rộng cửa sổ: Phàm Nhân ×2 (0,30 giây); Thiên Phú Ngộ Đạo Né +30%; các hệ số nhân với nhau.
+- **Đòn chớp đỏ** không kích hoạt Né Chuẩn. Khung bất tử vẫn che, nhưng đòn đỏ thường kéo dài hơn khung bất tử, nên cách an toàn là né ra khỏi vùng.
+- **Nhịp chuẩn:** chớp trắng của địch hiện 0,25 giây trước khung hiệu lực (mục 13). Nhấn né ngay khi thấy chớp, với phản xạ khoảng 0,2 giây, là đòn trúng trong cửa sổ Né Chuẩn.
+
+## 7. Thể Lực và Linh Lực
+
+**Thể Lực**
+
+- Tối đa theo Nại Lực ([du-lieu.md](../du-lieu.md), mục 5.3).
+- Chỉ tốn khi né (20) và tụ lực (25).
+- Hồi 45 mỗi giây, sau khi ngừng tiêu 0,6 giây.
+- Về 0: không né, không tụ lực được; thanh nháy và có âm báo.
+
+**Linh Lực**
+
+- Tối đa theo Thần Thức. Không tự hồi theo thời gian.
+- Hồi khi đánh trúng theo cột `mana_gain` của đòn; hồi đầy ở Linh Đài.
+- Thiếu Linh Lực: nút không phản hồi, có âm báo và thanh nháy.
+- Ma Công đốt Khí Huyết theo `health_cost`, nhưng không làm người chơi chết (còn ít nhất 1).
+
+## 8. Thế, Phá Thế và Đoạt Mệnh (S4)
+
+- Chỉ boss và quái tinh anh có thanh Thế, hiện dưới thanh máu (thiết kế).
+- Thế tăng theo `poise_damage` của đòn. Đòn nặng, Bí Kỹ, phản kích tăng nhiều; đúng hệ khắc ×1,25.
+- Không bị đánh 2,0 giây thì Thế giảm 15% mức tối đa mỗi giây.
+- Thế đầy → choáng: boss 3,0 giây, tinh anh 2,5 giây; Thế về 0. Sau mỗi lần choáng, Thế tối đa của boss ×1,15 để không khóa choáng liên tục.
+- Trong lúc địch choáng, người chơi đứng trong 2,0 m và nhấn Đánh → **Đoạt Mệnh** (hệ số đòn 4,0; bất tử suốt đòn). Không bắt phải quay đúng mặt.
+- **Quái thường không có thanh Thế:** mỗi đòn trúng làm khựng 0,3 giây, trừ khi quái đang ở khung hiệu lực của đòn (đòn vẫn ra). Như vậy không đánh khóa quái mãi được.
+
+## 9. Hồ lô (S5)
+
+- Lượt: 3 lúc đầu, tối đa 10 (thiết kế); nạp đầy ở Linh Đài.
+- Động tác dài 0,9 giây:
+  - 0–0,3 giây: nâng hồ lô. Né để hủy, không mất lượt.
+  - Tại 0,3 giây: trừ lượt, bắt đầu hồi 35% Khí Huyết tối đa trong 0,5 giây.
+  - 0,3–0,9 giây: khóa động tác, đi chậm còn 40%.
+- Bị đánh sau mốc 0,3 giây vẫn hồi đủ, không mất lượt oan. Đây là cách hiểu "uống bị đánh trúng thì vẫn hợp lý" của S5-04.
+- Hết lượt: không có động tác, chỉ âm báo và biểu tượng hồ lô nháy.
+- Dược dẫn (S10) áp buff tại lúc trừ lượt.
+
+## 10. Bí Kỹ và Pháp (S5)
+
+- **Bí Kỹ:** dùng Bí Kỹ đang lắp trên vũ khí đang cầm. Nhất Thiểm lướt tới 4 m trong khung hiệu lực, chém xuyên qua; hướng lướt là hướng của mục tiêu tự nhắm, nếu không có thì theo hướng cần.
+- **Pháp:** nhấn là dùng món đang chọn trong vòng chọn. Trước S9 chưa có vòng chọn nên luôn là Hỏa Phù.
+- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`).
+- Giữ Pháp quá 0,25 giây mở vòng chọn (S9): [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6.
+
+## 11. Nhắm mục tiêu (S4)
+
+**Tự nhắm mềm (mặc định)**
+
+- Lúc bắt đầu Đánh, Bí Kỹ hoặc Pháp: chọn địch trong hình nón 70° quanh hướng cần (không nghiêng cần thì quanh hướng đang nhìn), trong 4 m (`soft_lock_range`); phép thì 12 m.
+- Ưu tiên địch gần và nằm giữa hình nón; xoay mặt về mục tiêu ngay khi bắt đầu đòn.
+- Không có ai thì đánh theo hướng cần.
+- Dùng chuột (đề xuất, chốt sau playtest S4): hướng đòn là hướng con trỏ chuột chiếu xuống mặt đất, rồi áp tự nhắm mềm quanh hướng đó.
+
+**Khóa mục tiêu (tùy chọn)**
+
+- R3 hoặc chuột giữa để bật, tắt. Khi khóa, nhân vật luôn quay về mục tiêu.
+- Đổi mục tiêu: gạt cần phải hoặc lăn chuột.
+- Nhả khóa khi mục tiêu xa hơn 15 m hoặc khuất tầm nhìn quá 1,5 giây.
+- HUD hiện máu và Thế của mục tiêu. Camera cố định nên khóa mục tiêu không xoay camera.
+
+## 12. Phản hồi khi trúng đòn (S3)
+
+| Sự kiện | Hitstop (giây) | Rung | Khác |
+|---|---|---|---|
+| Đánh thường trúng | 0,05 | 0,15 | Chớp trắng 0,08 giây, hạt, âm theo chất liệu |
+| Đòn kết chuỗi, tụ lực | 0,07–0,08 | 0,25–0,30 | |
+| Phản kích | 0,08 | 0,30 | Âm riêng |
+| Phá Thế | 0,10 | 0,50 | Âm cồng |
+| Người chơi trúng đòn | 0,06 | 0,35 | Viền màn hình tối lại thoáng qua |
+| Né Chuẩn | — (chậm 0,3) | 0 | Âm chuông, vệt sáng quanh người chơi |
+
+- Hitstop gọi qua `TimeScale` ([kien-truc.md](../kien-truc.md), mục 9).
+- **Rung màn hình:** mức rung (trauma) cộng dồn, tối đa 1, giảm 1,5 mỗi giây. Độ lệch camera = 0,15 m × trauma², đặt qua `h_offset` và `v_offset` của `Camera3D`. Tắt được trong Cài đặt.
+- Âm thanh theo chất liệu của hurtbox: thịt, kim loại, gỗ, đá, nước ([am-thanh.md](../am-thanh.md)).
+
+## 13. Quy ước báo đòn (việc S4-09)
+
+- Mọi đòn của địch có tư thế chuẩn bị: ít nhất 0,4 giây với quái thường, 0,5 giây với đòn nặng của boss.
+- **Chớp trắng:** lóe sáng trên vũ khí hoặc thân địch, 0,25 giây (15 khung, cột `flash_before_f`) trước khung hiệu lực. Đây là nhịp để né.
+- **Chớp đỏ:** đòn không Né Chuẩn được. Chớp 0,4 giây trước khung hiệu lực, kèm âm trầm riêng; đòn diện rộng có thêm vòng tròn trên mặt đất. Người không phân biệt được màu vẫn nhận ra nhờ âm thanh và hình dạng.
+- Màu trắng và đỏ ở độ sáng này **chỉ dành cho báo đòn**; hiệu ứng khác không dùng.
+- Địch ngừng xoay theo người chơi 0,15 giây (9 khung, cột `tracking_stop_f`) trước khung hiệu lực, để né ngang có tác dụng.
+
+## 14. Độ khó và trợ năng
+
+- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Đổi được bất cứ lúc nào trong Cài đặt (thiết kế).
+- **S6:** đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
+- **S9:** vòng chọn có chế độ nhấn để mở và nhấn để đóng.
+- **S12:** tốc độ game 70–100%; tắt rung tay cầm; ẩn gợi ý nút.
+- Không QTE, không bắt bấm liên tục (thiết kế).
+
+## 15. Chỉ tiêu chấp nhận
+
+Ngoài checklist cuối S3, S4, S5 và cổng M1 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
+
+- [ ] Bấm Đánh sớm tới 0,2 giây trước cửa sổ nối đòn vẫn nối được.
+- [ ] Cảnh thử né: trúng trong 0–0,15 giây → Né Chuẩn 10/10 lần; trúng trong 0,15–0,40 giây → không mất máu, không Né Chuẩn; trúng sau 0,40 giây → mất máu.
+- [ ] Hitstop xảy ra giữa lúc bấm nút không làm mất phím trong bộ đệm.
+- [ ] Hitstop chồng lên slow-mo của Né Chuẩn không làm slow-mo kết thúc sớm.
+- [ ] Uống hồ lô bị đánh sau mốc 0,3 giây vẫn hồi đủ.
+
+## 16. Câu hỏi mở
+
+- Né khi không nghiêng cần: lùi ra sau (đề xuất) hay né về hướng đang nhìn?
+- Dùng chuột: đòn theo con trỏ (đề xuất) hay theo hướng di chuyển?
+- Người chơi có thanh Thế riêng (bị đánh ngã bởi đòn nặng) không? Đề xuất: chưa có ở Giai đoạn 1, xem lại ở Giai đoạn 3.

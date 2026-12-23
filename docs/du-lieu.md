@@ -1,0 +1,495 @@
+# Dữ liệu và cân bằng
+
+> **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
+> **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; viết importer (S7-03).
+> **Cập nhật:** 17/12/2026
+
+**Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Khi đã có bảng tính, giá trị trong bảng tính là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
+
+## 1. Quy trình
+
+```text
+Google Sheets (1 file, mỗi loại dữ liệu một tab)
+  → File → Download → Comma-separated values (từng tab đã sửa)
+  → lưu vào data/csv/<tên tab>.csv
+  → chạy tools/import_csv.gd (Script Editor → File → Run)
+  → data/<loại>/<id>.tres, data/index.tres, data/balance.tres
+  → autoload Database đọc khi chạy game
+```
+
+**Quy tắc cho bảng tính**
+
+- Đặt Locale của bảng tính là **United States** (File → Settings → Locale). Locale Việt Nam dùng dấu phẩy thập phân, CSV sẽ ra `1,25` và importer đọc sai.
+- Dòng 1 là tên cột, **trùng tên biến `@export`** trong class Resource tương ứng, vì importer gán giá trị theo tên. Đổi tên biến thì đổi tên cột cùng lúc.
+- Cột đầu tiên là `id` (riêng `loot` và `vendors`: cột đầu là ID của bảng hoặc người bán).
+- Cột có tên bắt đầu bằng `_` là ghi chú, importer bỏ qua (ví dụ `_ghi_chu`).
+- Không gộp ô; dòng có `id` trống thì bỏ qua. Được dùng công thức trong bảng tính — CSV chỉ chứa giá trị.
+- CSV của Google Sheets là UTF-8, giữ nguyên chữ tiếng Việt có dấu.
+- Thư mục `data/csv/` có file `.gdignore`, để Godot không tự nhập CSV thành bản dịch (Translation).
+
+## 2. Định dạng giá trị trong ô
+
+| Kiểu | Cách viết | Ví dụ |
+|---|---|---|
+| Số nguyên | | `450` |
+| Số thực | Dấu chấm thập phân | `1.25` |
+| Đúng / sai | `TRUE` hoặc `FALSE` | `TRUE` |
+| ID | ASCII, `snake_case` | `wpn_thanh_phong_kiem` |
+| Chữ hiển thị | Tiếng Việt có dấu | `Thanh Phong Kiếm` |
+| Danh sách | Ngăn bằng `;` | `kiem;song_doan` |
+| Từ điển | `khóa:giá trị`, ngăn bằng `;` | `than_phap:D;luc_dao:E` |
+| Modifier | `chỉ_số:+giá trị` (cộng phẳng) hoặc `chỉ_số:+giá trị%` (phần trăm) | `max_health:+5%;flask_max:+1` |
+| Đường dẫn | Tính từ `res://` | `art/icons/wpn_thanh_phong_kiem.png` |
+| Ô trống | Giữ giá trị mặc định của biến | |
+
+Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `assign()` thay vì gán thẳng, vì Godot không cho gán mảng không kiểu vào biến mảng có kiểu.
+
+## 3. ID và tiền tố
+
+- ID không dấu, `snake_case`, **không đổi sau khi đã dùng**: file lưu game ghi ID, đổi ID là phải viết hàm chuyển đổi save.
+- Tên sau tiền tố theo [thuat-ngu.md](thuat-ngu.md).
+
+| Tiền tố | Loại | Ví dụ |
+|---|---|---|
+| `org_` | Xuất thân | `org_kiem_khach` |
+| `wpn_` | Vũ khí | `wpn_thanh_phong_kiem` |
+| `arm_` | Giáp | `arm_ngu_phu_than` |
+| `tsm_` | Ngọc bội | `tsm_huyet_ngoc` |
+| `cat_` | Pháp khí | `cat_phat_tran` |
+| `tool_` | Pháp bảo | `tool_dinh_than_phu` |
+| `con_` | Đồ tiêu hao (đan, phù ném, dầu, túi Linh Thạch) | `con_hoi_xuan_dan` |
+| `add_` | Dược Dẫn | `add_cuong_luc` |
+| `mat_` | Nguyên liệu | `mat_hac_thiet` |
+| `key_` | Vật phẩm truyện, vật phẩm nâng cấp | `key_tinh_hach_ha_ba` |
+| `art_` | Bí Kỹ | `art_nhat_thiem` |
+| `spl_` | Phép | `spl_hoa_phu` |
+| `atk_` | Đòn đánh | `atk_kiem_1`, `atk_thuy_tac_chem` |
+| `enm_` | Kẻ địch | `enm_thuy_tac` |
+| `boss_` | Boss | `boss_ha_ba` |
+| `tln_` | Thiên Phú | `tln_bo_phap_nhe` |
+| `rlm_` | Cảnh giới | `rlm_lien_tu` |
+| `rcp_` | Công thức | `rcp_hoi_xuan_dan_0` |
+| `loot_` | Bảng rơi đồ | `loot_thuy_tac` |
+| `vnd_` | Người bán | `vnd_cho_trai` |
+| `fac_` | Phe, hội | `fac_tan_tu` |
+| `qst_` | Nhiệm vụ | `qst_phu_h1_tieng_sao` |
+| `ld_` | Linh Đài | `ld_test_01` |
+
+**Không nằm trong bảng tính:**
+
+- Vật thể bền vững đặt trong level: `<loại>_<khu>_<số>`, ví dụ `chest_test_01`, `shortcut_test_01`, `gather_test_01`, `tinh_phach_h1_01`. Đây cũng là tên cờ của chúng trong `GameState`.
+- Cờ truyện: `f_<hồi>_<sự_việc>`, ví dụ `f_h1_trai_da_chiem`.
+
+## 4. Các tab và cột
+
+Mỗi tab ứng với một class Resource ([kien-truc.md](kien-truc.md), mục 10). Cột chung của các tab vật phẩm: `id`, `name` (tên hiển thị), `description`, `icon`, `price`.
+
+### 4.1 `balance` → `data/balance.tres` (S3, nhập tự động từ S7)
+
+Hai cột `key`, `value` (thêm `_ghi_chu` tùy ý). Mỗi `key` là một biến của `BalanceConfig`; danh sách ở mục 7.
+
+### 4.2 `origins` → OriginData (S7)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `can_cot` … `co_duyen` | 8 cột thuộc tính khởi đầu, theo thứ tự chuẩn |
+| `start_equipment` | Ô → ID, ví dụ `weapon_1:wpn_thanh_phong_kiem;body:arm_tu_tu_than` |
+| `start_items` | ID → số lượng, ví dụ `con_hoi_xuan_dan:2` |
+| `start_spells` | Danh sách ID phép |
+
+Không có cột cấp: importer tính cấp = tổng thuộc tính − 79 và in cảnh báo nếu lệch bảng xuất thân của tài liệu thiết kế.
+
+### 4.3 `weapons` → WeaponData (S7)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `weapon_type` | `kiem`, `dai_dao`, `con`, `thuong`, `song_doan` |
+| `moveset` | Bộ chiêu. Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem` (thay cho `&"sword"` trong ví dụ S7) |
+| `grade` | Phẩm 0–5 |
+| `base_attack` | Công gốc |
+| `weight` | Trọng lượng |
+| `requirements` | Ví dụ `luc_dao:16` |
+| `scaling` | Ví dụ `than_phap:D;luc_dao:E`. Đoạn Kiếm dùng khóa đặc biệt `cao_nhat:D` |
+| `element` | Hệ sát thương mặc định, thường là `vat_ly` |
+| `default_art` | Bí Kỹ lắp sẵn |
+| `fixed_art` | `TRUE` với thần binh (không tháo Bí Kỹ) |
+
+Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
+
+### 4.4 `armors` → ArmorData (S7)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `slot` | `head`, `body`, `arms`, `legs` |
+| `set_id` | Bộ giáp, để nhóm trong UI |
+| `defense` | Phòng ngự |
+| `resists` | Kháng theo hệ, ví dụ `hoa:0.1;thuy:0.05` |
+| `weight` | Trọng lượng |
+
+### 4.5 `talismans` → TalismanData (S7)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `modifiers` | Ví dụ `max_health:+5%` |
+| `hook` | ID hiệu ứng viết trong code, khi modifier không đủ diễn tả; trống nếu không cần |
+
+### 4.6 `catalysts` → CatalystData (S9)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `school` | Hệ phép được tăng: `dao_thuat`, `phat_an`, `long_ngon`, `ma_cong`, `di_thuat`, `bach_gia` |
+| `power` | Hệ số sức phép, 1.0 là chuẩn |
+| `scaling` | Như vũ khí, ví dụ `ngo_tinh:C` |
+| `requirements`, `weight` | Như vũ khí |
+
+### 4.7 `skills` → SkillData: Bí Kỹ và phép (S7)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `kind` | `art` (Bí Kỹ) hoặc `spell` (phép) |
+| `school` | Hệ phép (chỉ phép) |
+| `weapon_types` | Loại vũ khí lắp được (chỉ Bí Kỹ); trống là mọi loại |
+| `slots` | Số Tâm Khiếu chiếm, 1–2 (chỉ phép) |
+| `mana_cost` | Linh Lực tiêu |
+| `health_cost` | Phần trăm Khí Huyết tối đa bị đốt (Ma Công), ví dụ `0.05` |
+| `base_power` | Sức mạnh gốc của phép |
+| `attack` | ID `AttackData` mô tả thời gian, hệ số đòn, Thế của chiêu |
+| `element` | Hệ |
+| `requirements` | Yêu cầu thuộc tính |
+| `dao_tam_min`, `dao_tam_max` | Ngưỡng Đạo Tâm (thiết kế: Phật Ấn bậc cao ≥ +30, Ma Công bậc cao ≤ −30); trống là không giới hạn |
+| `effect` | ID hiệu ứng viết trong code (buff, hồi máu, tàng hình…) |
+
+### 4.8 `tools` → ToolData (S9)
+
+Cột: `cooldown` (giây), `effect`, `magnitude`, `duration` (giây).
+
+### 4.9 `consumables` → ConsumableData (S10)
+
+Cột: `kind` (`pill` đan, `throwable` phù ném, `oil` dầu bôi, `additive` dược dẫn, `bag` túi Linh Thạch), `effect`, `magnitude`, `duration`, `max_stack`.
+
+### 4.10 `materials`, `key_items` → ItemData (S10)
+
+Cột: `grade` (phẩm của nguyên liệu, nếu có), `max_stack`, `use_effect` (chỉ vật phẩm nâng cấp, ví dụ `flask_charge` cho Linh Quả Tử, `flask_potency` cho Linh Lộ).
+
+### 4.11 `attacks` → AttackData: đòn của người chơi và kẻ địch (S7; S3–S6 tạo tay)
+
+Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 khung = 0,5 giây).
+
+| Cột | Dùng cho | Ý nghĩa |
+|---|---|---|
+| `owner` | Cả hai | Bộ chiêu (`kiem`) hoặc ID kẻ địch |
+| `animation` | Cả hai | Tên animation, không kèm hướng |
+| `startup_f`, `active_f`, `recovery_f` | Cả hai | Khởi động (với quái: thời gian báo đòn), hiệu lực, hồi |
+| `combo_from_f` | Người chơi | Bắt đầu nhận nút nối đòn |
+| `cancel_from_f` | Người chơi | Bắt đầu được né để hủy |
+| `motion_value` | Cả hai | Hệ số đòn |
+| `poise_damage` | Cả hai | Lượng Thế gây ra |
+| `stamina_cost` | Người chơi | Thể Lực tiêu |
+| `mana_gain` | Người chơi | Linh Lực hồi khi trúng |
+| `hitstop` | Cả hai | Giây |
+| `shake` | Cả hai | Mức rung 0–1 |
+| `knockback` | Cả hai | Mét |
+| `red` | Quái | `TRUE` là đòn chớp đỏ |
+| `flash_before_f` | Quái | Chớp báo trước khung hiệu lực bao nhiêu khung |
+| `tracking_stop_f` | Quái | Ngừng xoay theo người chơi trước khung hiệu lực bao nhiêu khung |
+| `range_min`, `range_max` | Quái | Khoảng cách dùng chiêu (m) |
+| `weight`, `cooldown` | Quái | Trọng số khi bốc chiêu; hồi chiêu (giây) |
+| `phase` | Boss | Phase dùng được, ví dụ `1;2` |
+| `projectile` | Cả hai | Đường dẫn scene đạn, nếu có |
+
+### 4.12 `enemies` → EnemyData (S7)
+
+| Cột | Ý nghĩa |
+|---|---|
+| `family`, `role`, `act` | Dòng, vai, Hồi (0 là Mở đầu) |
+| `health`, `defense`, `attack_power` | Khí Huyết, phòng ngự, sức công |
+| `poise` | Thế tối đa; 0 là không có thanh Thế (quái thường) |
+| `walk_speed`, `run_speed` | m/giây |
+| `detect_range`, `leash_range` | Tầm phát hiện; khoảng cách tối đa rời chỗ đứng trước khi quay về (m) |
+| `weakness` | Hệ khắc |
+| `resists` | Kháng theo hệ |
+| `attacks` | Danh sách ID `AttackData` |
+| `loot_table` | ID bảng rơi đồ |
+| `linh_thach` | Trống là tự tính theo Hồi và vai (mục 5.9) |
+| `bestiary_text` | Lời trong Vạn Thú Lục |
+
+### 4.13 Các tab còn lại
+
+| Tab | Class | Cột | Từ sprint |
+|---|---|---|---|
+| `talents` | TalentData | `modifiers`, `hook`, `realm_min` | S8 |
+| `realms` | RealmData | `order`, `attribute_cap`, `spell_slots_bonus`, `talisman_slots_bonus`, `talent_choices`, `required_item` | S8 |
+| `recipes` | RecipeData | `station` (`forge`, `alchemy`), `output`, `output_count`, `inputs` (ID:số lượng), `linh_thach`, `quality` (0 hạ, 1 trung, 2 thượng phẩm), `unlock` (cờ hoặc vật phẩm; trống là có sẵn) | S10 |
+| `enhance_costs` | BalanceConfig | `level` (1–15), `material`, `material_count`, `linh_thach` | S10 |
+| `grade_up_costs` | BalanceConfig | `to_grade` (1–5), `ore`, `ore_count`, `core`, `core_count`, `linh_thach` | S10 |
+| `loot` | LootTableData | `table_id`, `item`, `chance` (0–1), `min`, `max`, `group` — nhiều dòng cùng `table_id` thành một bảng; dòng không có `group` tung riêng, các dòng cùng `group` rơi tối đa 1 món ([dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 10) | S10 |
+| `vendors` | VendorData | `vendor_id`, `item`, `price` (trống là giá của vật phẩm), `stock` (−1 là không giới hạn), `restock` (`never`, `rest`) | S10 |
+| `factions` | FactionData | `kind` (`phe`, `hoi`), `rank_names` (tên bậc 1–4, ví dụ `Học Đồ;Đan Sư;Đại Đan Sư;Đan Tông`) | S11 |
+
+**Nhiệm vụ không dùng CSV:** mỗi nhiệm vụ có nhiều bước lồng nhau, nên tạo `QuestData` trực tiếp trong editor ([dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md)).
+
+### 4.14 Importer làm gì (S7-03)
+
+1. Với mỗi file CSV: tìm class theo tên tab. Đọc bằng `FileAccess.open()` và `get_csv_line()`; thư mục có `.gdignore` Godot không nhập, nhưng `FileAccess` vẫn đọc được khi chạy trong editor.
+2. Với mỗi dòng: mở file `.tres` đã có (để giữ UID, các tham chiếu không vỡ) hoặc tạo mới → gán từng cột vào biến cùng tên, đổi kiểu theo kiểu của biến → `ResourceSaver.save()`.
+3. Không tự xóa `.tres` khi dòng bị xóa khỏi bảng tính; in danh sách "mồ côi" để xóa tay.
+4. Kiểm tra và **báo lỗi nhưng không dừng giữa chừng**: cột không có biến tương ứng, ID trùng, ID tham chiếu không tồn tại (`default_art`, `loot_table`, `attacks`…), giá trị ngoài khoảng (phẩm 0–5, tỉ lệ 0–1), ô bắt buộc bị trống.
+5. Ghi `data/index.tres` (ID → đường dẫn), gồm cả nhiệm vụ tạo tay trong `data/quests/`.
+6. In tóm tắt: số file tạo mới, cập nhật, số lỗi.
+7. Chạy lại bao nhiêu lần cũng ra cùng kết quả, không tạo bản trùng.
+
+## 5. Công thức
+
+### 5.1 Cấp (thiết kế)
+
+Cấp = tổng 8 thuộc tính − 79. Lưu thuộc tính, không lưu cấp.
+
+### 5.2 Giá lên cấp (thiết kế)
+
+Giá để lên từ cấp L: **C(L) = 2L² + 30L + 270** Linh Thạch.
+
+Kiểm tra: C(1) = 302, C(30) = 2.970, C(60) = 9.270.
+
+| Khoảng cấp (cuối Hồi theo thiết kế) | Tổng Linh Thạch |
+|---|---|
+| 8 → 20 (hết Hồi 1) | 12.760 |
+| 20 → 32 (hết Hồi 2) | 28.312 |
+| 32 → 44 (hết Hồi 3) | 50.776 |
+| 44 → 54 (hết Hồi 4) | 64.460 |
+| 54 → 62 (hết Hồi 5) | 68.944 |
+
+### 5.3 Chỉ số dẫn xuất (v0)
+
+Mốc giảm hiệu quả theo thiết kế: Căn Cốt sau 25 và 45; thuộc tính khác sau 20 và 40.
+
+| Chỉ số | Theo | Tới mốc 1 | Giữa 2 mốc | Sau mốc 2 |
+|---|---|---|---|---|
+| Khí Huyết | Căn Cốt | 150 + 30 mỗi điểm | +20 mỗi điểm | +5 mỗi điểm |
+| Linh Lực | Thần Thức | 50 + 5 mỗi điểm | +3 mỗi điểm | +1 mỗi điểm |
+| Thể Lực | Nại Lực | 70 + 3 mỗi điểm | +1,5 mỗi điểm | +0,5 mỗi điểm |
+| Tải trọng tối đa | Nại Lực | 30 + 2 mỗi điểm | +1,2 mỗi điểm | +0,4 mỗi điểm |
+| Phòng ngự | Cấp và giáp | 20 + cấp + tổng phòng ngự của giáp | | |
+
+| Điểm thuộc tính | 10 | 20 | 30 | 40 | 50 | 60 | 99 |
+|---|---|---|---|---|---|---|---|
+| Khí Huyết | 450 | 750 | 1.000 | 1.200 | 1.325 | 1.375 | 1.570 |
+| Linh Lực | 100 | 150 | 180 | 210 | 220 | 230 | 269 |
+| Thể Lực | 100 | 130 | 145 | 160 | 165 | 170 | 189 |
+| Tải trọng | 50 | 70 | 82 | 94 | 98 | 102 | 117,6 |
+
+| Xuất thân | Cấp | Khí Huyết | Linh Lực | Thể Lực | Tải trọng |
+|---|---|---|---|---|---|
+| Kiếm Khách | 8 | 510 | 100 | 106 | 54 |
+| Võ Phu | 9 | 600 | 90 | 109 | 56 |
+| Đạo Sĩ | 6 | 420 | 125 | 97 | 48 |
+| Tăng Nhân | 7 | 540 | 115 | 103 | 52 |
+| Thợ Săn Yêu | 5 | 450 | 100 | 100 | 50 |
+| Vô Căn | 1 | 450 | 100 | 100 | 50 |
+
+Chỉ số phụ (v0):
+
+- Tốc độ niệm phép: +1% mỗi điểm Thân Pháp trên 10, tối đa +40%.
+- Tỉ lệ rơi đồ: × (1 + 0,01 × (Cơ Duyên − 10)), không dưới ×1.
+- Kháng hệ, kháng hiệu ứng theo thuộc tính: làm ở Giai đoạn 3 cùng hiệu ứng trạng thái.
+
+### 5.4 Sức công vũ khí (thiết kế và S7)
+
+```text
+công = công gốc × hệ số phẩm × (1 + 0,08 × cấp cường hóa) × (1 + Σ bậc[thuộc tính] × đường cong(điểm thuộc tính))
+```
+
+| Bậc ăn theo | S | A | B | C | D | E |
+|---|---|---|---|---|---|---|
+| Hệ số | 1,5 | 1,2 | 0,95 | 0,75 | 0,5 | 0,25 |
+
+Đường cong (mốc giảm hiệu quả 20 và 40, như mã ở S7): tới 20 điểm tăng đều tới 0,5; từ 20 đến 40 tăng tới 0,85; từ 40 đến 99 tăng tới 1,0.
+
+| Điểm | 10 | 16 | 20 | 30 | 40 | 60 | 99 |
+|---|---|---|---|---|---|---|---|
+| Đường cong | 0,25 | 0,40 | 0,50 | 0,675 | 0,85 | 0,90 | 1,00 |
+
+| Phẩm | Phàm | Linh | Huyền | Địa | Thiên | Tiên |
+|---|---|---|---|---|---|---|
+| Hệ số phẩm (thiết kế) | 1,0 | 1,3 | 1,7 | 2,2 | 2,9 | 3,8 |
+| Cường hóa tối đa (thiết kế) | +5 | +7 | +9 | +12 | +15 | +15 |
+
+- **Ví dụ:** Kiếm Khách (Thân Pháp 16, Lực Đạo 11) cầm Thanh Phong Kiếm (công gốc 100, Thân Pháp D, Lực Đạo E): 100 × (1 + 0,5 × 0,40 + 0,25 × 0,275) ≈ **127**.
+- **Thăng phẩm** nâng mọi bậc ăn theo của vũ khí lên 1 nấc, tối đa S (thiết kế).
+- **Thiếu yêu cầu thuộc tính (v0):** bỏ phần ăn theo của thuộc tính bị thiếu, công × 0,6, tốc độ đánh × 0,85 — khớp "đánh yếu và chậm" của thiết kế.
+- **Đoạn Kiếm:** khóa `cao_nhat` dùng thuộc tính cao nhất của người chơi.
+
+### 5.5 Sát thương (v0)
+
+```text
+thô       = công × hệ số đòn
+sau phòng = thô² ÷ (thô + phòng ngự)
+cuối      = sau phòng × (1 − kháng hệ) × khắc hệ × hệ số độ khó × các modifier sát thương
+```
+
+- Phòng ngự bằng sát thương thô thì còn một nửa; gấp đôi thì còn một phần ba; không bao giờ về 0.
+- Khắc hệ: ×1,25 (thiết kế). Kháng hệ tối đa 0,8.
+
+| Thô | Phòng ngự | Sau phòng |
+|---|---|---|
+| 100 | 50 | 67 |
+| 100 | 100 | 50 |
+| 100 | 200 | 33 |
+| 127 (Kiếm Khách đánh thường) | 40 (Thủy tặc) | 97 |
+| 160 (Hà Bá quật đuôi) | 34 (Kiếm Khách cấp 8) | 132 |
+
+- **Phép:** công phép = sức mạnh gốc của phép × hệ số pháp khí × (1 + Σ bậc × đường cong) theo bậc ăn theo của pháp khí; × 0,7 nếu pháp khí khác hệ với phép (thiết kế). Sau đó qua cùng công thức phòng ngự.
+- **Kẻ địch:** thô = sức công của địch × hệ số đòn.
+
+### 5.6 Thế
+
+Thế mỗi đòn = `poise_damage` của đòn × modifier `poise_damage_mult` × 1,25 nếu đúng hệ khắc. Giảm dần, thời gian choáng, tăng ngưỡng sau mỗi lần choáng: mục 7.
+
+### 5.7 Cường hóa (v0)
+
+Mỗi cấp +8% công gốc (thiết kế). Luôn thành công, không vỡ đồ (thiết kế). Linh Thạch cho cấp n = 50 × n × (n + 1).
+
+| Lên cấp | Cường Hóa Thạch | Linh Thạch | Lên cấp | Cường Hóa Thạch | Linh Thạch |
+|---|---|---|---|---|---|
+| +1 | hạ ×1 | 100 | +9 | trung ×3 | 4.500 |
+| +2 | hạ ×2 | 300 | +10 | trung ×3 | 5.500 |
+| +3 | hạ ×2 | 600 | +11 | thượng ×1 | 6.600 |
+| +4 | hạ ×3 | 1.000 | +12 | thượng ×2 | 7.800 |
+| +5 | hạ ×3 | 1.500 | +13 | thượng ×2 | 9.100 |
+| +6 | trung ×1 | 2.100 | +14 | thượng ×3 | 10.500 |
+| +7 | trung ×2 | 2.800 | +15 | thượng ×3 | 12.000 |
+| +8 | trung ×2 | 3.600 | | | |
+
+Từ +0 lên +5: 3.500 Linh Thạch và 11 Cường Hóa Thạch hạ phẩm.
+
+### 5.8 Thăng phẩm (v0)
+
+Điều kiện (thiết kế): đã cường hóa tối đa của phẩm hiện tại; giữ nguyên cấp cường hóa sau khi thăng.
+
+| Lên phẩm | Khoáng | Lõi | Linh Thạch |
+|---|---|---|---|
+| Linh | Tinh Thiết ×3 | Yêu Đan hạ phẩm ×1 | 1.000 |
+| Huyền | Huyền Thiết ×4 | Yêu Đan trung phẩm ×1 | 4.000 |
+| Địa | Địa Mạch Tinh ×5 | Yêu Đan thượng phẩm ×1 | 10.000 |
+| Thiên | Thiên Ngoại Vẫn Thiết ×5 | Yêu Đan cực phẩm hoặc Tinh Hạch ×1 | 20.000 |
+| Tiên | Theo truyện: chỉ Đoạn Kiếm và thần binh (thiết kế) | — | — |
+
+### 5.9 Linh Thạch rơi
+
+Linh Thạch = mức của Hồi × hệ số vai × modifier `linh_thach_drop_mult`.
+
+| Hồi | Mở đầu | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Mỗi con thường | 40 (v0) | 40 | 90 | 170 | 210 | 230 |
+
+Hệ số vai (thiết kế): thường ×1, tinh anh ×5, thú vương ×15, boss chính ×40.
+
+**Kiểm tra nhanh Hồi 1 (ước tính):**
+
+| Thu | Linh Thạch | Chi | Linh Thạch |
+|---|---|---|---|
+| 250 quái thường × 40 | 10.000 | Lên cấp 8 → 20 | 12.760 |
+| ~8 tinh anh × 200 | 1.600 | Cường hóa 1 vũ khí +0 → +5 | 3.500 |
+| 2 thú vương × 600 | 1.200 | Thăng lên Linh phẩm | 1.000 |
+| 2 boss × 1.600 | 3.200 | Còn lại: mua đồ, luyện đan | ~2.700 |
+| Rương, nhiệm vụ (+25%) | 4.000 | | |
+| **Tổng** | **~20.000** | | |
+
+Lên cấp chiếm khoảng 64% thu nhập, còn 36% cho mua sắm và chế tạo — gần mức "còn khoảng 40%" của thiết kế. Nên có tab `kiem_tra_kinh_te` trong bảng tính để tính lại khi đổi số.
+
+### 5.10 Hồ lô (v0)
+
+- Lượt: 3 lúc đầu, tối đa 10 (thiết kế).
+- Mỗi lượt hồi 35% Khí Huyết tối đa trong 0,5 giây; mỗi Linh Lộ +5%, tối đa 60%.
+
+### 5.11 Độ khó (thiết kế)
+
+| Mức | ID | Thay đổi |
+|---|---|---|
+| Phàm Nhân | `pham_nhan` | Không rơi Linh Thạch khi chết; địch gây ×0,7 sát thương; cửa sổ Né Chuẩn ×2 |
+| Tu Sĩ | `tu_si` | Chuẩn |
+| Nghịch Thiên | `nghich_thien` | Địch ×1,4 Khí Huyết và sát thương; hồ lô tối đa 6 lượt |
+
+### 5.12 Mua bán (v0)
+
+Giá bán lại = 1/4 giá mua, làm tròn xuống.
+
+## 6. Tên chỉ số dùng cho modifier
+
+Chỉ số có đuôi `_mult` có giá trị gốc 1,0 và thường nhận modifier phần trăm: `damage_mult:+10%` cho ra 1,1.
+
+| Chỉ số | Nghĩa |
+|---|---|
+| `can_cot` … `co_duyen` | 8 thuộc tính (ví dụ thức tỉnh huyết mạch +2) |
+| `max_health`, `max_mana`, `max_stamina`, `max_equip_load` | Giá trị tối đa |
+| `defense` | Phòng ngự |
+| `resist_kim` … `resist_tho`, `resist_huyet` | Kháng theo hệ |
+| `damage_mult` | Sát thương gây ra, mọi loại |
+| `physical_damage_mult` | Sát thương vật lý gây ra |
+| `counter_damage_mult` | Sát thương phản kích |
+| `poise_damage_mult` | Thế gây ra |
+| `damage_taken_mult` | Sát thương nhận vào |
+| `stamina_regen_mult` | Tốc độ hồi Thể Lực |
+| `dodge_stamina_mult` | Thể Lực tiêu khi né |
+| `dodge_distance_mult` | Quãng né |
+| `mana_on_hit_mult` | Linh Lực hồi khi đánh trúng |
+| `art_mana_cost_mult` | Linh Lực tiêu cho Bí Kỹ |
+| `perfect_window_mult` | Độ rộng cửa sổ Né Chuẩn |
+| `charge_time_mult` | Thời gian tụ lực tối đa |
+| `cast_speed_mult` | Tốc độ niệm phép |
+| `flask_max` | Số lượt hồ lô tối đa |
+| `flask_heal_mult` | Lượng hồi của hồ lô |
+| `linh_thach_drop_mult` | Linh Thạch rơi |
+| `item_drop_mult` | Tỉ lệ rơi vật phẩm |
+
+## 7. Hằng số chung (`BalanceConfig`, v0)
+
+Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". Lý do và cách dùng: [dac-ta/chien-dau.md](dac-ta/chien-dau.md).
+
+| Key | Giá trị | Nghĩa |
+|---|---|---|
+| `move_speed` | 5.0 | Tốc độ chạy (m/giây) |
+| `input_buffer` | 0.20 | Bộ đệm phím |
+| `charge_threshold` | 0.35 | Giữ nút Đánh quá mức này là tụ lực |
+| `charge_max_time` | 1.0 | Tụ lực đầy |
+| `charge_stamina` | 25 | Thể Lực cho một đòn tụ lực |
+| `dodge_duration` | 0.50 | Thời lượng cú né (tải trọng thường) |
+| `dodge_distance` | 3.5 | Quãng né (m) |
+| `dodge_stamina` | 20 | Thể Lực mỗi lần né |
+| `iframes_start`, `iframes_end` | 0.10, 0.40 | Khung bất tử trong cú né |
+| `perfect_window` | 0.15 | Cửa sổ Né Chuẩn tính từ lúc bắt đầu né |
+| `perfect_slow_scale` | 0.3 | Mức chậm thời gian khi Né Chuẩn |
+| `perfect_slow_duration` | 0.5 | Giây thực |
+| `counter_window` | 1.0 | Thời gian để tung phản kích sau Né Chuẩn |
+| `stamina_regen` | 45 | Thể Lực hồi mỗi giây |
+| `stamina_regen_delay` | 0.6 | Chờ sau lần tiêu cuối rồi mới hồi |
+| `hitstop_scale` | 0.05 | Mức chậm khi hitstop |
+| `player_hitstun` | 0.30 | Thời gian choáng nhẹ khi người chơi trúng đòn |
+| `stun_immunity` | 0.5 | Sau khi hết choáng, đòn kế tiếp không gây choáng lại |
+| `poise_decay_delay` | 2.0 | Không bị đánh trong khoảng này thì Thế bắt đầu giảm |
+| `poise_decay_rate` | 0.15 | Phần Thế tối đa giảm mỗi giây |
+| `stagger_time_boss`, `stagger_time_elite` | 3.0, 2.5 | Thời gian choáng khi Phá Thế |
+| `poise_growth` | 1.15 | Thế tối đa của boss nhân thêm sau mỗi lần choáng |
+| `execution_range` | 2.0 | Tầm Đoạt Mệnh (m) |
+| `execution_mv` | 4.0 | Hệ số đòn của Đoạt Mệnh |
+| `soft_lock_angle`, `soft_lock_range` | 70, 4.0 | Hình nón tự nhắm khi cận chiến (độ, m) |
+| `spell_lock_range` | 12.0 | Tầm tự nhắm của phép (m) |
+| `lock_on_range`, `lock_break_time` | 15.0, 1.5 | Tầm khóa; mất tầm nhìn quá thời gian này thì nhả khóa |
+| `flask_start`, `flask_cap` | 3, 10 | Lượt hồ lô (thiết kế) |
+| `flask_heal` | 0.35 | Phần Khí Huyết mỗi lượt |
+| `flask_heal_time` | 0.5 | Thời gian hồi |
+| `base_defense` | 20 | Phòng ngự gốc |
+| `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |
+| `enhance_bonus` | 0.08 | Mỗi cấp cường hóa (thiết kế) |
+| `sell_ratio` | 0.25 | Giá bán lại |
+| `linh_thach_by_act` | 40;40;90;170;210;230 | Hồi 0–5 |
+| `role_mult` | thuong:1;tinh_anh:5;thu_vuong:15;boss:40 | (thiết kế) |
+| `grade_mult` | 1.0;1.3;1.7;2.2;2.9;3.8 | (thiết kế) |
+| `max_enhance` | 5;7;9;12;15;15 | (thiết kế) |
+| `can_cot_soft_caps` | 25;45 | Mốc giảm hiệu quả của Căn Cốt |
+| `attr_soft_caps` | 20;40 | Mốc giảm hiệu quả của thuộc tính khác |
+
+## 8. Tab phụ trong bảng tính (không nhập vào game)
+
+- `kiem_tra_kinh_te`: thu và chi Linh Thạch theo Hồi (mục 5.9), tự tính lại khi đổi số.
+- `duong_cong`: biểu đồ chỉ số dẫn xuất và đường cong ăn theo.
+- `thoi_gian_don`: thời lượng các đòn, để so nhịp đòn của người chơi và quái.

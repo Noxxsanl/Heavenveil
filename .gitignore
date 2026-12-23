@@ -1,0 +1,20 @@
+# Godot 4: dữ liệu cache, tự tạo lại khi mở dự án
+.godot/
+/android/
+
+# Bản build xuất ra
+/export/
+/build/
+
+# Hệ điều hành
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+
+# Thiết lập cá nhân của công cụ
+.claude/settings.local.json
+.claude
+.agents
+.vscode
+# KHÔNG bỏ qua: *.import, *.uid, export_presets.cfg, addons/

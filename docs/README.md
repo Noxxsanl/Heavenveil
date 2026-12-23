@@ -1,0 +1,111 @@
+# Tài liệu dự án — Thiên Mạc
+
+> **Mục đích:** mục lục mọi tài liệu; đọc gì trước; sprint nào cần mở tài liệu nào.
+> **Dùng khi:** mới vào dự án; đầu mỗi sprint; khi không nhớ một quy tắc nằm ở đâu.
+> **Cập nhật:** 17/12/2026
+
+## 1. Danh sách tài liệu
+
+**Kế hoạch gốc** (giữ nguyên văn; chỗ đã được thay ghi ở [quyet-dinh.md](quyet-dinh.md), mục 1)
+
+| File | Nội dung |
+|---|---|
+| [thiet-ke.md](thiet-ke.md) | Tài liệu thiết kế game: tầm nhìn, thế giới, các Hồi, chiến đấu, xây dựng nhân vật, vật phẩm, kỹ thuật; kế hoạch tới hết Hồi 2 |
+| [sprint-gd0-gd2.md](sprint-gd0-gd2.md) | Kế hoạch 12 sprint S1–S12 (14/12/2026 – 06/06/2027), cổng M0, M1, M2; phụ lục quy ước, định nghĩa "xong", mẫu review, thứ tự cắt giảm |
+
+**Nền tảng**
+
+| File | Nội dung |
+|---|---|
+| [SETUP.md](SETUP.md) | Cài môi trường trên Windows; tạo dự án Godot và repo |
+| [quy-uoc.md](quy-uoc.md) | Quy ước đặt tên, GDScript, scene, Git, board Kanban, tài liệu |
+| [thuat-ngu.md](thuat-ngu.md) | Thuật ngữ trong game ↔ tiếng Anh ↔ tên trong code; quy tắc chữ hiển thị và văn phong thoại |
+| [quyet-dinh.md](quyet-dinh.md) | Sổ quyết định; câu hỏi cần chốt và hạn chốt; lịch nghỉ Tết 2027 |
+
+**Kỹ thuật**
+
+| File | Nội dung |
+|---|---|
+| [kien-truc.md](kien-truc.md) | Thư mục, scene gốc, autoload, EventBus, component, state machine, luồng đòn đánh, `TimeScale`, Resource, modifier, physics layer, Input Map, ngân sách hiệu năng |
+| [du-lieu.md](du-lieu.md) | Bảng tính → CSV → `.tres`; ID và tiền tố; cột của từng tab; công thức; hằng số cân bằng |
+| [kiem-thu.md](kiem-thu.md) | Test tự động, cảnh thử, phím và lệnh debug, smoke test, xuất bản build, báo lỗi, đánh số phiên bản |
+
+**Đặc tả hệ thống** (`dac-ta/`)
+
+| File | Sprint | Nội dung |
+|---|---|---|
+| [chien-dau.md](dac-ta/chien-dau.md) | S3–S6 | Trạng thái người chơi, bộ đệm phím, thông số đòn kiếm, né, Né Chuẩn, Thể Lực, Thế, hồ lô, nhắm mục tiêu, phản hồi trúng đòn, báo đòn |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md) | S4–S5 | EnemyBase, 2 quái đầu, quái tinh anh, BossBase, Hà Bá bản khối xám |
+| [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md) | S5, S8 | Tạo nhân vật, Linh Đài, Tàn Niệm, Tinh Đồ, cảnh giới, Thiên Phú, Tẩy Tủy Đan |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md) | S9–S10 | Túi đồ, ô trang bị, tải trọng, Bí Kỹ, Phú Linh, vòng chọn, Lò Rèn, Đan Phòng, cửa hàng, rơi đồ, Vạn Thú Lục, dữ liệu thử |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) | S11 | Nhiệm vụ, QuestManager, hội thoại, cờ thế giới, Đạo Tâm, danh vọng, truyền tống, 3 nhiệm vụ mẫu |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md) | S6, S12 | Ô lưu, cấu trúc save, ghi an toàn, chuyển đổi phiên bản, cài đặt, menu, build tự động |
+
+**Art, âm thanh, người chơi**
+
+| File | Nội dung |
+|---|---|
+| [phong-cach-art.md](phong-cach-art.md) | Mật độ pixel, bảng màu, sprite, animation, khối, ánh sáng, UI, kiểm tra asset |
+| [am-thanh.md](am-thanh.md) | Bus, `AudioManager`, âm 3D, âm báo gameplay, danh sách SFX và nhạc, moodboard, nguồn và giấy phép |
+| [playtest.md](playtest.md) | Tổ chức chơi thử cho cổng M1 và M2: kịch bản, phiếu hỏi, tổng hợp |
+
+**Nhật ký** (`nhat-ky/`): mỗi sprint một file, bắt đầu từ [sprint-S01.md](nhat-ky/sprint-S01.md); kết quả chơi thử ghi vào `playtest-M1.md`, `playtest-M2.md`.
+
+**Ở thư mục gốc:** [README.md](../README.md), [CHANGELOG.md](../CHANGELOG.md), [CREDITS.md](../CREDITS.md).
+
+## 2. Đọc theo thứ tự nào
+
+**Người mới vào dự án**
+
+1. [README.md](../README.md) ở thư mục gốc.
+2. [thiet-ke.md](thiet-ke.md): "Tóm tắt một trang" và "Tầm nhìn & trụ cột thiết kế".
+3. [sprint-gd0-gd2.md](sprint-gd0-gd2.md), mục 1: lịch và cột mốc.
+4. [SETUP.md](SETUP.md), rồi [quy-uoc.md](quy-uoc.md).
+5. [kien-truc.md](kien-truc.md), mục 1–8.
+6. [thuat-ngu.md](thuat-ngu.md) và [du-lieu.md](du-lieu.md): tra khi cần, không cần đọc hết.
+
+**Đầu mỗi sprint**
+
+1. Đọc phần sprint đó trong [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
+2. Mở các tài liệu ở hàng của sprint đó trong bảng mục 3.
+3. Xem [quyet-dinh.md](quyet-dinh.md), mục 2: câu hỏi nào sắp tới hạn.
+4. Tạo file nhật ký `nhat-ky/sprint-SNN.md` từ khung của S1.
+
+## 3. Sprint → tài liệu
+
+| Sprint | Tài liệu |
+|---|---|
+| S1 | [SETUP.md](SETUP.md); [kien-truc.md](kien-truc.md), mục 2, 12, 13; [quy-uoc.md](quy-uoc.md); [phong-cach-art.md](phong-cach-art.md) |
+| S2 | [phong-cach-art.md](phong-cach-art.md); [am-thanh.md](am-thanh.md), mục 10–12; [kiem-thu.md](kiem-thu.md), mục 10; [quyet-dinh.md](quyet-dinh.md), CQ-02 và CQ-03 |
+| S3 | [chien-dau.md](dac-ta/chien-dau.md), mục 1–5, 12; [kien-truc.md](kien-truc.md), mục 6–9; [kiem-thu.md](kiem-thu.md), mục 3–4; [am-thanh.md](am-thanh.md), mục 5–7 |
+| S4 | [chien-dau.md](dac-ta/chien-dau.md), mục 6, 8, 11, 13; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1–4 |
+| S5 | [chien-dau.md](dac-ta/chien-dau.md), mục 7, 9, 10; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 5–7; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 3–4; [am-thanh.md](am-thanh.md), mục 2–4, 9 |
+| S6 | [playtest.md](playtest.md); [kiem-thu.md](kiem-thu.md), mục 7–8; [chien-dau.md](dac-ta/chien-dau.md), mục 14–15; [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (đổi phím) |
+| S7 | [du-lieu.md](du-lieu.md); [kien-truc.md](kien-truc.md), mục 10–11; [kiem-thu.md](kiem-thu.md), mục 2 |
+| S8 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2, 5–9 |
+| S9 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 1–6, 13 |
+| S10 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 7–14 |
+| S11 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) |
+| S12 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md); [kiem-thu.md](kiem-thu.md), mục 5–9; [playtest.md](playtest.md), mục 8 |
+
+## 4. Viết và sửa tài liệu
+
+- Quy tắc viết: [quy-uoc.md](quy-uoc.md), mục 6.
+- Đổi một quyết định: sửa [quyet-dinh.md](quyet-dinh.md) trước, rồi sửa đặc tả.
+- Làm khác đặc tả: sửa đặc tả trong cùng commit với code.
+- Thêm tài liệu mới: thêm một dòng vào mục 1 và mục 3 của file này.
+
+## 5. Tài liệu sẽ cần sau Giai đoạn 2
+
+Chưa viết, vì nội dung phụ thuộc kết quả cổng M1, M2:
+
+| Tài liệu | Cần từ | Nội dung |
+|---|---|---|
+| Kịch bản Mở đầu và Hồi 1 | Đầu Giai đoạn 3 | Cảnh truyện, thoại chính, nhân vật, nhiệm vụ chủ tuyến |
+| Thiết kế level | Giai đoạn 3 | Bản đồ Mở đầu, Hồi 1 (Lạc Thủy Đại Trạch), Tụ Nghĩa Trại: lối đi, lối tắt, vị trí Linh Đài, nhịp quái |
+| Đặc tả boss bản cuối | Giai đoạn 3 | Hà Bá bản cuối, 2 thú vương, Tàn Kỳ Tướng Quân |
+| Hiệu ứng ngũ hành | Giai đoạn 3 | `StatusEffectComponent`, thanh tích hiệu ứng, kháng |
+| Hướng dẫn trong trận | Giai đoạn 3 | Dạy cơ chế qua màn chơi, gợi ý nút |
+| Brief thuê ngoài | Trước tuần 27 | Brief cho nhạc và art, gửi kèm moodboard ([am-thanh.md](am-thanh.md), mục 12) và [phong-cach-art.md](phong-cach-art.md) |
+| Kế hoạch phát hành Demo | Giai đoạn 3 | Trang Steam, trailer, lịch devlog, danh sách kiểm tra trước khi phát hành |
+| Bản địa hóa | Khi quyết định làm bản tiếng Anh | Quy trình dịch, độ dài chuỗi, font |

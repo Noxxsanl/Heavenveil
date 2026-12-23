@@ -1,0 +1,233 @@
+# Thuật ngữ và quy ước đặt tên
+
+> **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
+> **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
+> **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
+> **Cập nhật:** 17/12/2026
+
+## 1. Quy tắc đặt tên trong code
+
+| Loại tên | Quy tắc | Ví dụ |
+|---|---|---|
+| Cơ chế chung của thể loại (máu, né, túi đồ, nhiệm vụ…) | Tiếng Anh | `health`, `dodge`, `inventory`, `PoiseComponent` |
+| Khái niệm riêng của thế giới game (thuộc tính, cảnh giới, phe, tiền tệ, địa điểm…) | Tiếng Việt không dấu | `luc_dao`, `linh_thach`, `dao_tam`, `LinhDai` |
+| ID dữ liệu | Tiền tố loại + tên tiếng Việt không dấu | `wpn_thanh_phong_kiem`, `boss_ha_ba` |
+| Hành động trong Input Map | Tiếng Anh | `attack`, `dodge`, `art`, `cast`, `flask` |
+
+- Kiểu chữ (`snake_case`, `PascalCase`…) theo [quy-uoc.md](quy-uoc.md).
+- Danh sách tiền tố ID: [du-lieu.md](du-lieu.md), mục 3.
+- Bỏ dấu có thể làm hai tên trùng nhau: Đoạn Kiếm và Đoản Kiếm cùng thành `doan_kiem`. Khi trùng, đặt ID theo nghĩa (Đoản Kiếm → `wpn_kiem_ngan`) và ghi lại trong bảng dưới.
+- Cột "Tiếng Anh" là bản dịch đề xuất cho bản tiếng Anh sau này; chốt khi bắt đầu dịch.
+
+## 2. Chỉ số và tài nguyên chiến đấu
+
+| Trong game | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Khí Huyết | Máu | Health (HP) | `health`, `HealthComponent` |
+| Linh Lực | Năng lượng cho Bí Kỹ và Pháp; hồi khi đánh trúng | Mana | `mana`, `ManaComponent` |
+| Thể Lực | Chỉ tốn khi né và tụ lực | Stamina | `stamina`, `StaminaComponent` |
+| Thế | Thanh choáng của boss và quái tinh anh | Poise | `poise`, `PoiseComponent` |
+| Hồ Lô Linh Tửu | Bình hồi máu, nạp lại ở Linh Đài | Healing Gourd | `flask` |
+| Linh Thạch | Tiền duy nhất; cũng dùng để lên cấp | Spirit Stones | `linh_thach` |
+| Tàn Niệm | Linh Thạch rơi lại tại chỗ chết | Lingering Will | `tan_niem` |
+| Tải trọng | Tổng trọng lượng đồ đang mặc | Equip Load | `equip_load` |
+| Phòng ngự | Giảm sát thương nhận vào | Defense | `defense` |
+| Kháng | Giảm sát thương theo hệ, chống hiệu ứng | Resistance | `resist_<hệ>` |
+
+## 3. Tám thuộc tính
+
+| Thuộc tính | Tác dụng chính | Giống Elden Ring | Tiếng Anh | Trong code |
+|---|---|---|---|---|
+| Căn Cốt | Khí Huyết; kháng độc, bỏng | Vigor | Constitution | `can_cot` |
+| Thần Thức | Linh Lực | Mind | Mind | `than_thuc` |
+| Nại Lực | Thể Lực, Tải trọng | Endurance | Endurance | `nai_luc` |
+| Lực Đạo | Đại đao, côn, thương | Strength | Strength | `luc_dao` |
+| Thân Pháp | Kiếm, song đoản; niệm phép nhanh | Dexterity | Agility | `than_phap` |
+| Ngộ Tính | Đạo Thuật, Dị Thuật; kháng phép | Intelligence | Insight | `ngo_tinh` |
+| Tín Niệm | Phật Ấn, Long Ngôn; kháng ma khí | Faith | Faith | `tin_niem` |
+| Cơ Duyên | Rơi đồ; chảy máu, độc; Ma Công, Long Ngôn | Arcane | Fortune | `co_duyen` |
+
+Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file lưu): `can_cot, than_thuc, nai_luc, luc_dao, than_phap, ngo_tinh, tin_niem, co_duyen`.
+
+## 4. Hành động và chiến đấu
+
+| Trong game | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Đánh | Nhấn liên tiếp ra combo | Attack | action `attack` |
+| Tụ lực, đòn nặng | Giữ nút Đánh rồi thả | Charge, Heavy attack | `charge`; action `heavy_attack` (tùy chọn trợ năng) |
+| Né | Lộn né, có khung bất tử | Dodge | action `dodge` |
+| Khung bất tử | Khoảng thời gian không nhận sát thương | I-frames | `iframes` |
+| Né Chuẩn | Né sát lúc trúng đòn: chậm thời gian, đòn sau thành phản kích | Perfect Dodge | `perfect_dodge` |
+| Phản kích | Đòn đánh ngay sau Né Chuẩn | Counter | `counter` |
+| Bí Kỹ | Chiêu riêng của vũ khí, tốn Linh Lực | Weapon Art | action `art`; `SkillData` loại `art` |
+| Pháp | Nút dùng phép, pháp bảo, đan, lệnh bài | Cast | action `cast` |
+| Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `radial_menu` |
+| Uống hồ lô | | Drink | action `flask` |
+| Tương tác | Nhặt đồ, nói chuyện, nghỉ | Interact | action `interact` |
+| Khóa mục tiêu | | Lock-on | action `lock_on` |
+| Tự nhắm mềm | Tự quay về kẻ địch gần trước mặt | Soft lock | `soft_lock` |
+| Đổi vũ khí | | Swap weapon | action `swap_weapon` |
+| Phá Thế, choáng | Thế đầy làm địch choáng | Stagger | `stagger` |
+| Đoạt Mệnh | Đòn kết liễu khi địch choáng | Execution | `execution` |
+| Báo đòn | Tư thế và chớp sáng trước đòn của địch | Telegraph | `telegraph` |
+| Chớp đỏ | Đòn không Né Chuẩn được, phải né ra xa | Red flash | cờ `red` trong `AttackData` |
+| Khoảng thở | Lúc boss ngừng tấn công, đủ để uống hồ lô | Breather | `breather` |
+| Khựng hình | Dừng hình rất ngắn khi đòn trúng | Hitstop | `hitstop` |
+| Rung màn hình | | Screen shake | `screen_shake` |
+| Chớp trắng | Sprite chớp trắng khi trúng đòn | Hit flash | `hit_flash` |
+| Hệ số đòn | Nhân sát thương riêng cho từng đòn | Motion value | `motion_value` |
+| Vùng gây đòn, vùng nhận đòn | | Hitbox, Hurtbox | `Hitbox`, `Hurtbox` |
+| Bộ chiêu | Bộ animation đòn đánh của một loại vũ khí | Moveset | `moveset` |
+
+## 5. Ngũ hành và hiệu ứng
+
+| Hệ | Khắc | Hiệu ứng khi tích đủ thanh | Tiếng Anh | Hệ trong code | Hiệu ứng trong code |
+|---|---|---|---|---|---|
+| Kim | Mộc | Phá giáp | Metal | `kim` | `pha_giap` |
+| Mộc | Thổ | Trúng độc | Wood | `moc` | `trung_doc` |
+| Thủy | Hỏa | Hàn băng | Water | `thuy` | `han_bang` |
+| Hỏa | Kim | Thiêu đốt | Fire | `hoa` | `thieu_dot` |
+| Thổ | Thủy | Chấn động | Earth | `tho` | `chan_dong` |
+| Huyết (ngoài ngũ hành) | — | Chảy máu | Blood | `huyet` | `chay_mau` |
+| Vật lý | — | — | Physical | `vat_ly` | — |
+| Thánh (chỉ có ở Phú Linh) | — | Mạnh với ma vật | Holy | `thanh` | — |
+
+Đánh đúng hệ khắc: sát thương ×1,25. Lôi pháp tính là hệ Kim (theo Lôi Thú trong tài liệu thiết kế).
+
+## 6. Tiến triển nhân vật
+
+| Trong game | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Cấp | Tổng 8 thuộc tính − 79 | Level | `level` |
+| Tinh Đồ | Màn lên cấp: thắp sao, cộng thuộc tính | Star Chart | `star_chart` |
+| Cảnh giới | Bậc tu luyện, nâng trần thuộc tính | Realm | `realm`, `RealmData` |
+| Đột phá | Lên cảnh giới mới | Breakthrough | `breakthrough` |
+| Thiên Kiếp | Trận thử thách khi đột phá | Heavenly Tribulation | `thien_kiep` |
+| Tâm Ma | Thử thách đột phá cuối Hồi 4 | Inner Demon | `tam_ma` |
+| Tinh Hạch | Lõi của boss chính, cần để đột phá | Star Core | `tinh_hach`; vật phẩm `key_tinh_hach_<boss>` |
+| Thiên Phú | Chọn 1 trong 3 mỗi lần đột phá | Talent | `talent`, `TalentData` |
+| Tâm Khiếu | Ô lắp phép | Spell Slot | `spell_slots` |
+| Trần thuộc tính | Điểm tối đa mỗi thuộc tính theo cảnh giới | Attribute cap | `attribute_cap` |
+| Xuất thân | Tiền kiếp chọn khi tạo nhân vật | Origin | `origin`, `OriginData` |
+| Tín vật | Vật phẩm khởi đầu chọn thêm | Keepsake | `keepsake` |
+| Tẩy Tủy Đan | Đặt lại điểm thuộc tính | Marrow Pill | `con_tay_tuy_dan` |
+
+**Cảnh giới:**
+
+| Cảnh giới | ID |
+|---|---|
+| Phàm Thai | `rlm_pham_thai` |
+| Điểm Tinh | `rlm_diem_tinh` |
+| Liên Tú | `rlm_lien_tu` |
+| Ngưng Hà | `rlm_ngung_ha` |
+| Khai Cực | `rlm_khai_cuc` |
+| Tự Thiên | `rlm_tu_thien` |
+| Vô Ngân | `rlm_vo_ngan` |
+
+## 7. Trang bị và vật phẩm
+
+| Trong game | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Vũ khí | | Weapon | `WeaponData` |
+| Loại vũ khí | Kiếm, đại đao, côn, thương, song đoản | Weapon type | `kiem`, `dai_dao`, `con`, `thuong`, `song_doan` |
+| Phẩm | Phàm, Linh, Huyền, Địa, Thiên, Tiên | Grade | `grade` = 0…5 |
+| Cường hóa | +0 đến +15 | Enhance | `enhance` |
+| Thăng phẩm | Lên phẩm cao hơn, giữ cấp cường hóa | Grade up | `grade_up` |
+| Bậc ăn theo | E, D, C, B, A, S | Scaling | `scaling` |
+| Yêu cầu thuộc tính | Điểm tối thiểu để dùng tốt | Requirements | `requirements` |
+| Phú Linh | Đổi cách vũ khí ăn theo chỉ số | Affinity | `affinity` |
+| Hồn Thạch | Nguyên liệu để phú linh | Soul Stone | `mat_hon_thach_<hệ>` |
+| Pháp khí | Đeo sau lưng, tăng một hệ phép | Catalyst | `CatalystData` |
+| Giáp: mũ, giáp thân, hộ uyển, hài | | Armor: head, body, arms, legs | `ArmorData`; ô `head`, `body`, `arms`, `legs` |
+| Ngọc bội | Hiệu ứng bị động | Talisman | `TalismanData` |
+| Pháp bảo | Đồ dùng trong vòng chọn, có hồi chiêu | Tool | `ToolData` |
+| Đan dược, phù ném, dầu bôi | Đồ tiêu hao | Consumable | `ConsumableData` |
+| Dược Dẫn | Pha vào hồ lô để có buff | Flask Additive | `flask_additive` |
+| Nguyên liệu | Khoáng, thảo dược, yêu tài… | Material | `material` |
+| Vật phẩm truyện, vật phẩm nâng cấp | Tinh Hạch, Linh Quả Tử, chìa khóa… | Key Item | `key_item` |
+| Túi Càn Khôn | Túi đồ, không giới hạn trọng lượng | Inventory | `inventory` |
+| Thần binh | Vũ khí có Bí Kỹ cố định | Divine Weapon | cờ `fixed_art` |
+| Đoạn Kiếm | Vũ khí bản mệnh, ăn theo thuộc tính cao nhất | Broken Blade | `wpn_doan_kiem` |
+| Đoản Kiếm | Kiếm ngắn khởi đầu của Đạo Sĩ | Short Sword | `wpn_kiem_ngan` |
+| Lò Rèn | Cường hóa, thăng phẩm, phú linh | Forge | `forge` |
+| Đan Phòng | Luyện đan, dược dẫn | Alchemy | `alchemy` |
+| Cửa hàng, người bán | | Shop, Vendor | `shop`, `VendorData` |
+
+**Phú Linh:** Cương `cuong`, Linh `linh`, Kim `kim`, Mộc `moc`, Thủy `thuy`, Hỏa `hoa`, Thổ `tho`, Thánh `thanh`, Huyết `huyet`.
+
+**Hệ phép:** Đạo Thuật `dao_thuat`, Phật Ấn `phat_an`, Long Ngôn `long_ngon`, Ma Công `ma_cong`, Dị Thuật `di_thuat`, Bách Gia `bach_gia`.
+
+## 8. Thế giới và hệ thống
+
+| Trong game | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Linh Đài | Điểm nghỉ, lên cấp, hồi sinh | Shrine | `LinhDai`; ID `ld_<khu>_<số>` |
+| Nghỉ | Hồi đầy, nạp hồ lô, quái thường hồi sinh | Rest | `rest` |
+| Truyền tống | Đi nhanh giữa các Linh Đài | Fast travel | `fast_travel` |
+| Lối tắt | Cửa mở một chiều về Linh Đài | Shortcut | `shortcut` |
+| Tụ Nghĩa Trại | Sơn trại của người chơi | Camp | `camp` |
+| Huynh đệ | 12 đồng đội ở trại | Sworn Brothers | `huynh_de` |
+| Tiền Trang | Gửi Linh Thạch để không mất khi chết | Bank | `bank` |
+| Đấu Giá Hội | | Auction | `auction` |
+| Vạn Thú Lục | Sổ ghi chép các loài | Bestiary | `bestiary` |
+| Cổ vật, Cổ Vật Các | | Relic, Relic Hall | `relic`, `relic_hall` |
+| Tinh Phách | 108 mảnh sưu tầm | Star Shard | `tinh_phach` |
+| Đạo Tâm | Thanh chính – ma, từ −100 đến +100 | Dao Heart | `dao_tam` |
+| Dị Hóa | Mức nhiễm Ngoại Vực, 0 đến 100 | Aberration | `di_hoa` |
+| Danh vọng | Bậc 0–4 với mỗi phe và hội | Reputation | `reputation` |
+| Đạo lộ | Chuỗi nhiệm vụ của một phe | Path | `dao_lo` |
+| Nhiệm vụ | | Quest | `quest`, `QuestData` |
+| Cờ thế giới | Đánh dấu việc đã xảy ra | World flag | `flag` |
+| Hồi | Màn truyện; Mở đầu là Hồi 0 | Act | `act`; `h0`…`h5` |
+| Luân Hồi | Chơi lại sau khi phá đảo | New Game+ | `new_game_plus` |
+| Độ khó | Phàm Nhân, Tu Sĩ, Nghịch Thiên | Difficulty | `pham_nhan`, `tu_si`, `nghich_thien` |
+
+## 9. Phe và hội
+
+| Tên | Loại | ID |
+|---|---|---|
+| Thiên Đạo | Phe | `fac_thien_dao` |
+| Long tộc | Phe | `fac_long_toc` |
+| Thế gia | Phe | `fac_the_gia` |
+| Tán tu | Phe | `fac_tan_tu` |
+| Ma Vực | Phe | `fac_ma_vuc` |
+| Ngoại Vực | Phe | `fac_ngoai_vuc` |
+| Đan Minh | Hội | `fac_dan_minh` |
+| Khí Minh | Hội | `fac_khi_minh` |
+| Thương Minh | Hội | `fac_thuong_minh` |
+
+## 10. Kẻ địch
+
+| Trong game | Trong code |
+|---|---|
+| Dòng: quái, yêu thú, ma thú, dị thú | `family` = `quai`, `yeu_thu`, `ma_thu`, `di_thu` |
+| Vai: thường, tinh anh, thú vương, boss | `role` = `thuong`, `tinh_anh`, `thu_vuong`, `boss` |
+| Kẻ địch thường | ID `enm_<tên>`, ví dụ `enm_thuy_tac` |
+| Boss | ID `boss_<tên>`, ví dụ `boss_ha_ba` |
+
+## 11. Chữ hiển thị trong game
+
+**Cách viết**
+
+- Viết hoa chữ cái đầu mỗi tiếng của tên riêng và tên hệ thống có trong bảng này: Linh Thạch, Khí Huyết, Né Chuẩn, Lò Rèn, Tinh Đồ. Từ thường thì không: "đòn nặng", "tụ lực", "khung bất tử".
+- Số theo kiểu Việt Nam: 2.000 (dấu chấm phân cách hàng nghìn), 1,25 (dấu phẩy thập phân), 15% (viết liền).
+- Không trộn tiếng Anh vào chữ hiển thị: viết "Khí Huyết", không viết "HP". Tiếng Anh chỉ dùng trong code.
+- Từ Hán – Việt khó (Liên Tú, Thế, Đạo Tâm, Phú Linh…) phải có tooltip giải thích.
+- Độ dài: tên vật phẩm tối đa 20 ký tự; mô tả công dụng tối đa 2 dòng; đoạn truyện của vật phẩm tối đa 6 dòng.
+
+**Văn phong thoại**
+
+| Quan hệ | Xưng hô gợi ý |
+|---|---|
+| Người lớn tuổi, bề trên nói với người trẻ | lão phu, ta – ngươi, tiểu tử |
+| Ngang hàng, lịch sự | tại hạ – các hạ, huynh đài |
+| Phụ nữ trẻ tự xưng; gọi phụ nữ trẻ | tiểu nữ; cô nương |
+| Huynh đệ trong trại | huynh – đệ, muội |
+| Thầy trò | sư phụ – đồ nhi |
+| Quan lại nói với dân | bản quan – ngươi |
+| Vô Danh (lựa chọn của người chơi) | ta – ngươi, hoặc theo người đối diện |
+
+- Mỗi khung thoại tối đa 2 dòng (khoảng 100 ký tự); câu dài thì tách khung.
+- Tránh từ hiện đại ("ok", "mình", "bạn", "đúng rồi"); dùng Hán – Việt vừa phải, ưu tiên câu dễ hiểu.
+- Mỗi nhân vật giữ một giọng: Đăng Nhi nói nhẹ, úp mở; Lạc Sương lạnh, đúng phép tắc; Lão Hòe chậm, cổ, hay ngắt câu bằng "…".
+- Không tiết lộ bí mật cốt truyện (Đạo Tâm của Đạo Tôn, thân phận Đăng Nhi) trước Hồi tương ứng, kể cả trong mô tả vật phẩm.
