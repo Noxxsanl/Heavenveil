@@ -239,6 +239,7 @@ desktop.ini
 
 # Thiết lập cá nhân của công cụ
 .claude/settings.local.json
+.vscode
 
 # KHÔNG bỏ qua: *.import, *.uid, export_presets.cfg, addons/
 ```
