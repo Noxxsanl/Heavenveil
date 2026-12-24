@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camera/pixel_view.gd" id="1_pxv"]
+[ext_resource type="Shader" path="res://shaders/pixel_screen.gdshader" id="2_pxs"]
+[ext_resource type="Shader" path="res://shaders/pixel_edges.gdshader" id="3_pxe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_screen"]
+shader = ExtResource("2_pxs")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edges"]
+render_priority = 0
+shader = ExtResource("3_pxe")
+
+[sub_resource type="QuadMesh" id="QuadMesh_edges"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="PixelView" type="CanvasLayer"]
+layer = -1
+script = ExtResource("1_pxv")
+
+[node name="Screen" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+material = SubResource("ShaderMaterial_screen")
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Viewport" type="SubViewport" parent="."]
+unique_name_in_owner = true
+gui_disable_input = true
+size = Vector2i(964, 544)
+render_target_update_mode = 4
+
+[node name="RenderCamera" type="Camera3D" parent="Viewport"]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+current = true
+projection = 1
+size = 11.333333
+
+[node name="Edges" type="MeshInstance3D" parent="Viewport/RenderCamera"]
+unique_name_in_owner = true
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_edges")
+surface_material_override/0 = SubResource("ShaderMaterial_edges")

@@ -1,0 +1,569 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://actors/human_model/human_model.gd" id="1_60q18"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_74yf7"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="3_t18iu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_klsmp"]
+resource_name = "robe"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.78, 0.73, 0.61, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j52oa"]
+top_radius = 0.14
+bottom_radius = 0.155
+height = 0.13
+radial_segments = 10
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tswl8"]
+resource_name = "rope"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.72, 0.6, 0.38, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_dphdq"]
+inner_radius = 0.132
+outer_radius = 0.162
+rings = 12
+ring_segments = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_jqkgp"]
+radius = 0.026
+height = 0.052
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l7re7"]
+top_radius = 0.012
+bottom_radius = 0.01
+height = 0.2
+radial_segments = 10
+rings = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7jtjf"]
+resource_name = "skirt_front"
+_surfaces = [{
+"aabb": AABB(-0.24, -0.52, -0.192, 0.48, 0.52, 0.192),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("UrgevgAAAADZDowjj8J1vrgeBb8v3dgjeQ1jvrgeBb8tepa9UrgevgAAAADZDowjeQ1jvrgeBb8tepa9XqMSvgAAAADPXUK9XqMSvgAAAADPXUK9eQ1jvrgeBb8tepa9UMctvrgeBb/ZBQu+XqMSvgAAAADPXUK9UMctvrgeBb/ZBQu+x3bgvQAAAAA5krO9x3bgvQAAAAA5krO9UMctvrgeBb/ZBQu+uBi8vbgeBb9hpDW+x3bgvQAAAAA5krO9uBi8vbgeBb9hpDW+Q/VyvQAAAAD9nuq9Q/VyvQAAAAD9nuq9uBi8vbgeBb9hpDW+XE9LpLgeBb+mm0S+Q/VyvQAAAAD9nuq9XE9LpLgeBb+mm0S+7E0DpAAAAAC28/297E0DpAAAAAC28/29XE9LpLgeBb+mm0S+uBi8PbgeBb9hpDW+7E0DpAAAAAC28/29uBi8PbgeBb9hpDW+Q/VyPQAAAAD9nuq9Q/VyPQAAAAD9nuq9uBi8PbgeBb9hpDW+UMctPrgeBb/ZBQu+Q/VyPQAAAAD9nuq9UMctPrgeBb/ZBQu+x3bgPQAAAAA5krO9x3bgPQAAAAA5krO9UMctPrgeBb/ZBQu+eQ1jPrgeBb8tepa9x3bgPQAAAAA5krO9eQ1jPrgeBb8tepa9XqMSPgAAAADPXUK9XqMSPgAAAADPXUK9eQ1jPrgeBb8tepa9j8J1PrgeBb8v3VikXqMSPgAAAADPXUK9j8J1PrgeBb8v3VikUrgePgAAAADZDgyk+xH7kR99Nbf7EfuRH301t1wNd7QOWwax+xH7kR99NbdcDXe0DlsGsVwNd7QOWwaxXA13tA5bBrFcDXe0DlsGsewLaMwvVNqhXA13tA5bBrHsC2jML1TaoewLaMwvVNqh7AtozC9U2qHsC2jML1TaoUwMM+O0XbmP7AtozC9U2qFMDDPjtF25j0wMM+O0XbmPTAwz47RduY9MDDPjtF25j80O//+Cb/OATAwz47RduY/NDv//gm/zgM0O//+Cb/OAzQ7//4Jv84DNDv//gm/zgLLzM+PgoV6PzQ7//4Jv84Cy8zPj4KFej7LzM+PgoV6PsvMz4+ChXo+y8zPj4KFejxL0aMxIr7ClsvMz4+ChXo8S9GjMSK+wpRL0aMxIr7ClEvRozEivsKUS9GjMSK+wpaLyd7TmqRK8EvRozEivsKWi8ne05qkSvKLyd7TmqRK8ovJ3tOapEryi8ne05qkSvAPu+5EffcnIovJ3tOapErwD7vuRH33JyAPu+5EffcnI")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xgfo5"]
+resource_name = "skirt_back"
+_surfaces = [{
+"aabb": AABB(-0.24, -0.52, 0, 0.48, 0.52, 0.192),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("UrgePgAAAAAAAAAAj8J1PrgeBb8AAAAAeQ1jPrgeBb8tepY9UrgePgAAAAAAAAAAeQ1jPrgeBb8tepY9XqMSPgAAAADPXUI9XqMSPgAAAADPXUI9eQ1jPrgeBb8tepY9UMctPrgeBb/ZBQs+XqMSPgAAAADPXUI9UMctPrgeBb/ZBQs+x3bgPQAAAAA5krM9x3bgPQAAAAA5krM9UMctPrgeBb/ZBQs+uBi8PbgeBb9hpDU+x3bgPQAAAAA5krM9uBi8PbgeBb9hpDU+Q/VyPQAAAAD9nuo9Q/VyPQAAAAD9nuo9uBi8PbgeBb9hpDU+PYqHI7geBb+mm0Q+Q/VyPQAAAAD9nuo9PYqHI7geBb+mm0Q+jxIvIwAAAAC28/09jxIvIwAAAAC28/09PYqHI7geBb+mm0Q+uBi8vbgeBb9hpDU+jxIvIwAAAAC28/09uBi8vbgeBb9hpDU+Q/VyvQAAAAD9nuo9Q/VyvQAAAAD9nuo9uBi8vbgeBb9hpDU+UMctvrgeBb/ZBQs+Q/VyvQAAAAD9nuo9UMctvrgeBb/ZBQs+x3bgvQAAAAA5krM9x3bgvQAAAAA5krM9UMctvrgeBb/ZBQs+eQ1jvrgeBb8tepY9x3bgvQAAAAA5krM9eQ1jvrgeBb8tepY9XqMSvgAAAADPXUI9XqMSvgAAAADPXUI9eQ1jvrgeBb8tepY9j8J1vrgeBb8v3dgjXqMSvgAAAADPXUI9j8J1vrgeBb8v3dgjUrgevgAAAADZDowjA+77kR99ycgD7vuRH33JyIbLXI1qV6C8A+77kR99yciGy1yNalegvIbLXI1qV6C8hstcjWpXoLyGy1yNalegvJWz7It6VUiqhstcjWpXoLyVs+yLelVIqpWz7It6VUiqlbPsi3pVSKqVs+yLelVIqsucTIwWY8qYlbPsi3pVSKrLnEyMFmPKmMucTIwWY8qYy5xMjBZjypjLnEyMFmPKmP9/zI4Xfj6Iy5xMjBZjypj/f8yOF34+iP9/zI4Xfj6I/3/Mjhd+Poj/f8yOF34+iDNjTIzBmF6W/3/Mjhd+PogzY0yMwZheljNjTIzBmF6WM2NMjMGYXpYzY0yMwZhelmlM7IvKoyulM2NMjMGYXpZpTOyLyqMrpWlM7IvKoyulaUzsi8qjK6VpTOyLyqMrpXg0XI3GnuuxaUzsi8qjK6V4NFyNxp7rsXg0XI3GnuuxeDRcjcae67F4NFyNxp7rsfsR+5EffTW3eDRcjcae67H7EfuRH301t/sR+5EffTW3")
+}]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gqr6d"]
+top_radius = 0.165
+bottom_radius = 0.14
+height = 0.4
+radial_segments = 10
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p2f50"]
+resource_name = "robe_dark"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.5, 0.45, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8lgtv"]
+size = Vector3(0.034, 0.27, 0.014)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ksw2j"]
+resource_name = "star"
+render_priority = 0
+shader = ExtResource("3_t18iu")
+
+[sub_resource type="SphereMesh" id="SphereMesh_oyxq7"]
+radius = 0.028
+height = 0.056
+radial_segments = 10
+rings = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_k43tw"]
+inner_radius = 0.048
+outer_radius = 0.074
+rings = 12
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glue4"]
+resource_name = "skin"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.87, 0.68, 0.53, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tguno"]
+top_radius = 0.044
+bottom_radius = 0.048
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_aebs4"]
+radius = 0.115
+height = 0.26
+radial_segments = 10
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gakgx"]
+resource_name = "hair"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.16, 0.12, 0.12, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_3jhx1"]
+radius = 0.118
+height = 0.24
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_06gjh"]
+radius = 0.095
+height = 0.27
+radial_segments = 10
+rings = 3
+
+[sub_resource type="BoxMesh" id="BoxMesh_er1ru"]
+size = Vector3(0.17, 0.035, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_87rjq"]
+size = Vector3(0.03, 0.14, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sr4uq"]
+size = Vector3(0.03, 0.14, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8w02e"]
+resource_name = "eye"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.1, 0.07, 0.07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b3c8t"]
+size = Vector3(0.022, 0.026, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1tgif"]
+size = Vector3(0.022, 0.026, 0.012)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l7dl1"]
+resource_name = "tie"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.56, 0.24, 0.2, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_0nsln"]
+inner_radius = 0.024
+outer_radius = 0.042
+rings = 12
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8uogn"]
+top_radius = 0.034
+bottom_radius = 0.012
+height = 0.36
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yu6xt"]
+top_radius = 0.058
+bottom_radius = 0.068
+height = 0.28
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1lsup"]
+top_radius = 0.066
+bottom_radius = 0.11
+height = 0.26
+radial_segments = 10
+rings = 1
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_w6vfv"]
+radius = 0.038
+height = 0.085
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bam0n"]
+top_radius = 0.058
+bottom_radius = 0.068
+height = 0.28
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mfs3v"]
+top_radius = 0.066
+bottom_radius = 0.11
+height = 0.26
+radial_segments = 10
+rings = 1
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_rpi87"]
+radius = 0.038
+height = 0.085
+radial_segments = 10
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_342dy"]
+resource_name = "pants"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.46, 0.42, 0.37, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yvp1g"]
+radius = 0.068
+height = 0.46
+radial_segments = 10
+rings = 3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tv1fp"]
+radius = 0.052
+height = 0.43
+radial_segments = 10
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1pwcn"]
+top_radius = 0.057
+bottom_radius = 0.059
+height = 0.11
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_v37w3"]
+size = Vector3(0.075, 0.05, 0.19)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pryhv"]
+resource_name = "straw"
+render_priority = 0
+shader = ExtResource("2_74yf7")
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+shader_parameter/albedo = Color(0.67, 0.56, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ouqva"]
+size = Vector3(0.086, 0.018, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cfbgj"]
+size = Vector3(0.082, 0.014, 0.022)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vxd3n"]
+radius = 0.068
+height = 0.46
+radial_segments = 10
+rings = 3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_78r4f"]
+radius = 0.052
+height = 0.43
+radial_segments = 10
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3gl4i"]
+top_radius = 0.057
+bottom_radius = 0.059
+height = 0.11
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_1cgyo"]
+size = Vector3(0.075, 0.05, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jfe4h"]
+size = Vector3(0.086, 0.018, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_76g8v"]
+size = Vector3(0.082, 0.014, 0.022)
+
+[node name="HumanModel" type="Node3D" unique_id=807435001]
+script = ExtResource("1_60q18")
+
+[node name="Hips" type="Node3D" parent="." unique_id=326984453]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+
+[node name="Pelvis" type="MeshInstance3D" parent="Hips" unique_id=1592185390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.78, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("CylinderMesh_j52oa")
+
+[node name="Belt" type="MeshInstance3D" parent="Hips" unique_id=1521706668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.06, 0)
+material_override = SubResource("ShaderMaterial_tswl8")
+mesh = SubResource("TorusMesh_dphdq")
+
+[node name="Knot" type="MeshInstance3D" parent="Hips" unique_id=731084332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.055, -0.125)
+material_override = SubResource("ShaderMaterial_tswl8")
+mesh = SubResource("SphereMesh_jqkgp")
+
+[node name="RopeEnd" type="Node3D" parent="Hips" unique_id=1696072787]
+unique_name_in_owner = true
+transform = Transform3D(0.99680173, -0.07991469, 0, 0.079814814, 0.995556, -0.04997917, 0.0039940695, 0.04981932, 0.99875027, -0.07, 0.045, -0.128)
+
+[node name="RopeTail" type="MeshInstance3D" parent="Hips/RopeEnd" unique_id=1496009178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("ShaderMaterial_tswl8")
+mesh = SubResource("CylinderMesh_l7re7")
+
+[node name="SkirtFront" type="Node3D" parent="Hips" unique_id=1376761542]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="Hips/SkirtFront" unique_id=1574634972]
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("ArrayMesh_7jtjf")
+
+[node name="SkirtBack" type="Node3D" parent="Hips" unique_id=1690299205]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="Hips/SkirtBack" unique_id=1976983466]
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("ArrayMesh_xgfo5")
+
+[node name="Spine" type="Node3D" parent="Hips" unique_id=195430738]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Hips/Spine" unique_id=1426576821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 0.2, 0)
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("CylinderMesh_gqr6d")
+
+[node name="Lapel" type="MeshInstance3D" parent="Hips/Spine" unique_id=303435495]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 0.02, 0.25, -0.113)
+material_override = SubResource("ShaderMaterial_p2f50")
+mesh = SubResource("BoxMesh_8lgtv")
+
+[node name="Star" type="MeshInstance3D" parent="Hips/Spine" unique_id=1597859773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.27, -0.121)
+material_override = SubResource("ShaderMaterial_ksw2j")
+mesh = SubResource("SphereMesh_oyxq7")
+
+[node name="Neck" type="Node3D" parent="Hips/Spine" unique_id=876997157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+
+[node name="Collar" type="MeshInstance3D" parent="Hips/Spine/Neck" unique_id=1733591453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.85, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_p2f50")
+mesh = SubResource("TorusMesh_k43tw")
+
+[node name="NeckMesh" type="MeshInstance3D" parent="Hips/Spine/Neck" unique_id=1386281962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+material_override = SubResource("ShaderMaterial_glue4")
+mesh = SubResource("CylinderMesh_tguno")
+
+[node name="Head" type="Node3D" parent="Hips/Spine/Neck" unique_id=1325744058]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+
+[node name="Skull" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=820637259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, 0.13, 0)
+material_override = SubResource("ShaderMaterial_glue4")
+mesh = SubResource("SphereMesh_aebs4")
+
+[node name="HairCap" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=2061759357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.04)
+material_override = SubResource("ShaderMaterial_gakgx")
+mesh = SubResource("SphereMesh_3jhx1")
+
+[node name="HairBack" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=1621193601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.1, 0.05)
+material_override = SubResource("ShaderMaterial_gakgx")
+mesh = SubResource("CapsuleMesh_06gjh")
+
+[node name="Bangs" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=338086800]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0.232, -0.08)
+material_override = SubResource("ShaderMaterial_gakgx")
+mesh = SubResource("BoxMesh_er1ru")
+
+[node name="LockL" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=639609588]
+transform = Transform3D(0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0, 0, 1, -0.106, 0.115, -0.015)
+material_override = SubResource("ShaderMaterial_gakgx")
+mesh = SubResource("BoxMesh_87rjq")
+
+[node name="LockR" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=597325830]
+transform = Transform3D(0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 0, 0, 0, 1, 0.106, 0.115, -0.015)
+material_override = SubResource("ShaderMaterial_gakgx")
+mesh = SubResource("BoxMesh_sr4uq")
+
+[node name="EyeL" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=499112323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042, 0.115, -0.104)
+material_override = SubResource("ShaderMaterial_8w02e")
+mesh = SubResource("BoxMesh_b3c8t")
+
+[node name="EyeR" type="MeshInstance3D" parent="Hips/Spine/Neck/Head" unique_id=1280239040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0.115, -0.104)
+material_override = SubResource("ShaderMaterial_8w02e")
+mesh = SubResource("BoxMesh_1tgif")
+
+[node name="HairTail" type="Node3D" parent="Hips/Spine/Neck/Head" unique_id=633301349]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9887711, 0.14943814, 0, -0.14943814, 0.9887711, 0, 0.07, 0.1)
+
+[node name="Tie" type="MeshInstance3D" parent="Hips/Spine/Neck/Head/HairTail" unique_id=1056967811]
+material_override = SubResource("ShaderMaterial_l7dl1")
+mesh = SubResource("TorusMesh_0nsln")
+
+[node name="Strand" type="MeshInstance3D" parent="Hips/Spine/Neck/Head/HairTail" unique_id=129220232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+material_override = SubResource("ShaderMaterial_gakgx")
+mesh = SubResource("CylinderMesh_8uogn")
+
+[node name="ShoulderL" type="Node3D" parent="Hips/Spine" unique_id=60949390]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.175, 0.37, 0)
+
+[node name="UpperSleeve" type="MeshInstance3D" parent="Hips/Spine/ShoulderL" unique_id=84629155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("CylinderMesh_yu6xt")
+
+[node name="ElbowL" type="Node3D" parent="Hips/Spine/ShoulderL" unique_id=2003096924]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="Hips/Spine/ShoulderL/ElbowL" unique_id=1061802756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("CylinderMesh_1lsup")
+
+[node name="Hand" type="MeshInstance3D" parent="Hips/Spine/ShoulderL/ElbowL" unique_id=771988159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.005)
+material_override = SubResource("ShaderMaterial_glue4")
+mesh = SubResource("SphereMesh_w6vfv")
+
+[node name="ShoulderR" type="Node3D" parent="Hips/Spine" unique_id=210867612]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.175, 0.37, 0)
+
+[node name="UpperSleeve" type="MeshInstance3D" parent="Hips/Spine/ShoulderR" unique_id=700616114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("CylinderMesh_bam0n")
+
+[node name="ElbowR" type="Node3D" parent="Hips/Spine/ShoulderR" unique_id=498727365]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="Hips/Spine/ShoulderR/ElbowR" unique_id=2102879530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+material_override = SubResource("ShaderMaterial_klsmp")
+mesh = SubResource("CylinderMesh_mfs3v")
+
+[node name="Hand" type="MeshInstance3D" parent="Hips/Spine/ShoulderR/ElbowR" unique_id=2036013114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.005)
+material_override = SubResource("ShaderMaterial_glue4")
+mesh = SubResource("SphereMesh_rpi87")
+
+[node name="ThighL" type="Node3D" parent="Hips" unique_id=1129312927]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 0, 0)
+
+[node name="ThighMesh" type="MeshInstance3D" parent="Hips/ThighL" unique_id=1359709845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("ShaderMaterial_342dy")
+mesh = SubResource("CapsuleMesh_yvp1g")
+
+[node name="KneeL" type="Node3D" parent="Hips/ThighL" unique_id=1038871428]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Hips/ThighL/KneeL" unique_id=1664983269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+material_override = SubResource("ShaderMaterial_342dy")
+mesh = SubResource("CapsuleMesh_tv1fp")
+
+[node name="Wrap" type="MeshInstance3D" parent="Hips/ThighL/KneeL" unique_id=695501286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+material_override = SubResource("ShaderMaterial_p2f50")
+mesh = SubResource("CylinderMesh_1pwcn")
+
+[node name="AnkleL" type="Node3D" parent="Hips/ThighL/KneeL" unique_id=543965598]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+
+[node name="Foot" type="MeshInstance3D" parent="Hips/ThighL/KneeL/AnkleL" unique_id=2090550127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.033, -0.035)
+material_override = SubResource("ShaderMaterial_glue4")
+mesh = SubResource("BoxMesh_v37w3")
+
+[node name="Sole" type="MeshInstance3D" parent="Hips/ThighL/KneeL/AnkleL" unique_id=2132414277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.051, -0.035)
+material_override = SubResource("ShaderMaterial_pryhv")
+mesh = SubResource("BoxMesh_ouqva")
+
+[node name="Strap" type="MeshInstance3D" parent="Hips/ThighL/KneeL/AnkleL" unique_id=1291803612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.07)
+material_override = SubResource("ShaderMaterial_pryhv")
+mesh = SubResource("BoxMesh_cfbgj")
+
+[node name="ThighR" type="Node3D" parent="Hips" unique_id=1402301926]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0, 0)
+
+[node name="ThighMesh" type="MeshInstance3D" parent="Hips/ThighR" unique_id=489979825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("ShaderMaterial_342dy")
+mesh = SubResource("CapsuleMesh_vxd3n")
+
+[node name="KneeR" type="Node3D" parent="Hips/ThighR" unique_id=673420025]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Hips/ThighR/KneeR" unique_id=991094841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+material_override = SubResource("ShaderMaterial_342dy")
+mesh = SubResource("CapsuleMesh_78r4f")
+
+[node name="Wrap" type="MeshInstance3D" parent="Hips/ThighR/KneeR" unique_id=1502938258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+material_override = SubResource("ShaderMaterial_p2f50")
+mesh = SubResource("CylinderMesh_3gl4i")
+
+[node name="AnkleR" type="Node3D" parent="Hips/ThighR/KneeR" unique_id=989175968]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+
+[node name="Foot" type="MeshInstance3D" parent="Hips/ThighR/KneeR/AnkleR" unique_id=2064328745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.033, -0.035)
+material_override = SubResource("ShaderMaterial_glue4")
+mesh = SubResource("BoxMesh_1cgyo")
+
+[node name="Sole" type="MeshInstance3D" parent="Hips/ThighR/KneeR/AnkleR" unique_id=1097723520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.051, -0.035)
+material_override = SubResource("ShaderMaterial_pryhv")
+mesh = SubResource("BoxMesh_jfe4h")
+
+[node name="Strap" type="MeshInstance3D" parent="Hips/ThighR/KneeR/AnkleR" unique_id=1718392034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.07)
+material_override = SubResource("ShaderMaterial_pryhv")
+mesh = SubResource("BoxMesh_76g8v")

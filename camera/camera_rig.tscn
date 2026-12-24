@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camera/camera_rig.gd" id="1_ugjm4"]
+[ext_resource type="PackedScene" path="res://camera/pixel_view.tscn" id="2_pxv"]
+
+[node name="CameraRig" type="Node3D" unique_id=1386341026]
+script = ExtResource("1_ugjm4")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1018575408]
+transform = Transform3D(0.70710677, -0.45451942, 0.54167515, 0, 0.7660444, 0.6427875, -0.70710677, -0.45451942, 0.54167515, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=1344229358]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.992786)
+projection = 1
+current = true
+fov = 30.0
+size = 11.25
+far = 45.0
+
+[node name="PixelView" parent="." instance=ExtResource("2_pxv")]
+unique_name_in_owner = true

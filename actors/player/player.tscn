@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/player/player.gd" id="1_ax26v"]
+[ext_resource type="Resource" path="res://data/balance.tres" id="2_lsqbn"]
+[ext_resource type="PackedScene" path="res://actors/human_model/human_model.tscn" id="3_hmdl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15y17"]
+radius = 0.3
+height = 1.5
+
+[node name="Player" type="CharacterBody3D" unique_id=1874928219]
+collision_layer = 2
+collision_mask = 5
+floor_max_angle = 0.87266463
+script = ExtResource("1_ax26v")
+balance = ExtResource("2_lsqbn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909403176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_15y17")
+
+[node name="Model" parent="." instance=ExtResource("3_hmdl")]
+unique_name_in_owner = true

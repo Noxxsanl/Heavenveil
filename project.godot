@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Thiên Mạc"
 config/version="0.0.1"
+run/main_scene="res://levels/test/test_marsh.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Heavenveil"
 config/features=PackedStringArray("4.8", "Forward Plus")
@@ -495,6 +496,10 @@ aim_down={
 3d_physics/layer_6="player_hurtbox"
 3d_physics/layer_7="enemy_hurtbox"
 3d_physics/layer_8="interactable"
+
+[physics]
+
+common/physics_interpolation=true
 
 [rendering]
 

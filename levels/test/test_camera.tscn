@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://camera/camera_rig.tscn" id="1_x15pq"]
+[ext_resource type="Script" path="res://tools/debug_keys.gd" id="3_7xsfu"]
+
+[sub_resource type="Environment" id="Environment_pimqv"]
+background_mode = 1
+background_color = Color(0.52, 0.6, 0.66, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="Image" id="Image_qab84"]
+data = {
+"data": PackedByteArray(84, 102, 74, 105, 122, 89, 105, 122, 89, 84, 102, 74),
+"format": "RGB8",
+"height": 2,
+"mipmaps": false,
+"width": 2
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_a53q1"]
+image = SubResource("Image_qab84")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lyga"]
+albedo_texture = SubResource("ImageTexture_a53q1")
+uv1_scale = Vector3(20, 20, 1)
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_21a4k"]
+material = SubResource("StandardMaterial3D_8lyga")
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgavw"]
+albedo_color = Color(0.58, 0.53, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_impb4"]
+material = SubResource("StandardMaterial3D_sgavw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmdlm"]
+albedo_color = Color(0.85, 0.3, 0.25, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6gw4t"]
+material = SubResource("StandardMaterial3D_hmdlm")
+radius = 0.35
+height = 1.5
+
+[sub_resource type="Animation" id="Animation_0ka02"]
+length = 12.0
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Target")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -4, 0, 4, 2, 1, 4, 0, 4, 3, 1, 4, 0, 4, 5, 1, 4, 0, -4, 6, 1, 4, 0, -4, 8, 1, -4, 0, -4, 9, 1, -4, 0, -4, 11, 1, -4, 0, 4, 12, 1, -4, 0, 4)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3i0f6"]
+_data = {
+&"loop": SubResource("Animation_0ka02")
+}
+
+[node name="TestCamera" type="Node3D" unique_id=59988495]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2117636676]
+environment = SubResource("Environment_pimqv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1218426138]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=508806713]
+mesh = SubResource("PlaneMesh_21a4k")
+
+[node name="Pillars" type="Node3D" parent="." unique_id=203516397]
+
+[node name="Pillar00" type="MeshInstance3D" parent="Pillars" unique_id=613108019]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, -12, 0.25, -12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar01" type="MeshInstance3D" parent="Pillars" unique_id=1847762265]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, -12, 1, -6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar02" type="MeshInstance3D" parent="Pillars" unique_id=404528115]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, -12, 0.25, 0)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar03" type="MeshInstance3D" parent="Pillars" unique_id=975996263]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, -12, 1, 6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar04" type="MeshInstance3D" parent="Pillars" unique_id=2046007280]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, -12, 0.25, 12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar10" type="MeshInstance3D" parent="Pillars" unique_id=616682673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar11" type="MeshInstance3D" parent="Pillars" unique_id=1713689565]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, -6, 1.25, -6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar12" type="MeshInstance3D" parent="Pillars" unique_id=679666521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar13" type="MeshInstance3D" parent="Pillars" unique_id=2041233806]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, -6, 1.25, 6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar14" type="MeshInstance3D" parent="Pillars" unique_id=827607075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar20" type="MeshInstance3D" parent="Pillars" unique_id=1192852711]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0.75, -12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar21" type="MeshInstance3D" parent="Pillars" unique_id=327271576]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 1.5, -6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar22" type="MeshInstance3D" parent="Pillars" unique_id=1555081344]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar23" type="MeshInstance3D" parent="Pillars" unique_id=1716287831]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 0, 1.5, 6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar24" type="MeshInstance3D" parent="Pillars" unique_id=1391154951]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0.75, 12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar30" type="MeshInstance3D" parent="Pillars" unique_id=1761834573]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 6, 1, -12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar31" type="MeshInstance3D" parent="Pillars" unique_id=1076182806]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 6, 0.25, -6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar32" type="MeshInstance3D" parent="Pillars" unique_id=531351404]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 6, 1, 0)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar33" type="MeshInstance3D" parent="Pillars" unique_id=976026766]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 6, 0.25, 6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar34" type="MeshInstance3D" parent="Pillars" unique_id=1113434761]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 6, 1, 12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar40" type="MeshInstance3D" parent="Pillars" unique_id=1775662478]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, 12, 1.25, -12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar41" type="MeshInstance3D" parent="Pillars" unique_id=1442032253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, -6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar42" type="MeshInstance3D" parent="Pillars" unique_id=209283063]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, 12, 1.25, 0)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar43" type="MeshInstance3D" parent="Pillars" unique_id=958660153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 6)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Pillar44" type="MeshInstance3D" parent="Pillars" unique_id=831535696]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, 12, 1.25, 12)
+mesh = SubResource("BoxMesh_impb4")
+
+[node name="Target" type="Node3D" parent="." unique_id=1607899933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Body" type="MeshInstance3D" parent="Target" unique_id=1847918119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CapsuleMesh_6gw4t")
+
+[node name="TargetPath" type="AnimationPlayer" parent="." unique_id=1713968609]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_3i0f6")
+autoplay = &"loop"
+
+[node name="CameraRig" parent="." unique_id=1386341026 node_paths=PackedStringArray("target") instance=ExtResource("1_x15pq")]
+target = NodePath("../Target")
+
+[node name="DebugKeys" type="Node" parent="." unique_id=1659230401 node_paths=PackedStringArray("camera_rig")]
+script = ExtResource("3_7xsfu")
+camera_rig = NodePath("../CameraRig")
