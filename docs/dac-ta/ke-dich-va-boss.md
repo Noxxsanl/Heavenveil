@@ -3,7 +3,7 @@
 > **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu" và "Quái, yêu thú & ma thú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S4–S5.
 > **Số liệu:** v0 đề xuất. Cột dữ liệu: `EnemyData` và `AttackData` ở [du-lieu.md](../du-lieu.md), mục 4.11–4.12.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Nguyên tắc công bằng
 
@@ -16,7 +16,7 @@
 
 ## 2. EnemyBase (S4-04)
 
-**Thành phần:** `CharacterBody3D`, `AnimatedSprite3D`, `AnimationPlayer`, `HealthComponent`, `PoiseComponent` (chỉ tinh anh và boss), `Hitbox`, `Hurtbox`, `NavigationAgent3D`, `StateMachine`. Chỉ số lấy từ `EnemyData`, đòn từ `AttackData`.
+**Thành phần:** `CharacterBody3D`, mô hình 3D toon (QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)), `AnimationPlayer`, `HealthComponent`, `PoiseComponent` (chỉ tinh anh và boss), `Hitbox`, `Hurtbox`, `NavigationAgent3D`, `StateMachine`. Chỉ số lấy từ `EnemyData`, đòn từ `AttackData`.
 
 | Trạng thái | Làm gì | Chuyển đi |
 |---|---|---|

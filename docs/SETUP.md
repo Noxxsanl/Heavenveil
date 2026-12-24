@@ -2,7 +2,7 @@
 
 > **Dành cho:** người làm dự án trên Windows 10/11, khi dựng máy lần đầu hoặc clone repo về máy mới.
 > **Phạm vi:** công cụ cần cho Giai đoạn 0–2 và phần dựng dự án của sprint S1 (việc S1-01 → S1-04).
-> **Cập nhật:** 20/12/2026.
+> **Cập nhật:** 24/12/2026.
 
 ## Mục lục
 
@@ -164,16 +164,15 @@ Godot có sẵn trình sửa GDScript, đủ dùng. Chỉ làm mục này nếu 
 | | Aseprite | Pixelorama |
 |---|---|---|
 | Giá | Trả phí một lần (Steam, itch.io), hoặc tự build từ mã nguồn | Miễn phí |
-| Nhập sprite vào Godot | Tự động bằng addon **Aseprite Wizard** | Tự xuất sprite sheet PNG, tự cắt frame trong SpriteFrames |
-| Nên dùng khi | Ngân sách cho phép — tiết kiệm nhiều giờ nhập sprite | Muốn bắt đầu ngay, không tốn tiền; đủ cho S1–S2 |
+| Đưa ảnh vào Godot | Xuất PNG, hoặc addon **Aseprite Wizard** | Xuất PNG |
+| Nên dùng khi | Ngân sách cho phép | Muốn bắt đầu ngay, không tốn tiền |
 
-Aseprite Wizard chỉ chạy với Aseprite, không chạy với Pixelorama.
+Aseprite Wizard chỉ chạy với Aseprite, không chạy với Pixelorama. Từ QĐ-019 nhân vật là mô hình 3D, nên công cụ vẽ pixel chỉ còn dùng cho ảnh khối, icon, UI.
 
 **Quy ước file art**
 
 - File gốc (`.aseprite`) lưu trong `art/`, đi qua Git LFS.
-- Mỗi animation một tag, tên theo animation trong game: `idle_down`, `idle_up`, `idle_side`, `run_down`, `run_up`, `run_side`… Hướng trái dùng `side` lật gương.
-- Khung nhân vật 64×64; khối môi trường 32×32 (32 px = 1 m).
+- Ảnh khối: mỗi khối một PNG 48×96, nửa trên là mặt trên, nửa dưới là mặt bên; 48 px = 1 m ([phong-cach-art.md](phong-cach-art.md), mục 5).
 
 ---
 
@@ -301,6 +300,7 @@ Project → Project Settings → bật **Advanced Settings** (góc trên bên ph
 | Application → Config → Use Custom User Dir | Bật | Save, cài đặt, log nằm trong `%APPDATA%\Heavenveil\` |
 | Application → Config → Custom User Dir Name | Heavenveil | Không dấu, không khoảng trắng; đã cố định, không đổi nữa ([quyet-dinh.md](quyet-dinh.md), QĐ-010) |
 | Display → Window → Size → Viewport Width / Height | 1920 / 1080 | |
+| Physics → Common → Physics Interpolation | Bật | Thêm ở S1-05: màn hình trên 60 Hz không giật; quy tắc đi kèm: [quy-uoc.md](quy-uoc.md), mục 2 ([quyet-dinh.md](quyet-dinh.md), QĐ-016) |
 | Rendering → Renderer → Rendering Method | forward_plus | Đã chọn khi tạo dự án |
 | Rendering → Textures → Canvas Textures → Default Texture Filter | Nearest | Áp cho UI và 2D |
 | Debug → GDScript → Untyped Declaration | Warn | Nhắc khai báo kiểu tĩnh |
@@ -311,8 +311,8 @@ Project → Project Settings → bật **Advanced Settings** (góc trên bên ph
   - Compress → Mode: **Lossless**
   - Mipmaps → Generate: **tắt** (xem lại ở S2 nếu khối ở xa bị nhiễu răng cưa)
   - Detect 3D → Compress To: **Disabled**
-- Vật liệu của khối GridMap (StandardMaterial3D): Sampling → Filter: **Nearest**.
-- Sprite3D / AnimatedSprite3D: Billboard **Y-Billboard**, Alpha Cut **Discard**, Texture Filter **Nearest**, Pixel Size **0.03125** (= 1/32, tức 32 px = 1 m).
+- Vật liệu của khối GridMap là `ShaderMaterial` dùng `shaders/toon.gdshader`; shader đã khai báo texture lọc nearest, không phải chỉnh thêm.
+- Nhân vật là mô hình 3D (QĐ-019), không dùng Sprite3D. Nếu cần Sprite3D cho thứ khác: Billboard **Y-Billboard**, Alpha Cut **Discard**, Texture Filter **Nearest**, Pixel Size **0.0208333** (= 1/48, tức 48 px = 1 m).
 
 ### 10.6 Tên physics layer (S1-04)
 
@@ -350,9 +350,8 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 
 | Công cụ | Dùng cho | Cần từ |
 |---|---|---|
-| Board Kanban (Trello hoặc GitHub Projects; chọn ở [quyet-dinh.md](quyet-dinh.md), CQ-05) | Backlog → Sprint này → Đang làm → Chờ test → Xong ([quy-uoc.md](quy-uoc.md), mục 5) | S1-10 |
-| Google Sheets | Bảng tính cân bằng, xuất CSV | S1-11 |
-| Addon Aseprite Wizard | Nhập sprite từ Aseprite | Khi có sprite đầu tiên (S1-08), nếu dùng Aseprite |
+| Google Sheets | Bảng tính dữ liệu và cân bằng, xuất CSV ([du-lieu.md](du-lieu.md), mục 1). Trước đó tra số ở [can-bang.md](can-bang.md) ([quyet-dinh.md](quyet-dinh.md), QĐ-018) | S7 |
+| Addon Aseprite Wizard | Xuất ảnh từ Aseprite vào dự án; không bắt buộc | Khi vẽ ảnh khối đầu tiên (S1-09), nếu dùng Aseprite |
 | Addon GdUnit4 | Test tự động | S7 |
 | Addon Dialogue Manager | Hội thoại | S11 |
 | LimboAI (tùy chọn) | Behavior tree cho boss phức tạp | Giai đoạn 3 trở đi |
@@ -368,7 +367,7 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 - [ ] Clone repo sang một thư mục khác, mở bằng Godot và chạy được; ảnh hiển thị đúng (không phải file LFS pointer chỉ vài trăm byte).
 - [ ] Tab Output của Godot ghi đang dùng NVIDIA GeForce GTX 1650.
 - [ ] Tay cầm hiện trong `joy.cpl`.
-- [ ] Ảnh pixel trên khối 3D và sprite sắc nét, không nhòe.
+- [ ] Ảnh pixel trên khối 3D và nhân vật sắc nét, không nhòe; bấm F12 thấy rõ khác biệt giữa có và không dựng hình pixel.
 
 ---
 

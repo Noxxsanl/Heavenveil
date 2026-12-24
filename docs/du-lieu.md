@@ -2,7 +2,7 @@
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
 > **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; viết importer (S7-03).
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 **Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Khi đã có bảng tính, giá trị trong bảng tính là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
@@ -84,9 +84,9 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 
 Mỗi tab ứng với một class Resource ([kien-truc.md](kien-truc.md), mục 10). Cột chung của các tab vật phẩm: `id`, `name` (tên hiển thị), `description`, `icon`, `price`.
 
-### 4.1 `balance` → `data/balance.tres` (S3, nhập tự động từ S7)
+### 4.1 `balance` → `data/balance.tres` (từ S1-07, nhập tự động từ S7)
 
-Hai cột `key`, `value` (thêm `_ghi_chu` tùy ý). Mỗi `key` là một biến của `BalanceConfig`; danh sách ở mục 7.
+Hai cột `key`, `value` (thêm `_ghi_chu` tùy ý). Mỗi `key` là một biến của `BalanceConfig`; danh sách ở mục 7. Trước S7, `data/balance.tres` được tạo bằng tay: S1-07 chỉ có `move_speed`, key khác thêm vào khi sprint đầu tiên cần tới nó.
 
 ### 4.2 `origins` → OriginData (S7)
 

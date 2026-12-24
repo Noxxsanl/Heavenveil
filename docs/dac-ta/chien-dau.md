@@ -3,7 +3,7 @@
 > **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
 > **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Nguyên tắc
 
@@ -81,7 +81,7 @@ Thời gian tính bằng khung hình ở 60 FPS (8 khung ≈ 0,13 giây). "Nối
 - Đánh thường không tốn Thể Lực (thiết kế).
 - Tụ lực: hệ số đòn và Thế tăng đều theo thời gian giữ, từ 0,35 đến 1,0 giây (`charge_max_time`). Thể Lực trừ lúc thả.
 - Nhất Thiểm tốn 20 Linh Lực (cột `mana_cost` của `SkillData`).
-- Đòn nào cũng phải có cùng số frame ở cả 3 hướng sprite ([kien-truc.md](../kien-truc.md), mục 8).
+- Mỗi đòn một animation dùng cho mọi hướng: mô hình xoay về hướng đánh rồi mới ra đòn ([kien-truc.md](../kien-truc.md), mục 8; QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)).
 
 ## 5. Né
 

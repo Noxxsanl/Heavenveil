@@ -2,13 +2,13 @@
 
 > **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
 > **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
-> **Cập nhật:** 17/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+> **Cập nhật:** 24/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
 
 ## 1. Nguyên tắc
 
 1. **Dữ liệu tách khỏi code.** Mọi con số cân bằng nằm trong bảng tính → CSV → `.tres` ([du-lieu.md](du-lieu.md)). Code chỉ chứa hằng số kỹ thuật (tên node, layer…).
 2. **Ghép từ component.** Player và Enemy là `CharacterBody3D` gắn các node component; mỗi component làm một việc.
-3. **AnimationPlayer làm nhạc trưởng** cho mọi đòn đánh: frame sprite, hitbox, âm thanh, cửa sổ combo nằm trên cùng một dòng thời gian.
+3. **AnimationPlayer làm nhạc trưởng** cho mọi đòn đánh: tư thế của mô hình, hitbox, âm thanh, cửa sổ combo nằm trên cùng một dòng thời gian.
 4. **Gọi xuống, báo lên.** Node cha gọi hàm của node con; node con báo cho cha bằng signal; hệ thống ở xa nhau nói chuyện qua `EventBus`.
 5. **`GameState` là nguồn sự thật cho mọi thứ cần lưu.** Scene đọc trạng thái từ `GameState` khi tải, không tự lưu chính nó.
 6. **Tốc độ thời gian chỉ đổi qua `TimeScale`.** Không node nào khác gán `Engine.time_scale`.
@@ -16,7 +16,7 @@
 
 ## 2. Cấu trúc thư mục
 
-Theo tài liệu thiết kế, bổ sung `combat/`, `objects/`, `tests/`, `data/csv/` và `main.tscn`.
+Theo tài liệu thiết kế, bổ sung `camera/`, `combat/`, `objects/`, `tests/`, `data/csv/` và `main.tscn`.
 
 ```text
 res://
@@ -33,24 +33,29 @@ res://
 │     factions/ quests/
 ├─ dialogue/         # file .dialogue theo khu vực
 ├─ actors/
+│  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019)
 │  ├─ player/        # player.tscn, player.gd, states/
 │  ├─ enemies/       # enemy_base, boss_base, states/, mỗi loài một thư mục con
 │  └─ npcs/
+├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
+│                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
 ├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, StateMachine…
 ├─ combat/           # DamageInfo, DamageCalculator, Targeting
 ├─ objects/          # LinhDai, rương, lối tắt, điểm thu thập, Tàn Niệm
 ├─ levels/           # test/, sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
 ├─ ui/               # theme/, hud/, menus/, inventory/, forge/, star_chart/, dialogue/
-├─ vfx/  shaders/
+├─ vfx/              # hạt dùng lại: bong_lau.tscn…
+├─ shaders/          # toon, foliage, star_glow; pixel_edges, pixel_screen của PixelView
 ├─ audio/            # music/, sfx/, ambient/
 ├─ art/              # characters/, enemies/, environment/, ui/, fonts/
-├─ tools/            # importer CSV, console debug
+├─ tools/            # importer CSV, console debug, phím debug (DebugKeys)
 ├─ tests/            # test GdUnit4
 └─ docs/             # tài liệu (.gdignore)
 ```
 
 - Scene và script chính cùng tên, cùng thư mục: `actors/player/player.tscn` + `player.gd`.
-- File gốc `.aseprite` và sprite sheet xuất ra nằm cùng thư mục trong `art/`.
+- File gốc `.aseprite` (ảnh khối, icon, UI) và PNG xuất ra nằm cùng thư mục trong `art/`. Mô hình dựng trong Godot nằm cùng scene của nó; glTF từ Blender (nếu CQ-09 chọn) nằm trong `art/characters/`, `art/enemies/`.
+- `PixelView` giữ camera của `CameraRig` làm camera logic trong cửa sổ, nên `get_viewport().get_camera_3d()` vẫn trả về camera đó; ảnh thật do camera dựng hình trong `SubViewport` vẽ, chép vị trí camera logic mỗi khung hình và bám lưới pixel. Khi bật, cửa sổ đặt `disable_3d`.
 
 ## 3. Scene gốc và chuyển khu vực
 
@@ -64,7 +69,7 @@ Main (Node)                   main.gd
 └─ Fader (CanvasLayer)        màn đen khi chuyển khu
 ```
 
-- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Chơi mới hoặc Tiếp tục → mở `main.tscn` → `SceneManager` gắn level.
+- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Chơi mới hoặc Tiếp tục → mở `main.tscn` → `SceneManager` gắn level. Khi chưa có menu chính, main scene tạm là `levels/test/test_marsh.tscn` (đặt ở S1-01), để bản build mở thẳng cảnh thử.
 - Đổi khu vực chỉ thay con của `LevelRoot`; Player, camera, HUD giữ nguyên nên không mất trạng thái.
 - `SceneManager.load_level(level_path, spawn_id)`: làm tối → giải phóng level cũ → tạo level mới → đặt Player tại `spawn_id` (một Linh Đài hoặc `Marker3D`) → phát `EventBus.area_entered` → làm sáng.
 - Trước S11 (chưa có `SceneManager`), các bản thử chỉ có một level, đặt thẳng trong `main.tscn`.
@@ -264,7 +269,7 @@ Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chi
 
 ## 8. Luồng một đòn đánh
 
-1. Trạng thái `Attack` chọn animation theo hướng nhìn rồi chạy AnimationPlayer. Các track: frame sprite, bật `CollisionShape3D` của `Hitbox` trong khung hiệu lực, âm thanh vung, method `open_combo_window()`.
+1. Trạng thái `Attack` xoay mô hình về hướng đánh rồi chạy AnimationPlayer. Các track: tư thế mô hình (cách làm theo CQ-09), bật `CollisionShape3D` của `Hitbox` trong khung hiệu lực, âm thanh vung, method `open_combo_window()`.
 2. Mỗi lần bật, `Hitbox` nhận một `attack_id` mới. Khi `area_entered(hurtbox)`, bỏ qua nếu hurtbox đó đã trúng `attack_id` này.
 3. `DamageCalculator.compute()` tạo `DamageInfo` theo công thức ở [du-lieu.md](du-lieu.md), mục 5.
 4. `Hurtbox.receive(info)` quyết định: Né Chuẩn, bỏ qua (đang bất tử) hay nhận đòn.
@@ -301,11 +306,10 @@ func receive(info: DamageInfo) -> void:
 		hit_received.emit(info)
 ```
 
-**Animation cho 3 hướng sprite**
+**Animation của mô hình 3D** (QĐ-019)
 
-- AnimationPlayer chỉ khóa thuộc tính `frame` của `AnimatedSprite3D` (cùng hitbox, âm thanh, method). Trước khi chạy, code đặt `sprite.animation` theo hướng, ví dụ `attack1_down`, `attack1_up`, `attack1_side`.
-- Vì vậy **mọi hướng của một đòn phải có cùng số frame và cùng thời lượng từng frame**.
-- Không gọi `sprite.play()` cho những animation do AnimationPlayer điều khiển, nếu không sprite sẽ tự chạy frame.
+- Mô hình xoay theo hướng nhìn (`HumanModel.update_motion()`, `snap_facing()`), nên một animation dùng cho mọi hướng; không có bộ `_down`, `_up`, `_side`.
+- Dáng đứng và chạy do `HumanModel` tính bằng code mỗi khung vật lý. Khi làm đòn đầu tiên (S3) phải tách: lúc AnimationPlayer chạy đòn thì `HumanModel` không ghi đè các khớp animation đang khóa.
 - Hitbox nằm dưới một node `HitboxPivot` xoay theo hướng nhìn, nên một bộ hitbox dùng cho mọi hướng.
 
 ## 9. TimeScale
@@ -406,9 +410,9 @@ func _apply() -> void:
 | `VendorData` | Resource | `vendors/` | `vendors` | S10 |
 | `FactionData` | Resource | `factions/` | `factions` | S11 |
 | `QuestData` | Resource | `quests/` | Tạo trong editor | S11 |
-| `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S7 |
+| `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S1-07 tạo tay, chỉ có `move_speed`, thêm key khi sprint cần; nhập từ bảng tính từ S7 |
 
-S3–S6 chưa có importer: tạo `AttackData`, `EnemyData` bằng tay trong editor, **đúng tên trường** ở [du-lieu.md](du-lieu.md), để importer ở S7 ghi đè lên mà không phải sửa code.
+Trước S7 chưa có importer: tạo `BalanceConfig` (từ S1-07), `AttackData`, `EnemyData` (S3–S6) bằng tay, **đúng tên trường** ở [du-lieu.md](du-lieu.md), để importer ở S7 ghi đè lên mà không phải sửa code.
 
 ## 11. Chỉ số và modifier
 
@@ -462,7 +466,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Không có hành động nào bắt bấm nhiều nút cùng lúc (yêu cầu trợ năng của tài liệu thiết kế).
 - Gợi ý nút trên màn hình đọc từ Input Map, nên đổi phím thì gợi ý đổi theo.
 - Lăn chuột để đổi mục tiêu khi khóa: `Targeting` đọc thẳng `InputEventMouseButton`, không qua Input Map.
-- Phím debug (F1–F10) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
+- Phím debug (F1–F10, F12) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
 
 ## 14. Lưu game
 
@@ -485,7 +489,8 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 | Khung hình | 60 FPS (16,6 ms) trên GTX 1650, 1080p, preset chuẩn |
 | Preset thấp (GPU tích hợp) | Đo ở S2-04 rồi đặt mục tiêu |
 | Quái hoạt động cùng lúc | Tối đa 12 trong một khu; quái cách người chơi trên 30 m thì tắt AI |
-| Đèn đổ bóng | 1 `DirectionalLight3D`; đèn lồng không đổ bóng ở preset thấp |
+| Dựng hình 3D | Ảnh cao 540 px rồi phóng lên (QĐ-019), số pixel phải tô bằng khoảng 1/4 so với 1080p |
+| Đèn đổ bóng | 1 `DirectionalLight3D`, bóng Orthogonal; đèn lồng không đổ bóng ở preset thấp. Camera orthographic để `far` 45 m: Godot trải bản đồ bóng hết tầm `far` |
 | Sương thể tích | Chỉ ở preset chuẩn |
 | Hạt hiệu ứng | `GPUParticles3D` dùng lại, không tạo node mới cho mỗi đòn |
 

@@ -15,7 +15,7 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
 - Mục lục và thứ tự đọc: [docs/README.md](docs/README.md)
 - Tài liệu thiết kế: [docs/thiet-ke.md](docs/thiet-ke.md)
 - Kế hoạch sprint S1–S12: [docs/sprint-gd0-gd2.md](docs/sprint-gd0-gd2.md)
-- Quy ước code, Git, board: [docs/quy-uoc.md](docs/quy-uoc.md)
+- Quy ước code, Git, nhịp sprint: [docs/quy-uoc.md](docs/quy-uoc.md)
 
 ## Cấu trúc thư mục
 

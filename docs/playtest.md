@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức các buổi chơi thử để qua cổng M1 và M2: chuẩn bị, kịch bản buổi chơi, phiếu hỏi, cách ghi và tổng hợp kết quả.
 > **Dùng khi:** S6-02, S6-03 (cổng M1); S12 (cổng M2); mỗi lần tự chơi thử sau khi chỉnh số liệu.
 > **Nguồn:** [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S6 và S12.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Các đợt chơi thử
 
@@ -114,14 +114,14 @@ Viết lại ghi chép trong vòng 24 giờ sau mỗi buổi, khi còn nhớ. Sa
 - Từ 2 người trở lên gặp cùng một vấn đề thì coi là vấn đề thật. Một người gặp thì ghi lại, theo dõi ở đợt sau.
 - Tin hành vi hơn lời nói: người chơi nói "dễ" nhưng chết 8 lần là khó.
 - Phân biệt **khó** với **không công bằng**: chết vì không kịp đọc đòn là không công bằng; chết vì tham đánh là khó.
-- Việc "sửa" thành thẻ trên board cho S6-04, xếp theo số người gặp và mức độ.
+- Mỗi vấn đề "sửa" thành một việc của S6-04 trong nhật ký sprint, xếp theo số người gặp và mức độ.
 
 ## 10. Lưu kết quả và riêng tư
 
 - Kết quả tổng hợp ghi vào `docs/nhat-ky/playtest-M1.md` (đợt M2: `playtest-M2.md`), theo mẫu dưới.
 - Trong repo chỉ có mã P1, P2…; không ghi tên, tuổi chính xác, liên lạc của người chơi.
 - Video, phiếu hỏi gốc, thư mục báo lỗi F8 lưu **ngoài repo**; xóa sau khi review cổng như đã hứa với người chơi.
-- Lỗi tìm được thành thẻ trên board theo [kiem-thu.md](kiem-thu.md), mục 8.
+- Lỗi tìm được ghi vào mục "Lỗi" của nhật ký sprint theo [kiem-thu.md](kiem-thu.md), mục 8.
 
 ```markdown
 # Playtest M1 — dd/mm/yyyy

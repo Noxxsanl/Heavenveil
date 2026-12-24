@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức bus, cách phát âm thanh trong code, quy ước file, danh sách SFX và nhạc cần cho tới hết Giai đoạn 2. Mục 10–12 là sản phẩm của việc S2-09 (moodboard nhạc và danh sách SFX).
 > **Dùng khi:** S2-09; S3 (âm vung, âm trúng đòn tạm); S5 (`AudioManager`, S5-09); S6 (âm UI); S12 (cài đặt âm lượng).
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Hướng âm thanh
 
@@ -178,7 +178,7 @@ func _process(_delta: float) -> void:
 | Loại | Cách phát |
 |---|---|
 | Vung đòn | Track Audio Playback trong AnimationPlayer của đòn, phát qua `AudioStreamPlayer3D` con của nhân vật ([kien-truc.md](kien-truc.md), mục 8) |
-| Bước chân | Nghe `frame_changed` của `AnimatedSprite3D`; phát ở frame chân chạm đất (frame 0 và 3 của `run`) |
+| Bước chân | `HumanModel` báo bằng signal mỗi lần chân chạm đất (hai lần mỗi chu kỳ sải chân); Player nghe rồi phát âm. Chưa làm: nhân vật đã là mô hình 3D, không còn `frame_changed` của sprite (QĐ-019) |
 | Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"` |
 | Địch chết, tên cắm, cầu lửa nổ | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu |
 | Âm báo (mục 9) | `AudioManager.play_alert()` |

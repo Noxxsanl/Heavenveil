@@ -2,7 +2,7 @@
 
 > **Mục đích:** mục lục mọi tài liệu; đọc gì trước; sprint nào cần mở tài liệu nào.
 > **Dùng khi:** mới vào dự án; đầu mỗi sprint; khi không nhớ một quy tắc nằm ở đâu.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Danh sách tài liệu
 
@@ -18,7 +18,7 @@
 | File | Nội dung |
 |---|---|
 | [SETUP.md](SETUP.md) | Cài môi trường trên Windows; tạo dự án Godot và repo |
-| [quy-uoc.md](quy-uoc.md) | Quy ước đặt tên, GDScript, scene, Git, board Kanban, tài liệu |
+| [quy-uoc.md](quy-uoc.md) | Quy ước đặt tên, GDScript, scene, Git, nhịp sprint và nhật ký, tài liệu |
 | [thuat-ngu.md](thuat-ngu.md) | Thuật ngữ trong game ↔ tiếng Anh ↔ tên trong code; quy tắc chữ hiển thị và văn phong thoại |
 | [quyet-dinh.md](quyet-dinh.md) | Sổ quyết định; câu hỏi cần chốt và hạn chốt; lịch nghỉ Tết 2027 |
 
@@ -28,6 +28,7 @@
 |---|---|
 | [kien-truc.md](kien-truc.md) | Thư mục, scene gốc, autoload, EventBus, component, state machine, luồng đòn đánh, `TimeScale`, Resource, modifier, physics layer, Input Map, ngân sách hiệu năng |
 | [du-lieu.md](du-lieu.md) | Bảng tính → CSV → `.tres`; ID và tiền tố; cột của từng tab; công thức; hằng số cân bằng |
+| [can-bang.md](can-bang.md) | Khung bảng cân bằng (S1-11): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi; số tính từ công thức của `du-lieu.md` |
 | [kiem-thu.md](kiem-thu.md) | Test tự động, cảnh thử, phím và lệnh debug, smoke test, xuất bản build, báo lỗi, đánh số phiên bản |
 
 **Đặc tả hệ thống** (`dac-ta/`)
@@ -45,7 +46,7 @@
 
 | File | Nội dung |
 |---|---|
-| [phong-cach-art.md](phong-cach-art.md) | Mật độ pixel, bảng màu, sprite, animation, khối, ánh sáng, UI, kiểm tra asset |
+| [phong-cach-art.md](phong-cach-art.md) | Dựng hình pixel, mật độ pixel, bảng màu, nhân vật 3D toon, animation, khối, ánh sáng, UI, kiểm tra asset |
 | [am-thanh.md](am-thanh.md) | Bus, `AudioManager`, âm 3D, âm báo gameplay, danh sách SFX và nhạc, moodboard, nguồn và giấy phép |
 | [playtest.md](playtest.md) | Tổ chức chơi thử cho cổng M1 và M2: kịch bản, phiếu hỏi, tổng hợp |
 
@@ -75,14 +76,14 @@
 
 | Sprint | Tài liệu |
 |---|---|
-| S1 | [SETUP.md](SETUP.md); [kien-truc.md](kien-truc.md), mục 2, 12, 13; [quy-uoc.md](quy-uoc.md); [phong-cach-art.md](phong-cach-art.md) |
+| S1 | [SETUP.md](SETUP.md); [kien-truc.md](kien-truc.md), mục 2, 12, 13; [quy-uoc.md](quy-uoc.md); [phong-cach-art.md](phong-cach-art.md); [can-bang.md](can-bang.md) |
 | S2 | [phong-cach-art.md](phong-cach-art.md); [am-thanh.md](am-thanh.md), mục 10–12; [kiem-thu.md](kiem-thu.md), mục 10; [quyet-dinh.md](quyet-dinh.md), CQ-02 và CQ-03 |
 | S3 | [chien-dau.md](dac-ta/chien-dau.md), mục 1–5, 12; [kien-truc.md](kien-truc.md), mục 6–9; [kiem-thu.md](kiem-thu.md), mục 3–4; [am-thanh.md](am-thanh.md), mục 5–7 |
 | S4 | [chien-dau.md](dac-ta/chien-dau.md), mục 6, 8, 11, 13; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1–4 |
 | S5 | [chien-dau.md](dac-ta/chien-dau.md), mục 7, 9, 10; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 5–7; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 3–4; [am-thanh.md](am-thanh.md), mục 2–4, 9 |
 | S6 | [playtest.md](playtest.md); [kiem-thu.md](kiem-thu.md), mục 7–8; [chien-dau.md](dac-ta/chien-dau.md), mục 14–15; [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (đổi phím) |
-| S7 | [du-lieu.md](du-lieu.md); [kien-truc.md](kien-truc.md), mục 10–11; [kiem-thu.md](kiem-thu.md), mục 2 |
-| S8 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2, 5–9 |
+| S7 | [du-lieu.md](du-lieu.md); [can-bang.md](can-bang.md); [kien-truc.md](kien-truc.md), mục 10–11; [kiem-thu.md](kiem-thu.md), mục 2 |
+| S8 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2, 5–9; [can-bang.md](can-bang.md), mục 1–2 |
 | S9 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 1–6, 13 |
 | S10 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 7–14 |
 | S11 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) |

@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -74,7 +74,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Khoảng thở | Lúc boss ngừng tấn công, đủ để uống hồ lô | Breather | `breather` |
 | Khựng hình | Dừng hình rất ngắn khi đòn trúng | Hitstop | `hitstop` |
 | Rung màn hình | | Screen shake | `screen_shake` |
-| Chớp trắng | Sprite chớp trắng khi trúng đòn | Hit flash | `hit_flash` |
+| Chớp trắng | Nhân vật chớp trắng khi trúng đòn | Hit flash | `hit_flash` |
 | Hệ số đòn | Nhân sát thương riêng cho từng đòn | Motion value | `motion_value` |
 | Vùng gây đòn, vùng nhận đòn | | Hitbox, Hurtbox | `Hitbox`, `Hurtbox` |
 | Bộ chiêu | Bộ animation đòn đánh của một loại vũ khí | Moveset | `moveset` |

@@ -3,7 +3,7 @@
 > **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring" và "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S5 và S8.
 > **Số liệu:** công thức và chỉ số dẫn xuất ở [du-lieu.md](../du-lieu.md), mục 5. Tên Thiên Phú, tên NPC trong tài liệu này là tên tạm.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Tạo nhân vật (S8-01)
 
@@ -44,10 +44,9 @@ S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ
 
 ## 2. Đổi bảng màu (S8-02)
 
-- Sprite người chơi vẽ bằng một **bảng màu gốc** cố định (tóc, da, áo, mỗi vùng 3–4 sắc). Shader thay từng màu gốc bằng màu ở hàng tương ứng của một texture bảng màu (mỗi hàng một bộ màu).
-- Đề xuất 6 bộ màu; màn tạo nhân vật xem trước bằng chính sprite trong game.
-- **Lưu ý:** khi gán `material_override` cho `AnimatedSprite3D`, các thiết lập billboard, alpha cut và filter của sprite không còn tự áp; shader phải tự làm billboard trục Y, alpha scissor và lấy đúng texture của frame hiện tại. Thử ngay đầu S8, tối đa 2 giờ.
-- **Phương án B** (theo ghi chú S8): xuất sẵn sprite cho mỗi bộ màu từ Aseprite, mỗi bộ một `SpriteFrames`. Tốn dung lượng hơn nhưng không cần shader.
+- Nhân vật là mô hình 3D toon (QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)); mỗi vùng đổi màu (tóc, da, áo) là một vật liệu riêng. Một bộ màu là một hàng màu cho các vật liệu đó; chọn bộ nào thì gán `albedo` của các vật liệu tương ứng.
+- Đề xuất 6 bộ màu; màn tạo nhân vật xem trước bằng chính mô hình trong game.
+- **Lưu ý:** vật liệu nằm trong scene `HumanModel`, dùng chung cho mọi bản thể; đổi màu thì `duplicate()` vật liệu trước khi gán. Shader thay màu và phương án xuất sẵn sprite cho từng bộ màu (ghi chú S8) không còn cần.
 
 ## 3. Linh Đài (S5)
 

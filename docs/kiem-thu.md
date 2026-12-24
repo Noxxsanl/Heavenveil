@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
 > **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Các tầng kiểm thử
 
@@ -50,7 +50,9 @@
 
 | Scene | Có gì | Từ sprint |
 |---|---|---|
-| `levels/test/test_marsh.tscn` | Cảnh đầm khoảng 40×40 ô, camera, đi lại (S1-06) | S1 |
+| `levels/test/test_camera.tscn` | Nền ô cờ 1 m, 25 cột cao thấp, khối đỏ chạy vòng 12 giây (dừng 1 giây ở mỗi góc) thay cho nhân vật; CameraRig và F7 (S1-05). Dùng khi chỉnh camera mà chưa cần nhân vật | S1 |
+| `levels/test/test_marsh.tscn` | Cảnh đầm 40×40 ô dựng bằng GridMap với 8 khối tạm: lạch nước có cầu ván, gò cao 1 m có 2 lối dốc, tường thấp, đá, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam (S1-06). Nước tạm đi qua được, vì khối nước cao bằng mặt đất. Nhân vật 3D, CameraRig, F7, F12 (S1-07, QĐ-019). Trời sáng có bóng đổ, sương mỏng sát đất, 23 bụi lau dọc bờ lạch, bông lau bay ([phong-cach-art.md](phong-cach-art.md), mục 5–6). Là main scene tạm của dự án ([kien-truc.md](kien-truc.md), mục 3) | S1 |
+| `levels/test/test_input.tscn` | Bấm phím, nút chuột hay nút tay cầm thì hiện tên hành động; hiện cả hành động đang giữ, vector `move` và `aim`, tên tay cầm đang cắm (S1-03) | S1 |
 | `levels/test/test_arena.tscn` | Bù nhìn (S3-08: hiện số sát thương, tự hồi máu), sau thêm 2 loại quái; về sau là đấu trường 10 phút của cổng M1 | S3 |
 | `levels/test/test_dodge.tscn` | Bù nhìn ra đòn đều mỗi 2 giây, có chớp trắng; xen kẽ đòn chớp đỏ. Dùng cho chỉ tiêu né ở [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
 | `levels/test/test_boss_ha_ba.tscn` | Đấu trường Hà Bá, Linh Đài ngay ngoài cửa sương | S5 |
@@ -63,7 +65,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | Phím | Việc | Từ sprint |
 |---|---|---|
 | F1 | Hiện hitbox (đỏ), hurtbox (xanh lam) và số sát thương nổi trên đầu địch. Mỗi `Hitbox`, `Hurtbox` có một `MeshInstance3D` con trong nhóm `debug_shape`; F1 bật tắt cả nhóm | S3 |
-| F2 | Trạng thái người chơi: tên state, khung bất tử (sprite ánh xanh lam), cửa sổ Né Chuẩn (ánh vàng), phím trong bộ đệm | S3 |
+| F2 | Trạng thái người chơi: tên state, khung bất tử (nhân vật ánh xanh lam), cửa sổ Né Chuẩn (ánh vàng), phím trong bộ đệm | S3 |
 | F3 | AI: trạng thái từng quái, vòng tầm phát hiện và tầm chiêu, vé tấn công, chiêu boss vừa chọn ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
 | F4 | Bất tử cho người chơi | S3 |
 | F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
@@ -72,9 +74,10 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | F8 | Báo lỗi: chụp màn hình kèm ghi chú (xem dưới) | S6 |
 | F9 | Tải nhanh từ `user://save_debug.json` | S12 |
 | F10 | FPS, thời gian khung hình, số quái đang hoạt động (S2-04) | S2 |
+| F12 | Bật tắt dựng hình pixel (`PixelView`): tắt thì cửa sổ dựng 3D ở độ phân giải gốc, để so (QĐ-019) | S1 |
 | `` ` `` | Mở console | S5 |
 
-- Phím F do một node `DebugKeys` trong `main.tscn` xử lý; node tự xóa khi không phải bản debug (trừ phần F8).
+- Phím F do một node `DebugKeys` (`tools/debug_keys.gd`) trong `main.tscn` xử lý; node tự xóa khi không phải bản debug (trừ phần F8). Khi chưa có `main.tscn`, đặt `DebugKeys` trong từng cảnh thử và gán `camera_rig` cho nó.
 - Nếu chạy game nhúng trong editor mà phím F không tới được game, chạy game ở cửa sổ riêng.
 
 **Console** — `tools/debug_console.tscn`, gắn vào `main.tscn`, gõ `help` để xem lệnh. Mỗi lệnh thêm khi sprint tương ứng cần; tổng khoảng 3–4 giờ, lấy từ giờ dự phòng của sprint.
@@ -143,6 +146,7 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Test tự động chạy hết, không có test đỏ.
 - [ ] Project → Export → preset Windows Desktop. Bản cho người chơi thử: bỏ chọn "Export With Debug" (chỉ còn F8). Bản tự thử: chọn "Export With Debug" để có đủ phím debug.
 - [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
+- [ ] Hoặc xuất bằng dòng lệnh từ thư mục dự án, không cần mở editor: `<godot> --headless --path . --export-debug "Windows Desktop" build/windows/Heavenveil.exe` (`--export-release` cho bản người chơi thử). `<godot>` là file `Godot_v4.8-stable_win64_console.exe` đã cài; tạo thư mục `build/windows/` trước nếu chưa có. Preset `Windows Desktop` nằm trong `export_presets.cfg` (đã bật Embed PCK); máy cần export templates đúng phiên bản Godot ([SETUP.md](SETUP.md), mục 5).
 - [ ] Từ S7: tab Resources của preset, ô lọc file loại trừ có `tests/*, addons/gdUnit4/*`, để test không nằm trong bản build.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
 - [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
@@ -158,9 +162,10 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 | P2 | Vừa | Lỗi có cách tránh, UI lệch, âm thanh sai | Sprint sau hoặc khi rảnh |
 | P3 | Nhẹ | Chính tả, lệch một pixel | Gom lại sửa một lượt |
 
-Mỗi lỗi là một thẻ trên board Kanban, nhãn "lỗi":
+Mỗi lỗi là một mục trong phần "Lỗi" của nhật ký sprint đang làm ([quy-uoc.md](quy-uoc.md), mục 5), theo mẫu:
 
 ```markdown
+### Lỗi 1 · <mô tả ngắn> · <Chưa sửa / Đã sửa (dd/mm)>
 **Mức:** P1 · **Phiên bản:** 0.1.3 · **Tần suất:** luôn / thỉnh thoảng / một lần
 **Các bước:** 1. … 2. … 3. …
 **Mong đợi:** …

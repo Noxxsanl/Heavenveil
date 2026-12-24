@@ -3,7 +3,7 @@
 > **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Nhiệm vụ ngoài & đạo lộ sức mạnh" và "Đạo Tâm, Dị Hóa & các lựa chọn lớn"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S11.
 > **Số liệu:** tên NPC, lời thoại và phần thưởng trong tài liệu này là tạm, chỉ để thử cơ chế; nội dung thật viết ở Giai đoạn 3.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 24/12/2026
 
 ## 1. Mô hình nhiệm vụ
 
@@ -178,8 +178,8 @@ Dân Chài: Người ta bảo thủy quỷ gọi hồn. Đại hiệp giúp chú
 
 ## 10. NPC (S11-07)
 
-- Scene `actors/npcs/npc.tscn`: `AnimatedSprite3D`, `Interactable` (chữ nhắc "Nói chuyện"), các biến export `npc_id`, `dialogue` (file `.dialogue`), `start_title` (mặc định `start`).
-- Khi nói chuyện: NPC quay mặt về phía người chơi (chọn hướng sprite như Player), phát `npc_talked(npc_id)`, mở khung thoại. Xong thì quay về hướng cũ.
+- Scene `actors/npcs/npc.tscn`: mô hình 3D (bản thể `HumanModel` hoặc mô hình riêng, QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)), `Interactable` (chữ nhắc "Nói chuyện"), các biến export `npc_id`, `dialogue` (file `.dialogue`), `start_title` (mặc định `start`).
+- Khi nói chuyện: NPC xoay mặt về phía người chơi (xoay mô hình như Player), phát `npc_talked(npc_id)`, mở khung thoại. Xong thì quay về hướng cũ.
 - Hiện hay ẩn theo cờ: biến export `visible_if_flag` và `hidden_if_flag`. Dùng để chuyển NPC sang chỗ khác theo truyện: đặt hai bản NPC ở hai nơi, mỗi bản điều kiện một cờ.
 
 ## 11. Ba nhiệm vụ mẫu (S11-08)

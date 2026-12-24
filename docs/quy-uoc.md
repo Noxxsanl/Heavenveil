@@ -1,8 +1,8 @@
 # Quy ước làm việc
 
-> **Mục đích:** quy ước viết code GDScript, dựng scene, đặt tên, dùng Git, board Kanban và viết tài liệu. Mở rộng mục "Quy ước chung" và "Thế nào là xong" trong [phụ lục kế hoạch sprint](sprint-gd0-gd2.md#3-phụ-lục); chỗ nào khác phụ lục thì theo tài liệu này và ghi lý do.
-> **Dùng khi:** viết code, tạo scene, commit, chuyển thẻ trên board, viết hoặc sửa tài liệu.
-> **Cập nhật:** 17/12/2026
+> **Mục đích:** quy ước viết code GDScript, dựng scene, đặt tên, dùng Git, nhịp sprint và viết tài liệu. Mở rộng mục "Quy ước chung" và "Thế nào là xong" trong [phụ lục kế hoạch sprint](sprint-gd0-gd2.md#3-phụ-lục); chỗ nào khác phụ lục thì theo tài liệu này và ghi lý do.
+> **Dùng khi:** viết code, tạo scene, commit, cập nhật nhật ký sprint, viết hoặc sửa tài liệu.
+> **Cập nhật:** 24/12/2026
 
 ## 1. Đặt tên
 
@@ -20,7 +20,7 @@ Chọn tiếng Anh hay tiếng Việt không dấu: [thuat-ngu.md](thuat-ngu.md)
 | Signal | `snake_case`, thì quá khứ | `died`, `damaged`, `hit_received` |
 | Node trong scene | `PascalCase` | `Hitbox`, `HitboxPivot`, `AnimationPlayer` |
 | Hành động Input Map | `snake_case` tiếng Anh | `attack`, `dodge`, `lock_on` ([kien-truc.md](kien-truc.md), mục 13) |
-| Animation sprite | `<animation>_<hướng>` | `attack1_down`, `run_side` |
+| Animation | `snake_case`, không hậu tố hướng: mô hình 3D xoay theo hướng ([quyet-dinh.md](quyet-dinh.md), QĐ-019) | `attack1`, `dodge` |
 | ID dữ liệu | Tiền tố + `snake_case` | `wpn_thanh_phong_kiem` ([du-lieu.md](du-lieu.md), mục 3) |
 | `StringName` dùng làm khóa | `&"..."` | `TimeScale.request(&"hitstop", …)` |
 
@@ -62,6 +62,7 @@ Theo GDScript style guide trong tài liệu chính thức của Godot, cộng c�
 - Nối signal bằng code trong `_ready()`, để tìm được bằng chức năng tìm kiếm.
 - Không viết hằng số cân bằng trong code: số liệu nằm trong bảng tính → CSV → `.tres` ([du-lieu.md](du-lieu.md)). Hằng số kỹ thuật (kích thước bể player, số lớp va chạm) thì được.
 - Đo thời gian gameplay bằng tổng `delta` (thời gian game); chỉ `TimeScale` dùng giờ thực ([kien-truc.md](kien-truc.md), mục 9). Thông số đòn tính bằng khung 60 FPS, cột có hậu tố `_f`.
+- Di chuyển node trong `_physics_process`, vì dự án bật Physics Interpolation ([quyet-dinh.md](quyet-dinh.md), QĐ-016). AnimationPlayer có track dời vị trí thì đặt Callback Mode Process là Physics. Đặt vị trí tức thời (vào cảnh, hồi sinh, chuyển khu) thì gọi `reset_physics_interpolation()` ngay sau đó, để không thấy vệt trượt.
 - Đơn vị trong dữ liệu và UI: mét, giây, độ. Trong code đổi sang radian bằng `deg_to_rad()`.
 - `assert()` chỉ để bắt lỗi lập trình: bản build phát hành bỏ qua `assert`, nên không đặt việc phải làm bên trong nó. Lỗi dữ liệu dùng `push_error()` hoặc `push_warning()`.
 - Sau mỗi `await`, node có thể đã bị giải phóng: kiểm tra `is_instance_valid()` trước khi dùng tiếp.
@@ -117,7 +118,7 @@ func _set_current(value: float) -> void:
 
 ## 3. Scene và file
 
-- Mỗi scene một script ở node gốc; node con chỉ có script nếu là component.
+- Mỗi scene một script ở node gốc; node con chỉ có script nếu là component, hoặc là node công cụ debug trong `tools/` như `DebugKeys` ([kiem-thu.md](kiem-thu.md), mục 4).
 - Dùng scene con (instance) thay vì chép node; hạn chế bật "Editable Children".
 - Level chỉ chứa bố cục, điểm xuất hiện (`Marker3D` có tên làm `spawn_id`) và các scene con; không viết logic gameplay trong script level.
 - Cảnh thử đặt trong `levels/test/` ([kiem-thu.md](kiem-thu.md), mục 3).
@@ -150,18 +151,20 @@ func _set_current(value: float) -> void:
 
 **Tag:** mỗi bản xuất một tag `v<phiên bản>`, ví dụ `v0.1.3` ([kiem-thu.md](kiem-thu.md), mục 9).
 
-## 5. Board Kanban và nhịp sprint
+## 5. Nhịp sprint và nhật ký
 
-| Cột | Nghĩa |
+Không dùng board Kanban ([quyet-dinh.md](quyet-dinh.md), QĐ-017). Mỗi sprint có một file nhật ký `docs/nhat-ky/sprint-SNN.md`, chép khung từ [sprint-S01.md](nhat-ky/sprint-S01.md). Trạng thái của từng việc ghi ở bảng đầu nhật ký:
+
+| Trạng thái | Nghĩa |
 |---|---|
-| Backlog | Mọi việc chưa vào sprint, gồm cả việc bị cắt giảm |
-| Sprint này | Việc đã chọn cho 2 tuần hiện tại |
-| Đang làm | Tối đa 2 thẻ cùng lúc |
-| Chờ test | Code xong, chờ chạy trong bản build |
-| Xong | Đạt định nghĩa "xong" bên dưới |
+| Chưa làm | Việc của sprint này, chưa bắt đầu |
+| Đang làm | Tối đa 2 việc cùng lúc |
+| Chờ test | Code xong, nhưng bạn chưa thử hoặc chưa chạy trong bản build |
+| Xong (dd/mm) | Đạt định nghĩa "xong" bên dưới |
+| Dời | Chuyển sang sprint khác (ghi sprint mới), gồm cả việc bị cắt giảm |
 
-- Tên thẻ: `S3-04 Đòn đánh qua AnimationPlayer`. Nhãn theo cột Loại của kế hoạch (Hạ tầng, Code, Art, Âm thanh, Thiết kế); lỗi có nhãn "lỗi" và mức P0–P3 ([kiem-thu.md](kiem-thu.md), mục 8).
-- Thẻ ghi giờ ước tính; khi xong ghi giờ thực tế vào [nhật ký sprint](nhat-ky/).
+- Mỗi việc ghi mã và tên theo kế hoạch, ví dụ `S3-04 Đòn đánh qua AnimationPlayer`, kèm giờ dự kiến; khi xong ghi giờ thực tế.
+- Lỗi ghi ở mục "Lỗi" của nhật ký sprint, kèm mức P0–P3 ([kiem-thu.md](kiem-thu.md), mục 8). Lỗi chưa sửa xong khi hết sprint thì chép sang nhật ký sprint sau.
 - Cuối sprint: review theo mẫu trong phụ lục, chép vào nhật ký sprint; chọn việc cho sprint sau.
 - Trễ quá 2 tuần ở một cổng: cắt theo bảng "Khi bị trễ" của phụ lục, không kéo dài cả kế hoạch.
 
