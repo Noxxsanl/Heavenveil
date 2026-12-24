@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test/test_input.gd" id="1_uuj3c"]
+
+[sub_resource type="Theme" id="Theme_5moai"]
+default_font_size = 26
+
+[node name="TestInput" type="Control" unique_id=766668818]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_5moai")
+script = ExtResource("1_uuj3c")
+
+[node name="Background" type="ColorRect" parent="." unique_id=860867103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.14, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=565197593]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="Rows" type="VBoxContainer" parent="Margin" unique_id=1610757906]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Margin/Rows" unique_id=608164341]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Thử Input Map (S1-03)"
+
+[node name="Hint" type="Label" parent="Margin/Rows" unique_id=1885843981]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.75, 1)
+text = "Bấm phím, nút chuột hoặc nút tay cầm: tên hành động hiện ở danh sách dưới. Nghiêng cần trái ít thì độ dài vector move nhỏ hơn 1."
+autowrap_mode = 3
+
+[node name="Grid" type="GridContainer" parent="Margin/Rows" unique_id=1576338046]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="JoypadsCaption" type="Label" parent="Margin/Rows/Grid" unique_id=668826109]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.75, 1)
+text = "Tay cầm đang cắm"
+
+[node name="Joypads" type="Label" parent="Margin/Rows/Grid" unique_id=990302428]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="HeldCaption" type="Label" parent="Margin/Rows/Grid" unique_id=804851909]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.75, 1)
+text = "Hành động đang giữ"
+
+[node name="Held" type="Label" parent="Margin/Rows/Grid" unique_id=2126708802]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="MoveCaption" type="Label" parent="Margin/Rows/Grid" unique_id=2032291825]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.75, 1)
+text = "move (x, y)    độ dài"
+
+[node name="Move" type="Label" parent="Margin/Rows/Grid" unique_id=1230498110]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="AimCaption" type="Label" parent="Margin/Rows/Grid" unique_id=1036602220]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.75, 1)
+text = "aim, cần phải (x, y)    độ dài"
+
+[node name="Aim" type="Label" parent="Margin/Rows/Grid" unique_id=19369130]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="HistoryCaption" type="Label" parent="Margin/Rows" unique_id=46017026]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.75, 1)
+text = "Vừa bấm (mới nhất ở trên)"
+
+[node name="History" type="Label" parent="Margin/Rows" unique_id=1822027121]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
