@@ -69,6 +69,7 @@ Cách làm đề xuất, cũng chờ duyệt: [quyet-dinh.md](../quyet-dinh.md),
 |---|---|---|---|
 | 25/12/2026 | | Chốt CQ-01, CQ-09, hướng né và hướng đánh bằng chuột ([quyet-dinh.md](../quyet-dinh.md), QĐ-025 đến QĐ-027) | |
 | 25/12/2026 | | S3-01 đến S3-10: code, động tác, âm thanh tạm, sân thử, tài liệu | Vệt chém thẳng đứng của Chém 3 biến mất khi nhìn từ hai trong tám hướng, nên nghiêng còn 68°. Rung theo bình phương thì Chém 1 chỉ lệch 0,16 điểm ảnh, đổi sang tuyến tính. Con trỏ chiếu xuống mặt đất thì chém lệch ra sau địch, đổi sang chiếu ngang thân |
+| 25/12/2026 | | Đưa mười bài thử chiến đấu vào `tests/scenarios/` để dùng lại từ S4 ([kiem-thu.md](../kiem-thu.md), mục 2) | Chạy lại từ chỗ mới: 153 điểm đạt, 0 hỏng. Bài âm thanh chỉ vẽ biểu đồ, vẫn phải nghe bằng tai |
 | | | | |
 
 ## 5. Số đo

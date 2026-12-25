@@ -16,6 +16,7 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 - 25/12/2026: 30 hiệu ứng âm thanh tạm, tổng hợp bằng script trong `tools/audio/`; các bus Music, Ambient, SFX, UI (S3-07, S3-09).
 - 25/12/2026: phím debug F1 (vùng đánh), F2 (trạng thái và khung bất tử của người chơi), F4 (bất tử); tham số `--scene=` để bản build debug vào thẳng một cảnh thử (S3-06, S3-08).
 - 25/12/2026: thông số đòn, người chơi, kẻ địch là Resource trong `data/attacks/`, `data/player_stats.tres`, `data/enemies/` (S3-10).
+- 25/12/2026: mười bài thử tự động cho chiến đấu trong `tests/scenarios/`, cách chạy ở [docs/kiem-thu.md](docs/kiem-thu.md), mục 2; không vào bản build.
 - 25/12/2026: nhật ký sprint S3; chốt lịch nghỉ Tết, cách làm animation, hướng né và hướng chém (QĐ-025 đến QĐ-027).
 
 ### Đổi

@@ -9,6 +9,7 @@
 | Tầng | Kiểm cái gì | Công cụ | Khi nào |
 |---|---|---|---|
 | Test tự động | Công thức và logic không cần scene: cấp, giá, sát thương, rơi đồ, lưu và tải | GdUnit4 (từ S7) | Sau mỗi lần sửa công thức; trước khi gộp |
+| Bài thử trong sân | Chiến đấu chạy thật trong `test_arena`: bộ đệm phím, combo, tụ lực, né, hitstop, rung | `tests/scenarios/` (mục 2) | Sau mỗi lần sửa người chơi, đòn đánh, camera; trước khi gộp |
 | Cảnh thử | Cảm giác đánh và cơ chế: đòn, né, AI, boss | Scene trong `levels/test/` cùng phím debug | Hằng ngày |
 | Smoke test | Vòng chơi cơ bản vẫn chạy | Mục 5 | Trước mỗi lần gộp vào `main` |
 | Hồi quy | Hệ thống đã xong không bị hỏng | Mục 6 | Cuối sprint; trước khi xuất bản build |
@@ -45,6 +46,31 @@
 | `TimeScale` | Yêu cầu 0,05 và 0,3 cùng lúc, tốc độ game 1,0; rồi nhả 0,05 | 0,05; 0,3 |
 | Lưu và tải | `GameState` mẫu → JSON → `GameState` | Giống hệt bản đầu |
 | Chuyển đổi save | Mọi file `tests/fixtures/save_v<N>.json` | Tải được, đúng `SAVE_VERSION` mới nhất |
+
+**Bài thử trong sân** (từ S3, không cần addon)
+
+Mỗi bài trong `tests/scenarios/` nạp `test_arena`, tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
+
+- Một bài: `<godot> --headless --path . --script tests/scenarios/run_scenario.gd -- test_combo`
+- `test_stress` thêm `--fixed-fps 60` trước `--script`, để 6 phút giờ game chạy xong trong hạn 100 giây.
+- `test_shake_pixels` bỏ `--headless`: bài này đo trên ảnh thật nên cần card đồ họa.
+
+| Bài | Kiểm gì |
+|---|---|
+| `test_rules` | `InputBuffer`, `TimeScale`, công thức sát thương, thông số đòn khớp đặc tả |
+| `test_combo` | Khung hitbox, nối đòn, sát thương lên bù nhìn, một nhát trúng hai, né hủy đòn, hướng chém |
+| `test_charge` | Phân biệt nhấn với giữ, hệ số tụ lực, thiếu Thể Lực, nút đòn nặng riêng |
+| `test_dodge` | Quãng né, khung bất tử, Thể Lực, trúng đòn, choáng, gục và sống lại |
+| `test_hitstop` | Phím bấm lúc khựng hình không mất, mức rung khi gọi thẳng, tắt rung |
+| `test_shake` | Rung camera khi đòn trúng thật |
+| `test_regressions` | Các lỗi rà soát S3 tìm ra, để không quay lại |
+| `test_stress` | Bấm ngẫu nhiên 6 phút giờ game, không kẹt trạng thái; bù nhìn hồi máu, đổ, dựng lại |
+| `test_sound` | Vẽ độ to của bus SFX ra chữ để đọc bằng mắt; chỉ tự kiểm là có thu được âm |
+| `test_shake_pixels` | Ảnh trên màn hình dời bao nhiêu điểm ảnh khi rung |
+
+- Con số cân bằng đổi thì sửa số mong đợi trong bài thử ở cùng commit.
+- Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
+- Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`.
 
 ## 3. Cảnh thử
 
@@ -150,7 +176,7 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
 - [ ] Hoặc xuất bằng dòng lệnh từ thư mục dự án, không cần mở editor: `<godot> --headless --path . --export-debug "Windows Desktop" build/windows/Heavenveil.exe` (`--export-release` cho bản người chơi thử). `<godot>` là file `Godot_v4.8-stable_win64_console.exe` đã cài; tạo thư mục `build/windows/` trước nếu chưa có. Preset `Windows Desktop` nằm trong `export_presets.cfg` (đã bật Embed PCK); máy cần export templates đúng phiên bản Godot ([SETUP.md](SETUP.md), mục 5).
 - [ ] Tab Resources của preset, ô lọc file kèm thêm: `art/licenses/*` (đã đặt ở S2), để giấy phép font đi cùng bản build như [CREDITS.md](../CREDITS.md) yêu cầu; Godot không tự xuất file `.txt`. Có `audio/licenses/` thì thêm vào đây.
-- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*` (script dựng ảnh khối và âm tạm, đã đặt), từ S7 thêm `tests/*, addons/gdUnit4/*`, để công cụ và test không nằm trong bản build.
+- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tests/*` (script dựng ảnh khối, âm tạm và bài thử, đã đặt), từ S7 thêm `addons/gdUnit4/*`, để công cụ và test không nằm trong bản build.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
 - [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
 - [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`. Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).

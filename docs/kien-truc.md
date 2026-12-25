@@ -57,7 +57,8 @@ res://
 ├─ tools/            # importer CSV, console debug, phím debug (DebugKeys) và các bảng của nó, đo FPS;
 │                    # art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX tạm
 │                    # (am-thanh.md, mục 13): hai thư mục này không vào bản build
-├─ tests/            # test GdUnit4
+├─ tests/            # scenarios/: bài thử chạy trong test_arena (kiem-thu.md, mục 2); từ S7 thêm test GdUnit4.
+│                    # Không vào bản build
 └─ docs/             # tài liệu (.gdignore)
 ```
 

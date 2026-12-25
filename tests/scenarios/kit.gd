@@ -1,0 +1,172 @@
+extends Node
+## Khung chung của các bài thử trong sân thử: nạp test_arena, gửi phím, chuột, nút tay cầm thật qua Input,
+## đọc trạng thái mỗi nhịp vật lý. Bài thử kế thừa file này và viết lại run(). Cách chạy: docs/kiem-thu.md, mục 2.
+
+var arena: Node3D
+var player: Player
+var passed := 0
+var failed := 0
+var root: Window:
+	get:
+		return get_tree().root
+var physics_frame: Signal:
+	get:
+		return get_tree().physics_frame
+var process_frame: Signal:
+	get:
+		return get_tree().process_frame
+var _started := Time.get_ticks_msec()
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	InputMap.action_add_event(&"heavy_attack", _key(KEY_K))
+	_go.call_deferred()
+
+
+func _process(_delta: float) -> void:
+	if Time.get_ticks_msec() - _started > 100000:
+		print("QUÁ GIỜ: %d đạt, %d hỏng" % [passed, failed])
+		quit(2)
+
+
+func quit(code: int) -> void:
+	get_tree().quit(code)
+
+
+func _go() -> void:
+	arena = (load("res://levels/test/test_arena.tscn") as PackedScene).instantiate()
+	# Vùng thử né chỉ dùng ở phép thử riêng
+	var zone := arena.get_node("Training/VungThuNe")
+	if not keeps_zone():
+		zone.free()
+	root.add_child(arena)
+	get_tree().current_scene = arena
+	player = arena.get_node("Player")
+	await ticks(30)
+	await run()
+	print("%s: %d đạt, %d hỏng" % [get_script().resource_path.get_file(), passed, failed])
+	quit(1 if failed > 0 else 0)
+
+
+func keeps_zone() -> bool:
+	return false
+
+
+## Bài thử viết lại hàm này; ở đây chỉ chờ một nhịp để lời gọi await bên trên hợp lệ.
+func run() -> void:
+	await physics_frame
+
+
+func check(ok: bool, what: String) -> void:
+	if ok:
+		passed += 1
+		print("  đạt   ", what)
+	else:
+		failed += 1
+		print("  HỎNG  ", what)
+
+
+func near(a: float, b: float, tolerance: float) -> bool:
+	return absf(a - b) <= tolerance
+
+
+func ticks(count: int) -> void:
+	for i: int in count:
+		await physics_frame
+
+
+## Chờ theo giờ game, để khựng hình không làm lệch.
+func game_time(seconds: float) -> void:
+	var left := seconds
+	while left > 0.0001:
+		await physics_frame
+		left -= 1.0 / 60.0 * Engine.time_scale
+
+
+func state() -> String:
+	return player.machine.current.name
+
+
+func wait_state(names: Array[String], limit := 400) -> int:
+	for i: int in limit:
+		if names.has(state()):
+			return i
+		await physics_frame
+	return -1
+
+
+func reset_player(at := Vector3.ZERO, facing := Vector3.ZERO) -> void:
+	for action: StringName in [&"attack", &"dodge", &"heavy_attack", &"move_up", &"move_down", &"move_left", &"move_right"]:
+		if Input.is_action_pressed(action):
+			send(action, false)
+	await wait_state(["Idle", "Move"])
+	player.revive()
+	player.buffer.clear()
+	player.velocity = Vector3.ZERO
+	player.global_position = at
+	player.stun_immunity_left = 0.0
+	if not facing.is_zero_approx():
+		player.facing = facing.normalized()
+	await ticks(3)
+
+
+func send(action: StringName, pressed: bool, device := "") -> void:
+	var event := _event(action, device)
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func tap(action: StringName, held := 3, device := "") -> void:
+	send(action, true, device)
+	await ticks(held)
+	send(action, false, device)
+
+
+func _event(action: StringName, device: String) -> InputEvent:
+	if device == "" and action == &"attack":
+		# Mặc định đánh bằng tay cầm, để hướng đòn không theo con trỏ
+		device = "pad"
+	for event: InputEvent in InputMap.action_get_events(action):
+		var fits := (
+				device == "" or (device == "pad" and event is InputEventJoypadButton)
+				or (device == "mouse" and event is InputEventMouseButton)
+				or (device == "key" and event is InputEventKey))
+		if fits and not event is InputEventJoypadMotion:
+			var copy := event.duplicate() as InputEvent
+			if copy.device < 0:
+				copy.device = 0
+			if copy is InputEventMouseButton:
+				(copy as InputEventMouseButton).position = root.get_mouse_position()
+				(copy as InputEventMouseButton).global_position = root.get_mouse_position()
+			return copy
+	push_error("không có sự kiện %s cho %s" % [device, action])
+	return null
+
+
+func _key(code: Key) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	return event
+
+
+func move_mouse(at: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = at
+	event.global_position = at
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func dummy(node_name: String) -> TrainingDummy:
+	return arena.get_node("Training/" + node_name)
+
+
+func info(amount := 10.0, direction := Vector3.RIGHT, knockback := 0.6) -> DamageInfo:
+	var result := DamageInfo.new()
+	result.amount = amount
+	result.direction = direction
+	result.knockback = knockback
+	result.attack = load("res://data/attacks/atk_thu_ne.tres")
+	return result
