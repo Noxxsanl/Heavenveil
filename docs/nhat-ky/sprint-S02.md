@@ -66,10 +66,10 @@ Mỗi lỗi một mục theo mẫu ở [kiem-thu.md](../kiem-thu.md), mục 8. H
 
 - P2: giấy phép font chưa nằm trong bản build; giờ có, đã kiểm trong file `.exe`.
 - P3: level mới có thể mất bóng mây khi level cũ rời đi sau; bảng F10 và phần tự đo che mất khung hình khựng lâu; F10 ở `test_camera` bỏ sót lượt dựng 3D; F11 lúc tạm dừng không đổi tilt-shift; script dựng khối ghi đè thư viện khi ảnh chưa nhập.
+- P3: ảnh `art/environment/marsh/nuoc_01.png` không còn chỗ nào dùng; đã xóa.
 
 Để lại, chưa cần sửa:
 
-- `art/environment/marsh/nuoc_01.png` không còn ai dùng (nước đã chuyển sang shader), chờ bạn đồng ý xóa.
 - Nước chặn người bằng khối vô hình cao 1 m: gò cao 1 m đặt sát nước thì bước ra đứng trên nước được, và đạn bay qua hồ sẽ vỡ. `test_marsh` không dính. Xem lại khi làm quái bắn xa.
 
 ## 6. Checklist cổng M0

@@ -49,6 +49,7 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 ### Bỏ
 
 - 24/12/2026: sprite tạm của S1-07 (`art/characters/player/player_placeholder.png`, `player_frames.tres`), thay bằng mô hình 3D (QĐ-019).
+- 25/12/2026: ảnh ô nước `art/environment/marsh/nuoc_01.png` của S1-06; mặt nước giờ vẽ bằng shader.
 
 <!--
 Mẫu cho mỗi bản:
