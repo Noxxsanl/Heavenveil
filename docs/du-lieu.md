@@ -2,7 +2,7 @@
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
 > **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; viết importer (S7-03).
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 **Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Khi đã có bảng tính, giá trị trong bảng tính là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
@@ -182,13 +182,15 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `startup_f`, `active_f`, `recovery_f` | Cả hai | Khởi động (với quái: thời gian báo đòn), hiệu lực, hồi |
 | `combo_from_f` | Người chơi | Bắt đầu nhận nút nối đòn |
 | `cancel_from_f` | Người chơi | Bắt đầu được né để hủy |
-| `motion_value` | Cả hai | Hệ số đòn |
-| `poise_damage` | Cả hai | Lượng Thế gây ra |
+| `motion_value`, `motion_value_max` | Cả hai | Hệ số đòn; hệ số khi tụ lực đầy (0 là đòn không tụ lực được) |
+| `poise_damage`, `poise_damage_max` | Cả hai | Lượng Thế gây ra; lượng khi tụ lực đầy |
 | `stamina_cost` | Người chơi | Thể Lực tiêu |
 | `mana_gain` | Người chơi | Linh Lực hồi khi trúng |
 | `hitstop` | Cả hai | Giây |
 | `shake` | Cả hai | Mức rung 0–1 |
-| `knockback` | Cả hai | Mét |
+| `knockback` | Cả hai | Quãng đẩy lùi mục tiêu (m) |
+| `hit_range`, `hit_arc` | Cả hai | Bán kính (m) và góc quét (độ, tối đa 175) của vùng chém hình quạt; `hit_range` bằng 0 thì dùng hình đặt sẵn trong scene |
+| `lunge` | Cả hai | Bước tiến khi ra đòn (m) |
 | `red` | Quái | `TRUE` là đòn chớp đỏ |
 | `flash_before_f` | Quái | Chớp báo trước khung hiệu lực bao nhiêu khung |
 | `tracking_stop_f` | Quái | Ngừng xoay theo người chơi trước khung hiệu lực bao nhiêu khung |
@@ -451,10 +453,15 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `input_buffer` | 0.20 | Bộ đệm phím |
 | `charge_threshold` | 0.35 | Giữ nút Đánh quá mức này là tụ lực |
 | `charge_max_time` | 1.0 | Tụ lực đầy |
-| `charge_stamina` | 25 | Thể Lực cho một đòn tụ lực |
+| `charge_move_scale` | 0.4 | Tốc độ đi khi đang tụ lực, so với `move_speed` |
+| `swing_lead_f` | 3 | Bước tiến, và tư thế đứng chờ khi còn giữ nút Đánh, bắt đầu trước khung hiệu lực chừng này khung |
+| `attack_braking` | 60 | Vừa chạy vừa ra đòn thì tốc độ đang có giảm chừng này mỗi giây (m/giây²) |
 | `dodge_duration` | 0.50 | Thời lượng cú né (tải trọng thường) |
 | `dodge_distance` | 3.5 | Quãng né (m) |
+| `dodge_burst` | 0.7 | Phần quãng né dồn về đầu: 0 là đi đều, 1 là tới cuối cú né thì dừng hẳn |
+| `backstep_scale` | 0.7 | Quãng lùi khi né mà không bấm hướng, so với `dodge_distance` |
 | `dodge_stamina` | 20 | Thể Lực mỗi lần né |
+| `dodge_cancel_from` | 0.40 | Từ lúc này trong cú né được Đánh hoặc Né tiếp |
 | `iframes_start`, `iframes_end` | 0.10, 0.40 | Khung bất tử trong cú né |
 | `perfect_window` | 0.15 | Cửa sổ Né Chuẩn tính từ lúc bắt đầu né |
 | `perfect_slow_scale` | 0.3 | Mức chậm thời gian khi Né Chuẩn |
@@ -464,6 +471,7 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `stamina_regen_delay` | 0.6 | Chờ sau lần tiêu cuối rồi mới hồi |
 | `hitstop_scale` | 0.05 | Mức chậm khi hitstop |
 | `player_hitstun` | 0.30 | Thời gian choáng nhẹ khi người chơi trúng đòn |
+| `hurt_dodge_from` | 0.15 | Từ lúc này trong khi choáng được Né |
 | `stun_immunity` | 0.5 | Sau khi hết choáng, đòn kế tiếp không gây choáng lại |
 | `poise_decay_delay` | 2.0 | Không bị đánh trong khoảng này thì Thế bắt đầu giảm |
 | `poise_decay_rate` | 0.15 | Phần Thế tối đa giảm mỗi giây |

@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hit_da_01.wav" id="1_lnn3w"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hit_da_02.wav" id="2_viaj8"]
+
+[resource]
+random_pitch = 1.07
+random_volume_offset_db = 1.5
+streams_count = 2
+stream_0/stream = ExtResource("1_lnn3w")
+stream_1/stream = ExtResource("2_viaj8")

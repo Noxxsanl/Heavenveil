@@ -22,7 +22,7 @@
 | QĐ-006 | Cơ chế chung đặt tên tiếng Anh; khái niệm riêng của thế giới game dùng tiếng Việt không dấu | Code dễ đọc mà không mất chất riêng | Đề xuất (17/12/2026) | [thuat-ngu.md](thuat-ngu.md), mục 1 |
 | QĐ-007 | Dữ liệu: Google Sheets → CSV trong `data/csv/` (có `.gdignore`) → EditorScript nhập → `.tres` và `data/index.tres` | Tài liệu thiết kế chọn bảng tính → CSV → Resource; `.gdignore` để Godot không nhập CSV thành bản dịch; index cần vì bản build đổi tên `.tres` | Theo thiết kế; đề xuất phần chi tiết | [du-lieu.md](du-lieu.md), mục 1; [kien-truc.md](kien-truc.md), mục 10 |
 | QĐ-008 | Autoload `TimeScale` là nơi duy nhất đổi `Engine.time_scale`; thay cho `hit_stop.gd` trong ghi chú S3 | Hitstop, Né Chuẩn và vòng chọn chồng nhau sẽ xóa hiệu ứng của nhau | Đề xuất (17/12/2026) | [kien-truc.md](kien-truc.md), mục 9 |
-| QĐ-009 | Thời gian gameplay đo bằng thời gian game; thông số đòn tính bằng khung 60 FPS (cột `_f`); AnimationPlayer chỉ khóa `frame`, 3 hướng cùng số frame | Hitstop không "ăn" mất bộ đệm phím, khung bất tử; một AnimationPlayer dùng cho cả 3 hướng | Đề xuất (17/12/2026); phần khóa `frame` cho 3 hướng hết dùng từ QĐ-019, cách làm animation đòn chờ CQ-09 | [kien-truc.md](kien-truc.md), mục 8–9; [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 4 |
+| QĐ-009 | Thời gian gameplay đo bằng thời gian game; thông số đòn tính bằng khung 60 FPS (cột `_f`); AnimationPlayer chỉ khóa `frame`, 3 hướng cùng số frame | Hitstop không "ăn" mất bộ đệm phím, khung bất tử; một AnimationPlayer dùng cho cả 3 hướng | Đề xuất (17/12/2026); phần khóa `frame` cho 3 hướng hết dùng từ QĐ-019, animation đòn làm theo QĐ-026 | [kien-truc.md](kien-truc.md), mục 8–9; [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 4 |
 | QĐ-010 | Thư mục dữ liệu người dùng riêng: Use Custom User Dir, tên `Heavenveil` (Windows: `%APPDATA%\Heavenveil\`) | Đường dẫn ngắn, không dấu. Đổi từ `TheThienHanhDao` khi chốt tên game (QĐ-015), lúc chưa có save của người chơi; từ đây không đổi nữa, kể cả khi đổi tên hiển thị | Đề xuất (17/12/2026); đổi tên thư mục 23/12/2026 | [SETUP.md](SETUP.md), mục 10.5 |
 | QĐ-011 | Save JSON có `save_version`; ghi qua file tạm rồi đổi tên, giữ `.bak`; hàm chuyển đổi phiên bản không bao giờ xóa | Thiết kế yêu cầu `save_version`; ghi an toàn để mất điện không hỏng save | Theo thiết kế; đề xuất phần chi tiết | [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 4–6 |
 | QĐ-012 | File thoại đổi trạng thái qua hàm của `GameState` (`do GameState.change_dao_tam(10)`), không gán thẳng biến | Hàm tự kẹp giới hạn và phát signal cho nhiệm vụ, HUD; thay cho ví dụ `dao_tam += 10` trong ghi chú S11 | Đề xuất (17/12/2026) | [dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 6 |
@@ -38,6 +38,9 @@
 | QĐ-022 | Font Galmuri11 cho mọi chữ trong game, cỡ 24, 36, 48 px. Trả lời CQ-03 | Đủ glyph tiếng Việt kể cả chữ hoa hai dấu, nét rõ ở cỡ nhỏ, giấy phép SIL OFL 1.1 cho phép bán kèm game. Tiêu đề thư pháp Hán – Việt của thiết kế để tới lúc làm UI thật | Đã chốt (25/12/2026) | [phong-cach-art.md](phong-cach-art.md), mục 7; [CREDITS.md](../CREDITS.md) |
 | QĐ-023 | Ảnh khối và mesh của đầm vẽ bằng script trong `tools/art/`, lấy màu từ `main.gpl` | Đổi bảng màu là cả bộ đổi theo trong khoảng một phút, nên mới so được ba bảng màu trên cùng một cảnh; ảnh ra giống hệt nhau mỗi lần dựng. Vẫn vẽ tay đè lên từng ảnh được | Đã chốt (25/12/2026) | [phong-cach-art.md](phong-cach-art.md), mục 5 |
 | QĐ-024 | Hai mức đồ họa Thấp, Chuẩn. Mục tiêu: Chuẩn 60 FPS trên GTX 1650; Thấp trung bình từ 45 FPS và 1% khung chậm nhất từ 30 FPS trên GPU tích hợp, đều ở 1080p | Đo ở `test_marsh` ngày 25/12: Chuẩn khoảng 140 FPS trên GTX 1650, Thấp 52 FPS (1% chậm nhất 39) trên AMD Radeon. Còn chỗ dự trữ cho quái và hiệu ứng ở S3–S6 | Đã chốt (25/12/2026) | [kien-truc.md](kien-truc.md), mục 16; [nhat-ky/sprint-S02.md](nhat-ky/sprint-S02.md), mục 4 |
+| QĐ-025 | Nghỉ Tết 2027 từ 01/02 tới 14/02; S4 kéo tới 21/02; S5–S12 lùi 1 tuần. M1: 21/03/2027, M2: 13/06/2027. Trả lời CQ-01, phương án A | Mùng 1 Tết là thứ Bảy 06/02/2027, nên đợt nghỉ cũ (01–07/02) hết đúng mùng 2. Nghỉ trọn Tết, không phải đuổi giờ | Đã chốt (25/12/2026) | Mục 3; ngày mới trong [sprint-gd0-gd2.md](sprint-gd0-gd2.md) và [playtest.md](playtest.md), mục 1 |
+| QĐ-026 | Animation đòn đánh làm bằng AnimationPlayer khóa góc các khớp của `HumanModel` ngay trong Godot. Trả lời CQ-09, phương án (a) | Mô hình có sẵn khớp đặt tên (`%ShoulderR`, `%ElbowR`…); tư thế, hitbox, âm thanh, cửa sổ combo nằm chung một dòng thời gian, sửa được ngay trong editor. Cần dáng mềm hơn thì chuyển sang Blender sau | Đã chốt (25/12/2026) | [kien-truc.md](kien-truc.md), mục 8; [phong-cach-art.md](phong-cach-art.md), mục 4 |
+| QĐ-027 | Né khi không bấm hướng: lùi ra sau, quãng ngắn hơn 30%. Đánh bằng chuột: đòn theo con trỏ, chiếu ở ngang thân người (lúc chốt ghi "xuống mặt đất", sửa khi làm S3 vì chỉ vào thân địch thì tia chiếu chạm đất ở phía sau địch); đánh bằng tay cầm: theo hướng cần | Lùi ra sau hợp với bản năng tránh đòn trước mặt, quãng ngắn để né có hướng vẫn lợi hơn. Người dùng chuột ngắm được mà không phải quay người bằng phím chạy | Đã chốt (25/12/2026) | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 2, 11 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -48,7 +51,7 @@
 - **Hệ quả:**
   - Đã làm (24/12/2026): `PixelView` trong `CameraRig` (F12 bật tắt), `HumanModel` (`actors/human_model/`), Player dùng mô hình thay `AnimatedSprite3D`, shader toon cho khối và nhân vật, 7 ảnh khối 48×96, ánh sáng trời sáng, bụi lau, bông lau bay. Xóa sprite tạm của S1-07.
   - Việc trong kế hoạch sprint bị thay: bảng ngay dưới.
-  - Animation đòn đánh 3D làm bằng gì: CQ-09.
+  - Animation đòn đánh 3D làm bằng gì: QĐ-026.
   - Tài liệu đã sửa: [phong-cach-art.md](phong-cach-art.md), [kien-truc.md](kien-truc.md) mục 1, 2, 8, 13, 16, [quy-uoc.md](quy-uoc.md) mục 1, [thuat-ngu.md](thuat-ngu.md), [am-thanh.md](am-thanh.md), [kiem-thu.md](kiem-thu.md) mục 3–4, [SETUP.md](SETUP.md), các đặc tả [chien-dau.md](dac-ta/chien-dau.md), [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md).
 
 ### QĐ-021 · Camera và mật độ pixel
@@ -89,7 +92,9 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S2-03 | Bóng sprite: đổ bóng cho `AnimatedSprite3D` (alpha cut), bóng tròn decal dự phòng | Mô hình 3D tự đổ bóng, đã chạy từ 24/12/2026; không cần decal. Đã soát bóng ở cả hai mức đồ họa (25/12/2026) |
 | S2-06 | Nhân vật chạy 3 hướng, 6 frame mỗi hướng | Dáng chạy bằng code trong `HumanModel`, sải chân khớp 5 m/giây, đã có từ 24/12/2026; 25/12 chỉnh cho bàn chân không trượt ở mọi tốc độ. Còn chỉnh dáng theo cảm giác chơi thử |
 | S2-07 | 6 khối đầm còn lại + 3 vật trang trí, vẽ tay | 13 khối và 4 vật trang trí, vẽ bằng script (QĐ-023) |
-| S3-09 | Animation tạm cho kiếm, 3 hướng | Animation 3D một bộ cho mọi hướng; công cụ theo CQ-09 |
+| S3-04 | Track frame sprite trong AnimationPlayer | Track góc các khớp của `HumanModel` (QĐ-019, QĐ-026) |
+| S3-09 | Animation tạm cho kiếm, 3 hướng | Animation 3D một bộ cho mọi hướng (QĐ-019), khóa bằng AnimationPlayer (QĐ-026) |
+| S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
 Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cột "Thay bằng".
@@ -98,7 +103,7 @@ Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cộ
 
 | ID | Câu hỏi | Lựa chọn | Đề xuất | Hạn chốt |
 |---|---|---|---|---|
-| CQ-01 | Lịch nghỉ Tết 2027 (mục 3) | A, B, C ở mục 3 | A | Trước 25/01/2027 (đầu S4) |
+| CQ-01 | Lịch nghỉ Tết 2027 (mục 3) | A, B, C ở mục 3 | **Đã chốt (25/12/2026):** A (QĐ-025) | Đã chốt |
 | CQ-02 | Camera: orthographic hay perspective; size hoặc FOV; góc nghiêng; nhìn thẳng hay nhìn chéo (góc xoay ngang) | So sánh bằng phím F7 và biến `yaw_deg` của `CameraRig` (0° nhìn thẳng, 45° nhìn chéo) trong cảnh thử | Chọn ở S2 khi đã có ảnh "ra chất" và khối có texture thật: nhìn chéo làm pixel trên mặt khối rộng hẹp không đều. Thêm điều thấy ở S1-07: camera nghiêng 40°, sprite billboard trục Y có mỗi pixel rộng 3 px màn hình nhưng chỉ cao khoảng 2,3 px (3 × cos 40°), nên các hàng pixel cao thấp không đều; một cách bù là kéo cao sprite 1/cos 40° ≈ 1,31 lần. Từ QĐ-019 nhân vật là mô hình 3D nên điều thấy ở S1-07 không còn; `PixelView` chỉ bám lưới pixel khi orthographic. **Đã chốt (25/12/2026):** QĐ-021 | Đã chốt |
 | CQ-03 | Font pixel tiếng Việt | Thử bằng chuỗi trong ghi chú S2 | Ưu tiên giấy phép SIL OFL; ghi vào [CREDITS.md](../CREDITS.md). **Đã chốt (25/12/2026):** Galmuri11 (QĐ-022) | Đã chốt |
 | CQ-04 | Aseprite hay Pixelorama | Xem bảng ở [SETUP.md](SETUP.md), mục 8 | Aseprite nếu ngân sách cho phép. Từ QĐ-019 chỉ dùng cho ảnh khối, icon, UI, nên lợi thế nhập sprite của Aseprite Wizard không còn. S1–S2 không cần tới vì ảnh khối vẽ bằng script (QĐ-023) | Trước ảnh vẽ tay đầu tiên (icon, UI) |
@@ -106,15 +111,17 @@ Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cộ
 | CQ-06 | Tên chính thức của game | | **Đã chốt (23/12/2026):** Thiên Mạc / Heavenveil (QĐ-015). Vẫn kiểm tra trùng tên trên Steam và nhãn hiệu trước khi làm trang Steam | Đã chốt |
 | CQ-07 | Bán thương mại hay làm portfolio, miễn phí | | Cứ giả định **có thể bán**: không dùng asset giấy phép phi thương mại (CC BY-NC) ngay từ đầu, tránh phải thay sau | Trước khi đưa asset ngoài đầu tiên vào dự án (S1–S2) |
 | CQ-08 | Giấy phép của repo | Giữ mọi quyền (mặc định khi không ghi giấy phép), hoặc mở mã nguồn một phần | Giữ mọi quyền khi repo còn private | Khi định công khai repo |
-| CQ-09 | Animation đòn đánh của mô hình 3D làm bằng gì | (a) AnimationPlayer khóa góc các khớp ngay trong Godot; (b) Blender: rig xương, xuất glTF; (c) dáng tính bằng code như dáng chạy | (a): mô hình đã có khớp đặt tên sẵn (`%ShoulderL`, `%ElbowL`…), làm và chỉnh ngay trong editor, AnimationPlayer vẫn khóa hitbox, âm thanh cùng dòng thời gian; sang (b) nếu cần dáng mềm hơn | Trước S3-09 |
+| CQ-09 | Animation đòn đánh của mô hình 3D làm bằng gì | (a) AnimationPlayer khóa góc các khớp ngay trong Godot; (b) Blender: rig xương, xuất glTF; (c) dáng tính bằng code như dáng chạy | (a): mô hình đã có khớp đặt tên sẵn (`%ShoulderL`, `%ElbowL`…), làm và chỉnh ngay trong editor, AnimationPlayer vẫn khóa hitbox, âm thanh cùng dòng thời gian; sang (b) nếu cần dáng mềm hơn. **Đã chốt (25/12/2026):** (a) (QĐ-026) | Đã chốt |
 
 ## 3. Lịch nghỉ Tết 2027 (CQ-01)
 
-**Vấn đề:** kế hoạch nghỉ 01–07/02/2027, nằm trong S4 (25/01–14/02). Theo lịch âm, mùng 1 Tết Đinh Mùi rơi vào **thứ Bảy 06/02/2027**, nên đợt nghỉ kết thúc vào mùng 2 Tết và tuần 08–14/02 (mùng 3 tới mùng 9) vẫn tính là tuần làm việc. Kiểm tra lại bằng lịch âm trước khi quyết.
+**Vấn đề:** kế hoạch nghỉ 01–07/02/2027, nằm trong S4 (25/01–14/02). Theo lịch âm, mùng 1 Tết Đinh Mùi rơi vào **thứ Bảy 06/02/2027**, nên đợt nghỉ kết thúc vào mùng 2 Tết và tuần 08–14/02 (mùng 3 tới mùng 9) vẫn tính là tuần làm việc.
+
+**Đã chốt (25/12/2026):** phương án A (QĐ-025). Đã kiểm tra bằng cách tính ngày trăng non: 22:56 ngày 06/02/2027, giờ Việt Nam, nên mùng 1 đúng là 06/02.
 
 | Phương án | Cách làm | Cột mốc mới | Được | Mất |
 |---|---|---|---|---|
-| **A (đề xuất)** | Nghỉ 01–14/02; S4 kéo tới 21/02; S5–S12 lùi 1 tuần | M1: 21/03/2027; M2: 13/06/2027 | Nghỉ trọn Tết, không phải đuổi giờ | Mọi mốc sau lùi 1 tuần |
+| **A (chọn)** | Nghỉ 01–14/02; S4 kéo tới 21/02; S5–S12 lùi 1 tuần | M1: 21/03/2027; M2: 13/06/2027 | Nghỉ trọn Tết, không phải đuổi giờ | Mọi mốc sau lùi 1 tuần |
 | B | Giữ nghỉ 01–07/02, tuần 08–14/02 làm nhẹ (khoảng 5 giờ); bù giờ thiếu bằng cách cắt việc theo bảng "Khi bị trễ" | Giữ nguyên: M1 14/03, M2 06/06 | Giữ lịch | S4 thiếu khoảng 10 giờ; dễ trễ cổng M1 |
 | C | Dời đợt nghỉ sang 04–14/02, giữ tổng thời gian S4 | Giữ nguyên | Nghỉ đúng Tết | S4 chỉ còn khoảng 1,5 tuần làm việc, thiếu giờ như B |
 
@@ -132,7 +139,7 @@ Lịch theo phương án A:
 | S11 | 17/05 – 30/05/2027 |
 | S12 | 31/05 – 13/06/2027 · cổng M2 |
 
-Chọn A thì sửa ngày trong [sprint-gd0-gd2.md](sprint-gd0-gd2.md) mục 1, ghi lại ở đây, và sửa ngày các đợt chơi thử trong [playtest.md](playtest.md), mục 1.
+Ngày trong [sprint-gd0-gd2.md](sprint-gd0-gd2.md) và các đợt chơi thử trong [playtest.md](playtest.md), mục 1, đã sửa theo bảng này.
 
 ## 4. Đề xuất trong các đặc tả chờ duyệt
 
@@ -140,9 +147,13 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 
 | Đặc tả | Đề xuất | Phương án còn lại |
 |---|---|---|
-| [chien-dau.md](dac-ta/chien-dau.md), mục 5, 16 | Né khi không nghiêng cần: lùi ra sau, quãng ngắn hơn 30% | Né về hướng đang nhìn |
-| [chien-dau.md](dac-ta/chien-dau.md), mục 16 | Dùng chuột: đòn đánh theo con trỏ | Theo hướng di chuyển |
 | [chien-dau.md](dac-ta/chien-dau.md), mục 16 | Người chơi chưa có thanh Thế riêng ở Giai đoạn 1 | Có ngay |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 2 (S3) | Nhấn Đánh là vào đòn ngay; chưa nhả nút thì đứng lại ở tư thế lấy đà, quá 0,35 giây mới tụ lực; đứng chờ như vậy thì né được | Luôn chém trọn đòn 1 rồi mới tụ; hoặc chờ nhả nút mới ra đòn |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 3 (S3) | Giữ sẵn nút Đánh từ giữa đòn trước thì vừa rảnh tay là tụ lực | Nhấn sớm quá 0,2 giây là bỏ, phải nhấn lại |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 4 (S3) | Tầm, góc quét, bước tiến, đẩy lùi của bốn đòn kiếm (v0) | Chỉnh sau khi đánh thử |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 7 (S3) | Né và đòn tụ lực cần đủ Thể Lực | Còn trên 0 là dùng được, Thể Lực xuống tới 0 |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 12 (S3) | Rung màn hình lệch 0,15 m × mức rung | Bình phương của mức rung như bản cũ: đòn thường rung không thấy được |
+| [am-thanh.md](am-thanh.md), mục 13 (S3) | Hiệu ứng âm thanh tạm tổng hợp bằng script | Tải gói CC0 hoặc mua gói có sẵn |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 | Mọi xuất thân bắt đầu với áo tử tù (Phòng ngự 6) | Mỗi xuất thân một bộ giáp |

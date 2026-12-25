@@ -26,6 +26,9 @@ uniform float emission_energy : hint_range(0.0, 8.0) = 1.0;
 uniform float macro_variation : hint_range(0.0, 0.5) = 0.0;
 // Số mảng trên một mét.
 uniform float macro_scale : hint_range(0.01, 2.0) = 0.22;
+// Màu phủ lên vật, alpha là độ đậm: chớp trắng khi trúng đòn, ánh sáng lúc tụ lực. Đặt riêng cho từng
+// mesh bằng set_instance_shader_parameter(), xem components/hit_flash.gd.
+instance uniform vec4 flash : source_color = vec4(1.0, 1.0, 1.0, 0.0);
 
 varying float mesh_height;
 varying float facing_up;
@@ -54,8 +57,8 @@ void fragment() {
 	if (macro_variation > 0.0) {
 		color *= macro_tint(world_position.xz, macro_variation, macro_scale);
 	}
-	ALBEDO = color;
-	EMISSION = emission.rgb * emission_energy;
+	ALBEDO = color * (1.0 - flash.a);
+	EMISSION = emission.rgb * emission_energy + flash.rgb * flash.a;
 	// Chọn loại viền cho shaders/pixel_edges.gdshader; ánh sáng toon không dùng tới roughness
 	bool has_outline = outline && mesh_height > waterline;
 	ROUGHNESS = has_outline ? (rim_strength > 0.0 ? 0.75 : 1.0) : 0.0;

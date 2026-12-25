@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"enm_bu_nhin"
+name = "Bù nhìn"
+health = 450.0
+defense = 40.0
+attack_power = 100.0

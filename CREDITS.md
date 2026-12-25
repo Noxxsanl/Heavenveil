@@ -46,6 +46,8 @@ SIL OFL cho phép bán font kèm game, nhưng mỗi bản phát ra phải có d�
 |---|---|---|---|---|---|
 | | | | | | |
 
+Hiệu ứng tạm trong `audio/sfx/` đều tự tổng hợp bằng script (`tools/audio/`), không dùng file ngoài.
+
 ## 6. Quy tắc giấy phép
 
 - **Dùng được:** CC0; MIT, BSD, Apache-2.0 (code, addon); SIL OFL (font); CC BY (phải ghi công đúng mẫu); asset đã mua giấy phép thương mại (hóa đơn lưu ngoài repo).

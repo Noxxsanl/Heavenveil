@@ -3,14 +3,14 @@
 > **Mục đích:** cách tổ chức các buổi chơi thử để qua cổng M1 và M2: chuẩn bị, kịch bản buổi chơi, phiếu hỏi, cách ghi và tổng hợp kết quả.
 > **Dùng khi:** S6-02, S6-03 (cổng M1); S12 (cổng M2); mỗi lần tự chơi thử sau khi chỉnh số liệu.
 > **Nguồn:** [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S6 và S12.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 ## 1. Các đợt chơi thử
 
 | Đợt | Khi | Người chơi | Bản build | Câu hỏi chính |
 |---|---|---|---|---|
-| M1 | S6, 01–14/03/2027 | 3–5 người | Đấu trường 10 phút và boss mẫu Hà Bá, phiên bản `0.1.x` | Đánh có "đã tay" không? Thua có thấy công bằng không? |
-| M2 | S12, 24/05–06/06/2027 | 2–3 người mới, chưa chơi bản M1 | Bản đồ thử đủ hệ thống, phiên bản `0.2.x` | Người mới có tự đi hết một vòng được không? |
+| M1 | S6, 08–21/03/2027 | 3–5 người | Đấu trường 10 phút và boss mẫu Hà Bá, phiên bản `0.1.x` | Đánh có "đã tay" không? Thua có thấy công bằng không? |
+| M2 | S12, 31/05–13/06/2027 | 2–3 người mới, chưa chơi bản M1 | Bản đồ thử đủ hệ thống, phiên bản `0.2.x` | Người mới có tự đi hết một vòng được không? |
 | Tự chơi thử | Sau mỗi lần chỉnh số liệu (S6-04 trở đi) | Bạn | Bản build mới nhất | Chỗ vừa sửa có khá hơn không? |
 
 ## 2. Chọn người chơi thử

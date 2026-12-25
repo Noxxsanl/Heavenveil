@@ -5,3 +5,23 @@
 [resource]
 script = ExtResource("1_2gprt")
 move_speed = 5.0
+input_buffer = 0.2
+charge_threshold = 0.35
+charge_max_time = 1.0
+charge_move_scale = 0.4
+swing_lead_f = 3
+attack_braking = 60.0
+dodge_duration = 0.5
+dodge_distance = 3.5
+dodge_burst = 0.7
+backstep_scale = 0.7
+dodge_stamina = 20.0
+iframes_start = 0.1
+iframes_end = 0.4
+dodge_cancel_from = 0.4
+stamina_regen = 45.0
+stamina_regen_delay = 0.6
+hitstop_scale = 0.05
+player_hitstun = 0.3
+hurt_dodge_from = 0.15
+stun_immunity = 0.5

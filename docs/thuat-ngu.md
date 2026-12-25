@@ -78,6 +78,15 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Hệ số đòn | Nhân sát thương riêng cho từng đòn | Motion value | `motion_value` |
 | Vùng gây đòn, vùng nhận đòn | | Hitbox, Hurtbox | `Hitbox`, `Hurtbox` |
 | Bộ chiêu | Bộ animation đòn đánh của một loại vũ khí | Moveset | `moveset` |
+| Nối đòn | Nhấn Đánh trong cửa sổ nối đòn để ra đòn kế của combo | Combo window | `combo`; cột `combo_from_f` |
+| Bộ đệm phím | Phím bấm sớm được nhớ một lúc rồi mới làm | Input buffer | `InputBuffer`, `input_buffer` |
+| Bước tiến | Quãng người tự lao tới khi ra đòn | Lunge | `lunge` |
+| Đẩy lùi | Quãng mục tiêu bị đẩy ra sau khi trúng đòn | Knockback | `knockback` |
+| Vệt chém | Dải sáng theo lưỡi kiếm lúc vung | Slash trail | `SlashTrail` |
+| Lùi né | Né không bấm hướng: nhảy lùi ra sau | Backstep | `backstep`; animation `dodge_back` |
+| Choáng nhẹ | Người chơi khựng lại khi trúng đòn | Hitstun | `player_hitstun`, trạng thái `Hurt` |
+| Bù nhìn | Hình nhân rơm để tập đánh | Training dummy | `TrainingDummy`; ID `enm_bu_nhin` |
+| Vùng thử né | Vòng tròn trên đất gây sát thương theo nhịp, chỉ có trong cảnh thử | Pulse zone | `PulseZone`; đòn `atk_thu_ne` |
 
 ## 5. Ngũ hành và hiệu ứng
 

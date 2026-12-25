@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/training_dummy/training_dummy.gd" id="1_dummy"]
+[ext_resource type="Resource" path="res://data/enemies/enm_bu_nhin.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="Script" path="res://components/health_component.gd" id="4_health"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Script" path="res://components/hit_flash.gd" id="6_flash"]
+[ext_resource type="PackedScene" path="res://vfx/hit_impact.tscn" id="7_impact"]
+[ext_resource type="Script" path="res://tools/damage_numbers.gd" id="8_numbers"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
+height = 1.8
+radius = 0.26
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.32
+height = 1.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.48, 0.35, 0.27, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_straw"]
+resource_name = "straw"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.83, 0.73, 0.42, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rope"]
+resource_name = "rope"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.33, 0.24, 0.21, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cloth"]
+resource_name = "cloth"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.81, 0.76, 0.64, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mark"]
+resource_name = "mark"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.53, 0.19, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hat"]
+resource_name = "hat"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.8, 0.65, 0.47, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iron"]
+resource_name = "iron"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.45, 0.48, 0.48, 1)
+shader_parameter/band_high = 0.35
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_post"]
+top_radius = 0.05
+bottom_radius = 0.06
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.16
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_torso"]
+top_radius = 0.21
+bottom_radius = 0.16
+height = 0.56
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_skirt"]
+top_radius = 0.15
+bottom_radius = 0.27
+height = 0.3
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sleeve"]
+top_radius = 0.06
+bottom_radius = 0.1
+height = 0.34
+radial_segments = 8
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_band"]
+inner_radius = 0.15
+outer_radius = 0.2
+rings = 12
+ring_segments = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.145
+height = 0.29
+radial_segments = 10
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_eye"]
+size = Vector3(0.07, 0.018, 0.012)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat"]
+top_radius = 0.012
+bottom_radius = 0.31
+height = 0.19
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_plate"]
+top_radius = 0.235
+bottom_radius = 0.185
+height = 0.46
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_pad"]
+radius = 0.13
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_helm"]
+top_radius = 0.09
+bottom_radius = 0.165
+height = 0.17
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_brim"]
+top_radius = 0.17
+bottom_radius = 0.22
+height = 0.05
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+size = Vector3(0.9, 0.08, 0.12)
+
+[node name="TrainingDummy" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_dummy")
+data = ExtResource("2_data")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CylinderShape3D_body")
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_health")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+surface = &"go"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="FootA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("BoxMesh_foot")
+
+[node name="FootB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.05, 0)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("BoxMesh_foot")
+
+[node name="Body" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Post" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_post")
+
+[node name="Beam" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.28, 0)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_beam")
+
+[node name="Torso" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.85, 0, 1.1, 0)
+material_override = SubResource("ShaderMaterial_straw")
+mesh = SubResource("CylinderMesh_torso")
+
+[node name="Skirt" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9, 0, 0.7, 0)
+material_override = SubResource("ShaderMaterial_straw")
+mesh = SubResource("CylinderMesh_skirt")
+
+[node name="SleeveL" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.36, 1.28, 0)
+material_override = SubResource("ShaderMaterial_straw")
+mesh = SubResource("CylinderMesh_sleeve")
+
+[node name="SleeveR" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.36, 1.28, 0)
+material_override = SubResource("ShaderMaterial_straw")
+mesh = SubResource("CylinderMesh_sleeve")
+
+[node name="BandWaist" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.88, 0, 0.85, 0)
+material_override = SubResource("ShaderMaterial_rope")
+mesh = SubResource("TorusMesh_band")
+
+[node name="BandChest" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.12, 0, 0, 0, 1, 0, 0, 0, 0.98, 0, 1.16, 0)
+material_override = SubResource("ShaderMaterial_rope")
+mesh = SubResource("TorusMesh_band")
+
+[node name="Head" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1.05, 0, 0, 0, 1, 0, 1.55, 0)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("SphereMesh_head")
+
+[node name="BandNeck" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.55, 0, 0, 0, 0.8, 0, 0, 0, 0.55, 0, 1.42, 0)
+material_override = SubResource("ShaderMaterial_rope")
+mesh = SubResource("TorusMesh_band")
+
+[node name="EyeL1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.707, -0.707, 0, 0.707, 0.707, 0, 0, 0, 1, -0.05, 1.56, -0.136)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("BoxMesh_eye")
+
+[node name="EyeL2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, -0.05, 1.56, -0.136)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("BoxMesh_eye")
+
+[node name="EyeR1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.707, -0.707, 0, 0.707, 0.707, 0, 0, 0, 1, 0.05, 1.56, -0.136)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("BoxMesh_eye")
+
+[node name="EyeR2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, 0.05, 1.56, -0.136)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("BoxMesh_eye")
+
+[node name="Hat" type="MeshInstance3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("ShaderMaterial_hat")
+mesh = SubResource("CylinderMesh_hat")
+
+[node name="Armor" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Plate" type="MeshInstance3D" parent="Body/Armor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.88, 0, 1.14, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("CylinderMesh_plate")
+
+[node name="PadL" type="MeshInstance3D" parent="Body/Armor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 1.34, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("SphereMesh_pad")
+
+[node name="PadR" type="MeshInstance3D" parent="Body/Armor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 1.34, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("SphereMesh_pad")
+
+[node name="Helm" type="MeshInstance3D" parent="Body/Armor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("CylinderMesh_helm")
+
+[node name="Brim" type="MeshInstance3D" parent="Body/Armor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("CylinderMesh_brim")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("root")]
+unique_name_in_owner = true
+script = ExtResource("6_flash")
+root = NodePath("../Body")
+
+[node name="HitImpact" parent="." node_paths=PackedStringArray("hurtbox") instance=ExtResource("7_impact")]
+hurtbox = NodePath("../Hurtbox")
+
+[node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+script = ExtResource("8_numbers")
+health = NodePath("../Health")
+always_on = true

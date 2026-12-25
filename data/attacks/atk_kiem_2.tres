@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_kiem_2"
+owner = &"kiem"
+animation = &"attack2"
+startup_f = 9
+active_f = 4
+recovery_f = 16
+combo_from_f = 13
+cancel_from_f = 13
+motion_value = 1.05
+poise_damage = 12.0
+mana_gain = 4.0
+hit_range = 2.0
+hit_arc = 150.0
+lunge = 0.4
+knockback = 0.3
+hitstop = 0.05
+shake = 0.15

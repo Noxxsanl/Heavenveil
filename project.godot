@@ -17,6 +17,10 @@ config/use_custom_user_dir=true
 config/custom_user_dir_name="Heavenveil"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[autoload]
+
+TimeScale="*res://autoload/time_scale.gd"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=1

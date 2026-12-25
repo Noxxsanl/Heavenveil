@@ -1,0 +1,44 @@
+class_name PlayerView
+extends CanvasLayer
+## Phím F2: trạng thái của người chơi ở góc phải màn hình, và nhân vật ánh xanh lam trong khung bất tử.
+## DebugKeys tạo node này khi bật và xóa khi tắt.
+
+const IFRAMES_TINT := Color(0.25, 0.55, 1.0, 0.55)
+
+var player: Player
+
+var _label := Label.new()
+
+
+func _ready() -> void:
+	layer = 99
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 24)
+	_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_label.add_theme_constant_override(&"outline_size", 8)
+	_label.add_theme_color_override(&"font_outline_color", Color(0.05, 0.04, 0.08, 0.9))
+	add_child(_label)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(player):
+		player.hit_flash.tint = Color.TRANSPARENT
+
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(player) or player.machine.current == null:
+		return
+	var safe := player.hurtbox.iframes
+	player.hit_flash.tint = IFRAMES_TINT if safe else Color.TRANSPARENT
+	var pending := player.buffer.pending()
+	_label.text = "\n".join([
+		"Trạng thái: %s · khung %d" % [player.machine.current.name, player.action.frame()],
+		"Khung bất tử: %s" % ("CÓ" if safe else "không"),
+		"Phím chờ: %s" % ("—" if pending.is_empty() else String(pending)),
+		"Giữ Đánh: %.2f giây" % player.charge_held,
+		"Khí Huyết %d · Thể Lực %d" % [
+				ceili(player.health.current), floori(player.stamina.current)],
+		"Tốc độ thời gian: %.2f" % Engine.time_scale,
+	])

@@ -150,26 +150,9 @@ func _make_player(bus_name: StringName) -> AudioStreamPlayer:
 
 ## 4. Âm 3D nghe từ đâu
 
-Mặc định Godot nghe âm 3D tại camera. Camera đặt xa và cao nên âm của mọi thứ quanh nhân vật đều nhỏ như nhau. Gắn một `AudioListener3D` vào Player:
+Mặc định Godot nghe âm 3D tại camera. Camera đặt xa và cao nên âm của mọi thứ quanh nhân vật đều nhỏ như nhau. Vì vậy Player có một `AudioListener3D` làm con (S3):
 
-```gdscript
-# actors/player/player_listener.gd — gắn vào node AudioListener3D con của Player
-extends AudioListener3D
-
-
-func _ready() -> void:
-	top_level = true  # không kế thừa vị trí và hướng xoay của Player
-	make_current()
-
-
-func _process(_delta: float) -> void:
-	var camera := get_viewport().get_camera_3d()
-	var player := get_parent() as Node3D
-	if camera == null or player == null:
-		return
-	# Đứng ở chỗ nhân vật nhưng quay như camera: bên trái màn hình là loa trái
-	global_transform = Transform3D(camera.global_transform.basis, player.global_position + Vector3.UP)
-```
+`actors/player/player_listener.gd`: đứng ở chỗ nhân vật, cao 1 m, nhưng quay như camera, nên bên trái màn hình là loa trái.
 
 - `AudioStreamPlayer3D`: `max_distance` 25 m; `unit_size` chỉnh bằng tai. Âm báo của boss đặt `unit_size` lớn để ở đâu trong đấu trường 12 m cũng nghe rõ.
 
@@ -178,8 +161,8 @@ func _process(_delta: float) -> void:
 | Loại | Cách phát |
 |---|---|
 | Vung đòn | Track Audio Playback trong AnimationPlayer của đòn, phát qua `AudioStreamPlayer3D` con của nhân vật ([kien-truc.md](kien-truc.md), mục 8) |
-| Bước chân | `HumanModel` báo bằng signal mỗi lần chân chạm đất (hai lần mỗi chu kỳ sải chân); Player nghe rồi phát âm. Chưa làm: nhân vật đã là mô hình 3D, không còn `frame_changed` của sprite (QĐ-019) |
-| Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"` |
+| Bước chân | `HumanModel` báo bằng signal `foot_planted` mỗi lần chân chạm đất (hai lần mỗi chu kỳ sải chân); Player nghe rồi phát âm. S3 dùng tiếng bùn cho mọi mặt đường; chọn theo mặt đường ở S5 |
+| Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"`. Trước S5, `vfx/hit_impact.tscn` trong scene của mục tiêu phát âm này |
 | Địch chết, tên cắm, cầu lửa nổ | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu |
 | Âm báo (mục 9) | `AudioManager.play_alert()` |
 | Nhạc boss | `BossBase` gọi `play_music()` khi vào trận, `stop_music()` khi boss chết hoặc người chơi chết |
@@ -230,28 +213,29 @@ Những âm này mang thông tin cho người chơi, nên **không dùng lại c
 | `sfx_ne_chuan` | Né Chuẩn thành công | Vệt sáng, thời gian chậm | 6 |
 | `sfx_pha_the` | Địch bị Phá Thế (tiếng cồng) | Địch choáng, sẵn sàng Đoạt Mệnh | 8 |
 | `sfx_phan_kich` | Đòn Phản kích trúng | Hitstop dài hơn | 6, 12 |
-| `sfx_het_the_luc` | Thể Lực về 0 | Thanh Thể Lực nhấp nháy | 7 |
+| `sfx_het_the_luc` | Thiếu Thể Lực để né hoặc tụ lực; Thể Lực vừa về 0 | Thanh Thể Lực nhấp nháy | 7 |
 | `sfx_ho_lo_can` | Uống khi hồ lô đã hết | Biểu tượng hồ lô xám | 9 |
 
 Đòn trắng của địch không có âm báo riêng; tiếng vung của chính đòn đó là đủ.
 
 ## 10. Danh sách SFX tới hết Giai đoạn 2 (S2-09)
 
-Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm từ thư viện miễn phí (mục 13). Cột trạng thái để trống, điền khi có file.
+Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 tự tổng hợp (mục 13), sau này thay bằng bản thu thật. Cột trạng thái để trống, điền khi có file.
 
 **Chiến đấu của người chơi (S3–S4)**
 
 | ID | Âm | Sprint | Biến thể | Trạng thái |
 |---|---|---|---|---|
-| `sfx_kiem_vung` | Vung kiếm, đòn 1–2 | S3 | 3 | |
-| `sfx_kiem_vung_nang` | Đòn 3, xả tụ lực | S3 | 2 | |
-| `sfx_tu_luc` | Đang tụ lực (lặp) và tiếng "ting" khi đầy | S3 | 1 + 1 | |
-| `sfx_ne` | Lướt né: gió, vạt áo | S3 | 2 | |
-| `sfx_buoc_chan_bun` | Bước chân trên bùn đất | S3 | 4 | |
+| `sfx_kiem_vung` | Vung kiếm, đòn 1–2 | S3 | 3 | Tạm (25/12/2026) |
+| `sfx_kiem_vung_nang` | Đòn 3, xả tụ lực | S3 | 2 | Tạm (25/12/2026) |
+| `sfx_tu_luc`, `sfx_tu_luc_day` | Đang tụ lực (lặp); tiếng "ting" khi đầy | S3 | 1 + 1 | Tạm (25/12/2026) |
+| `sfx_ne` | Lướt né: gió, vạt áo | S3 | 2 | Tạm (25/12/2026) |
+| `sfx_buoc_chan_bun` | Bước chân trên bùn đất | S3 | 4 | Tạm (25/12/2026) |
 | `sfx_buoc_chan_co`, `sfx_buoc_chan_go`, `sfx_buoc_chan_da` | Bước chân trên cỏ, cầu ván, đường đá (đề xuất 25/12/2026: góc đầm của S2-08 có ba mặt đường này) | S5 | 4 mỗi loại | |
-| `sfx_nguoi_choi_trung` | Người chơi trúng đòn: va chạm và tiếng kêu | S3 | 3 | |
-| `sfx_hit_thit`, `sfx_hit_kim_loai`, `sfx_hit_go`, `sfx_hit_da`, `sfx_hit_nuoc` | Trúng đòn theo chất liệu | S3 tạm, S5-09 bản tốt | 2–3 mỗi loại | |
-| `sfx_ne_chuan`, `sfx_pha_the`, `sfx_phan_kich`, `sfx_het_the_luc`, `sfx_bao_do` | Âm báo (mục 9) | S4 | 1 mỗi loại | |
+| `sfx_nguoi_choi_trung` | Người chơi trúng đòn: va chạm và tiếng kêu | S3 | 3 | Tạm (25/12/2026) |
+| `sfx_hit_thit`, `sfx_hit_kim_loai`, `sfx_hit_go`, `sfx_hit_da`, `sfx_hit_nuoc` | Trúng đòn theo chất liệu | S3 tạm, S5-09 bản tốt | 2–3 mỗi loại | Tạm (25/12/2026) |
+| `sfx_het_the_luc` | Âm báo thiếu Thể Lực (mục 9) | S3 | 1 | Tạm (25/12/2026) |
+| `sfx_ne_chuan`, `sfx_pha_the`, `sfx_phan_kich`, `sfx_bao_do` | Âm báo (mục 9) | S4 | 1 mỗi loại | |
 | `sfx_doat_menh` | Đòn Đoạt Mệnh | S4 | 1 | |
 
 **Kẻ địch và boss (S4–S5)**
@@ -339,7 +323,17 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 | Sonniss GDC Game Audio Bundle | Miễn phí bản quyền, dùng được cho thương mại | Đọc file giấy phép đi kèm; không phân phối lại file gốc |
 | OpenGameArt (opengameart.org) | Mỗi file một giấy phép | Kiểm tra từng file |
 | Tự thu (foley) | Của mình | Vung cành tre, giũ vải, nước trong chậu, gõ kim loại |
+| Tự tổng hợp | Của mình | `tools/audio/build_sfx.gd`: ồn lọc dải và dao động tắt dần. Đủ để thử nhịp, chưa đủ "nặng" cho bản cuối |
 
+- **Dựng lại âm tổng hợp**, từ thư mục gốc dự án, ba lệnh theo thứ tự:
+
+```text
+<godot> --headless --path . --script tools/audio/build_sfx.gd -- wav
+<godot> --headless --path . --import
+<godot> --headless --path . --script tools/audio/build_sfx.gd -- gom
+```
+
+  Bước `gom` tạo các file `AudioStreamRandomizer` và `default_bus_layout.tres`. Chạy lại sẽ ghi đè; đã thay âm nào bằng bản thu thật thì xóa dòng của nó trong `_write_all()` trước.
 - Thêm file nào là ghi ngay vào [CREDITS.md](../CREDITS.md): tên file, tác giả, link, giấy phép, ngày thêm.
 - Lưu bản sao giấy phép trong `audio/licenses/` (file `.txt`, Godot không nhập).
 

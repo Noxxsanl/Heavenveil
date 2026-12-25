@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerStats" format=3]
+
+[ext_resource type="Script" path="res://data/classes/player_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+max_health = 510.0
+max_stamina = 106.0
+defense = 34.0
+attack_power = 126.875

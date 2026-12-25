@@ -76,7 +76,8 @@
 |---|---|---|
 | `idle` | Code trong `HumanModel`: thở, đầu nhìn quanh nhẹ | |
 | `run` (chậm thì thành đi bộ) | Code trong `HumanModel`: bàn chân đi theo đường của một bước, góc đùi và gối tính ngược lại cho chân với tới đất; đổ người, vung tay | Một chu kỳ 2,4 m khi chạy (`stride_length`), 1,3 m khi đi chậm (`walk_stride`). Bàn chân chạm đất đứng yên: đo được trượt 2,0–2,5% quãng đường ở 1–5 m/giây |
-| `attack1`, `attack2`, `attack3`, `charge`, `dodge`, `hurt`, `drink`, `art`, `cast`, `execution`, `dead` | Chờ CQ-09 ([quyet-dinh.md](quyet-dinh.md), mục 2) | Thời lượng theo bảng thông số đòn |
+| `attack1`, `attack2`, `attack3`, `charge`, `charge_attack`, `dodge`, `dodge_back`, `hurt`, `dead` | AnimationPlayer khóa góc khớp trong Godot (QĐ-026); thư viện `actors/player/player_animations.tres` | Bản tạm của S3-09, đủ để thử nhịp. Thời lượng theo bảng thông số đòn. `charge` chỉ khóa nửa người trên nên chân vẫn bước |
+| `drink`, `art`, `cast`, `execution` | Như trên | Làm ở S4, S5 |
 
 - Thông số dáng (góc vung, độ nghiêng, độ cứng lò xo…) là biến `@export` của `HumanModel`, chỉnh trong Inspector; không phải số cân bằng. Tóc, đuôi dây thừng, hai vạt áo chạy theo lò xo nên có quán tính khi đổi hướng và dừng.
 - Animation không chia hướng: mô hình xoay về hướng đánh rồi chạy một animation duy nhất. Tên animation theo [quy-uoc.md](quy-uoc.md), mục 1.
@@ -164,14 +165,18 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 
 ## 8. Hiệu ứng
 
-- Chớp trắng khi trúng đòn 0,08 giây; báo đòn chớp trắng 0,25 giây, chớp đỏ 0,4 giây kèm vòng tròn trên đất cho đòn diện rộng ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 12–13). Trên mô hình 3D, chớp là tham số của vật liệu toon (chưa làm).
+- Chớp trắng khi trúng đòn 0,08 giây; báo đòn chớp trắng 0,25 giây, chớp đỏ 0,4 giây kèm vòng tròn trên đất cho đòn diện rộng ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 12–13). Trên mô hình 3D, chớp là tham số `flash` riêng từng vật của `toon.gdshader`, đổi qua component `HitFlash`; vật liệu khác không chớp.
+- Vệt chém (`SlashTrail`): dải lưỡi liềm mép cứng, lõi `nuoc_5`, rìa `nuoc_4`, dài rộng đúng bằng vùng chém. Đòn bổ dọc vẫn nghiêng 68°, vì dựng đứng 90° thì nhìn từ sau lưng hoặc từ trước mặt không thấy gì.
+- Chỗ trúng (`HitImpact`): ngôi sao tám tia `den_2`, 0,05 giây; hạt văng màu theo chất liệu.
+- Tụ lực đầy: nhân vật lóe xanh ngọc một lần.
 - Né Chuẩn: vệt sáng quanh người chơi.
 - Hạt (tia lửa, bụi, nước, bông lau): quad nhỏ 0,03–0,06 m, thành 1–3 pixel trên ảnh dựng; không làm mờ, màu lấy từ bảng màu. Dùng lại `GPUParticles3D`.
 - Phẩm vũ khí: shader viền sáng theo màu phẩm (Giai đoạn 3).
 
 ## 9. File và nhập vào Godot
 
-- Mô hình dựng trong Godot nằm cùng scene của nó (`actors/human_model/`, sau này `actors/enemies/<loài>/`). Nếu CQ-09 chọn Blender, file glTF xuất ra nằm trong `art/characters/` hoặc `art/enemies/` ([kien-truc.md](kien-truc.md), mục 2).
+- Mô hình dựng trong Godot nằm cùng scene của nó (`actors/human_model/`, sau này `actors/enemies/<loài>/`). Sau này dùng Blender (QĐ-026) thì file glTF nằm trong `art/characters/` hoặc `art/enemies/` ([kien-truc.md](kien-truc.md), mục 2).
+- Vũ khí là một scene trong `art/weapons/`: gốc ở chỗ tay nắm, lưỡi dọc theo −Z. Gắn làm con của khớp `WristR`.
 - Ảnh khối của đầm có gốc là script trong `tools/art/` (mục 5). Ảnh vẽ tay (icon, UI): file gốc `.aseprite` hoặc `.pxo` và PNG xuất ra nằm cùng thư mục trong `art/`. Tên file `snake_case`, không dấu.
 - Thiết lập nhập ảnh: Lossless, không mipmap, filter Nearest ([SETUP.md](SETUP.md), mục 10.5).
 - Asset mua hoặc thuê: kiểm tra đúng mật độ pixel và hợp bảng màu; ghi vào [CREDITS.md](../CREDITS.md) ngay lúc thêm; lưu giấy phép.

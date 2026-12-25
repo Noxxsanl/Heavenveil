@@ -2,15 +2,17 @@ class_name CameraRig
 extends Node3D
 ## Camera 3/4 cố định: bám theo mục tiêu có làm mượt, đổi orthographic ↔ perspective (F7, qua
 ## DebugKeys). Các số là bản thử, chốt ở S2 (CQ-02): docs/phong-cach-art.md, mục 1.
-## Không xoay theo mục tiêu (docs/dac-ta/chien-dau.md, mục 11); h_offset, v_offset của Camera3D
-## để dành cho rung màn hình (mục 12).
+## Không xoay theo mục tiêu (docs/dac-ta/chien-dau.md, mục 11). Rung màn hình (mục 12) dời ảnh bằng
+## h_offset, v_offset của Camera3D; mục tiêu là Player thì camera tự nghe signal shaken của nó.
 ## Camera3D là camera logic: code khác vẫn lấy nó bằng get_viewport().get_camera_3d(). Hình thật
 ## do PixelView dựng ở độ phân giải thấp theo camera này (QĐ-019); F12 bật tắt.
 
 ## Còn cách đích dưới khoảng này (mét) thì đặt thẳng vào đích, để camera đứng yên hẳn.
 const SNAP_DISTANCE := 0.001
-## Chạy sau Player (ưu tiên 0) trong cùng nhịp vật lý, để bám đúng vị trí vừa đi tới.
+## Chạy sau Player trong cùng nhịp vật lý, để bám đúng vị trí vừa đi tới.
 const PHYSICS_PRIORITY := 10
+## Mỗi hướng rung giữ chừng này giây rồi đổi sang phía gần như ngược lại.
+const SHAKE_STEP := 0.03
 
 ## Node để bám theo, thường là Player.
 @export var target: Node3D
@@ -72,6 +74,20 @@ const PHYSICS_PRIORITY := 10
 		blur_amount = value
 		_apply_lens()
 
+@export_group("Rung màn hình")
+## Ảnh lệch nhiều nhất khi mức rung bằng 1.
+@export_range(0.0, 1.0, 0.01, "suffix:m") var shake_distance := 0.15
+## Mức rung giảm chừng này mỗi giây thực.
+@export_range(0.1, 10.0, 0.1, "suffix:/s") var shake_decay := 1.5
+
+## Tắt được trong Cài đặt (S6).
+var shake_enabled := true
+
+# Mức rung hiện tại, 0..1
+var _trauma := 0.0
+var _shake_angle := 0.0
+var _shake_wait := 0.0
+
 @onready var _pivot: Node3D = $Pivot
 @onready var _camera: Camera3D = %Camera3D
 @onready var _pixel_view: PixelView = %PixelView
@@ -81,9 +97,14 @@ func _ready() -> void:
 	process_physics_priority = PHYSICS_PRIORITY
 	_apply_lens()
 	snap_to_target()
+	var player := target as Player
+	if player != null:
+		player.shaken.connect(add_trauma)
 
 
 func _process(_delta: float) -> void:
+	# Rung theo giờ thực: lúc khựng hình, nhân vật đứng lại nhưng màn hình vẫn rung
+	_shake(TimeScale.real_delta)
 	# Mỗi khung hình chứ không mỗi nhịp vật lý: PixelView cần vị trí đã nội suy của camera
 	_pixel_view.present(_camera)
 
@@ -97,6 +118,11 @@ func _physics_process(delta: float) -> void:
 		return
 	# Làm mượt theo hàm mũ: cùng một cảm giác ở mọi tốc độ khung hình
 	global_position = global_position.lerp(goal, 1.0 - exp(-follow_speed * delta))
+
+
+## Rung thêm; các lần rung cộng dồn, tối đa 1.
+func add_trauma(amount: float) -> void:
+	_trauma = minf(_trauma + amount, 1.0)
 
 
 ## Đổi orthographic ↔ perspective (phím F7).
@@ -120,6 +146,19 @@ func snap_to_target() -> void:
 	if target != null:
 		global_position = target.global_position
 	reset_physics_interpolation()
+
+
+func _shake(delta: float) -> void:
+	if _trauma <= 0.0:
+		return
+	_trauma = maxf(_trauma - shake_decay * delta, 0.0)
+	_shake_wait -= delta
+	if _shake_wait <= 0.0:
+		_shake_wait = SHAKE_STEP
+		_shake_angle += PI + randf_range(-0.9, 0.9)
+	var amount := shake_distance * _trauma if shake_enabled else 0.0
+	_camera.h_offset = cos(_shake_angle) * amount
+	_camera.v_offset = sin(_shake_angle) * amount
 
 
 func _apply_lens() -> void:

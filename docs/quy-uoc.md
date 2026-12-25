@@ -2,7 +2,7 @@
 
 > **Mục đích:** quy ước viết code GDScript, dựng scene, đặt tên, dùng Git, nhịp sprint và viết tài liệu. Mở rộng mục "Quy ước chung" và "Thế nào là xong" trong [phụ lục kế hoạch sprint](sprint-gd0-gd2.md#3-phụ-lục); chỗ nào khác phụ lục thì theo tài liệu này và ghi lý do.
 > **Dùng khi:** viết code, tạo scene, commit, cập nhật nhật ký sprint, viết hoặc sửa tài liệu.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 ## 1. Đặt tên
 
@@ -70,51 +70,7 @@ Theo GDScript style guide trong tài liệu chính thức của Godot, cộng c�
 - Không để `print()` thử nghiệm khi gộp vào `main`.
 - Chuỗi hiển thị tạo trong code bọc `tr()`; chữ gõ thẳng vào Label thì Godot tự dịch khi có bản dịch ([kien-truc.md](kien-truc.md), mục 15). Sau này thêm tiếng Anh không phải sửa code.
 
-**Ví dụ một component đúng quy ước** (rút gọn, chưa có modifier của S7)
-
-```gdscript
-class_name StaminaComponent
-extends Node
-## Thể Lực: chỉ tốn khi né và tụ lực. Đặc tả: docs/dac-ta/chien-dau.md, mục 7.
-
-signal changed(current: float, maximum: float)
-signal depleted
-
-@export var balance: BalanceConfig
-
-## Do StatsComponent đặt lại khi chỉ số đổi
-var max_stamina := 100.0
-var current := 100.0
-
-var _regen_wait := 0.0
-
-
-func _physics_process(delta: float) -> void:
-	if _regen_wait > 0.0:
-		_regen_wait -= delta
-		return
-	if current < max_stamina:
-		_set_current(current + balance.stamina_regen * delta)
-
-
-## Trả về false khi Thể Lực đã về 0: không né, không tụ lực được.
-func try_spend(amount: float) -> bool:
-	if current <= 0.0:
-		return false
-	_set_current(current - amount)
-	_regen_wait = balance.stamina_regen_delay
-	return true
-
-
-func _set_current(value: float) -> void:
-	var old := current
-	current = clampf(value, 0.0, max_stamina)
-	if is_equal_approx(current, old):
-		return
-	changed.emit(current, max_stamina)
-	if current == 0.0:
-		depleted.emit()
-```
+**Ví dụ một component đúng quy ước:** `components/stamina_component.gd`.
 
 ## 3. Scene và file
 

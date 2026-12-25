@@ -4,6 +4,26 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- 25/12/2026: chiến đấu cơ bản, thử trong sân `levels/test/test_arena.tscn` (S3-01 đến S3-08):
+  - Combo ba đòn kiếm có bộ đệm phím 0,2 giây, giữ nút để tụ lực, né có khung bất tử, trúng đòn, gục rồi sống lại tại chỗ.
+  - Khí Huyết, Thể Lực; đánh bằng chuột thì chém theo con trỏ, né không bấm hướng thì lùi ra sau ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-027).
+  - Hitstop, rung màn hình, chớp trắng, vệt chém, sao va chạm. Autoload mới `TimeScale`.
+  - Bù nhìn rơm và bù nhìn mặc giáp: hiện số sát thương, tự hồi máu; một vùng gây sát thương theo nhịp để thử né.
+- 25/12/2026: thanh Khí Huyết và Thể Lực tạm `ui/hud/hud.tscn`, nháy và kêu khi thiếu Thể Lực (S3-06).
+- 25/12/2026: Thanh Phong Kiếm tạm và bộ động tác tạm cho người chơi, khóa góc khớp bằng AnimationPlayer (S3-09, QĐ-026).
+- 25/12/2026: 30 hiệu ứng âm thanh tạm, tổng hợp bằng script trong `tools/audio/`; các bus Music, Ambient, SFX, UI (S3-07, S3-09).
+- 25/12/2026: phím debug F1 (vùng đánh), F2 (trạng thái và khung bất tử của người chơi), F4 (bất tử); tham số `--scene=` để bản build debug vào thẳng một cảnh thử (S3-06, S3-08).
+- 25/12/2026: thông số đòn, người chơi, kẻ địch là Resource trong `data/attacks/`, `data/player_stats.tres`, `data/enemies/` (S3-10).
+- 25/12/2026: nhật ký sprint S3; chốt lịch nghỉ Tết, cách làm animation, hướng né và hướng chém (QĐ-025 đến QĐ-027).
+
+### Đổi
+
+- 25/12/2026: `test_marsh` có thêm thanh Khí Huyết và Thể Lực; người chơi chém, né được ở mọi cảnh.
+- 25/12/2026: phần chạy của người chơi chuyển từ `player.gd` sang các trạng thái trong `actors/player/states/` (S3-02).
+- 25/12/2026: đặc tả chiến đấu, bảng dữ liệu và kiến trúc sửa theo bản đã làm: né và tụ lực cần đủ Thể Lực, rung màn hình tính tuyến tính, con trỏ chuột chiếu ngang tầm thân.
+
 ## [0.0.2] — 25/12/2026
 
 Bản qua cổng M0: góc đầm hoàn chỉnh, chốt phong cách hình ảnh. Gồm mọi thay đổi từ đầu dự án.

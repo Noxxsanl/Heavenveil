@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hit_nuoc_01.wav" id="1_uqmra"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hit_nuoc_02.wav" id="2_rdcwg"]
+
+[resource]
+random_pitch = 1.07
+random_volume_offset_db = 1.5
+streams_count = 2
+stream_0/stream = ExtResource("1_uqmra")
+stream_1/stream = ExtResource("2_rdcwg")

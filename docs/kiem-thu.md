@@ -41,7 +41,7 @@
 | Kiểu né theo tải trọng | Tỉ lệ 0,29; 0,30; 0,70; 0,71; 1,01 | nhanh; thường; thường; nặng; quá tải |
 | Ô vòng chọn | (0, −1); (1, 0); (0, 1); (−1, 0) | 0; 2; 4; 6 |
 | Bảng rơi có `group` | 10.000 lần, `seed` cố định | Không lần nào rơi 2 món cùng nhóm |
-| `InputBuffer` | push `attack`, tick 0,1 giây, consume; push rồi tick 0,25 giây, consume | `true`; `false` |
+| `InputBuffer` | push `attack`, tick 0,1 giây, consume; push rồi tick 0,25 giây, consume; như trước nhưng tick với `held = true` | `true`; `false`; `true` |
 | `TimeScale` | Yêu cầu 0,05 và 0,3 cùng lúc, tốc độ game 1,0; rồi nhả 0,05 | 0,05; 0,3 |
 | Lưu và tải | `GameState` mẫu → JSON → `GameState` | Giống hệt bản đầu |
 | Chuyển đổi save | Mọi file `tests/fixtures/save_v<N>.json` | Tải được, đúng `SAVE_VERSION` mới nhất |
@@ -51,10 +51,10 @@
 | Scene | Có gì | Từ sprint |
 |---|---|---|
 | `levels/test/test_camera.tscn` | Nền ô cờ 1 m, 25 cột cao thấp, khối đỏ chạy vòng 12 giây (dừng 1 giây ở mỗi góc) thay cho nhân vật; CameraRig và F7 (S1-05). Dùng khi chỉnh camera mà chưa cần nhân vật | S1 |
-| `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Nhân vật 3D, CameraRig, LevelLook, đủ phím F7, F10, F11, F12. Là main scene tạm của dự án ([kien-truc.md](kien-truc.md), mục 3) | S1 |
+| `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Nhân vật 3D đánh và né được, HUD tạm, CameraRig, LevelLook, đủ phím F1, F2, F4, F7, F10, F11, F12. Là main scene tạm của dự án ([kien-truc.md](kien-truc.md), mục 3) | S1 |
 | `levels/test/test_input.tscn` | Bấm phím, nút chuột hay nút tay cầm thì hiện tên hành động; hiện cả hành động đang giữ, vector `move` và `aim`, tên tay cầm đang cắm (S1-03) | S1 |
 | `levels/test/test_font.tscn` | Theme chung và font: chuỗi thử của S2-05, mọi chữ có dấu, ký hiệu, một đoạn văn, nút bấm đi được bằng bàn phím và tay cầm. Dòng dưới cùng báo glyph còn thiếu (S2-05) | S2 |
-| `levels/test/test_arena.tscn` | Bù nhìn (S3-08: hiện số sát thương, tự hồi máu), sau thêm 2 loại quái; về sau là đấu trường 10 phút của cổng M1 | S3 |
+| `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Có HUD tạm, đủ phím F1, F2, F4, F7, F10, F11, F12. S4 thêm 2 loại quái; về sau là đấu trường 10 phút của cổng M1 | S3 |
 | `levels/test/test_dodge.tscn` | Bù nhìn ra đòn đều mỗi 2 giây, có chớp trắng; xen kẽ đòn chớp đỏ. Dùng cho chỉ tiêu né ở [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
 | `levels/test/test_boss_ha_ba.tscn` | Đấu trường Hà Bá, Linh Đài ngay ngoài cửa sương | S5 |
 | `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
@@ -65,10 +65,10 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 
 | Phím | Việc | Từ sprint |
 |---|---|---|
-| F1 | Hiện hitbox (đỏ), hurtbox (xanh lam) và số sát thương nổi trên đầu địch. Mỗi `Hitbox`, `Hurtbox` có một `MeshInstance3D` con trong nhóm `debug_shape`; F1 bật tắt cả nhóm | S3 |
-| F2 | Trạng thái người chơi: tên state, khung bất tử (nhân vật ánh xanh lam), cửa sổ Né Chuẩn (ánh vàng), phím trong bộ đệm | S3 |
+| F1 | Hiện hitbox (đỏ, chỉ trong khung hiệu lực), hurtbox (xanh lam, đang bất tử thì mờ đi) và số sát thương nổi trên đầu địch. `HitboxView` tạo các khối này khi bật, trong nhóm `debug_shape`, và xóa khi tắt. Bù nhìn luôn hiện số | S3 |
+| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. S4 thêm cửa sổ Né Chuẩn (ánh vàng) | S3 |
 | F3 | AI: trạng thái từng quái, vòng tầm phát hiện và tầm chiêu, vé tấn công, chiêu boss vừa chọn ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
-| F4 | Bất tử cho người chơi | S3 |
+| F4 | Bất tử cho người chơi; đang bật thì góc trái dưới ghi "Bất tử (F4)" | S3 |
 | F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
 | F6 | +10.000 Linh Thạch | S5 |
 | F7 | Đổi camera orthographic ↔ perspective (S1-05) | S1 |
@@ -79,7 +79,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | F12 | Bật tắt dựng hình pixel (`PixelView`): tắt thì cửa sổ dựng 3D ở độ phân giải gốc, để so (QĐ-019) | S1 |
 | `` ` `` | Mở console | S5 |
 
-- Phím F do một node `DebugKeys` (`tools/debug_keys.gd`) trong `main.tscn` xử lý; node tự xóa khi không phải bản debug (trừ phần F8). Khi chưa có `main.tscn`, đặt `DebugKeys` trong từng cảnh thử và gán `camera_rig`, `level_look` cho nó.
+- Phím F do một node `DebugKeys` (`tools/debug_keys.gd`) trong `main.tscn` xử lý; node tự xóa khi không phải bản debug (trừ phần F8). Khi chưa có `main.tscn`, đặt `DebugKeys` trong từng cảnh thử và gán `camera_rig`, `level_look`, `player` cho nó.
 - Nếu chạy game nhúng trong editor mà phím F không tới được game, chạy game ở cửa sổ riêng.
 
 **Console** — `tools/debug_console.tscn`, gắn vào `main.tscn`, gõ `help` để xem lệnh. Mỗi lệnh thêm khi sprint tương ứng cần; tổng khoảng 3–4 giờ, lấy từ giờ dự phòng của sprint.
@@ -150,7 +150,7 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
 - [ ] Hoặc xuất bằng dòng lệnh từ thư mục dự án, không cần mở editor: `<godot> --headless --path . --export-debug "Windows Desktop" build/windows/Heavenveil.exe` (`--export-release` cho bản người chơi thử). `<godot>` là file `Godot_v4.8-stable_win64_console.exe` đã cài; tạo thư mục `build/windows/` trước nếu chưa có. Preset `Windows Desktop` nằm trong `export_presets.cfg` (đã bật Embed PCK); máy cần export templates đúng phiên bản Godot ([SETUP.md](SETUP.md), mục 5).
 - [ ] Tab Resources của preset, ô lọc file kèm thêm: `art/licenses/*` (đã đặt ở S2), để giấy phép font đi cùng bản build như [CREDITS.md](../CREDITS.md) yêu cầu; Godot không tự xuất file `.txt`. Có `audio/licenses/` thì thêm vào đây.
-- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*` (script dựng ảnh khối, đã đặt ở S2), từ S7 thêm `tests/*, addons/gdUnit4/*`, để công cụ và test không nằm trong bản build.
+- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*` (script dựng ảnh khối và âm tạm, đã đặt), từ S7 thêm `tests/*, addons/gdUnit4/*`, để công cụ và test không nằm trong bản build.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
 - [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
 - [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`. Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).
@@ -190,6 +190,7 @@ Mỗi lỗi là một mục trong phần "Lỗi" của nhật ký sprint đang l
 - **Số để ghi vào nhật ký:** đo tự động bằng bản build debug, chờ máy ổn định 12 giây, chạy lần lượt mức Thấp và mức Chuẩn, mỗi mức 8 giây, rồi tự thoát (khoảng 35 giây). Kết quả in ra màn hình lệnh và ghi nối vào `%APPDATA%\Heavenveil\benchmark.txt`. Từ thư mục `build/windows/`:
   - GPU mặc định: `Heavenveil.console.exe --position 0,0 --disable-vsync -- --do-fps`
   - GPU tích hợp: thêm `--gpu-index 1` ngay sau tên file.
+  - Cảnh khác cảnh chính: thêm `--scene=res://levels/test/test_arena.tscn` sau dấu `--`. Bỏ `--do-fps` đi thì vào chơi luôn cảnh đó; chỉ có trong bản debug.
 - Để cửa sổ hiện trên màn hình và không đụng vào máy khi đang đo: đẩy cửa sổ ra ngoài màn hình làm GPU tích hợp chậm đi rõ rệt. Đo từng GPU một.
 - Đo 2–3 lượt. Muốn biết một thay đổi làm hình nặng lên hay nhẹ đi thì so cột thời gian GPU, vì cột này gần như không đổi giữa các lượt; FPS trên GTX 1650 dao động nhiều theo lúc CPU bận hay rảnh.
 - **Khi nào:** S2-04 (2 preset trên cả GTX 1650 và GPU tích hợp); cổng M1 (đánh đông quái: 12 quái); cổng M2 (bản đồ thử).

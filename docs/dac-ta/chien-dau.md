@@ -3,7 +3,7 @@
 > **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
 > **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 ## 1. Nguyên tắc
 
@@ -17,52 +17,34 @@
 | Trạng thái | Vào khi | Chuyển đi | Ghi chú |
 |---|---|---|---|
 | Idle, Move | Mặc định | Nhấn Đánh → Attack; giữ Đánh → Charge; Né → Dodge; Bí Kỹ → Art; nhấn Pháp → Cast; giữ Pháp → vòng chọn; Hồ lô → Drink; Tương tác → tương tác | Chạy 5 m/giây (`move_speed`); nghiêng cần ít thì đi chậm |
-| Attack (đòn 1 → 2 → 3) | Nhấn Đánh | Nhấn Đánh trong cửa sổ nối đòn → đòn kế; Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Đòn 3 kết thúc chuỗi |
-| Charge | Giữ Đánh quá 0,35 giây (`charge_threshold`) | Thả → đòn tụ lực; Né → hủy, không mất Thể Lực | Đi chậm còn 40% |
-| Dodge | Nhấn Né khi đủ Thể Lực | Từ 0,40 giây được Đánh hoặc Né tiếp; hết → Idle | Hướng né theo cần; không nghiêng cần thì lùi ra sau, quãng ngắn hơn 30% |
-| Hurt | Trúng đòn | Hết 0,30 giây (`player_hitstun`) → Idle | Được Né từ 0,15 giây |
+| Attack (đòn 1 → 2 → 3) | Nhấn Đánh | Nhấn Đánh trong cửa sổ nối đòn → đòn kế; Né từ khung `cancel_from_f`, hoặc lúc còn giữ nút ở tư thế lấy đà → Dodge; hết animation → Idle | Đòn 3 kết thúc chuỗi |
+| Charge | Giữ Đánh quá 0,35 giây (`charge_threshold`) | Thả → đòn tụ lực; Né → hủy, không mất Thể Lực | Đi chậm còn 40% (`charge_move_scale`); xoay theo hướng ngắm. Đã né để hủy thì phải nhấn lại mới tụ tiếp, dù nút vẫn giữ |
+| Dodge | Nhấn Né khi đủ Thể Lực | Từ 0,40 giây (`dodge_cancel_from`) được Đánh hoặc Né tiếp; hết → Idle | Hướng né theo cần; không nghiêng cần thì lùi ra sau, quãng ngắn hơn 30% (`backstep_scale`), mặt giữ hướng cũ (QĐ-027) |
+| Hurt | Trúng đòn | Hết 0,30 giây (`player_hitstun`) → Idle | Được Né từ 0,15 giây (`hurt_dodge_from`) |
 | Drink | Nhấn Hồ lô khi còn lượt | Mục 9 | |
 | Art | Nhấn Bí Kỹ khi đủ Linh Lực | Hết animation → Idle | |
 | Cast | Nhấn Pháp | Hết animation → Idle | |
 | Execution | Nhấn Đánh gần địch đang choáng | Hết animation → Idle | Bất tử suốt đòn |
-| Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài | |
+| Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài (S5) | Trước S5: tạm sống lại tại chỗ sau 2,5 giây |
 
 Sau khi hết choáng, có 0,5 giây (`stun_immunity`) trong đó đòn kế tiếp vẫn trừ máu nhưng không làm choáng lại — tránh bị khóa liên hoàn.
+
+**Nhấn hay giữ (S3-05).** Nhấn Đánh là vào đòn ngay, không chờ xem có giữ hay không. Tới 3 khung trước khung hiệu lực (`swing_lead_f`) mà nút vẫn chưa nhả thì đòn đứng lại ở tư thế lấy đà:
+
+- Nhả ra: chém tiếp. Chém 1 đứng lại từ khung 5, nên nhấn nhanh dưới khoảng 0,08 giây không trễ khung nào; nhấn lâu hơn thì trễ đúng phần giữ thêm.
+- Giữ đủ 0,35 giây tính từ lúc nhấn: sang Charge. Vì vậy giữ nút không ra đòn thường trước rồi mới tụ.
+- Bấm Né lúc đang đứng chờ: né ngay, như lúc đang tụ lực.
+- Giữ đủ lâu mà thiếu Thể Lực cho đòn tụ lực: báo hiệu (mục 7) rồi chém thường.
+- Bật tùy chọn đòn nặng ở nút riêng (mục 14): giữ Đánh không tụ; nhấn `heavy_attack` là vào Charge, nhả sớm vẫn lấy đà đủ 0,35 giây.
 
 ## 3. Bộ đệm phím
 
 - Nhấn Đánh, Né hoặc Bí Kỹ khi chưa được phép thì phím được giữ 0,20 giây (`input_buffer`) và thực hiện ngay khi được phép.
 - Chỉ nhớ phím bấm sau cùng.
+- Nút Đánh còn giữ thì lần nhấn đó chưa hết hạn: giữ sẵn từ giữa phần hồi của đòn trước hay giữa cú né thì vừa rảnh tay là lấy đà rồi tụ lực. Thời gian giữ sẵn chỉ được tính tối đa 0,20 giây, nên không tụ đầy trước được.
 - Đếm bằng thời gian game (cộng `delta`) để hitstop không ăn mất bộ đệm.
 
-```gdscript
-# actors/player/input_buffer.gd
-class_name InputBuffer
-extends RefCounted
-
-var _action: StringName = &""
-var _time_left := 0.0
-
-
-func push(action: StringName, buffer_time: float) -> void:
-	_action = action
-	_time_left = buffer_time
-
-
-# Gọi trong _physics_process; delta đã bị nhân theo tốc độ thời gian
-func tick(delta: float) -> void:
-	_time_left = maxf(_time_left - delta, 0.0)
-	if _time_left == 0.0:
-		_action = &""
-
-
-func consume(action: StringName) -> bool:
-	if _action == action:
-		_action = &""
-		_time_left = 0.0
-		return true
-	return false
-```
+Code: `actors/player/input_buffer.gd`. Trạng thái xét phím chờ trước rồi mới trừ giờ trong cùng nhịp vật lý, nên bấm sớm đúng 0,20 giây vẫn nhận.
 
 ## 4. Bảng thông số đòn — bộ chiêu kiếm (việc S3-10)
 
@@ -78,6 +60,17 @@ Thời gian tính bằng khung hình ở 60 FPS (8 khung ≈ 0,13 giây). "Nối
 | `atk_doat_menh` | Đoạt Mệnh | 12 | 6 | 36 | 54 | — | — | 4,00 | — | 0 | 15 | 0,10 | 0,50 |
 | `atk_nhat_thiem` | Bí Kỹ Nhất Thiểm | 6 | 9 | 24 | 39 | — | 15 | 1,50 | 30 | 0 | 0 | 0,06 | 0,25 |
 
+**Vùng chém và di chuyển** (v0, đề xuất 25/12/2026):
+
+| ID | Tầm (`hit_range`) | Góc quét (`hit_arc`) | Bước tiến (`lunge`) | Đẩy lùi (`knockback`) |
+|---|---|---|---|---|
+| `atk_kiem_1` | 2,0 m | 130° | 0,4 m | 0,3 m |
+| `atk_kiem_2` | 2,0 m | 150° | 0,4 m | 0,3 m |
+| `atk_kiem_3` | 2,3 m | 90° | 0,8 m | 0,9 m |
+| `atk_kiem_tu_luc` | 2,6 m | 170° | 1,2 m | 1,5 m |
+
+- Vùng chém là hình quạt quanh hướng đánh, cao 1,9 m, đỉnh lùi 0,3 m ra sau người để địch đứng sát vẫn trúng. Một nhát trúng mọi mục tiêu trong vùng, mỗi mục tiêu một lần.
+- Bước tiến đi từ 3 khung (`swing_lead_f`) trước khung hiệu lực tới hết khung hiệu lực. Bù nhìn đứng yên nên chỉ lắc mạnh hơn theo đẩy lùi; quái (S4) mới bị đẩy thật.
 - Đánh thường không tốn Thể Lực (thiết kế).
 - Tụ lực: hệ số đòn và Thế tăng đều theo thời gian giữ, từ 0,35 đến 1,0 giây (`charge_max_time`). Thể Lực trừ lúc thả.
 - Nhất Thiểm tốn 20 Linh Lực (cột `mana_cost` của `SkillData`).
@@ -103,7 +96,8 @@ Dòng thời gian một cú né thường:
 
 - Né tốn 20 Thể Lực (`dodge_stamina`). Thiếu Thể Lực thì không né; thanh Thể Lực nháy và có âm báo.
 - Né hủy được giai đoạn hồi của đòn, từ khung `cancel_from_f`.
-- Trong 0,10 giây đầu chưa có khung bất tử, nhưng đòn trúng lúc đó rơi vào cửa sổ Né Chuẩn, nên đầu cú né không có khe hở.
+- Đi nhanh ở đầu cú né, chậm dần về cuối (`dodge_burst`); tổng quãng đúng bằng bảng trên. Lùi ra sau dài 2,45 m với cú né thường.
+- Trong 0,10 giây đầu chưa có khung bất tử, nhưng đòn trúng lúc đó rơi vào cửa sổ Né Chuẩn, nên đầu cú né không có khe hở. Trước S4 chưa có Né Chuẩn, nên trúng trong 0,10 giây đầu vẫn mất máu.
 
 ## 6. Né Chuẩn (S4)
 
@@ -122,7 +116,7 @@ Dòng thời gian một cú né thường:
 - Tối đa theo Nại Lực ([du-lieu.md](../du-lieu.md), mục 5.3).
 - Chỉ tốn khi né (20) và tụ lực (25).
 - Hồi 45 mỗi giây, sau khi ngừng tiêu 0,6 giây.
-- Về 0: không né, không tụ lực được; thanh nháy và có âm báo.
+- Cần đủ lượng mới dùng được: còn 6 Thể Lực thì không né được cú tốn 20. Thiếu, hoặc vừa về 0, thì thanh nháy và có âm báo.
 
 **Linh Lực**
 
@@ -165,7 +159,7 @@ Dòng thời gian một cú né thường:
 - Lúc bắt đầu Đánh, Bí Kỹ hoặc Pháp: chọn địch trong hình nón 70° quanh hướng cần (không nghiêng cần thì quanh hướng đang nhìn), trong 4 m (`soft_lock_range`); phép thì 12 m.
 - Ưu tiên địch gần và nằm giữa hình nón; xoay mặt về mục tiêu ngay khi bắt đầu đòn.
 - Không có ai thì đánh theo hướng cần.
-- Dùng chuột (đề xuất, chốt sau playtest S4): hướng đòn là hướng con trỏ chuột chiếu xuống mặt đất, rồi áp tự nhắm mềm quanh hướng đó.
+- Dùng chuột (QĐ-027): hướng đòn là hướng từ người tới con trỏ, rồi áp tự nhắm mềm quanh hướng đó. Con trỏ chiếu lên mặt phẳng nằm ngang ở ngang thân người (cao 0,8 m so với chân), không chiếu xuống mặt đất: camera nhìn chéo nên chỉ vào thân địch thì tia chiếu chạm đất ở phía sau địch. Nút Đánh trên tay cầm thì theo hướng cần. Có từ S3; xem lại sau playtest S4.
 
 **Khóa mục tiêu (tùy chọn)**
 
@@ -186,7 +180,9 @@ Dòng thời gian một cú né thường:
 | Né Chuẩn | — (chậm 0,3) | 0 | Âm chuông, vệt sáng quanh người chơi |
 
 - Hitstop gọi qua `TimeScale` ([kien-truc.md](../kien-truc.md), mục 9).
-- **Rung màn hình:** mức rung (trauma) cộng dồn, tối đa 1, giảm 1,5 mỗi giây. Độ lệch camera = 0,15 m × trauma², đặt qua `h_offset` và `v_offset` của `Camera3D`. Tắt được trong Cài đặt.
+- **Rung màn hình:** mức rung (trauma) cộng dồn, tối đa 1, giảm 1,5 mỗi giây. Độ lệch camera = 0,15 m × mức rung, đổi hướng mỗi 0,03 giây, đặt qua `h_offset` và `v_offset` của `Camera3D`; đếm bằng giờ thực nên vẫn rung trong lúc khựng hình. Công thức cũ dùng bình phương của mức rung, khiến Chém 1 chỉ lệch 0,16 pixel, không thấy được (đổi ở S3, đề xuất). Tắt được trong Cài đặt.
+- **Vệt chém:** dải lưỡi liềm dài rộng đúng bằng vùng chém, hiện lúc vung. Màu xanh ngọc nhạt, dưới ngưỡng tỏa sáng, vì trắng sáng và đỏ sáng dành cho báo đòn (mục 13).
+- **Chỗ trúng:** ngôi sao vàng nhạt hiện 0,05 giây, hạt văng theo chiều đòn, màu theo chất liệu.
 - Âm thanh theo chất liệu của hurtbox: thịt, kim loại, gỗ, đá, nước ([am-thanh.md](../am-thanh.md)).
 
 ## 13. Quy ước báo đòn (việc S4-09)
@@ -217,6 +213,4 @@ Ngoài checklist cuối S3, S4, S5 và cổng M1 trong [kế hoạch sprint](../
 
 ## 16. Câu hỏi mở
 
-- Né khi không nghiêng cần: lùi ra sau (đề xuất) hay né về hướng đang nhìn?
-- Dùng chuột: đòn theo con trỏ (đề xuất) hay theo hướng di chuyển?
 - Người chơi có thanh Thế riêng (bị đánh ngã bởi đòn nặng) không? Đề xuất: chưa có ở Giai đoạn 1, xem lại ở Giai đoạn 3.

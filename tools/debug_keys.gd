@@ -5,18 +5,36 @@ extends Node
 
 ## Tham số dòng lệnh (sau dấu "--") để đo FPS rồi thoát, xem tools/benchmark.gd.
 const BENCHMARK_ARGUMENT := "--do-fps"
+## Tham số dòng lệnh để vào thẳng một cảnh, ví dụ --scene=res://levels/test/test_arena.tscn. Bản
+## build không nhận đường dẫn cảnh trực tiếp như khi chạy bằng Godot.
+const SCENE_ARGUMENT := "--scene="
 
 ## Camera được F7 đổi orthographic ↔ perspective, F12 bật tắt dựng hình pixel.
 @export var camera_rig: CameraRig
 ## F11 đổi mức đồ họa của node này; F10 ghi tên mức đồ họa trong bảng FPS.
 @export var level_look: LevelLook
+## F2 hiện trạng thái của người chơi, F4 bật tắt bất tử. Cảnh không có người chơi thì bỏ trống.
+@export var player: Player
+
+# Cảnh mở theo tham số cũng có DebugKeys; biến static để nó không mở lại lần nữa
+static var _scene_opened := false
 
 var _overlay: PerformanceOverlay
+var _hitbox_view: HitboxView
+var _player_view: PlayerView
+# Dòng chữ nhắc là đang bật bất tử
+var _invincible_note: CanvasLayer
 
 
 func _ready() -> void:
 	if not OS.is_debug_build():
 		queue_free()
+		return
+	var scene_path := _requested_scene()
+	if scene_path != "" and not _scene_opened:
+		_scene_opened = true
+		# Cảnh đang nạp dở, đợi hết khung hình này mới đổi
+		get_tree().change_scene_to_file.call_deferred(scene_path)
 		return
 	# Phím debug chạy cả khi game tạm dừng
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -31,6 +49,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	match key.physical_keycode:
+		KEY_F1:
+			_toggle_hitbox_view()
+		KEY_F2:
+			_toggle_player_view()
+		KEY_F4:
+			_toggle_invincible()
 		KEY_F7:
 			if camera_rig != null:
 				camera_rig.toggle_projection()
@@ -46,6 +70,61 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_:
 			return
 	get_viewport().set_input_as_handled()
+
+
+func _requested_scene() -> String:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with(SCENE_ARGUMENT):
+			return argument.trim_prefix(SCENE_ARGUMENT)
+	return ""
+
+
+func _toggle_hitbox_view() -> void:
+	if _hitbox_view != null:
+		_hitbox_view.queue_free()
+		_hitbox_view = null
+	else:
+		_hitbox_view = HitboxView.new()
+		add_child(_hitbox_view)
+	for node: Node in get_tree().get_nodes_in_group(DamageNumbers.GROUP):
+		(node as DamageNumbers).enabled = _hitbox_view != null
+
+
+func _toggle_player_view() -> void:
+	if _player_view != null:
+		_player_view.queue_free()
+		_player_view = null
+		return
+	if not is_instance_valid(player):
+		return
+	_player_view = PlayerView.new()
+	_player_view.player = player
+	add_child(_player_view)
+
+
+func _toggle_invincible() -> void:
+	if not is_instance_valid(player):
+		return
+	player.set_invincible(not player.invincible)
+	if _invincible_note == null:
+		_invincible_note = _create_invincible_note()
+		add_child(_invincible_note)
+	_invincible_note.visible = player.invincible
+
+
+func _create_invincible_note() -> CanvasLayer:
+	var label := Label.new()
+	label.text = "Bất tử (F4)"
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.set_anchors_and_offsets_preset(
+			Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 32)
+	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	label.add_theme_constant_override(&"outline_size", 8)
+	label.add_theme_color_override(&"font_outline_color", Color(0.05, 0.04, 0.08, 0.9))
+	var layer := CanvasLayer.new()
+	layer.layer = 99
+	layer.add_child(label)
+	return layer
 
 
 func _toggle_overlay() -> void:

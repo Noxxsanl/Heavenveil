@@ -5,6 +5,9 @@ extends CanvasLayer
 
 const REFRESH := 1.0
 
+## Góc trái trên, dưới các thanh của HUD.
+const LABEL_POSITION := Vector2(32, 104)
+
 ## Để đo đúng viewport đang dựng 3D; bỏ trống thì chỉ đo cửa sổ.
 var camera_rig: CameraRig
 ## Để ghi tên mức đồ họa; cảnh không có thì bỏ trống.
@@ -24,7 +27,7 @@ var _measured: Array[RID] = []
 func _ready() -> void:
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_label.position = Vector2(24, 18)
+	_label.position = LABEL_POSITION
 	_label.add_theme_constant_override(&"outline_size", 8)
 	_label.add_theme_color_override(&"font_outline_color", Color(0.05, 0.04, 0.08, 0.9))
 	add_child(_label)

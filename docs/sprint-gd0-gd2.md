@@ -2,8 +2,8 @@
 
 > **Phạm vi:** Giai đoạn 0 (Tiền kỳ), Giai đoạn 1 (Prototype chiến đấu), Giai đoạn 2 (Hệ thống lõi) — 12 sprint, mỗi sprint 2 tuần.
 > **Giả định:** 1 người làm, 15–20 giờ mỗi tuần (30–40 giờ mỗi sprint). Mỗi sprint chỉ lên kế hoạch khoảng 30–34 giờ; phần còn lại để dự phòng.
-> **Lịch:** tính từ thứ Hai 14/12/2026, có 1 tuần nghỉ Tết Nguyên Đán (01/02 – 07/02/2027). Nếu bắt đầu ngày khác, giữ nguyên thứ tự sprint, chỉ dời ngày.
-> **Nguồn:** tài liệu thiết kế và tab "Kế hoạch tới hết Hồi 2". File này lùi 2 tuần so với tab đó (tab giả định bắt đầu 30/11/2026) và thêm tuần nghỉ Tết.
+> **Lịch:** tính từ thứ Hai 14/12/2026, có 2 tuần nghỉ Tết Nguyên Đán (01/02 – 14/02/2027; đổi từ 1 tuần ngày 25/12/2026, [quyet-dinh.md](quyet-dinh.md), QĐ-025). Nếu bắt đầu ngày khác, giữ nguyên thứ tự sprint, chỉ dời ngày.
+> **Nguồn:** tài liệu thiết kế và tab "Kế hoạch tới hết Hồi 2". File này lùi 2 tuần so với tab đó (tab giả định bắt đầu 30/11/2026) và thêm 2 tuần nghỉ Tết.
 
 ## Mục lục
 
@@ -20,23 +20,23 @@
 | S1 | GĐ0 · Tiền kỳ | 14/12 – 27/12/2026 | Nền móng dự án, camera 2.5D | Nhân vật tạm đi lại trong cảnh đầm dựng khối, đổi được kiểu camera | 32 |
 | S2 | GĐ0 · Tiền kỳ | 28/12/2026 – 10/01/2027 | Cảnh test HD-2D, chốt phong cách | **Cổng M0:** ảnh chụp "ra chất", cảnh test 60 FPS | 29,5 |
 | S3 | GĐ1 · Prototype chiến đấu | 11/01 – 24/01/2027 | Đòn đánh cơ bản và cảm giác đánh | Đánh bù nhìn: combo 3 đòn, tụ lực, né | 34,5 |
-| S4 | GĐ1 · Prototype chiến đấu | 25/01 – 14/02/2027 (nghỉ Tết 01/02 – 07/02) | Né Chuẩn, thanh Thế, 2 quái đầu | Đánh 2 quái, có Né Chuẩn và Đoạt Mệnh | 32,5 |
-| S5 | GĐ1 · Prototype chiến đấu | 15/02 – 28/02/2027 | Boss mẫu, hồ lô, Linh Đài, Linh Thạch | Đánh boss Hà Bá bản khối xám; chết rồi quay lại nhặt Linh Thạch | 31,5 |
-| S6 | GĐ1 · Prototype chiến đấu | 01/03 – 14/03/2027 | Playtest, chỉnh cảm giác, trợ năng cơ bản | **Cổng M1:** đấu trường 10 phút "đã tay" | 31 |
-| S7 | GĐ2 · Hệ thống lõi | 15/03 – 28/03/2027 | Lớp dữ liệu và chỉ số | Sửa số trong bảng tính → game nhận ngay | 31,5 |
-| S8 | GĐ2 · Hệ thống lõi | 29/03 – 11/04/2027 | Tạo nhân vật, lên cấp, cảnh giới | Tạo nhân vật, thắp sao lên cấp, đột phá Liên Tú thử | 31 |
-| S9 | GĐ2 · Hệ thống lõi | 12/04 – 25/04/2027 | Túi đồ, trang bị, vòng chọn Pháp | Mặc đồ, đổi vũ khí, dùng vòng chọn 8 ô | 30,5 |
-| S10 | GĐ2 · Hệ thống lõi | 26/04 – 09/05/2027 | Rèn, luyện đan, cửa hàng, rơi đồ | Hạ quái → nguyên liệu → rèn, luyện đan | 29,5 |
-| S11 | GĐ2 · Hệ thống lõi | 10/05 – 23/05/2027 | Nhiệm vụ, hội thoại, cờ thế giới, danh vọng | 3 nhiệm vụ mẫu chạy trọn từ nhận tới trả | 29,5 |
-| S12 | GĐ2 · Hệ thống lõi | 24/05 – 06/06/2027 | Lưu/tải, cài đặt, menu, build tự động | **Cổng M2:** vòng chơi trọn với mọi hệ thống | 31 |
+| S4 | GĐ1 · Prototype chiến đấu | 25/01 – 21/02/2027 (nghỉ Tết 01/02 – 14/02) | Né Chuẩn, thanh Thế, 2 quái đầu | Đánh 2 quái, có Né Chuẩn và Đoạt Mệnh | 32,5 |
+| S5 | GĐ1 · Prototype chiến đấu | 22/02 – 07/03/2027 | Boss mẫu, hồ lô, Linh Đài, Linh Thạch | Đánh boss Hà Bá bản khối xám; chết rồi quay lại nhặt Linh Thạch | 31,5 |
+| S6 | GĐ1 · Prototype chiến đấu | 08/03 – 21/03/2027 | Playtest, chỉnh cảm giác, trợ năng cơ bản | **Cổng M1:** đấu trường 10 phút "đã tay" | 31 |
+| S7 | GĐ2 · Hệ thống lõi | 22/03 – 04/04/2027 | Lớp dữ liệu và chỉ số | Sửa số trong bảng tính → game nhận ngay | 31,5 |
+| S8 | GĐ2 · Hệ thống lõi | 05/04 – 18/04/2027 | Tạo nhân vật, lên cấp, cảnh giới | Tạo nhân vật, thắp sao lên cấp, đột phá Liên Tú thử | 31 |
+| S9 | GĐ2 · Hệ thống lõi | 19/04 – 02/05/2027 | Túi đồ, trang bị, vòng chọn Pháp | Mặc đồ, đổi vũ khí, dùng vòng chọn 8 ô | 30,5 |
+| S10 | GĐ2 · Hệ thống lõi | 03/05 – 16/05/2027 | Rèn, luyện đan, cửa hàng, rơi đồ | Hạ quái → nguyên liệu → rèn, luyện đan | 29,5 |
+| S11 | GĐ2 · Hệ thống lõi | 17/05 – 30/05/2027 | Nhiệm vụ, hội thoại, cờ thế giới, danh vọng | 3 nhiệm vụ mẫu chạy trọn từ nhận tới trả | 29,5 |
+| S12 | GĐ2 · Hệ thống lõi | 31/05 – 13/06/2027 | Lưu/tải, cài đặt, menu, build tự động | **Cổng M2:** vòng chơi trọn với mọi hệ thống | 31 |
 
 **Tổng:** 374 giờ trong 24 tuần làm việc — trung bình khoảng 15,6 giờ mỗi tuần.
 
 ### Ba cột mốc
 
 - **M0 — hết S2 (10/01/2027):** chốt phong cách art, camera, font tiếng Việt; cảnh test 60 FPS.
-- **M1 — hết S6 (14/03/2027):** chiến đấu "đã tay" qua playtest 3–5 người.
-- **M2 — hết S12 (06/06/2027):** mọi hệ thống của tài liệu thiết kế chạy được với dữ liệu tạm.
+- **M1 — hết S6 (21/03/2027):** chiến đấu "đã tay" qua playtest 3–5 người.
+- **M2 — hết S12 (13/06/2027):** mọi hệ thống của tài liệu thiết kế chạy được với dữ liệu tạm.
 
 ### Phụ thuộc chính
 
@@ -190,7 +190,7 @@ func stop(duration := 0.06) -> void:
 
 ### S4 — Né Chuẩn, thanh Thế, 2 quái đầu
 
-**25/01 – 14/02/2027 · GĐ1 · 32,5 giờ · nghỉ Tết 01/02 – 07/02**
+**25/01 – 21/02/2027 · GĐ1 · 32,5 giờ · nghỉ Tết 01/02 – 14/02**
 
 **Mục tiêu:** lớp phòng thủ và kẻ địch — Né Chuẩn kèm phản kích, thanh Thế kèm Đoạt Mệnh, tự nhắm mềm và khóa mục tiêu, 2 quái có AI, hệ báo đòn.
 
@@ -221,13 +221,13 @@ func stop(duration := 0.06) -> void:
 - [ ] 2 quái đuổi, đánh, đi vòng vật cản, không kẹt.
 - [ ] Mọi đòn của quái có báo trước.
 
-**Rủi ro:** Tết làm đứt mạch → buổi đầu tiên sau Tết (08/02) dành 1–2 giờ đọc lại ghi chú sprint trước khi code tiếp.
+**Rủi ro:** Tết làm đứt mạch → buổi đầu tiên sau Tết (15/02) dành 1–2 giờ đọc lại ghi chú sprint trước khi code tiếp.
 
 ---
 
 ### S5 — Boss mẫu, hồ lô, Linh Đài, Linh Thạch
 
-**15/02 – 28/02/2027 · GĐ1 · 31,5 giờ**
+**22/02 – 07/03/2027 · GĐ1 · 31,5 giờ**
 
 **Mục tiêu:** vòng lặp souls-lite đầu tiên — boss 2 phase, hồ lô, nghỉ ở Linh Đài, chết rơi Linh Thạch; Bí Kỹ và Pháp đầu tiên.
 
@@ -264,7 +264,7 @@ func stop(duration := 0.06) -> void:
 
 ### S6 — Playtest, chỉnh cảm giác, trợ năng cơ bản (Cổng M1)
 
-**01/03 – 14/03/2027 · GĐ1 · 31 giờ**
+**08/03 – 21/03/2027 · GĐ1 · 31 giờ**
 
 **Mục tiêu:** đưa prototype cho người thật chơi, chỉnh theo phản hồi, thêm trợ năng tối thiểu.
 
@@ -315,7 +315,7 @@ func remap(action: StringName, new_event: InputEvent) -> void:
 
 ### S7 — Lớp dữ liệu và chỉ số
 
-**15/03 – 28/03/2027 · GĐ2 · 31,5 giờ**
+**22/03 – 04/04/2027 · GĐ2 · 31,5 giờ**
 
 **Mục tiêu:** mọi con số nằm trong dữ liệu, không nằm trong code; hệ chỉ số 8 thuộc tính và cách vũ khí ăn theo chỉ số.
 
@@ -375,7 +375,7 @@ static func curve(v: int) -> float:
 
 ### S8 — Tạo nhân vật, lên cấp, cảnh giới
 
-**29/03 – 11/04/2027 · GĐ2 · 31 giờ**
+**05/04 – 18/04/2027 · GĐ2 · 31 giờ**
 
 **Mục tiêu:** từ màn tạo nhân vật tới lên cấp ở Linh Đài và đột phá cảnh giới đầu tiên.
 
@@ -410,7 +410,7 @@ static func curve(v: int) -> float:
 
 ### S9 — Túi đồ, trang bị, vòng chọn Pháp
 
-**12/04 – 25/04/2027 · GĐ2 · 30,5 giờ**
+**19/04 – 02/05/2027 · GĐ2 · 30,5 giờ (có nghỉ lễ 30/4 – 1/5)**
 
 **Mục tiêu:** túi đồ, ô trang bị, tải trọng, yêu cầu thuộc tính, lắp Bí Kỹ, đổi Phú Linh và vòng chọn 8 ô của nút Pháp.
 
@@ -444,7 +444,7 @@ static func curve(v: int) -> float:
 
 ### S10 — Rèn, luyện đan, cửa hàng, rơi đồ
 
-**26/04 – 09/05/2027 · GĐ2 · 29,5 giờ (có nghỉ lễ 30/4 – 1/5)**
+**03/05 – 16/05/2027 · GĐ2 · 29,5 giờ**
 
 **Mục tiêu:** vòng nâng cấp hoàn chỉnh — hạ quái, nhặt nguyên liệu, rèn và luyện đan, mua bán.
 
@@ -476,7 +476,7 @@ static func curve(v: int) -> float:
 
 ### S11 — Nhiệm vụ, hội thoại, cờ thế giới, danh vọng
 
-**10/05 – 23/05/2027 · GĐ2 · 29,5 giờ**
+**17/05 – 30/05/2027 · GĐ2 · 29,5 giờ**
 
 **Mục tiêu:** hệ nhiệm vụ, hội thoại có lựa chọn, cờ thế giới bền vững, danh vọng phe và truyền tống.
 
@@ -509,7 +509,7 @@ static func curve(v: int) -> float:
 
 ### S12 — Lưu/tải, cài đặt, menu, build tự động (Cổng M2)
 
-**24/05 – 06/06/2027 · GĐ2 · 31 giờ**
+**31/05 – 13/06/2027 · GĐ2 · 31 giờ**
 
 **Mục tiêu:** lưu và tải mọi thứ, cài đặt đầy đủ, menu, build tự động; tích hợp mọi hệ thống trên một bản đồ thử.
 

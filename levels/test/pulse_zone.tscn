@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test/pulse_zone.gd" id="1_zone"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thu_ne.tres" id="2_attack"]
+[ext_resource type="Resource" path="res://data/enemies/enm_bu_nhin.tres" id="3_attacker"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Shader" path="res://shaders/ground_ring.gdshader" id="5_ring"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 1.9
+radius = 1.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 0
+shader = ExtResource("5_ring")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+material = SubResource("ShaderMaterial_ring")
+size = Vector2(3.2, 3.2)
+
+[node name="PulseZone" type="Node3D"]
+script = ExtResource("1_zone")
+attack = ExtResource("2_attack")
+attacker = ExtResource("3_attacker")
+
+[node name="Hitbox" type="Area3D" parent="." node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("4_hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CylinderShape3D_zone")
+disabled = true
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ring")
