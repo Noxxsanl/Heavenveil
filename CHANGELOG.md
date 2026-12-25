@@ -4,6 +4,10 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
+## [0.0.2] — 25/12/2026
+
+Bản qua cổng M0: góc đầm hoàn chỉnh, chốt phong cách hình ảnh. Gồm mọi thay đổi từ đầu dự án.
+
 ### Thêm
 
 - 16/12/2026: hướng dẫn cài môi trường [docs/SETUP.md](docs/SETUP.md).
@@ -41,6 +45,7 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 - 24/12/2026: không dùng board Kanban, bỏ việc S1-10; trạng thái việc và lỗi ghi trong nhật ký sprint ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-017). Khung bảng cân bằng của S1-11 viết bằng markdown thay cho Google Sheets (QĐ-018).
 - 25/12/2026: `test_marsh` dựng lại toàn bộ bố cục; nước giờ chặn người chơi, đi ra nước chỉ qua cầu. Ảnh khối của S1-06 vẽ lại theo bảng màu, giữ nguyên tên file và ID khối.
 - 25/12/2026: dáng chạy của `HumanModel`: bàn chân chạm đất đứng yên một chỗ ở mọi tốc độ, có dáng đi chậm; tóc mái ngắn lại, mắt cao lên (S2-06).
+- 25/12/2026: chốt bảng màu, camera, font, cách vẽ khối bằng script và hai mức đồ họa ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-020 đến QĐ-024).
 
 ### Sửa
 
