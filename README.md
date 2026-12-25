@@ -4,7 +4,7 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
 
 ![Góc đầm lau sậy ở cổng M0](docs/anh/ra-chat-m0.png)
 
-**Trạng thái:** Giai đoạn 0 · S1 và S2 đã làm xong phần code và hình, đang chờ chơi thử. Chạy được cảnh đầm thử (đi lại, đổi camera, đổi mức đồ họa); chưa có chiến đấu.
+**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.0.2`. Chạy được cảnh đầm thử (đi lại, đổi camera, đổi mức đồ họa); chưa có chiến đấu. Tiếp theo: S3, đòn đánh cơ bản.
 
 ## Bắt đầu
 

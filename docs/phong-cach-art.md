@@ -1,6 +1,6 @@
 # Phong cách art
 
-> **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số là đề xuất của S2-10, đang dùng, chờ bạn nhận xét.
+> **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số ở mục 1 đã chốt ngày 25/12/2026.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
 > **Cập nhật:** 25/12/2026
@@ -11,14 +11,14 @@
 
 | Hạng mục | Giá trị | Trạng thái |
 |---|---|---|
-| Dựng hình | Cảnh 3D dựng ở ảnh cao 540 px (rộng theo tỉ lệ cửa sổ, 960 px ở 16:9) rồi phóng lên màn hình: ×2 ở 1080p, cách phóng giữ pixel sắc ở tỉ lệ lẻ. UI vẽ ở độ phân giải gốc. Node `PixelView` trong `CameraRig` ([kien-truc.md](kien-truc.md), mục 2) | Đề xuất (QĐ-021) |
-| Mật độ pixel | 48 px = 1 m (khung nhìn 11,25 m × 48 = 540 px); mỗi ô GridMap 1 m, mỗi mặt khối texture 48×48 | Đề xuất (QĐ-021) |
+| Dựng hình | Cảnh 3D dựng ở ảnh cao 540 px (rộng theo tỉ lệ cửa sổ, 960 px ở 16:9) rồi phóng lên màn hình: ×2 ở 1080p, cách phóng giữ pixel sắc ở tỉ lệ lẻ. UI vẽ ở độ phân giải gốc. Node `PixelView` trong `CameraRig` ([kien-truc.md](kien-truc.md), mục 2) | Đã chốt (QĐ-021) |
+| Mật độ pixel | 48 px = 1 m (khung nhìn 11,25 m × 48 = 540 px); mỗi ô GridMap 1 m, mỗi mặt khối texture 48×48 | Đã chốt (QĐ-021) |
 | Nhân vật | Mô hình 3D tô toon, cao khoảng 1,65 m (khoảng 80 px trên ảnh dựng), ghép từ khối cơ bản | QĐ-019 |
 | Hướng | Mô hình xoay mượt theo hướng chạy, không chia bộ hướng | QĐ-019 |
 | Boss | Thiết kế ghi khung sprite 128–256 px (4–8 m ở 32 px = 1 m); quy ra kích thước mô hình khi làm boss đầu tiên (S5) | Thiết kế; quy đổi ở S5 |
 | Viền | Viền tối 1 px ở mép vật do hậu kỳ vẽ (`shaders/pixel_edges.gdshader`), không vẽ tay | QĐ-019 |
-| Bảng màu | 48 màu trong `art/palette/main.gpl`, dùng chung cho ảnh khối, đồ vật, UI, hạt; màu vật liệu nhân vật chọn gần bảng màu | Đề xuất (QĐ-020) |
-| Camera | Orthographic; khung nhìn cao 11,25 m (`view_height`); nghiêng 40° (`pitch_deg`); xoay ngang 45° (`yaw_deg`) nên thấy hai mặt bên của khối. F7 đổi sang perspective FOV 30° (`fov_deg`) để so. `far` 45 m: Godot trải bản đồ bóng của camera orthographic hết tầm `far`, để mặc định 4.000 m thì bóng đổ biến mất | Đề xuất (QĐ-021) |
+| Bảng màu | 48 màu trong `art/palette/main.gpl`, dùng chung cho ảnh khối, đồ vật, UI, hạt; màu vật liệu nhân vật chọn gần bảng màu | Đã chốt (QĐ-020) |
+| Camera | Orthographic; khung nhìn cao 11,25 m (`view_height`); nghiêng 40° (`pitch_deg`); xoay ngang 45° (`yaw_deg`) nên thấy hai mặt bên của khối. F7 đổi sang perspective FOV 30° (`fov_deg`) để so. `far` 45 m: Godot trải bản đồ bóng của camera orthographic hết tầm `far`, để mặc định 4.000 m thì bóng đổ biến mất | Đã chốt (QĐ-021) |
 
 ## 2. Bảng màu
 
