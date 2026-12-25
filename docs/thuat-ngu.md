@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -181,6 +181,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Hồi | Màn truyện; Mở đầu là Hồi 0 | Act | `act`; `h0`…`h5` |
 | Luân Hồi | Chơi lại sau khi phá đảo | New Game+ | `new_game_plus` |
 | Độ khó | Phàm Nhân, Tu Sĩ, Nghịch Thiên | Difficulty | `pham_nhan`, `tu_si`, `nghich_thien` |
+| Mức đồ họa | Thấp cho GPU tích hợp, Chuẩn cho GTX 1650 | Graphics preset | `GraphicsPreset`; `thap`, `chuan` |
 
 ## 9. Phe và hội
 

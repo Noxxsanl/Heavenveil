@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức bus, cách phát âm thanh trong code, quy ước file, danh sách SFX và nhạc cần cho tới hết Giai đoạn 2. Mục 10–12 là sản phẩm của việc S2-09 (moodboard nhạc và danh sách SFX).
 > **Dùng khi:** S2-09; S3 (âm vung, âm trúng đòn tạm); S5 (`AudioManager`, S5-09); S6 (âm UI); S12 (cài đặt âm lượng).
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 ## 1. Hướng âm thanh
 
@@ -248,6 +248,7 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm từ t
 | `sfx_tu_luc` | Đang tụ lực (lặp) và tiếng "ting" khi đầy | S3 | 1 + 1 | |
 | `sfx_ne` | Lướt né: gió, vạt áo | S3 | 2 | |
 | `sfx_buoc_chan_bun` | Bước chân trên bùn đất | S3 | 4 | |
+| `sfx_buoc_chan_co`, `sfx_buoc_chan_go`, `sfx_buoc_chan_da` | Bước chân trên cỏ, cầu ván, đường đá (đề xuất 25/12/2026: góc đầm của S2-08 có ba mặt đường này) | S5 | 4 mỗi loại | |
 | `sfx_nguoi_choi_trung` | Người chơi trúng đòn: va chạm và tiếng kêu | S3 | 3 | |
 | `sfx_hit_thit`, `sfx_hit_kim_loai`, `sfx_hit_go`, `sfx_hit_da`, `sfx_hit_nuoc` | Trúng đòn theo chất liệu | S3 tạm, S5-09 bản tốt | 2–3 mỗi loại | |
 | `sfx_ne_chuan`, `sfx_pha_the`, `sfx_phan_kich`, `sfx_het_the_luc`, `sfx_bao_do` | Âm báo (mục 9) | S4 | 1 mỗi loại | |

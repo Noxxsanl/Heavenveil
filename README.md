@@ -2,7 +2,9 @@
 
 Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build nhân vật tự do kiểu Elden Ring. Làm bằng Godot 4 và GDScript.
 
-**Trạng thái:** Giai đoạn 0 · sprint S1 (14/12 – 27/12/2026). Chưa có bản chơi được.
+![Góc đầm lau sậy ở cổng M0](docs/anh/ra-chat-m0.png)
+
+**Trạng thái:** Giai đoạn 0 · S1 và S2 đã làm xong phần code và hình, đang chờ chơi thử. Chạy được cảnh đầm thử (đi lại, đổi camera, đổi mức đồ họa); chưa có chiến đấu.
 
 ## Bắt đầu
 
@@ -20,7 +22,7 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
 ## Cấu trúc thư mục
 
 ```text
-addons/  autoload/  data/  dialogue/  actors/  components/  combat/  objects/
+addons/  autoload/  data/  dialogue/  actors/  camera/  components/  combat/  objects/
 levels/  ui/  vfx/  shaders/  audio/  art/  tools/  tests/  docs/
 ```
 

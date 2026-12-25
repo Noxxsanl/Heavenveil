@@ -1,26 +1,50 @@
 # Phong cách art
 
-> **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các ô ghi "chốt ở S2" điền sau cổng M0 (S2-10).
+> **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số là đề xuất của S2-10, đang dùng, chờ bạn nhận xét.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
-> **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế).
-> **Cập nhật:** 24/12/2026
+> **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
+> **Cập nhật:** 25/12/2026
+
+![Góc đầm ở cổng M0](anh/ra-chat-m0.png)
 
 ## 1. Thông số chính
 
 | Hạng mục | Giá trị | Trạng thái |
 |---|---|---|
-| Dựng hình | Cảnh 3D dựng ở ảnh cao 540 px (rộng theo tỉ lệ cửa sổ, 960 px ở 16:9) rồi phóng lên màn hình: ×2 ở 1080p, cách phóng giữ pixel sắc ở tỉ lệ lẻ. UI vẽ ở độ phân giải gốc. Node `PixelView` trong `CameraRig` ([kien-truc.md](kien-truc.md), mục 2) | Đề xuất (QĐ-019); chốt ở S2-10 |
-| Mật độ pixel | 48 px = 1 m (khung nhìn 11,25 m × 48 = 540 px); mỗi ô GridMap 1 m, mỗi mặt khối texture 48×48 | Đề xuất (QĐ-019); chốt ở S2-10 |
+| Dựng hình | Cảnh 3D dựng ở ảnh cao 540 px (rộng theo tỉ lệ cửa sổ, 960 px ở 16:9) rồi phóng lên màn hình: ×2 ở 1080p, cách phóng giữ pixel sắc ở tỉ lệ lẻ. UI vẽ ở độ phân giải gốc. Node `PixelView` trong `CameraRig` ([kien-truc.md](kien-truc.md), mục 2) | Đề xuất (QĐ-021) |
+| Mật độ pixel | 48 px = 1 m (khung nhìn 11,25 m × 48 = 540 px); mỗi ô GridMap 1 m, mỗi mặt khối texture 48×48 | Đề xuất (QĐ-021) |
 | Nhân vật | Mô hình 3D tô toon, cao khoảng 1,65 m (khoảng 80 px trên ảnh dựng), ghép từ khối cơ bản | QĐ-019 |
 | Hướng | Mô hình xoay mượt theo hướng chạy, không chia bộ hướng | QĐ-019 |
 | Boss | Thiết kế ghi khung sprite 128–256 px (4–8 m ở 32 px = 1 m); quy ra kích thước mô hình khi làm boss đầu tiên (S5) | Thiết kế; quy đổi ở S5 |
 | Viền | Viền tối 1 px ở mép vật do hậu kỳ vẽ (`shaders/pixel_edges.gdshader`), không vẽ tay | QĐ-019 |
-| Bảng màu | Khoảng 48 màu dùng chung cho ảnh khối, UI, hạt; màu vật liệu nhân vật chọn gần bảng màu | Thiết kế |
-| Camera | Khung nhìn tại nhân vật (`view_height`, là size khi orthographic) ___ m; orthographic hay perspective, FOV (`fov_deg`) ___°; nghiêng (`pitch_deg`) ___°; xoay ngang (`yaw_deg`) ___° (thử: khung 10–14 m, FOV 25–35°, nghiêng 35–45°, xoay ngang 0° nhìn thẳng hoặc 45° nhìn chéo). `far` 45 m: Godot trải bản đồ bóng của camera orthographic hết tầm `far`, để mặc định 4.000 m thì bóng đổ biến mất | Chốt ở S2 (CQ-02) |
+| Bảng màu | 48 màu trong `art/palette/main.gpl`, dùng chung cho ảnh khối, đồ vật, UI, hạt; màu vật liệu nhân vật chọn gần bảng màu | Đề xuất (QĐ-020) |
+| Camera | Orthographic; khung nhìn cao 11,25 m (`view_height`); nghiêng 40° (`pitch_deg`); xoay ngang 45° (`yaw_deg`) nên thấy hai mặt bên của khối. F7 đổi sang perspective FOV 30° (`fov_deg`) để so. `far` 45 m: Godot trải bản đồ bóng của camera orthographic hết tầm `far`, để mặc định 4.000 m thì bóng đổ biến mất | Đề xuất (QĐ-021) |
 
 ## 2. Bảng màu
 
-- Một bảng màu chung trong `art/palette/main.gpl`; Aseprite và Pixelorama đều mở được file `.gpl`. Cần màu mới thì thêm vào bảng trước rồi mới dùng.
+- Một bảng màu chung `art/palette/main.gpl`; GIMP, Aseprite và Pixelorama đều mở được file `.gpl`. Cần màu mới thì thêm vào bảng trước rồi mới dùng. Script và tài liệu gọi màu bằng tên, số càng lớn càng sáng:
+
+| Nhóm | Dùng cho | Nhóm | Dùng cho |
+|---|---|---|---|
+| `reu_1`–`reu_6` | Cỏ, lá, liễu | `nguoi_1`–`nguoi_3` | Da |
+| `dat_1`–`dat_5` | Đất, vách bờ | `vai_1`–`vai_4` | Vải, giấy, chữ |
+| `bun_1`–`bun_3` | Bùn, đáy nước | `toc_1`, `toc_2` | Tóc, nền bảng UI |
+| `nuoc_1`–`nuoc_5` | Nước, bọt | `son_1`, `son_2` | Sơn đỏ: đèn, dây, nút đang bấm |
+| `go_1`–`go_5` | Ván, cọc, thuyền | `den_1`, `den_2` | Ánh đèn, viền nút được chọn |
+| `da_1`–`da_5` | Đá | `sen_1`, `sen_2` | Hoa sen, hoa dại |
+| `lau_1`–`lau_4` | Lau, cỏ khô, cót | | |
+
+- **Ba bảng màu thử của S1-08** nằm cạnh `main.gpl`, cùng tên màu nên thay cho nhau được. Đang dùng A:
+
+| Bảng | File | Cảm giác |
+|---|---|---|
+| A · Rêu nắng | `thu_a_reu_nang.gpl` | Trời sáng, rêu ấm, nước xanh cổ vịt, lau vàng nhạt |
+| B · Sương xám | `thu_b_suong_xam.gpl` | Rêu ngả xám, ít bão hòa, mát; gần tông Hồi 1 trong thiết kế nhất |
+| C · Lau chín | `thu_c_lau_chin.gpl` | Cuối thu, cỏ và lau ngả vàng, nước lam tím |
+
+![Từ trên xuống: A, B, C](anh/bang-mau-thu.jpg)
+
+- **Đổi bảng màu:** chép file muốn dùng đè lên `main.gpl`, rồi chạy ba lệnh ở mục 5. Màu vật liệu của nhân vật (mục 3) và màu trong Theme viết tay theo bảng màu nên không tự đổi theo.
 - **Tông chủ đạo theo Hồi** (thiết kế): Hồi 1 rêu – sương xám; Hồi 2 đỏ huyết nguyệt – gạch đen; Hồi 3 trắng mây – lam ngọc; Hồi 4 tím than – đỏ tinh thạch; Hồi 5 vàng kim – bạch ngọc. Cảnh đầm hiện dựng trời sáng (bạn chọn 24/12/2026, mục 6).
 - **Màu dành riêng:**
   - Trắng sáng và đỏ sáng của báo đòn ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 13): không dùng ở độ sáng đó cho thứ khác.
@@ -51,7 +75,7 @@
 | Animation | Cách làm | Ghi chú |
 |---|---|---|
 | `idle` | Code trong `HumanModel`: thở, đầu nhìn quanh nhẹ | |
-| `run` | Code trong `HumanModel`: sải chân khớp tốc độ chạy, nghiêng người, vung tay | Một chu kỳ 2,4 m (`stride_length`), chân không trượt ở 5 m/giây |
+| `run` (chậm thì thành đi bộ) | Code trong `HumanModel`: bàn chân đi theo đường của một bước, góc đùi và gối tính ngược lại cho chân với tới đất; đổ người, vung tay | Một chu kỳ 2,4 m khi chạy (`stride_length`), 1,3 m khi đi chậm (`walk_stride`). Bàn chân chạm đất đứng yên: đo được trượt 2,0–2,5% quãng đường ở 1–5 m/giây |
 | `attack1`, `attack2`, `attack3`, `charge`, `dodge`, `hurt`, `drink`, `art`, `cast`, `execution`, `dead` | Chờ CQ-09 ([quyet-dinh.md](quyet-dinh.md), mục 2) | Thời lượng theo bảng thông số đòn |
 
 - Thông số dáng (góc vung, độ nghiêng, độ cứng lò xo…) là biến `@export` của `HumanModel`, chỉnh trong Inspector; không phải số cân bằng. Tóc, đuôi dây thừng, hai vạt áo chạy theo lò xo nên có quán tính khi đổi hướng và dừng.
@@ -64,48 +88,76 @@
 - Mỗi mặt khối 48×48, lặp liền theo cả hai chiều.
 - Mặt trên và mặt bên vẽ riêng; mặt bên tối hơn mặt trên một bậc, để khối vẫn dễ đọc dù đèn thay đổi.
 - Không vẽ bóng đổ cứng vào texture khối; bóng do đèn của cảnh tạo.
-- **Không đặt mảng lớn hay chi tiết tương phản mạnh trong một ô:** lặp ô sẽ lộ thành lưới. Thử bằng cách lát mặt trên thành lưới 8×8. Khối phủ diện rộng (đất, bùn, mép nước, lau) bật `macro_variation` của shader toon (0,08–0,14): mảng sáng ngả vàng, mảng tối ngả xanh, vài mét một mảng.
-- Khối dùng `shaders/toon.gdshader` qua `ShaderMaterial` (ảnh ở `albedo_texture`); nước trôi bằng `uv_scroll` (0,02; 0).
+- **Không đặt mảng lớn hay chi tiết tương phản mạnh trong một ô:** lặp ô sẽ lộ thành lưới. Thử bằng cách lát mặt trên thành lưới 8×8. Khối phủ diện rộng bật `macro_variation` của shader toon (đất và cỏ 0,24; bùn, lau, đường đá 0,06–0,1): mảng sáng ngả vàng, mảng tối ngả xanh, vài mét một mảng.
+- Khối dùng `shaders/toon.gdshader` qua `ShaderMaterial` (ảnh ở `albedo_texture`). `ground_uv` bật cho khối nền: mặt trên lấy ảnh theo vị trí trên mặt đất, nên hoa văn vẫn liền khi khối bị xoay. Nước dùng `shaders/water.gdshader`, cỏ và lá dùng `shaders/foliage.gdshader`.
 - Tên khối trong MeshLibrary: `<chất liệu>_<số>`.
-- MeshLibrary của đầm là `art/environment/marsh/marsh_blocks.tres`, có 8 khối tạm từ S1-06. ID là số GridMap ghi vào cảnh, nên không đổi ID của khối đã dùng:
+- **Ảnh khối và mesh của đầm do script vẽ** (QĐ-023), trong `tools/art/`. Mỗi khối một ảnh PNG 48×96 cùng tên trong `art/environment/marsh/`: nửa trên là mặt trên, nửa dưới là mặt bên. Dựng lại sau khi sửa bảng màu hay script, từ thư mục gốc dự án, ba lệnh theo thứ tự (`<godot>`: [kiem-thu.md](kiem-thu.md), mục 7):
 
-| ID | Khối | Ghi chú |
-|---|---|---|
-| 0 | `dat_01` | Đất |
-| 1 | `bun_01` | Bùn |
-| 2 | `nuoc_01` | Nước; không có trong danh sách vẽ của S1-09 |
-| 3 | `mep_nuoc_01` | Mép nước |
-| 4 | `lau_01` | Lau sậy |
-| 5 | `van_go_01` | Ván gỗ |
-| 6 | `da_01` | Đá |
-| 7 | `dat_doc_01` | Dốc đất 45°, cao 1 ô trên 1 ô; dùng chung ảnh với `dat_01` |
+```text
+<godot> --headless --path . --script tools/art/build_marsh.gd -- anh
+<godot> --headless --path . --import
+<godot> --headless --path . --script tools/art/build_marsh.gd -- khoi
+```
 
-- Mỗi khối một ảnh PNG 48×96 cùng tên trong `art/environment/marsh/`: nửa trên là mặt trên, nửa dưới là mặt bên (dùng cho cả 4 mặt bên và mặt đáy). 7 ảnh hiện có là ảnh tạm sinh bằng script (24/12/2026). S1-09 vẽ đè lên đúng các file đó, giữ kích thước 48×96, nên MeshLibrary nhận ảnh mới mà không phải dựng lại.
-- **Vật trang trí:**
-  - Bụi lau `art/environment/marsh/bui_lau_01.tscn`: lá mỏng và thân có bông, vật liệu `shaders/foliage.gdshader` lay theo gió, không viền. Lá quay mặt về phía camera, nên khi đặt chỉ xoay quanh 0° hoặc 180°.
-  - Bông lau bay `vfx/bong_lau.tscn`: `GPUParticles3D` phủ khu 36×36 m quanh node.
-  - Đèn lồng, thuyền (S2-07) là mesh nhỏ. Đèn lồng có đèn riêng, không đổ bóng ở preset thấp ([kien-truc.md](kien-truc.md), mục 16).
+  Dựng lại sẽ ghi đè ảnh PNG, `marsh_blocks.tres` và các mesh `.tres`, kể cả chỗ đã sửa tay. Muốn vẽ tay một ảnh thì xóa dòng của ảnh đó trong `build_all()` của `marsh_textures.gd` trước (giữ nguyên danh sách `NAMES`), rồi vẽ đè lên file PNG, giữ kích thước 48×96. Scene của đồ vật (`den_long_01.tscn`…) viết tay, không bị ghi đè.
+- MeshLibrary của đầm là `art/environment/marsh/marsh_blocks.tres`, có 21 khối (S1-09, S2-07). ID là số GridMap ghi vào cảnh, nên không đổi ID của khối đã dùng. "Nền" là tầng y = −1, mặt trên khối là mặt đất (y = 0); "trên nền" là tầng y = 0. Hướng ghi cho khối chưa xoay:
 
-## 6. Ánh sáng và hậu kỳ (chốt ở S2)
+| ID | Khối | Là gì | Tầng | Hướng, ghi chú |
+|---|---|---|---|---|
+| 0 | `dat_01` | Đất cỏ | Nền | |
+| 1 | `bun_01` | Bùn | Nền | |
+| 2 | `nuoc_01` | Nước | Nền | Mặt nước thấp hơn đất 0,35 m, đáy sâu 0,9 m. Chặn người đi bằng khối vô hình cao 1 m trên mặt đất, nên đừng đặt gò sát nước; đạn cũng bị chặn, xem lại khi làm quái bắn xa |
+| 3 | `mep_nuoc_01` | Bờ thẳng | Nền | Nước ở phía +z. Đứng được trên phần đất, phần nước bị chặn (cả ID 8, 9) |
+| 4 | `lau_01` | Đất phủ lau khô | Nền | |
+| 5 | `van_go_01` | Cầu ván trên nước | Nền | Ván dài theo trục x |
+| 6 | `da_01` | Đá: tường, viền cảnh | Trên nền | Xếp chồng được |
+| 7 | `dat_doc_01` | Dốc đất 45°, cao 1 ô trên 1 ô | Trên nền | Phía cao là −z; dùng chung ảnh với `dat_01` |
+| 8 | `mep_nuoc_02` | Góc bờ lồi | Nền | Nước ở phía +x và +z |
+| 9 | `mep_nuoc_03` | Góc bờ lõm | Nền | Nước chỉ ở góc +x +z |
+| 10 | `da_lat_01` | Đường đá lát | Nền | |
+| 11 | `da_bac_01` | Bốn bậc đá lên 1 ô | Trên nền | Đi lên về phía −z; va chạm là mặt dốc |
+| 12 | `van_go_02` | Như ID 5, thêm cọc | Nền | Cọc ở đầu +x |
+| 13 | `coc_go_01` | Hàng rào cọc gỗ | Trên nền | Dài theo trục x |
+| 14 | `co_01` | Cỏ thấp | Trên nền | Đặt trên ô đất; không va chạm |
+| 15 | `co_02` | Cỏ cao, hoa dại | Trên nền | Như trên |
+| 16 | `sen_01` | Lá sen | Trên nền | Đặt trên ô nước |
+| 17 | `sen_02` | Lá sen và hoa | Trên nền | Như trên |
+| 18 | `co_vien_01` | Viền cỏ phủ một cạnh | Trên nền | Đặt trên ô đường, bùn, lau; cỏ ở phía +z |
+| 19 | `co_vien_02` | Viền cỏ phủ hai cạnh kề | Trên nền | Cỏ ở phía +x và +z |
+| 20 | `co_vien_03` | Viền cỏ ở một góc | Trên nền | Cỏ ở góc +x +z |
 
-Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, thay "sương sớm" của S2-01). Giá trị dưới đây là đề xuất, đang dùng trong `levels/test/test_marsh.tscn`.
+- **Vật trang trí** (`art/environment/marsh/`, trừ hai scene cuối):
+  - Bụi lau `bui_lau_01.tscn` (cao), `bui_lau_02.tscn` (thấp): lá mỏng và thân có bông, lay theo gió, không viền. Lá luôn quay mặt về camera nên xoay bụi thế nào cũng được.
+  - Đèn lồng `den_long_01.tscn`: cột gỗ, đèn treo đung đưa (`Sway`), một `OmniLight3D` trong nhóm `lamp_lights` tầm 4,5 m.
+  - Thuyền `thuyen_01.tscn`: gốc ở mặt nước (y = −0,35), mũi hướng +x, bập bềnh.
+  - Cây liễu `lieu_01.tscn`: cao khoảng 4,5 m, chỉ thân cây có va chạm.
+  - Bông lau bay `vfx/bong_lau.tscn`: `GPUParticles3D` phủ khu 36×36 m quanh node, trong nhóm `ambient_particles`.
+  - Sương mặt nước `vfx/suong_nuoc.tscn`: đặt `size` vừa vùng nước; trùm lên cỏ thì cỏ bạc màu.
 
-| Thành phần | Giá trị đề xuất (24/12/2026) | Ghi chú |
+## 6. Ánh sáng và hậu kỳ
+
+Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, thay "sương sớm" của S2-01). Giá trị dưới đây là đề xuất, đang dùng trong `levels/test/test_marsh.tscn` ở mức đồ họa Chuẩn; mức Thấp bớt những gì: [kien-truc.md](kien-truc.md), mục 16.
+
+| Thành phần | Giá trị đề xuất (25/12/2026) | Ghi chú |
 |---|---|---|
 | Tonemap | Linear; chỉnh màu: tương phản 1,06, bão hòa 1,12 | Giữ màu ảnh khối gần như lúc vẽ |
-| Glow | Bật, `glow_intensity` 0,5, ngưỡng HDR 1,0 | Chỉ chỗ sáng hơn 1 (đốm sao ở ngực) mới tỏa |
-| Sương | Exponential, mật độ 0,001, màu (0,76; 0,83; 0,88); sương sát đất dưới 0,3 m (`fog_height_density` 0,15); không phủ bầu trời | Sương thể tích chỉ ở preset chuẩn (S2-04) |
-| Tilt-shift | | `CameraAttributesPractical`, làm mờ gần và xa (S2-02) |
-| Đèn chính | `DirectionalLight3D` màu (1; 0,93; 0,80), năng lượng 1,0, chiếu từ phía nam lệch tây, cao khoảng 52°: trên – trái – trước màn hình. Bóng Orthogonal | Mặt trên khối ở bậc sáng, mặt nam (trái màn hình) bậc giữa, mặt đông (phải) bậc tối |
-| Ánh sáng môi trường | Bầu trời `ProceduralSkyMaterial`: đỉnh (0,52; 0,66; 0,85), chân trời (0,78; 0,84; 0,88), mặt đất (0,45; 0,50; 0,40); năng lượng 0,55 | Vùng tối chỉ nhận ánh trời nên ngả lam |
+| Glow | Bật, `glow_intensity` 0,5, ngưỡng HDR 1,0 | Chỉ chỗ sáng hơn 1 mới tỏa: đốm sao ở ngực, giấy đèn lồng, đốm nắng trên nước |
+| Sương | Exponential, mật độ 0,001, màu (0,76; 0,83; 0,88); sương sát đất dưới 0,3 m (`fog_height_density` 0,15); không phủ bầu trời | Có ở cả hai mức đồ họa |
+| Sương mặt nước | Sương thể tích, `volumetric_fog_density` 0, chỉ có trong khối `suong_nuoc.tscn` (`shaders/mist.gdshader`): dải mỏng nằm ngang màn hình, phủ khoảng 40% mặt nước, trôi chậm | Chỉ mức Chuẩn |
+| Tilt-shift | Nét trong khoảng 4 m trước và sau nhân vật, mờ dần trong 4,5 m tiếp theo, độ mờ 0,045 (nhóm Tilt-shift của `CameraRig`) | Chỉ mức Chuẩn; `CameraAttributesPractical` |
+| Đèn chính | `DirectionalLight3D` màu (1; 0,92; 0,76), năng lượng 1,5, chiếu từ phía nam lệch tây, cao khoảng 52°: trên – trái – trước màn hình. Bóng Orthogonal | Mặt trên khối ở bậc sáng, mặt nam (trái màn hình) bậc giữa, mặt đông (phải) bậc tối |
+| Ánh sáng môi trường | Màu (0,60; 0,72; 0,92), năng lượng 0,65 | Vùng tối chỉ nhận ánh trời nên ngả lam |
+| Bầu trời | `ProceduralSkyMaterial`: đỉnh (0,52; 0,66; 0,85), chân trời (0,78; 0,84; 0,88), mặt đất (0,45; 0,50; 0,40) | Chỉ thấy khi camera perspective |
+| Bóng mây | `cloud_shadow` 0,35 của `LevelLook`: mảng tối lớn trôi chậm trên mặt đất và mặt nước | Trong nhà đặt 0 |
+| Đèn lồng | `OmniLight3D` màu (1; 0,72; 0,40), năng lượng 1,2, tầm 4,5 m, chia bậc như đèn chính | |
 | Dựng hình pixel | Ảnh cao 540 px; viền tối 0,55 và ánh mép 0,3 (`pixel_edges`); dither Bayer 4×4, 24 mức, độ mạnh 0,4; vignette 0,22; hạt nhiễu 0,018 (`pixel_screen`) | `camera/pixel_view.tscn`; F12 bật tắt để so ([kiem-thu.md](kiem-thu.md), mục 4) |
 
 ## 7. UI
 
 - Phong cách giấy cuộn, lụa, viền mực tàu; tiêu đề thư pháp Hán – Việt (thiết kế).
-- **Font pixel đủ dấu tiếng Việt:** chọn ở S2-05, thử bằng chuỗi trong ghi chú S2. Ghi tên font, cỡ chữ, giấy phép vào đây và [CREDITS.md](../CREDITS.md).
-  - Font: ___ · Cỡ chữ thân: ___ · Cỡ tiêu đề: ___
-- Font pixel chỉ dùng ở cỡ gốc nhân số nguyên (×2, ×3). Khi nhập font: Antialiasing None, Hinting None, Subpixel Positioning Disabled.
+- **Font pixel đủ dấu tiếng Việt** (S2-05, QĐ-022): **Galmuri11**, giấy phép SIL OFL 1.1 ([CREDITS.md](../CREDITS.md)). Thử bằng `levels/test/test_font.tscn`: không thiếu glyph.
+  - Chữ thân 24 px (cỡ mặc định của Theme) · đề mục 36 px (`HeadingLabel`) · tiêu đề 48 px (`TitleLabel`).
+- Font pixel chỉ dùng ở cỡ gốc nhân số nguyên: với Galmuri11 là bội số của 12. Cỡ khác làm nét chữ to nhỏ không đều. Khi nhập font: Antialiasing None, Hinting None, Subpixel Positioning Disabled.
 - Thiết kế cho 1080p; thử đọc trên màn laptop thật.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓.
 - Nút đang được chọn bằng tay cầm có viền sáng rõ.
@@ -120,7 +172,7 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 ## 9. File và nhập vào Godot
 
 - Mô hình dựng trong Godot nằm cùng scene của nó (`actors/human_model/`, sau này `actors/enemies/<loài>/`). Nếu CQ-09 chọn Blender, file glTF xuất ra nằm trong `art/characters/` hoặc `art/enemies/` ([kien-truc.md](kien-truc.md), mục 2).
-- File gốc `.aseprite` (ảnh khối, icon, UI) và PNG xuất ra nằm cùng thư mục trong `art/`. Tên file `snake_case`, không dấu.
+- Ảnh khối của đầm có gốc là script trong `tools/art/` (mục 5). Ảnh vẽ tay (icon, UI): file gốc `.aseprite` hoặc `.pxo` và PNG xuất ra nằm cùng thư mục trong `art/`. Tên file `snake_case`, không dấu.
 - Thiết lập nhập ảnh: Lossless, không mipmap, filter Nearest ([SETUP.md](SETUP.md), mục 10.5).
 - Asset mua hoặc thuê: kiểm tra đúng mật độ pixel và hợp bảng màu; ghi vào [CREDITS.md](../CREDITS.md) ngay lúc thêm; lưu giấy phép.
 
@@ -134,6 +186,8 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 
 ## 11. Ảnh "ra chất" của cổng M0 (S2-08)
 
-- Một góc đầm hoàn chỉnh: tiền cảnh mờ, nhân vật đứng giữa, ánh sáng trời sáng (mục 6), có đèn lồng và thuyền.
-- Chụp ở độ phân giải 1080p, trong khi cảnh vẫn giữ 60 FPS.
-- Ghi lại thông số camera và môi trường đã dùng vào mục 1 và mục 6.
+- Ảnh đầu tài liệu, `docs/anh/ra-chat-m0.png`: chụp ngày 25/12/2026 ở 1920×1080, mức đồ họa Chuẩn, cảnh `test_marsh`, nhân vật đứng trên cầu ván (−3,6; 0; 4,5). Camera và môi trường đúng như mục 1 và mục 6. Cảnh này chạy khoảng 140 FPS trên GTX 1650 ([nhat-ky/sprint-S02.md](nhat-ky/sprint-S02.md), mục 4).
+- Đã chuyển ảnh xám để thử (mục 2): thân áo sáng 0,68–0,79, nền quanh nhân vật 0,46–0,59, vẫn thấy rõ nhân vật ở cầu ván, đường đá và bãi cỏ.
+- Cùng góc nhìn, trước và sau khi làm S1-09, S2-01 đến S2-08:
+
+![Trái: 24/12, khối tạm. Phải: 25/12](anh/truoc-sau.jpg)

@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi một chỗ mọi quyết định kỹ thuật và thiết kế đã chốt hoặc đang đề xuất, kèm lý do; danh sách câu hỏi cần chốt và hạn chốt.
 > **Dùng khi:** trước khi đổi một cách làm đã có; khi đặc tả có chỗ ghi "(đề xuất)"; đầu mỗi sprint, xem câu hỏi nào sắp tới hạn.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 25/12/2026
 
 **Trạng thái**
 
@@ -26,17 +26,22 @@
 | QĐ-010 | Thư mục dữ liệu người dùng riêng: Use Custom User Dir, tên `Heavenveil` (Windows: `%APPDATA%\Heavenveil\`) | Đường dẫn ngắn, không dấu. Đổi từ `TheThienHanhDao` khi chốt tên game (QĐ-015), lúc chưa có save của người chơi; từ đây không đổi nữa, kể cả khi đổi tên hiển thị | Đề xuất (17/12/2026); đổi tên thư mục 23/12/2026 | [SETUP.md](SETUP.md), mục 10.5 |
 | QĐ-011 | Save JSON có `save_version`; ghi qua file tạm rồi đổi tên, giữ `.bak`; hàm chuyển đổi phiên bản không bao giờ xóa | Thiết kế yêu cầu `save_version`; ghi an toàn để mất điện không hỏng save | Theo thiết kế; đề xuất phần chi tiết | [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 4–6 |
 | QĐ-012 | File thoại đổi trạng thái qua hàm của `GameState` (`do GameState.change_dao_tam(10)`), không gán thẳng biến | Hàm tự kẹp giới hạn và phát signal cho nhiệm vụ, HUD; thay cho ví dụ `dao_tam += 10` trong ghi chú S11 | Đề xuất (17/12/2026) | [dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 6 |
-| QĐ-013 | Phím debug F1–F10, F12 và console chỉ có trong bản debug; F8 báo lỗi có trong mọi bản tới hết Demo | Người chơi thử tự báo lỗi được (S6-01) | Đề xuất (17/12/2026) | [kiem-thu.md](kiem-thu.md), mục 4 |
+| QĐ-013 | Phím debug F1–F12 và console chỉ có trong bản debug; F8 báo lỗi có trong mọi bản tới hết Demo | Người chơi thử tự báo lỗi được (S6-01) | Đề xuất (17/12/2026) | [kiem-thu.md](kiem-thu.md), mục 4 |
 | QĐ-014 | Phiên bản dạng `0.<giai đoạn>.<n>`, mỗi bản một tag `v…` | Nhìn số là biết bản thuộc giai đoạn nào | Đề xuất (17/12/2026) | [kiem-thu.md](kiem-thu.md), mục 9 |
 | QĐ-015 | Tên game: **Thiên Mạc** (天幕, "màn trời"), tên tiếng Anh **Heavenveil**. Mã không dấu `Heavenveil` dùng cho thư mục dữ liệu người dùng, tên file build, repo và thư mục dự án; thay tên tạm Thế Thiên Hành Đạo / `TheThienHanhDao` | Bạn chốt. Tên khớp với Thiên Mạc, màn trời bọc Huyền Châu trong cốt truyện ([thiet-ke.md](thiet-ke.md), mục "Thế giới & cốt truyện") | Đã chốt (23/12/2026) | CQ-06; [SETUP.md](SETUP.md), mục 10.5 |
 | QĐ-016 | Bật Physics Interpolation (Project Settings → Physics → Common); mọi thứ di chuyển trong `_physics_process`, kể cả camera | Vật lý chạy 60 nhịp mỗi giây, còn màn hình máy làm game quét 144 Hz: không nội suy thì hình giật không đều, dễ nhầm với lỗi sprite rung khi so hai kiểu camera (CQ-02) | Đề xuất (24/12/2026) | [quy-uoc.md](quy-uoc.md), mục 2; [SETUP.md](SETUP.md), mục 10.5 |
 | QĐ-017 | Không dùng board Kanban, bỏ việc S1-10. Trạng thái việc, giờ làm và lỗi ghi trong nhật ký sprint (`docs/nhat-ky/sprint-SNN.md`) | Bạn chốt. Nhật ký sprint đã có trạng thái và giờ của từng việc | Đã chốt (24/12/2026) | CQ-05; [quy-uoc.md](quy-uoc.md), mục 5; [kiem-thu.md](kiem-thu.md), mục 8 |
 | QĐ-018 | Khung bảng cân bằng của S1-11 viết bằng markdown ([can-bang.md](can-bang.md)); Google Sheets lập khi bắt đầu nhập CSV (S7, QĐ-007) | Bạn chốt. Trước S7 chưa nhập dữ liệu từ bảng tính, nên chỉ cần bảng để tra | Đã chốt (24/12/2026) | [can-bang.md](can-bang.md); [du-lieu.md](du-lieu.md), mục 1 |
-| QĐ-019 | Nhân vật, NPC, kẻ địch là mô hình 3D tô toon (3 bậc sáng, viền sáng ở mép), xoay mượt theo hướng, dáng đứng và chạy dựng bằng code; thay phần sprite của QĐ-004. Khối vẫn là GridMap dán texture pixel. Cảnh 3D dựng ở ảnh cao 540 px rồi phóng lên (`PixelView`), có viền 1 px, dither, vignette, hạt nhiễu; 48 px = 1 m | Bạn chọn sau khi xem game tham khảo: sprite to, thô, khó có hồn; mô hình 3D có dáng chạy, quán tính tóc áo, xoay đủ 360° mà không phải vẽ từng hướng, và đổ bóng thật | Đã chốt (24/12/2026) hướng đi; đề xuất (24/12/2026) con số 540 px và 48 px = 1 m, chốt ở S2-10 | Mục con dưới bảng; [phong-cach-art.md](phong-cach-art.md), mục 1, 3–6 |
+| QĐ-019 | Nhân vật, NPC, kẻ địch là mô hình 3D tô toon (3 bậc sáng, viền sáng ở mép), xoay mượt theo hướng, dáng đứng và chạy dựng bằng code; thay phần sprite của QĐ-004. Khối vẫn là GridMap dán texture pixel. Cảnh 3D dựng ở ảnh cao 540 px rồi phóng lên (`PixelView`), có viền 1 px, dither, vignette, hạt nhiễu; 48 px = 1 m | Bạn chọn sau khi xem game tham khảo: sprite to, thô, khó có hồn; mô hình 3D có dáng chạy, quán tính tóc áo, xoay đủ 360° mà không phải vẽ từng hướng, và đổ bóng thật | Đã chốt (24/12/2026) hướng đi; đề xuất (24/12/2026) con số 540 px và 48 px = 1 m, xem QĐ-021 | Mục con dưới bảng; [phong-cach-art.md](phong-cach-art.md), mục 1, 3–6 |
+| QĐ-020 | Bảng màu A · Rêu nắng, 48 màu, là bảng dùng chung (`art/palette/main.gpl`). Hai bảng thử còn lại giữ cạnh đó để đổi: B · Sương xám, C · Lau chín | Hợp với trời sáng bạn đã chọn ở QĐ-019: cỏ xanh ấm, nước mát, áo trắng ngà và đèn lồng nổi hẳn lên. B gần tông "rêu – sương xám" của Hồi 1 trong thiết kế nhất nhưng cảnh nắng trông xỉn; C đẹp nhưng đọc ra mùa khác | Đề xuất (25/12/2026), đang dùng, chờ bạn nhận xét | Ảnh so sánh: [phong-cach-art.md](phong-cach-art.md), mục 2 |
+| QĐ-021 | Camera orthographic, khung nhìn cao 11,25 m, nghiêng 40°, xoay ngang 45°; dựng hình cao 540 px, 48 px = 1 m. Trả lời CQ-02 và chốt con số của QĐ-019 | `PixelView` chỉ khóa được pixel vào lưới khi orthographic, nên cảnh ít lấm tấm khi camera chạy; vật xa gần to như nhau, dễ ước lượng tầm đánh. Xoay 45° thấy hai mặt bên của khối nên đọc được độ cao | Đề xuất (25/12/2026), đang dùng, chờ bạn nhận xét | Mục con dưới bảng; [phong-cach-art.md](phong-cach-art.md), mục 1 |
+| QĐ-022 | Font Galmuri11 cho mọi chữ trong game, cỡ 24, 36, 48 px. Trả lời CQ-03 | Đủ glyph tiếng Việt kể cả chữ hoa hai dấu, nét rõ ở cỡ nhỏ, giấy phép SIL OFL 1.1 cho phép bán kèm game. Tiêu đề thư pháp Hán – Việt của thiết kế để tới lúc làm UI thật | Đề xuất (25/12/2026), đang dùng, chờ bạn nhận xét | [phong-cach-art.md](phong-cach-art.md), mục 7; [CREDITS.md](../CREDITS.md) |
+| QĐ-023 | Ảnh khối và mesh của đầm vẽ bằng script trong `tools/art/`, lấy màu từ `main.gpl` | Đổi bảng màu là cả bộ đổi theo trong khoảng một phút, nên mới so được ba bảng màu trên cùng một cảnh; ảnh ra giống hệt nhau mỗi lần dựng. Vẫn vẽ tay đè lên từng ảnh được | Đề xuất (25/12/2026), đang dùng, chờ bạn nhận xét | [phong-cach-art.md](phong-cach-art.md), mục 5 |
+| QĐ-024 | Hai mức đồ họa Thấp, Chuẩn. Mục tiêu: Chuẩn 60 FPS trên GTX 1650; Thấp trung bình từ 45 FPS và 1% khung chậm nhất từ 30 FPS trên GPU tích hợp, đều ở 1080p | Đo ở `test_marsh` ngày 25/12: Chuẩn khoảng 140 FPS trên GTX 1650, Thấp 52 FPS (1% chậm nhất 39) trên AMD Radeon. Còn chỗ dự trữ cho quái và hiệu ứng ở S3–S6 | Đề xuất (25/12/2026) | [kien-truc.md](kien-truc.md), mục 16; [nhat-ky/sprint-S02.md](nhat-ky/sprint-S02.md), mục 4 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
-- **Trạng thái:** Đã chốt (24/12/2026) hướng đi. Con số 540 px và 48 px = 1 m là đề xuất, chốt ở S2-10 cùng camera (CQ-02).
+- **Trạng thái:** Đã chốt (24/12/2026) hướng đi. Con số 540 px và 48 px = 1 m đi cùng camera ở QĐ-021.
 - **Bối cảnh:** hết S1, bạn thấy hình đã pixel nhưng còn thô và to, nhân vật sprite chưa đẹp, không có hồn. Bạn đưa một game tham khảo: cảnh 3D dựng ở độ phân giải thấp rồi phóng nguyên lần, nhân vật 3D tô kiểu hoạt hình, hậu kỳ viền, dither, hạt nhiễu. Chỉ lấy cách làm, không lấy nhân vật, asset hay code của game đó.
 - **Các phương án:** A. Giữ sprite (QĐ-004), dựng hình 960×540, 48 px = 1 m, vẽ lại nhân vật 96×96. B. Đổi nhân vật sang mô hình 3D toon. C. Để nguyên tới S2.
 - **Quyết định:** B. Bạn chọn thêm: cảnh trời sáng (thay sương sớm của S2-01), dáng nhân vật trung tính, có đốm sao sáng ở ngực.
@@ -45,6 +50,26 @@
   - Việc trong kế hoạch sprint bị thay: bảng ngay dưới.
   - Animation đòn đánh 3D làm bằng gì: CQ-09.
   - Tài liệu đã sửa: [phong-cach-art.md](phong-cach-art.md), [kien-truc.md](kien-truc.md) mục 1, 2, 8, 13, 16, [quy-uoc.md](quy-uoc.md) mục 1, [thuat-ngu.md](thuat-ngu.md), [am-thanh.md](am-thanh.md), [kiem-thu.md](kiem-thu.md) mục 3–4, [SETUP.md](SETUP.md), các đặc tả [chien-dau.md](dac-ta/chien-dau.md), [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md).
+
+### QĐ-021 · Camera và mật độ pixel
+
+- **Trạng thái:** Đề xuất (25/12/2026), đang dùng, chờ bạn nhận xét.
+- **Bối cảnh:** S2-10 yêu cầu chốt chế độ camera, góc, size hoặc FOV và mật độ pixel sau khi đã có góc đầm hoàn chỉnh (CQ-02).
+- **Đã thử** trên cùng một góc đầm:
+
+| Phương án | Được | Mất |
+|---|---|---|
+| **Orthographic, 11,25 m, nghiêng 40°, xoay 45° (chọn)** | Pixel khóa vào lưới: camera chạy, chỉ 0,4% pixel đổi màu giữa hai khung hình liền nhau; thấy hai mặt bên của khối; nhân vật cao khoảng 80 px, đọc được dáng | Không có cảm giác xa gần theo phối cảnh, bù bằng tilt-shift và sương |
+| Perspective FOV 30° | Có chiều sâu, giống sa bàn thật | Pixel không khóa vào lưới được: 2,6% pixel đổi màu, gấp khoảng 6 lần, thấy thành lấm tấm; vật xa gần to nhỏ khác nhau |
+| Xoay ngang 0° (nhìn thẳng) | Đường đi, cầu thẳng hàng với màn hình | Chỉ thấy một mặt bên, khối trông phẳng, khó thấy độ cao |
+| Khung nhìn 14 m | Thấy rộng hơn | Nhân vật còn khoảng 64 px, khó đọc dáng và báo đòn |
+| Nghiêng 35° hoặc 45° | | Khác rất ít so với 40° |
+
+Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung hình với nhau, tính cả khối đỏ đang chạy.
+
+![Trái sang phải, trên xuống dưới: đang chọn; perspective; xoay 0°; khung nhìn 14 m](anh/camera-thu.jpg)
+
+- **Hệ quả:** mọi con số nằm ở biến `@export` của `CameraRig`, đổi trong Inspector là thấy ngay; F7 vẫn đổi qua perspective để so. Đổi mật độ pixel thì phải vẽ lại ảnh khối và sửa `PIXELS_PER_METER` trong `shaders/water.gdshaderinc`.
 
 ### Chỗ trong kế hoạch sprint đã được thay
 
@@ -57,12 +82,13 @@
 | Phụ lục, lịch tuần: Chủ Nhật | Cập nhật board | Cập nhật nhật ký sprint (QĐ-017) |
 | [thiet-ke.md](thiet-ke.md), mục "Kiến trúc kỹ thuật trên Godot 4", "Nhịp làm việc" và "Giai đoạn 0" | Board Kanban (Trello hoặc GitHub Projects) | Nhật ký sprint (QĐ-017) |
 | S1-07 | `AnimatedSprite3D`; chọn animation xuống, lên, ngang (lật gương); "sprite đúng hướng" | Mô hình `HumanModel` xoay mượt về hướng chạy (QĐ-019) |
-| S1-08 | Nhân vật 64×64 tư thế đứng 3 hướng, 2 frame mỗi hướng | Bảng màu thử vẫn làm; nhân vật là mô hình 3D dựng từ khối, đổi màu vật liệu thay cho vẽ sprite (QĐ-019) |
-| S1-09 | 6 khối đầm 32×32 | Ảnh khối 48×96, mỗi mặt 48×48; vẽ đè lên ảnh tạm, giữ kích thước (QĐ-019) |
+| S1-08 | Nhân vật 64×64 tư thế đứng 3 hướng, 2 frame mỗi hướng; file `.aseprite` trong `art/` | Ba bảng màu thử là file `.gpl` trong `art/palette/` (QĐ-020); nhân vật là mô hình 3D dựng từ khối, đổi màu vật liệu thay cho vẽ sprite (QĐ-019) |
+| S1-09 | 6 khối đầm 32×32 | Ảnh khối 48×96, mỗi mặt 48×48 (QĐ-019), vẽ bằng script (QĐ-023) |
 | S1-12 | Tài liệu phong cách: 32 px = 1 m, quy tắc viền | 48 px = 1 m; viền 1 px do hậu kỳ vẽ ([phong-cach-art.md](phong-cach-art.md), QĐ-019) |
 | S2-01 | "Cảnh có không khí sương sớm" | Trời sáng: nắng ấm, bầu trời làm ánh sáng môi trường, sương mỏng sát mặt đất (bạn chọn 24/12/2026; khung đã có trong `test_marsh`) |
-| S2-03 | Bóng sprite: đổ bóng cho `AnimatedSprite3D` (alpha cut), bóng tròn decal dự phòng | Mô hình 3D tự đổ bóng, đã chạy từ 24/12/2026; không cần decal. Việc còn lại: soát bóng ở preset thấp (S2-04) |
-| S2-06 | Nhân vật chạy 3 hướng, 6 frame mỗi hướng | Dáng chạy bằng code trong `HumanModel`, sải chân khớp 5 m/giây, đã có từ 24/12/2026; việc còn lại: chỉnh dáng theo cảm giác chơi thử |
+| S2-03 | Bóng sprite: đổ bóng cho `AnimatedSprite3D` (alpha cut), bóng tròn decal dự phòng | Mô hình 3D tự đổ bóng, đã chạy từ 24/12/2026; không cần decal. Đã soát bóng ở cả hai mức đồ họa (25/12/2026) |
+| S2-06 | Nhân vật chạy 3 hướng, 6 frame mỗi hướng | Dáng chạy bằng code trong `HumanModel`, sải chân khớp 5 m/giây, đã có từ 24/12/2026; 25/12 chỉnh cho bàn chân không trượt ở mọi tốc độ. Còn chỉnh dáng theo cảm giác chơi thử |
+| S2-07 | 6 khối đầm còn lại + 3 vật trang trí, vẽ tay | 13 khối và 4 vật trang trí, vẽ bằng script (QĐ-023) |
 | S3-09 | Animation tạm cho kiếm, 3 hướng | Animation 3D một bộ cho mọi hướng; công cụ theo CQ-09 |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -73,9 +99,9 @@ Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cộ
 | ID | Câu hỏi | Lựa chọn | Đề xuất | Hạn chốt |
 |---|---|---|---|---|
 | CQ-01 | Lịch nghỉ Tết 2027 (mục 3) | A, B, C ở mục 3 | A | Trước 25/01/2027 (đầu S4) |
-| CQ-02 | Camera: orthographic hay perspective; size hoặc FOV; góc nghiêng; nhìn thẳng hay nhìn chéo (góc xoay ngang) | So sánh bằng phím F7 và biến `yaw_deg` của `CameraRig` (0° nhìn thẳng, 45° nhìn chéo) trong cảnh thử | Chọn ở S2 khi đã có ảnh "ra chất" và khối có texture thật: nhìn chéo làm pixel trên mặt khối rộng hẹp không đều. Thêm điều thấy ở S1-07: camera nghiêng 40°, sprite billboard trục Y có mỗi pixel rộng 3 px màn hình nhưng chỉ cao khoảng 2,3 px (3 × cos 40°), nên các hàng pixel cao thấp không đều; một cách bù là kéo cao sprite 1/cos 40° ≈ 1,31 lần. Từ QĐ-019 nhân vật là mô hình 3D nên điều thấy ở S1-07 không còn; `PixelView` chỉ bám lưới pixel khi orthographic | S2-10, 10/01/2027 |
-| CQ-03 | Font pixel tiếng Việt | Thử bằng chuỗi trong ghi chú S2 | Ưu tiên giấy phép SIL OFL; ghi vào [CREDITS.md](../CREDITS.md) | S2-05 |
-| CQ-04 | Aseprite hay Pixelorama | Xem bảng ở [SETUP.md](SETUP.md), mục 8 | Aseprite nếu ngân sách cho phép. Từ QĐ-019 chỉ dùng cho ảnh khối, icon, UI, nên lợi thế nhập sprite của Aseprite Wizard không còn | Trước S1-09 (ảnh khối vẽ tay đầu tiên) |
+| CQ-02 | Camera: orthographic hay perspective; size hoặc FOV; góc nghiêng; nhìn thẳng hay nhìn chéo (góc xoay ngang) | So sánh bằng phím F7 và biến `yaw_deg` của `CameraRig` (0° nhìn thẳng, 45° nhìn chéo) trong cảnh thử | Chọn ở S2 khi đã có ảnh "ra chất" và khối có texture thật: nhìn chéo làm pixel trên mặt khối rộng hẹp không đều. Thêm điều thấy ở S1-07: camera nghiêng 40°, sprite billboard trục Y có mỗi pixel rộng 3 px màn hình nhưng chỉ cao khoảng 2,3 px (3 × cos 40°), nên các hàng pixel cao thấp không đều; một cách bù là kéo cao sprite 1/cos 40° ≈ 1,31 lần. Từ QĐ-019 nhân vật là mô hình 3D nên điều thấy ở S1-07 không còn; `PixelView` chỉ bám lưới pixel khi orthographic. **Đã trả lời (25/12/2026):** QĐ-021, chờ bạn nhận xét | S2-10, 10/01/2027 |
+| CQ-03 | Font pixel tiếng Việt | Thử bằng chuỗi trong ghi chú S2 | Ưu tiên giấy phép SIL OFL; ghi vào [CREDITS.md](../CREDITS.md). **Đã trả lời (25/12/2026):** Galmuri11 (QĐ-022), chờ bạn nhận xét | S2-05 |
+| CQ-04 | Aseprite hay Pixelorama | Xem bảng ở [SETUP.md](SETUP.md), mục 8 | Aseprite nếu ngân sách cho phép. Từ QĐ-019 chỉ dùng cho ảnh khối, icon, UI, nên lợi thế nhập sprite của Aseprite Wizard không còn. S1–S2 không cần tới vì ảnh khối vẽ bằng script (QĐ-023) | Trước ảnh vẽ tay đầu tiên (icon, UI) |
 | CQ-05 | Board Kanban: Trello hay GitHub Projects | | **Đã chốt (24/12/2026):** không dùng board (QĐ-017) | Đã chốt |
 | CQ-06 | Tên chính thức của game | | **Đã chốt (23/12/2026):** Thiên Mạc / Heavenveil (QĐ-015). Vẫn kiểm tra trùng tên trên Steam và nhãn hiệu trước khi làm trang Steam | Đã chốt |
 | CQ-07 | Bán thương mại hay làm portfolio, miễn phí | | Cứ giả định **có thể bán**: không dùng asset giấy phép phi thương mại (CC BY-NC) ngay từ đầu, tránh phải thay sau | Trước khi đưa asset ngoài đầu tiên vào dự án (S1–S2) |

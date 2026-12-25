@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi mọi phần mềm, addon, font, hình ảnh, âm thanh của bên thứ ba có trong game, kèm giấy phép. Đây là nguồn để làm màn "Ghi công" trong menu chính ([docs/dac-ta/luu-game-va-cai-dat.md](docs/dac-ta/luu-game-va-cai-dat.md), mục 8).
 > **Quy tắc:** đưa asset nào vào dự án thì ghi vào đây **ngay lúc đó**, kèm link nguồn và giấy phép.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 25/12/2026
 
 ## 1. Engine
 
@@ -28,13 +28,17 @@ Godot còn chứa thư viện của bên thứ ba (FreeType, mbed TLS…), mỗi
 
 | Font | Tác giả | Giấy phép | Link | Ngày thêm | Dùng cho |
 |---|---|---|---|---|---|
-| | | | | | |
+| Galmuri11, bản 2.40.4 (`art/fonts/galmuri11.ttf`, không sửa) | Lee Minseo (quiple), © 2019–2025 | SIL OFL 1.1, toàn văn ở `art/licenses/galmuri_ofl.txt` | https://github.com/quiple/galmuri | 25/12/2026 | Mọi chữ trong game |
+
+SIL OFL cho phép bán font kèm game, nhưng mỗi bản phát ra phải có dòng bản quyền và toàn văn giấy phép. File `.txt` trong `art/licenses/` đã nằm trong bộ lọc xuất nên có trong bản build; màn Ghi công (S12) đọc từ đó.
 
 ## 4. Hình ảnh
 
 | File hoặc gói | Tác giả | Giấy phép | Link | Ngày thêm | Đã sửa? |
 |---|---|---|---|---|---|
 | | | | | | |
+
+Ảnh khối, mesh và mô hình nhân vật hiện có đều tự làm (`tools/art/`, `actors/human_model/`), không dùng asset ngoài.
 
 ## 5. Âm thanh và nhạc
 

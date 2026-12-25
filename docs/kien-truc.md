@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
 > **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
-> **Cập nhật:** 24/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+> **Cập nhật:** 25/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
 
 ## 1. Nguyên tắc
 
@@ -28,6 +28,7 @@ res://
 │  ├─ csv/           # CSV tải từ Google Sheets; có .gdignore để Godot không nhập
 │  ├─ index.tres     # bảng ID → đường dẫn, do importer tạo
 │  ├─ balance.tres   # hằng số cân bằng chung
+│  ├─ graphics/      # mức đồ họa thap.tres, chuan.tres (GraphicsPreset, mục 16)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
 │     skills/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ quests/
@@ -42,13 +43,16 @@ res://
 ├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, StateMachine…
 ├─ combat/           # DamageInfo, DamageCalculator, Targeting
 ├─ objects/          # LinhDai, rương, lối tắt, điểm thu thập, Tàn Niệm
-├─ levels/           # test/, sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
+├─ levels/           # LevelLook: không khí và mức đồ họa của một khu; test/, sau này prologue/,
+│                    # ch1_lac_thuy/, hub_tu_nghia/
 ├─ ui/               # theme/, hud/, menus/, inventory/, forge/, star_chart/, dialogue/
-├─ vfx/              # hạt dùng lại: bong_lau.tscn…
-├─ shaders/          # toon, foliage, star_glow; pixel_edges, pixel_screen của PixelView
+├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ)
+├─ shaders/          # toon, foliage, water, mist, star_glow; pixel_edges, pixel_screen của
+│                    # PixelView; phần dùng chung là file .gdshaderinc
 ├─ audio/            # music/, sfx/, ambient/
-├─ art/              # characters/, enemies/, environment/, ui/, fonts/
-├─ tools/            # importer CSV, console debug, phím debug (DebugKeys)
+├─ art/              # characters/, enemies/, environment/, ui/, fonts/, palette/, licenses/
+├─ tools/            # importer CSV, console debug, phím debug (DebugKeys), bảng FPS, đo FPS;
+│                    # art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), không vào bản build
 ├─ tests/            # test GdUnit4
 └─ docs/             # tài liệu (.gdignore)
 ```
@@ -80,6 +84,7 @@ Main (Node)                   main.gd
 TestMarsh (Node3D)            level.gd — export: area_id, nhạc, âm nền
 ├─ WorldEnvironment
 ├─ DirectionalLight3D
+├─ LevelLook                  mức đồ họa, bóng mây (mục 16)
 ├─ NavigationRegion3D
 │  └─ GridMap                 navmesh nướng từ collider của GridMap
 ├─ Props (Node3D)             vật trang trí
@@ -466,7 +471,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Không có hành động nào bắt bấm nhiều nút cùng lúc (yêu cầu trợ năng của tài liệu thiết kế).
 - Gợi ý nút trên màn hình đọc từ Input Map, nên đổi phím thì gợi ý đổi theo.
 - Lăn chuột để đổi mục tiêu khi khóa: `Targeting` đọc thẳng `InputEventMouseButton`, không qua Input Map.
-- Phím debug (F1–F10, F12) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
+- Phím debug (F1–F12) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
 
 ## 14. Lưu game
 
@@ -476,7 +481,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 
 ## 15. UI
 
-- Một Theme chung `ui/theme/main_theme.tres` với font pixel đủ dấu tiếng Việt.
+- Một Theme chung `ui/theme/main_theme.tres` với font pixel đủ dấu tiếng Việt, đặt ở Project Settings → GUI → Theme → Custom nên mọi `Control` tự dùng. Chữ thân là cỡ mặc định; tiêu đề đặt `theme_type_variation` là `TitleLabel` hoặc `HeadingLabel` thay vì tự đổi cỡ, vì font pixel chỉ nét ở bội số của 12 ([phong-cach-art.md](phong-cach-art.md), mục 7).
 - **Dùng được bằng tay cầm:** mỗi màn hình đặt focus ban đầu (`grab_focus()`) và nối focus giữa các nút; không có nút nào chỉ bấm được bằng chuột.
 - Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm).
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
@@ -486,15 +491,32 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 
 | Hạng mục | Mức đề xuất |
 |---|---|
-| Khung hình | 60 FPS (16,6 ms) trên GTX 1650, 1080p, preset chuẩn |
-| Preset thấp (GPU tích hợp) | Đo ở S2-04 rồi đặt mục tiêu |
-| Quái hoạt động cùng lúc | Tối đa 12 trong một khu; quái cách người chơi trên 30 m thì tắt AI |
+| Mức Chuẩn, GTX 1650, 1080p | 60 FPS (16,6 ms) |
+| Mức Thấp, GPU tích hợp, 1080p | Trung bình từ 45 FPS, 1% khung chậm nhất từ 30 FPS ([quyet-dinh.md](quyet-dinh.md), QĐ-024) |
+| Quái hoạt động cùng lúc | Tối đa 12 trong một khu; quái cách người chơi trên 30 m thì tắt AI. Quái đang chạy AI nằm trong nhóm `active_enemies`, bảng F10 đếm nhóm này |
 | Dựng hình 3D | Ảnh cao 540 px rồi phóng lên (QĐ-019), số pixel phải tô bằng khoảng 1/4 so với 1080p |
-| Đèn đổ bóng | 1 `DirectionalLight3D`, bóng Orthogonal; đèn lồng không đổ bóng ở preset thấp. Camera orthographic để `far` 45 m: Godot trải bản đồ bóng hết tầm `far` |
-| Sương thể tích | Chỉ ở preset chuẩn |
+| Đèn đổ bóng | 1 `DirectionalLight3D`, bóng Orthogonal. Đèn lồng chỉ đổ bóng ở mức Chuẩn, `omni_shadow_mode` Dual Paraboloid: mỗi đèn vẽ lại cảnh 2 lần thay vì 6. Camera orthographic để `far` 45 m: Godot trải bản đồ bóng hết tầm `far` |
+| Shader đọc ảnh màn hình | Tránh ở mức Thấp: chỉ cần một vật liệu có `hint_screen_texture` là Godot chép cả ảnh thêm một lượt, tốn khoảng 2,5 ms trên GPU tích hợp |
 | Hạt hiệu ứng | `GPUParticles3D` dùng lại, không tạo node mới cho mỗi đòn |
 
-Đo bằng Debugger → Monitors và Profiler của Godot; ghi kết quả vào nhật ký sprint ([nhat-ky/](nhat-ky/)).
+Cách đo: [kiem-thu.md](kiem-thu.md), mục 10. Kết quả ghi vào nhật ký sprint ([nhat-ky/](nhat-ky/)).
+
+**Hai mức đồ họa** (S2-04) là hai Resource `GraphicsPreset` trong `data/graphics/`. Thêm hay đổi mức thì sửa ở đó, không viết số vào code.
+
+| | Thấp (`thap.tres`) | Chuẩn (`chuan.tres`) |
+|---|---|---|
+| Bản đồ bóng mặt trời | 2048, mép cứng | 4096, mép mềm nhẹ |
+| Bóng của đèn lồng | Không | Có |
+| Sương thể tích trên mặt nước | Không, chỉ còn sương thường | Có |
+| Quầng sáng (glow) | Không | Có |
+| Tilt-shift | Không | Có |
+| Mặt nước | `water_plain.gdshader`: màu theo độ sâu, bọt, vệt gợn | `water.gdshader`: thêm bóng in của cảnh |
+| Hạt trang trí | 50% | 100% |
+
+- `LevelLook` (`levels/level_look.gd`) áp mức đồ họa vào khu: mỗi level một node, trỏ tới `WorldEnvironment`, `CameraRig` và vật liệu nước của khu. Đèn và hạt cần đổi theo mức thì cho vào nhóm `lamp_lights`, `ambient_particles`.
+- `LevelLook` cũng đặt `cloud_shadow`, tham số shader toàn cục cho độ đậm của bóng mây (Project Settings → Globals → Shader Globals). Trong nhà để 0.
+- Trước khi có `Settings` (S6), mức đang dùng là biến `preset` của `LevelLook`; F11 đổi khi thử.
+- Khi có `main.tscn`, `CameraRig` nằm ngoài level nên không gán sẵn trong Inspector được: scene gốc gán `camera_rig` cho `LevelLook` lúc gắn level, và gán `level_look` của level mới cho `DebugKeys`.
 
 ## 17. Những điều không làm
 
@@ -503,5 +525,5 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Viết số cân bằng trong code.
 - Giữ tham chiếu node của level trong autoload.
 - Đặt `class_name` trùng tên autoload.
-- Sửa Resource dùng chung khi đang chạy.
+- Sửa Resource dùng chung khi đang chạy — trừ vật liệu nước: `LevelLook` đổi shader của nó theo mức đồ họa (mục 16).
 - Đo khoảng thời gian gameplay bằng đồng hồ thực (`Time.get_ticks_msec()`) — trừ trong `TimeScale`.

@@ -24,6 +24,13 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
   - Mô hình nhân vật 3D toon `actors/human_model/` (Vô Danh mặc Áo Tử Tù, đốm sao ở ngực): thở khi đứng, dáng chạy khớp 5 m/giây, tóc và vạt áo có quán tính, xoay mượt.
   - Shader `toon`, `foliage`, `star_glow`, `pixel_edges`, `pixel_screen` trong `shaders/`.
   - Cảnh `test_marsh` trời sáng: nắng, bầu trời, bóng đổ, sương mỏng sát đất; bụi lau `art/environment/marsh/bui_lau_01.tscn` lay theo gió, bông lau bay `vfx/bong_lau.tscn`.
+- 25/12/2026: góc đầm hoàn chỉnh trong `test_marsh` (S1-08, S1-09, S2-01 đến S2-08):
+  - Bảng 48 màu `art/palette/main.gpl` và ba bảng màu thử; ảnh khối, mesh dựng bằng script trong `tools/art/` ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-020, QĐ-023).
+  - 13 khối mới (bờ góc, đường đá, bậc đá, hàng rào, cỏ, sen, viền cỏ), bụi lau loại hai, đèn lồng, thuyền có mui, cây liễu.
+  - Mặt nước có độ sâu, bọt, vệt gợn, bóng in; sương mỏng trên mặt nước; bóng mây trôi; tilt-shift trong `CameraRig`.
+- 25/12/2026: hai mức đồ họa Thấp và Chuẩn (`GraphicsPreset`, `LevelLook`); phím F10 mở bảng FPS, F11 đổi mức đồ họa; tham số `--do-fps` tự đo FPS (S2-04, QĐ-024).
+- 25/12/2026: font Galmuri11 và Theme chung `ui/theme/main_theme.tres`, cảnh thử `levels/test/test_font.tscn` (S2-05, QĐ-022).
+- 25/12/2026: nhật ký sprint S2, nháp devlog số 0, ảnh tài liệu trong `docs/anh/`.
 
 ### Đổi
 
@@ -32,6 +39,12 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 - 24/12/2026: bật Physics Interpolation để hình không giật trên màn hình trên 60 Hz ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-016).
 - 24/12/2026: 7 ảnh khối đầm vẽ lại ở 48×96 (48 px = 1 m), khối dùng shader toon; viền đá cạnh đông và cạnh nam của `test_marsh` hạ từ 2 m xuống 1 m (QĐ-019).
 - 24/12/2026: không dùng board Kanban, bỏ việc S1-10; trạng thái việc và lỗi ghi trong nhật ký sprint ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-017). Khung bảng cân bằng của S1-11 viết bằng markdown thay cho Google Sheets (QĐ-018).
+- 25/12/2026: `test_marsh` dựng lại toàn bộ bố cục; nước giờ chặn người chơi, đi ra nước chỉ qua cầu. Ảnh khối của S1-06 vẽ lại theo bảng màu, giữ nguyên tên file và ID khối.
+- 25/12/2026: dáng chạy của `HumanModel`: bàn chân chạm đất đứng yên một chỗ ở mọi tốc độ, có dáng đi chậm; tóc mái ngắn lại, mắt cao lên (S2-06).
+
+### Sửa
+
+- 25/12/2026: đốm đen trên áo, thuyền, đèn lồng ở vài khung hình đầu, lúc shader đang biên dịch.
 
 ### Bỏ
 

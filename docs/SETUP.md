@@ -2,7 +2,7 @@
 
 > **Dành cho:** người làm dự án trên Windows 10/11, khi dựng máy lần đầu hoặc clone repo về máy mới.
 > **Phạm vi:** công cụ cần cho Giai đoạn 0–2 và phần dựng dự án của sprint S1 (việc S1-01 → S1-04).
-> **Cập nhật:** 24/12/2026.
+> **Cập nhật:** 25/12/2026.
 
 ## Mục lục
 
@@ -137,7 +137,7 @@ Windows hay để ứng dụng chạy bằng GPU tích hợp, làm FPS đo đư�
    Vulkan 1.x.x - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1650
    ```
    Nếu thấy `AMD Radeon` thì Godot vẫn đang dùng GPU tích hợp.
-4. Khi cần thử preset thấp: đổi lựa chọn ở bước 1 sang **Power saving**, rồi mở lại Godot.
+4. Khi cần thử preset thấp: đổi lựa chọn ở bước 1 sang **Power saving**, rồi mở lại Godot. Với bản build thì nhanh hơn: chạy `Heavenveil.exe --gpu-index 1` rồi bấm F11.
 
 ---
 
@@ -342,7 +342,7 @@ cd E:\WorkSpace\Heavenveil
 git lfs pull
 ```
 
-Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import** → chọn `project.godot`. Lần đầu mở mất vài phút để Godot nhập lại asset vào `.godot/`.
+Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import** → chọn `project.godot`. Lần đầu mở mất vài phút để Godot nhập lại asset vào `.godot/`. Riêng lần này Output có báo `Error loading custom project theme`, vì Theme được nạp trước khi font kịp nhập; đóng dự án rồi mở lại là hết.
 
 ---
 
@@ -351,7 +351,7 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 | Công cụ | Dùng cho | Cần từ |
 |---|---|---|
 | Google Sheets | Bảng tính dữ liệu và cân bằng, xuất CSV ([du-lieu.md](du-lieu.md), mục 1). Trước đó tra số ở [can-bang.md](can-bang.md) ([quyet-dinh.md](quyet-dinh.md), QĐ-018) | S7 |
-| Addon Aseprite Wizard | Xuất ảnh từ Aseprite vào dự án; không bắt buộc | Khi vẽ ảnh khối đầu tiên (S1-09), nếu dùng Aseprite |
+| Addon Aseprite Wizard | Xuất ảnh từ Aseprite vào dự án; không bắt buộc | Khi có ảnh vẽ tay đầu tiên (icon, UI), nếu dùng Aseprite |
 | Addon GdUnit4 | Test tự động | S7 |
 | Addon Dialogue Manager | Hội thoại | S11 |
 | LimboAI (tùy chọn) | Behavior tree cho boss phức tạp | Giai đoạn 3 trở đi |
@@ -378,6 +378,7 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 | Ảnh pixel nhòe hoặc lem màu khi đặt lên khối 3D | Godot tự nén VRAM khi thấy ảnh dùng trong 3D | Import: Lossless, Detect 3D = Disabled, bấm Reimport; filter Nearest ([mục 10.5](#105-project-settings-s1-02)) |
 | Dán code mẫu từ tài liệu thì báo "Mixed use of tabs and spaces" | Code mẫu thụt lề bằng dấu cách, Godot dùng tab | Trong script editor: Edit → Convert Indent to Tabs |
 | Clone về, ảnh hỏng hoặc Godot báo lỗi nhập ảnh | Chưa bật LFS trước khi clone | `git lfs install`, rồi `git lfs pull` |
+| `Error loading custom project theme` khi vừa clone về | Theme nạp trước khi Godot nhập xong font | Đóng dự án, mở lại |
 | FPS thấp bất thường | Godot đang chạy bằng GPU tích hợp | [Mục 6](#6-máy-2-gpu-cho-godot-dùng-card-rời) |
 | VS Code không gợi ý code | Godot editor chưa mở dự án, hoặc sai cổng | Mở dự án trong Godot; kiểm tra cổng 6005 |
 | File CSV bảng cân bằng bị nhập thành bản dịch | Godot mặc định nhập `.csv` thành Translation | CSV phải nằm trong `data/csv/`, thư mục có file `.gdignore` ([mục 10.2](#102-cấu-trúc-thư-mục)); importer đọc thẳng file bằng `FileAccess` ([du-lieu.md](du-lieu.md), mục 1 và 4.14) |
