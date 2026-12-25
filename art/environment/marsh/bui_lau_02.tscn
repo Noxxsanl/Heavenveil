@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/bui_lau_02.tres" id="1_mesh"]
+
+[node name="BuiLau02" type="MeshInstance3D"]
+extra_cull_margin = 0.5
+mesh = ExtResource("1_mesh")

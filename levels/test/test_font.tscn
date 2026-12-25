@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test/test_font.gd" id="1_font"]
+
+[node name="TestFont" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_font")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.216, 0.184, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 40
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Thiên Mạc · Tiêu đề cỡ 48"
+
+[node name="Heading" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Đề mục cỡ 36: Ắ Ằ Ẳ Ẵ Ặ Ấ Ầ Ẩ Ẫ Ậ Ế Ề Ể Ễ Ệ Ố Ồ Ổ Ỗ Ộ Ứ Ừ Ử Ữ Ự"
+
+[node name="PlanSample" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Letters" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Symbols" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Panel" type="PanelContainer" parent="Margin/Rows"]
+layout_mode = 2
+
+[node name="Paragraph" type="Label" parent="Margin/Rows/Panel"]
+layout_mode = 2
+text = "Cỡ chữ thân 24, nhiều dòng để xem dấu của dòng dưới có chạm dòng trên không: nghỉ ở Linh Đài thì hồi đầy Khí Huyết, Linh Lực và hồ lô, quái trong khu sống lại. Ẩn Thế Ẩm Ướt Ữ Ộ Ệ ẤP Ủ ỔN ĐỊNH, tiếng Việt đủ dấu hỏi, ngã, nặng, sắc, huyền trên cả chữ hoa lẫn chữ thường."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="FirstButton" type="Button" parent="Margin/Rows/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nút đang chọn"
+
+[node name="SecondButton" type="Button" parent="Margin/Rows/Buttons"]
+layout_mode = 2
+text = "Nút thường"
+
+[node name="DisabledButton" type="Button" parent="Margin/Rows/Buttons"]
+layout_mode = 2
+disabled = true
+text = "Nút bị khóa"
+
+[node name="ResultCaption" type="Label" parent="Margin/Rows"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Kết quả dò glyph"
+
+[node name="Result" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3

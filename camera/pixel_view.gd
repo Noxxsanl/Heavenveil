@@ -28,14 +28,21 @@ var _origin := Vector2.ZERO
 @onready var _edges: MeshInstance3D = %Edges
 
 
+func _enter_tree() -> void:
+	get_viewport().size_changed.connect(_layout)
+	# Lần đầu vào cây thì node con chưa sẵn sàng, _ready() lo. Gắn lại thì cửa sổ có thể đã đổi cỡ
+	if is_node_ready():
+		_layout()
+
+
 func _ready() -> void:
 	_screen.texture = _viewport.get_texture()
-	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_apply_enabled()
 
 
 func _exit_tree() -> void:
+	get_viewport().size_changed.disconnect(_layout)
 	# Rời cảnh thì trả cửa sổ về tự dựng 3D
 	get_viewport().disable_3d = false
 
@@ -44,10 +51,16 @@ func _exit_tree() -> void:
 func present(source: Camera3D) -> void:
 	if not enabled:
 		return
+	# Đặt lại mỗi khung hình: PixelView của cảnh cũ rời đi sau khi cảnh mới vào thì đã tắt nó
+	get_viewport().disable_3d = true
 	var xform := source.get_global_transform_interpolated()
+	# Rung màn hình dời camera bằng hai biến này (docs/dac-ta/chien-dau.md, mục 12)
+	xform.origin += xform.basis * Vector3(source.h_offset, source.v_offset, 0.0)
 	var shift := Vector2.ZERO
 	_render_camera.near = source.near
 	_render_camera.far = source.far
+	if _render_camera.attributes != source.attributes:
+		_render_camera.attributes = source.attributes
 	if source.projection == Camera3D.PROJECTION_ORTHOGONAL:
 		# Mét trên một pixel dựng
 		var texel: float = source.size / BASE_HEIGHT
@@ -72,6 +85,11 @@ func present(source: Camera3D) -> void:
 ## Bật tắt dựng hình pixel (phím F12).
 func toggle() -> void:
 	enabled = not enabled
+
+
+## Viewport đang dựng hình 3D: ảnh thấp khi bật, cửa sổ khi tắt.
+func get_world_viewport() -> Viewport:
+	return _viewport if enabled else get_viewport()
 
 
 func _layout() -> void:

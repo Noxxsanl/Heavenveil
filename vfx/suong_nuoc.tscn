@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/mist.gdshader" id="1_mist"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mist"]
+shader = ExtResource("1_mist")
+
+[node name="SuongNuoc" type="FogVolume"]
+size = Vector3(16, 2.4, 16)
+material = SubResource("ShaderMaterial_mist")

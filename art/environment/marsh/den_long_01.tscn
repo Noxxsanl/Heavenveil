@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/den_long_cot.tres" id="1_cot"]
+[ext_resource type="Script" path="res://vfx/sway.gd" id="2_sway"]
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/den_long_01.tres" id="3_den"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cot"]
+height = 2.2
+radius = 0.12
+
+[node name="DenLong01" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CylinderShape3D_cot")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_cot")
+
+[node name="Hook" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 2.04, 0)
+script = ExtResource("2_sway")
+roll_deg = 5.0
+pitch_deg = 3.0
+rate = 0.45
+
+[node name="Lantern" type="MeshInstance3D" parent="Hook"]
+cast_shadow = 0
+mesh = ExtResource("3_den")
+
+[node name="LampLight" type="OmniLight3D" parent="Hook" groups=["lamp_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, 0)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 4.5
+omni_attenuation = 1.2
+omni_shadow_mode = 0

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/sway.gd" id="1_sway"]
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/thuyen_01.tres" id="2_mesh"]
+
+[node name="Thuyen01" type="Node3D"]
+
+[node name="Float" type="Node3D" parent="."]
+script = ExtResource("1_sway")
+roll_deg = 0.8
+pitch_deg = 2.2
+bob_height = 0.02
+rate = 0.28
+
+[node name="Hull" type="MeshInstance3D" parent="Float"]
+mesh = ExtResource("2_mesh")

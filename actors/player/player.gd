@@ -19,9 +19,8 @@ func _ready() -> void:
 		push_error("Player: chưa gán balance (data/balance.tres)")
 		set_physics_process(false)
 		return
-	# Vào cảnh thì quay mặt về phía camera (xuống dưới màn hình)
-	facing = _view_basis().z
-	_model.snap_facing(facing)
+	# Đợi cả cảnh sẵn sàng, vì CameraRig đặt góc nhìn trong _ready() của nó, sau Player
+	_face_camera.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -37,6 +36,12 @@ func _physics_process(delta: float) -> void:
 		facing = direction.normalized()
 	# Vận tốc thật sau va chạm: đâm vào tường thì mô hình không chạy tại chỗ
 	_model.update_motion(get_real_velocity(), facing, delta)
+
+
+## Vào cảnh thì quay mặt về phía camera (xuống dưới màn hình).
+func _face_camera() -> void:
+	facing = _view_basis().z
+	_model.snap_facing(facing)
 
 
 ## Hệ trục nhìn trên mặt đất: x sang phải màn hình, z xuống dưới màn hình (về phía camera).

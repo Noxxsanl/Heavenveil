@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/lieu_01.tres" id="1_mesh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_than"]
+height = 2.4
+radius = 0.26
+
+[node name="Lieu01" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_than")
+
+[node name="Tree" type="MeshInstance3D" parent="."]
+extra_cull_margin = 0.6
+mesh = ExtResource("1_mesh")

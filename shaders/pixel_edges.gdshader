@@ -1,9 +1,10 @@
 shader_type spatial;
 // Viền kiểu pixel art cho ảnh dựng của PixelView (QĐ-019), vẽ trên một quad phủ màn hình:
 // - viền tối: pixel nằm ngay trước một chỗ xa hơn hẳn (mép dáng của vật) thì tối đi;
-// - viền sáng: mép lồi giữa hai mặt, tô ở mặt quay về phía đèn hơn.
-// Ảnh dựng ở độ phân giải thấp nên viền luôn rộng đúng một pixel dựng. Vật liệu ghi ROUGHNESS
-// dưới 0,5 (lá lau) thì không bị viền. Cần bộ đệm pháp tuyến nên chỉ chạy ở Forward+ (QĐ-004).
+// - ánh mép: mép lồi giữa hai mặt, tô sáng ở mặt quay về phía đèn hơn.
+// Ảnh dựng ở độ phân giải thấp nên viền luôn rộng đúng một pixel dựng. Vật liệu chọn loại viền
+// qua ROUGHNESS: 1 là cả hai, 0,75 là chỉ viền tối (nhân vật), dưới 0,5 là không viền (lá lau).
+// Cần bộ đệm pháp tuyến nên chỉ chạy ở Forward+ (QĐ-004).
 render_mode unshaded, fog_disabled, cull_disabled, depth_draw_never, depth_test_disabled,
 		shadows_disabled;
 
@@ -33,15 +34,11 @@ float linear_depth(vec2 uv, mat4 inv_projection) {
 	return -view.z / view.w;
 }
 
-// Bộ đệm lưu pháp tuyến (hệ trục camera) dạng 0..1; kênh alpha gói roughness kèm cờ vật động.
+// Pháp tuyến trong hệ trục camera, và roughness. Godot tự gỡ cờ vật động khỏi roughness khi đọc
+// bộ đệm này; giải mã thêm lần nữa thì 1 thành 0 và không còn viền nào.
 vec4 normal_roughness(vec2 uv) {
 	vec4 data = texture(normal_texture, uv);
-	float roughness = data.w;
-	if (roughness > 0.5) {
-		roughness = 1.0 - roughness;
-	}
-	roughness /= 127.0 / 255.0;
-	return vec4(normalize(data.xyz * 2.0 - 1.0), roughness);
+	return vec4(normalize(data.xyz * 2.0 - 1.0), data.w);
 }
 
 // 1 nếu giữa pixel đang xét và láng giềng ở uv có mép lồi, và pixel đang xét là mặt hướng đèn.
@@ -71,6 +68,9 @@ void fragment() {
 		ALBEDO = outline_color.rgb;
 		ALPHA = outline_strength;
 	} else {
+		if (center.w < 0.9) {
+			discard;
+		}
 		float ridge_x = d_right + d_left - 2.0 * depth;
 		float ridge_y = d_down + d_up - 2.0 * depth;
 		float edge = max(

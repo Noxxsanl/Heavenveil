@@ -30,8 +30,8 @@ const PHYSICS_PRIORITY := 10
 	set(value):
 		yaw_deg = value
 		_apply_lens()
-## Chiều cao khung nhìn tại chỗ mục tiêu đứng. 11,25 m: ở 1080p mỗi pixel sprite rộng đúng
-## 3 điểm ảnh màn hình (1080 / (11,25 × 32) = 3).
+## Chiều cao khung nhìn tại chỗ mục tiêu đứng. 11,25 m × 48 px = 540 px, đúng chiều cao ảnh dựng
+## của PixelView (QĐ-019).
 @export_range(4.0, 30.0, 0.05, "suffix:m") var view_height := 11.25:
 	set(value):
 		view_height = value
@@ -44,6 +44,33 @@ const PHYSICS_PRIORITY := 10
 		_apply_lens()
 ## Tốc độ đuổi theo, đơn vị 1/giây. 8: đuổi kịp 95% khoảng cách sau khoảng 0,4 giây. 0: bám cứng.
 @export_range(0.0, 30.0, 0.1, "suffix:/s") var follow_speed := 8.0
+
+@export_group("Tilt-shift")
+## Làm mờ phía trước và phía sau mục tiêu cho cảnh giống sa bàn (S2-02). LevelLook bật tắt theo mức
+## đồ họa.
+@export var tilt_shift := true:
+	set(value):
+		tilt_shift = value
+		_apply_lens()
+## Khoảng cách từ mục tiêu, tính theo hướng nhìn, tới chỗ bắt đầu mờ ở phía sau và ở phía trước.
+## Trên mặt đất, mỗi mét theo hướng nhìn là khoảng 0,8 m chiều cao khung hình.
+@export_range(0.0, 20.0, 0.1, "suffix:m") var far_clear := 4.0:
+	set(value):
+		far_clear = value
+		_apply_lens()
+@export_range(0.0, 20.0, 0.1, "suffix:m") var near_clear := 4.0:
+	set(value):
+		near_clear = value
+		_apply_lens()
+## Quãng chuyển từ nét sang mờ hẳn.
+@export_range(0.1, 20.0, 0.1, "suffix:m") var blur_transition := 4.5:
+	set(value):
+		blur_transition = value
+		_apply_lens()
+@export_range(0.0, 0.3, 0.005) var blur_amount := 0.045:
+	set(value):
+		blur_amount = value
+		_apply_lens()
 
 @onready var _pivot: Node3D = $Pivot
 @onready var _camera: Camera3D = %Camera3D
@@ -80,6 +107,12 @@ func toggle_projection() -> void:
 ## Bật tắt dựng hình pixel 960×540 (phím F12), để so trước và sau.
 func toggle_pixel_view() -> void:
 	_pixel_view.toggle()
+	_pixel_view.present(_camera)
+
+
+## Viewport đang dựng hình 3D: ảnh thấp của PixelView, hoặc cửa sổ khi tắt F12.
+func get_world_viewport() -> Viewport:
+	return _pixel_view.get_world_viewport()
 
 
 ## Đặt camera ngay tại mục tiêu, không đuổi theo. Gọi khi vào cảnh, hồi sinh, chuyển khu.
@@ -102,3 +135,22 @@ func _apply_lens() -> void:
 	else:
 		_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 		_camera.fov = fov_deg
+	_camera.attributes = _blur_attributes(distance) if tilt_shift else null
+	# Game đang tạm dừng thì _process() không chạy, nên tự cập nhật hình
+	_pixel_view.present(_camera)
+
+
+## Độ mờ tính theo khoảng cách tới camera, nên đổi góc nhìn hay khung nhìn thì vùng nét vẫn quanh
+## mục tiêu.
+func _blur_attributes(distance: float) -> CameraAttributesPractical:
+	var attributes := _camera.attributes as CameraAttributesPractical
+	if attributes == null:
+		attributes = CameraAttributesPractical.new()
+	attributes.dof_blur_far_enabled = true
+	attributes.dof_blur_far_distance = distance + far_clear
+	attributes.dof_blur_far_transition = blur_transition
+	attributes.dof_blur_near_enabled = true
+	attributes.dof_blur_near_distance = maxf(distance - near_clear, 0.0)
+	attributes.dof_blur_near_transition = blur_transition
+	attributes.dof_blur_amount = blur_amount
+	return attributes
