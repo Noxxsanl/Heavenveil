@@ -132,8 +132,9 @@ func _check_scene(scene_path: String) -> void:
 	if not ResourceLoader.exists(scene_path):
 		_add(_errors, "%s: không có scene này" % scene_path)
 		return
+	# --verbose để Godot kể tên từng thứ còn sót lúc thoát, _only_sounds_left() cần danh sách đó
 	_run_child("chạy %s" % scene_path, [
-		"--fixed-fps", "60", "--quit-after", str(SCENE_FRAMES), scene_path,
+		"--verbose", "--fixed-fps", "60", "--quit-after", str(SCENE_FRAMES), scene_path,
 	])
 
 
@@ -144,8 +145,15 @@ func _run_child(label: String, extra: Array[String]) -> void:
 	arguments.append_array(extra)
 	var code: int = OS.execute(OS.get_executable_path(), arguments, output, true)
 	var lines: PackedStringArray = "".join(output).split("\n")
+	var only_sounds: bool = _only_sounds_left(lines)
+	var has_node_left: bool = "".join(output).contains(" - Node path: ")
 	for i: int in lines.size():
 		var line: String = lines[i].strip_edges()
+		if only_sounds and _is_leftover_summary(line):
+			continue
+		# Do --verbose gây ra lúc kể tên node còn sót; dòng tổng kết ObjectDB vẫn được báo
+		if has_node_left and line.contains("Cannot get path of node as it is not in a scene tree"):
+			continue
 		var place: String = ""
 		if i + 1 < lines.size() and lines[i + 1].strip_edges().begins_with("at: "):
 			place = " [%s]" % lines[i + 1].strip_edges().trim_prefix("at: ")
@@ -155,6 +163,31 @@ func _run_child(label: String, extra: Array[String]) -> void:
 			_add(_warnings, "%s: %s%s" % [label, line.get_slice("WARNING: ", 1), place])
 	if code != 0:
 		_add(_errors, "%s: Godot thoát với mã %d" % [label, code])
+
+
+## Dòng tổng kết Godot in lúc thoát khi còn sót đối tượng hoặc tài nguyên. Rò RID có dòng riêng,
+## không tính ở đây nên vẫn bị báo.
+func _is_leftover_summary(line: String) -> bool:
+	return line.contains("ObjectDB instance") or line.contains("still in use at exit")
+
+
+## Thoát đúng lúc một tiếng đang phát thì Godot báo còn sót luồng âm thanh, dù game không sai gì.
+## Trả về true khi mọi thứ còn sót đều là luồng âm thanh. Sót thêm thứ khác, kể cả node
+## AudioStreamPlayer, hoặc Godot không kể tên thứ nào, thì vẫn phải báo.
+func _only_sounds_left(lines: PackedStringArray) -> bool:
+	var found: bool = false
+	for line: String in lines:
+		var type: String = ""
+		if line.contains("Leaked instance: "):
+			type = line.get_slice("Leaked instance: ", 1)
+		elif line.contains("Resource still in use: "):
+			type = line.get_slice("(", line.get_slice_count("(") - 1)
+		else:
+			continue
+		if not type.begins_with("AudioStream") or type.begins_with("AudioStreamPlayer"):
+			return false
+		found = true
+	return found
 
 
 func _add(list: Array[String], text: String) -> void:
