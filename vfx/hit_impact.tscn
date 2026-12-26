@@ -60,9 +60,3 @@ explosiveness = 1.0
 visibility_aabb = AABB(-3, -2, -3, 6, 4, 6)
 process_material = SubResource("ParticleProcessMaterial_chips")
 draw_pass_1 = SubResource("QuadMesh_chip")
-
-[node name="Sound" type="AudioStreamPlayer3D" parent="."]
-unique_name_in_owner = true
-max_distance = 25.0
-max_polyphony = 3
-bus = &"SFX"

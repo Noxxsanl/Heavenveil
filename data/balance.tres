@@ -25,6 +25,16 @@ perfect_slow_duration = 0.5
 counter_window = 1.0
 stamina_regen = 45.0
 stamina_regen_delay = 0.6
+flask_start = 3
+flask_cap = 10
+flask_heal = 0.35
+flask_heal_time = 0.5
+flask_commit_time = 0.3
+flask_duration = 0.9
+flask_move_scale = 0.4
+death_time = 1.5
+death_fade_time = 1.0
+safe_spot_interval = 0.5
 hitstop_scale = 0.05
 player_hitstun = 0.3
 hurt_dodge_from = 0.15
@@ -34,10 +44,13 @@ poise_break_shake = 0.5
 poise_decay_delay = 2.0
 poise_decay_rate = 0.15
 stagger_time_elite = 2.5
+stagger_time_boss = 3.0
+poise_growth = 1.15
 execution_range = 2.0
 execution_gap = 1.1
 soft_lock_angle = 70.0
 soft_lock_range = 4.0
+spell_lock_range = 12.0
 lock_on_range = 15.0
 lock_break_time = 1.5
 enemy_hitstun = 0.3
@@ -56,3 +69,24 @@ circle_min = 3.0
 circle_max = 5.0
 enemy_corpse_time = 2.0
 enemy_active_range = 30.0
+boss_rest_min = Array[float]([1.2, 0.8])
+boss_rest_max = Array[float]([2.0, 1.5])
+boss_pressure_max = 4.0
+boss_max_repeat = 2
+boss_circle_chance = 0.5
+boss_circle_min = 3.5
+boss_circle_max = 6.0
+boss_stand_reach = 8.0
+boss_preferred_range = 3.5
+boss_phase_time = 2.0
+boss_roar_range = 8.0
+boss_roar_push = 2.0
+deep_water_run = 0.7
+deep_water_dodge = 0.8
+linh_thach_by_act = Array[int]([40, 40, 90, 170, 210, 230])
+role_mult = Dictionary[StringName, int]({
+&"boss": 40,
+&"thu_vuong": 15,
+&"thuong": 1,
+&"tinh_anh": 5
+})

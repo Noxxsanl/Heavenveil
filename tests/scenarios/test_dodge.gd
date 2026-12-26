@@ -63,7 +63,7 @@ func run() -> void:
 		await wait_state(["Idle"])
 	check(dodges == 5 and refused[0] == 2, "106 Thể Lực: né %d lần, bị từ chối %d lần" % [dodges, refused[0]])
 	var hud := arena.get_node("HUD") as Hud
-	check(hud._blink_left > 0.0 or refused[0] > 0, "HUD nhận tín hiệu nháy")
+	check(hud._stamina_blink_left > 0.0, "thanh Thể Lực nháy")
 	var low := player.stamina.current
 	await game_time(0.5)
 	check(near(player.stamina.current, low, 30.0), "hồi sau khi nghỉ")

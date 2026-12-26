@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/debug_console.gd" id="1_console"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.05, 0.07, 0.88)
+
+[node name="DebugConsole" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_console")
+
+[node name="Back" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_back")
+
+[node name="Column" type="VBoxContainer" parent="Back"]
+layout_mode = 2
+
+[node name="Log" type="RichTextLabel" parent="Back/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+scroll_following = true
+
+[node name="Line" type="LineEdit" parent="Back/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "help"

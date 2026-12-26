@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="1_skill"]
+[ext_resource type="Resource" path="res://data/attacks/atk_hoa_phu.tres" id="2_attack"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"spl_hoa_phu"
+name = "Hỏa Phù"
+kind = &"spell"
+mana_cost = 15.0
+base_power = 90.0
+element = &"hoa"
+attack = ExtResource("2_attack")

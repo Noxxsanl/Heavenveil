@@ -5,6 +5,7 @@ extends RefCounted
 ## Sát thương sau công thức.
 var amount := 0.0
 var poise_damage := 0.0
+## Hệ của đòn; kháng và khắc hệ tính từ S7.
 var element: StringName = &"vat_ly"
 ## Mỗi lần vung một số: một mục tiêu không trúng hai lần trong cùng một lần vung.
 var attack_id := 0

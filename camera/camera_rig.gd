@@ -47,6 +47,13 @@ const SHAKE_STEP := 0.03
 ## Tốc độ đuổi theo, đơn vị 1/giây. 8: đuổi kịp 95% khoảng cách sau khoảng 0,4 giây. 0: bám cứng.
 @export_range(0.0, 30.0, 0.1, "suffix:/s") var follow_speed := 8.0
 
+@export_group("Khung hình hai người")
+## Có partner thì khung hình lệch về phía nó chừng này phần quãng cách, nhiều nhất partner_reach mét.
+@export_range(0.0, 0.5, 0.01) var partner_pull := 0.35
+@export_range(0.0, 6.0, 0.1, "suffix:m") var partner_reach := 3.4
+## Lệch đi, trở lại từ từ, chậm hơn lúc bám người chơi; đơn vị như follow_speed.
+@export_range(0.1, 30.0, 0.1, "suffix:/s") var partner_speed := 2.5
+
 @export_group("Tilt-shift")
 ## Làm mờ phía trước và phía sau mục tiêu cho cảnh giống sa bàn (S2-02). LevelLook bật tắt theo mức
 ## đồ họa.
@@ -82,6 +89,11 @@ const SHAKE_STEP := 0.03
 
 ## Tắt được trong Cài đặt (S6).
 var shake_enabled := true
+## Kẻ cần nhìn thấy cùng lúc với target. BossArena gán khi mở trận và bỏ khi hết trận.
+var partner: Node3D
+
+# Khung hình đang lệch về phía partner chừng này
+var _partner_shift := Vector3.ZERO
 
 # Mức rung hiện tại, 0..1
 var _trauma := 0.0
@@ -112,7 +124,8 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if target == null:
 		return
-	var goal: Vector3 = target.global_position
+	_partner_shift = _partner_shift.lerp(_wanted_shift(), 1.0 - exp(-partner_speed * delta))
+	var goal := target.global_position + _partner_shift
 	if follow_speed <= 0.0 or global_position.distance_to(goal) < SNAP_DISTANCE:
 		global_position = goal
 		return
@@ -144,8 +157,17 @@ func get_world_viewport() -> Viewport:
 ## Đặt camera ngay tại mục tiêu, không đuổi theo. Gọi khi vào cảnh, hồi sinh, chuyển khu.
 func snap_to_target() -> void:
 	if target != null:
-		global_position = target.global_position
+		_partner_shift = _wanted_shift()
+		global_position = target.global_position + _partner_shift
 	reset_physics_interpolation()
+
+
+func _wanted_shift() -> Vector3:
+	if not is_instance_valid(partner):
+		return Vector3.ZERO
+	var offset := partner.global_position - target.global_position
+	offset.y = 0.0
+	return (offset * partner_pull).limit_length(partner_reach)
 
 
 func _shake(delta: float) -> void:

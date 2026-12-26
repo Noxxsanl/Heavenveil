@@ -33,6 +33,8 @@ const MUZZLE_AHEAD := 0.5
 ## đứng gác một chỗ.
 @export var patrol: Array[Vector3] = []
 @export_range(1.0, 40.0, 0.5, "suffix:rad/s") var turn_speed := 10.0
+## Thân to hơn quái cỡ người chừng này mét: Đoạt Mệnh được từ xa hơn, và người chơi đứng xa hơn.
+@export_range(0.0, 3.0, 0.05, "suffix:m") var extra_reach := 0.0
 ## ID chiêu → node ở chỗ cần lóe chớp báo, cho chiêu không đánh bằng vũ khí, ví dụ cú đá.
 @export var flash_points: Dictionary[StringName, NodePath] = {}
 
@@ -63,7 +65,7 @@ var _ai_on := false
 # Đạn của mình, tạo ở lần bắn đầu rồi dùng lại
 var _projectile: Projectile
 
-@onready var model: HumanModel = %Model
+@onready var model: ActorModel = %Model
 @onready var action: ActionPlayer = %ActionPlayer
 @onready var machine: StateMachine = %StateMachine
 @onready var health: HealthComponent = %Health
@@ -97,11 +99,11 @@ func _ready() -> void:
 	restore()
 	hurtbox.defense = data.defense
 	hurtbox.hit_received.connect(_on_hit_received)
-	poise.broken.connect(_break_sound.play)
-	model.foot_planted.connect(_step_sound.play)
+	poise.broken.connect(_on_poise_broken)
+	model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))
 	if OS.is_debug_build():
 		for attack: AttackData in data.attacks:
-			action.check_attack(attack, hitbox.shape_node)
+			_check_attack(attack)
 	# Tắt sẵn; nhịp vật lý đầu tiên thấy người chơi ở gần thì bật
 	_set_ai(false)
 
@@ -222,7 +224,7 @@ func pick_attack(distance := -1.0) -> AttackData:
 	var total := 0.0
 	for attack: AttackData in data.attacks:
 		var in_range := distance < 0.0 or fits_range(attack, distance)
-		if in_range and is_ready(attack):
+		if in_range and is_ready(attack) and _is_allowed(attack):
 			pool.append(attack)
 			total += attack.weight
 	var roll := randf() * total
@@ -266,7 +268,7 @@ func is_on_screen() -> bool:
 
 ## Bắt đầu animation của chiêu và chuẩn bị vùng chém.
 func start_attack(attack: AttackData) -> void:
-	if attack.hit_range > 0.0:
+	if _uses_weapon(attack):
 		hitbox.begin(attack, data.attack_power)
 		_slash_trail.prepare(attack)
 	action.start(attack.animation, 0.1)
@@ -277,7 +279,7 @@ func commit_attack(attack: AttackData) -> void:
 	committed = true
 	var point := flash_points.get(attack.id, NodePath()) as NodePath
 	telegraph.flash(attack, null if point.is_empty() else get_node(point) as Node3D)
-	var rest := attack.total_f() - action.frame()
+	var rest := attack.chain_f() - action.frame()
 	_cooldowns[attack.id] = rest / AttackData.FRAMES_PER_SECOND + attack.cooldown
 	if EnemyDirector.active != null:
 		EnemyDirector.active.make_noise(global_position)
@@ -413,6 +415,8 @@ func die() -> void:
 	remove_from_group(ACTIVE_GROUP)
 	set_physics_process(false)
 	died.emit()
+	GameState.add_linh_thach(data.linh_thach_reward(balance))
+	EventBus.enemy_killed.emit(data.id, data.role)
 
 
 func _on_hit_received(info: DamageInfo) -> void:
@@ -433,6 +437,21 @@ func _on_hit_received(info: DamageInfo) -> void:
 		machine.transition_to(&"Stagger")
 	elif data.poise <= 0.0 and not committed:
 		machine.transition_to(&"Hurt", {"info": info})
+
+
+func _on_poise_broken() -> void:
+	_break_sound.play()
+	AudioManager.duck_music()
+
+
+## Lúc này được bốc chiêu này; boss xét thêm phase và số lần lặp.
+func _is_allowed(_attack: AttackData) -> bool:
+	return true
+
+
+## Chiêu chém bằng vùng chém trước mặt, do animation bật; không phải bắn đạn.
+func _uses_weapon(attack: AttackData) -> bool:
+	return attack.hit_range > 0.0
 
 
 func _join_fight(player: Player) -> void:
@@ -470,6 +489,11 @@ func _set_ai(on: bool) -> void:
 
 func _player() -> Player:
 	return get_tree().get_first_node_in_group(Player.GROUP) as Player
+
+
+## Báo khi animation lệch với bảng thông số của chiêu; chỉ gọi trong bản debug.
+func _check_attack(attack: AttackData) -> void:
+	action.check_attack(attack, hitbox.shape_node)
 
 
 static func _flat(offset: Vector3) -> Vector3:

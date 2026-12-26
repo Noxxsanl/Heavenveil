@@ -6,6 +6,17 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Thêm
 
+- 26/12/2026: boss mẫu Hà Bá, chơi thử trong `levels/test/test_boss_ha_ba.tscn` (S5-01, S5-02, S5-03, S5-08, S5-10):
+  - `BossBase`: hai phase, bốc chiêu theo khoảng cách, hồi chiêu và trọng số, có khoảng thở giữa hai chiêu; gầm lúc vào trận và lúc đổi phase.
+  - Bảy chiêu: quật đuôi, vồ cắn, phun tia nước, lặn rồi trồi; phase 2 thêm sóng, combo và xoáy nước. Phase 2 nước dâng, chỉ đảo giữa còn khô.
+  - Đấu trường tròn `levels/arenas/arena_ha_ba.tscn`: qua cửa sương thì cửa đóng, boss chết thì mở; trong trận khung hình lệch về phía boss.
+  - Thanh Khí Huyết lớn và thanh Thế của boss ở đáy màn hình.
+- 26/12/2026: Linh Đài để nghỉ và hồi sinh, `EnemySpawner` cho quái thường sống lại mỗi lần nghỉ (S5-05). Chết thì rơi hết Linh Thạch thành Tàn Niệm, quay lại nhặt được; chết lần nữa trước khi nhặt thì mất (S5-06).
+- 26/12/2026: hồ lô hồi 35% Khí Huyết, ba lượt, nghỉ thì đầy lại (S5-04).
+- 26/12/2026: Linh Lực, Bí Kỹ Nhất Thiểm và phép Hỏa Phù (S5-07). Đánh trúng thì hồi Linh Lực, thiếu thì thanh nháy và có tiếng báo.
+- 26/12/2026: ba autoload mới `EventBus`, `GameState`, `AudioManager`; component `ManaComponent`, `Interactable`, `Interactor`; gốc khu `Level` lo âm nền, màn tối và chỗ hồi sinh.
+- 26/12/2026: âm thanh tạm cho S5, tổng hợp bằng script (S5-09): tiếng trúng đòn theo chất liệu, tiếng bước chân theo mặt đất, tiếng của Hà Bá, nhạc trận boss có thêm lớp trống ở phase 2, ba âm nền.
+- 26/12/2026: phím F6 cộng 10.000 Linh Thạch và console mở bằng phím `` ` `` trong bản debug ([docs/kiem-thu.md](docs/kiem-thu.md), mục 4); bảy bài thử tự động mới, trong đó có người chơi máy đánh trọn trận Hà Bá.
 - 26/12/2026: Né Chuẩn và Phản kích (S4-01): né sát lúc trúng đòn thì thời gian chậm lại, đòn Đánh kế tiếp mạnh hơn và tự quay về kẻ vừa đánh. Cảnh tập `levels/test/test_dodge.tscn` có đòn chớp trắng xen đòn chớp đỏ.
 - 26/12/2026: hai kẻ địch đầu tiên, Thủy tặc và lính Chấp Pháp bắn tên (S4-04, S4-05, S4-08):
   - `EnemyBase` và các trạng thái dùng chung: đứng gác, đi tuần, đuổi, ra đòn, hồi, khựng, choáng, quay về chỗ, chết. Tìm đường bằng navmesh (S4-07).
@@ -29,6 +40,9 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 26/12/2026: HUD mới: ba thanh Khí Huyết, Linh Lực, Thể Lực; ô hồ lô, phép, Bí Kỹ có tên phím; số Linh Thạch; chữ nhắc tương tác.
+- 26/12/2026: vách cao từ 2 m chặn đòn cận chiến của cả hai bên; vách 1 m thì không ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-031).
+- 26/12/2026: chết trong khu có Linh Đài thì hồi sinh ở đó; cảnh thử nhỏ vẫn sống lại tại chỗ.
 - 26/12/2026: `test_arena` có năm kẻ địch, vách đá chữ L và trụ đá.
 - 26/12/2026: đặc tả sửa theo bản đã làm: né chuẩn xong được đánh ngay, quái thường không khựng từ lúc chớp báo, tinh anh của S4 chỉ là bản thử ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-028 đến QĐ-030).
 - 25/12/2026: `test_marsh` có thêm thanh Khí Huyết và Thể Lực; người chơi chém, né được ở mọi cảnh.
@@ -37,6 +51,7 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Sửa
 
+- 26/12/2026: đứng sát vách mà bắn thì mũi tên cắm vào vách, không bay xuyên qua nữa.
 - 26/12/2026: đòn đánh bước tới đúng quãng trong bảng thông số. Trước đó bốn đòn kiếm của S3 trượt thêm 0,1–0,5 m theo đà.
 
 ## [0.0.2] — 25/12/2026

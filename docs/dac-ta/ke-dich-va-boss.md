@@ -28,7 +28,7 @@
 | Hurt | Khựng 0,3 giây, bị đẩy lùi. Không vào Hurt từ lúc chớp báo tới hết khung hiệu lực (QĐ-029), và khi có thanh Thế | Hết → Chase |
 | Stagger | Chỉ tinh anh và boss: choáng khi Thế đầy | Hết → Chase |
 | Return | Chạy về chỗ đứng ban đầu, không để ý người chơi; có người đứng chắn thì lách qua | Tới nơi, hoặc tới sát bên khi có người đứng đúng chỗ đó → hồi đầy máu, Thế về 0 → Idle; bị đánh → Chase |
-| Dead | Phát `enemy_killed`, rơi đồ (cả hai từ S5), tắt va chạm | Nằm 2 giây rồi chìm xuống đất, biến mất |
+| Dead | Phát `enemy_killed`, cộng Linh Thạch, tắt va chạm; rơi đồ từ S10 | Nằm 2 giây rồi chìm xuống đất, biến mất; boss ngã xong còn nằm 0,8 giây |
 
 **Nhận biết người chơi**
 
@@ -51,7 +51,8 @@
 **Hồi sinh**
 
 - `EnemySpawner` tạo quái từ scene và `EnemyData`.
-- Khi `EventBus.linh_dai_rested`: xóa quái còn sống, tạo lại toàn bộ. Boss đã hạ thì không tạo lại (đọc cờ trong `GameState`).
+- Khi `EventBus.linh_dai_rested`: xóa quái còn sống, tạo lại toàn bộ. Boss không đi qua `EnemySpawner`: `BossArena` tạo nó, và không tạo nếu `GameState` có cờ đã hạ.
+- `test_arena` vẫn dùng `EnemyPost` (chết 3 giây và người chơi đi xa thì dựng lại), vì sân thử không có Linh Đài.
 
 ## 3. Kẻ địch Giai đoạn 1 (S4-05)
 
@@ -106,40 +107,22 @@ Kế thừa EnemyBase, thêm:
 - **Phase** theo ngưỡng Khí Huyết.
 - **Chọn chiêu** theo phase, khoảng cách, hồi chiêu, trọng số; không dùng một chiêu quá 2 lần liền (sprint S5).
 - **Chuỗi đòn:** một chiêu có thể gồm nhiều `AttackData` nối nhau.
-- **Khoảng thở:** sau mỗi chuỗi, boss đứng hoặc đi vòng 1,2–2,0 giây (phase 1), 0,8–1,5 giây (phase 2). Không tấn công liên tục quá 4 giây.
-- **Chuyển phase:** boss bất tử 2,0 giây, gầm (đẩy người chơi lùi 2 m, không gây sát thương), đấu trường đổi, xóa hồi chiêu.
-- **Đấu trường:** vào thì cửa sương đóng; thanh máu lớn ở đáy màn hình cùng thanh Thế (S5-03). Mở cửa khi boss chết.
-- **Người chơi chết:** boss hồi đầy. Tàn Niệm đặt trước cửa sương thay vì trong đấu trường, để nhặt lại không phải đánh nhau (đề xuất).
+- **Khoảng thở:** sau mỗi chuỗi, boss đứng nhìn hoặc đi vòng quanh người chơi 1,2–2,0 giây (phase 1), 0,8–1,5 giây (phase 2), không kể phần hồi của chiêu. Không tấn công liên tục quá 4 giây, tính từ khung hiệu lực đầu tới khung hiệu lực cuối của chuỗi.
+- **Chuyển phase:** boss bất tử 2,0 giây, gầm (ai trong 8 m bị đẩy lùi 2 m, không gây sát thương), đấu trường đổi, xóa hồi chiêu.
+- **Đấu trường:** vào thì cửa sương đóng; thanh máu lớn ở đáy màn hình cùng thanh Thế (S5-03). Mở cửa khi boss chết. Khung hình lệch về phía boss ([chien-dau.md](chien-dau.md), mục 11).
+- **Người chơi chết:** boss đứng lại, rồi lúc người chơi hồi sinh thì về chỗ cũ, hồi đầy, nước rút. Tàn Niệm đặt trước cửa sương thay vì trong đấu trường, để nhặt lại không phải đánh nhau (đề xuất).
 
-```gdscript
-# actors/enemies/boss_base.gd (rút gọn) — chọn chiêu
-func pick_attack(distance: float) -> AttackData:
-	var pool: Array[AttackData] = []
-	var total := 0.0
-	for a in attacks:
-		if not a.phase.has(current_phase):
-			continue
-		if distance < a.range_min or distance > a.range_max:
-			continue
-		if _cooldown_left.get(a.id, 0.0) > 0.0:
-			continue
-		if _last_two.size() == 2 and _last_two[0] == a.id and _last_two[1] == a.id:
-			continue
-		pool.append(a)
-		total += a.weight
-	if pool.is_empty():
-		return null   # không có chiêu hợp lệ → đổi vị trí rồi chọn lại
-	var roll := randf() * total
-	for a in pool:
-		roll -= a.weight
-		if roll <= 0.0:
-			return a
-	return pool.back()
-```
+Code: `actors/enemies/boss_base.gd`, trạng thái ở `actors/enemies/states/boss_*.gd`, đấu trường ở `levels/boss_arena.gd` ([kien-truc.md](../kien-truc.md), mục 3, 7 và 8).
+
+**Chọn chiêu:** hết khoảng thở, đang nhìn về người chơi và đang ở trong khung hình thì lọc các chiêu hợp phase, hợp khoảng cách, đã hồi, không phải chiêu vừa dùng hai lần liền, rồi bốc theo trọng số. Không còn chiêu nào thì tới gần (hoặc lùi ra) cho cách người chơi 3,5 m (`boss_preferred_range`), nơi nhiều chiêu dùng được nhất, và chọn lại mỗi nhịp.
+
+**Đổi phase:** máu vừa xuống tới ngưỡng thì bỏ dở chiêu đang làm để gầm. Đang choáng hoặc đang bị Đoạt Mệnh thì đợi xong rồi mới gầm. Gầm mở trận cũng là động tác đó.
+
+**Thế của boss:** mỗi lần choáng xong, Thế tối đa nhân thêm 1,15 (`poise_growth`), nên lần sau khó phá hơn.
 
 ## 6. Hà Bá — bản khối xám (S5-02, bảng chiêu là việc S5-10)
 
-Thủy thần hóa điên vì linh khí ô uế, boss cuối Hồi 1 (thiết kế). Ở Giai đoạn 1 chỉ là khối xám để thử cơ chế.
+Thủy thần hóa điên vì linh khí ô uế, boss cuối Hồi 1 (thiết kế). Ở Giai đoạn 1 là mô hình tạm dựng từ khối, để thử cơ chế: thân người, đầu cá sấu, đuôi rắn ([phong-cach-art.md](../phong-cach-art.md), mục 3). Scene: `actors/enemies/ha_ba/ha_ba.tscn`; đấu trường: `levels/arenas/arena_ha_ba.tscn`; chơi thử trong `test_boss_ha_ba`.
 
 | Chỉ số | Giá trị |
 |---|---|
@@ -152,12 +135,12 @@ Thủy thần hóa điên vì linh khí ô uế, boss cuối Hồi 1 (thiết k�
 | Thời lượng trận mục tiêu | 2,5–4 phút ở mức Tu Sĩ |
 | Cổng M1 | Thắng sau 3–6 lần thử ở mức Tu Sĩ |
 
-**Đấu trường:** hình tròn bán kính 12 m, vòng nước nông quanh mép. Phase 2 nước dâng: vòng ngoài thành nước sâu (chạy chậm 30%, quãng né −20%); đảo giữa bán kính 5 m vẫn khô.
+**Đấu trường:** hình tròn bán kính 12 m, vòng nước nông quanh mép. Phase 2 nước dâng trong 2,5 giây: vòng ngoài thành nước sâu (chạy chậm 30%, quãng né −20%); đảo giữa bán kính 5 m vẫn khô. Không có vật cản ở giữa.
 
 | ID | Chiêu | Phase | Khoảng cách | Báo đòn | Hiệu lực | Hồi | Hệ số đòn | Chớp | Trọng số | Hồi chiêu | Cách né |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `atk_ha_ba_quat_duoi` | Quật đuôi, vòng cung 180° | 1, 2 | 0–4 m | 0,7 giây | 0,25 giây | 0,8 giây | 1,0 | Trắng | 3 | 3 giây | Né ra trước hoặc xuyên qua |
-| `atk_ha_ba_vo` | Vồ cắn, lao 5 m | 1, 2 | 3–8 m | 0,6 giây | 0,2 giây | 1,0 giây | 1,2 | Trắng | 3 | 2 giây | Né ngang |
+| `atk_ha_ba_vo` | Vồ cắn, lao 5 m | 1, 2 | 0–8 m | 0,6 giây | 0,2 giây | 1,0 giây | 1,2 | Trắng | 3 | 2 giây | Né ngang |
 | `atk_ha_ba_phun` | Phun tia nước quét 60° | 1, 2 | 4–12 m | 0,9 giây | 1,2 giây, mỗi 0,2 giây một nhát | 1,0 giây | 0,3 mỗi nhát | Trắng | 2 | 6 giây | Chạy theo chiều quét hoặc né qua |
 | `atk_ha_ba_lan` | Lặn, bóng nước dưới chân người chơi 1,2 giây, trồi lên vùng tròn 2,5 m | 1, 2 | Mọi khoảng | 1,0 giây lặn + 1,2 giây | 0,3 giây | 1,5 giây | 1,4 | Đỏ | 1 | 12 giây | Chạy ra khỏi vùng bóng nước |
 | `atk_ha_ba_song` | Sóng cao 3 m chạy ngang đấu trường, 8 m/giây | 2 | Mọi khoảng | 1,0 giây | Tới khi sóng qua hết | 1,2 giây | 0,8 | Trắng | 2 | 8 giây | Né xuyên qua sóng |
@@ -165,8 +148,37 @@ Thủy thần hóa điên vì linh khí ô uế, boss cuối Hồi 1 (thiết k�
 | `atk_ha_ba_xoay` | Xoáy nước hút về giữa 2 giây, rồi đập vùng 3 m | 2 | Mọi khoảng | 1,0 giây + 2,0 giây hút | 0,3 giây | 1,8 giây | 1,6 | Đỏ | 1 | 15 giây | Chạy ngược chiều hút, né ra ngoài lúc đập |
 
 - Phase 2 bắt đầu ở 50% Khí Huyết.
+- Vồ cắn dùng được cả khi áp sát (đề xuất S5; kế hoạch ghi 3–8 m). Để 3 m thì người chơi áp sát suốt phase 1 chỉ phải gặp quật đuôi và lặn, còn boss đứng không 3–4 giây giữa hai chiêu.
+- Cú vồ dừng lại khi tâm hai bên còn cách nhau 1,7 m (`lunge_stop`, đề xuất S5). Lao đủ 5 m thì boss vọt qua người đứng gần, chạy vòng sát quanh nó là không bao giờ trúng mà chẳng cần né.
+- Combo là `atk_ha_ba_combo` (quật đuôi) nối sang `atk_ha_ba_combo_2` (vồ, báo đòn riêng 0,5 giây). Sóng dâng lên ở mép sau lưng boss rồi chạy theo hướng boss đang nhìn.
+
+**Vùng gây đòn** (v0, đề xuất S5):
+
+| Chiêu | Vùng | Bước tiến | Đẩy lùi | Khựng hình (giây) | Rung |
+|---|---|---|---|---|---|
+| Quật đuôi | Hình quạt 4,2 m, 175° | — | 1,8 m | 0,08 | 0,40 |
+| Vồ cắn | Hình quạt 2,6 m, 70° | Tối đa 5,0 m, dừng khi còn cách 1,7 m | 1,5 m | 0,08 | 0,45 |
+| Phun tia nước | Dải rộng 1,1 m, dài 11 m, quét 60° | — | 0,2 m | 0,03 | 0,20 |
+| Lặn rồi trồi | Hình tròn 2,5 m | Tới dưới chân người chơi | 2,5 m | 0,10 | 0,60 |
+| Sóng | Ôm trọn bề ngang đấu trường, dày 0,9 m, 8 m/giây | — | 2,0 m, theo chiều sóng | 0,08 | 0,40 |
+| Combo | Quạt 4,2 m, 175°; rồi quạt 2,6 m, 70° | —; tối đa 4,0 m, dừng khi còn cách 1,7 m | 0,8 m; 1,5 m | 0,08 | 0,40; 0,45 |
+| Xoáy nước | Hút 2,5 m/giây trong 2 giây, đập hình tròn 3 m | Lướt về giữa | 2,5 m | 0,10 | 0,70 |
+
+**Né lúc nào** (đo bằng bài thử tự động: bấm né ở từng khung quanh lúc đòn bắt đầu có hiệu lực, đếm số khung bấm vào thì không mất máu; càng nhiều khung càng dễ):
+
+| Chiêu | Cách né dễ nhất | Cách khác |
+|---|---|---|
+| Quật đuôi | Lùi ra: 39 khung | Ngang: 30; xuyên qua, tại chỗ: 9 |
+| Vồ cắn | Ngang: 18; ở cách 5 m trở ra thì lùi: 30 | Tại chỗ: 15; xuyên qua, hoặc lùi lúc đứng gần: 12. Chạy mà không né thì vẫn trúng, trừ khi đang ở cách 5 m và chạy ra xa |
+| Phun tia nước | Chạy theo chiều quét | Né qua tia: 9–27; đứng yên trúng 2 nhát |
+| Lặn rồi trồi | Chạy hoặc né ra ngoài vòng: 33. Trong nước sâu thì chạy rồi né thêm một cú | Tại chỗ: không thoát |
+| Sóng | Né về phía sóng: 33–36 | Ngang, tại chỗ: 15–24; chạy cùng chiều sóng: không thoát |
+| Combo | Né hai lần | |
+| Xoáy nước | Chạy ngược chiều hút, hoặc né lùi: 33 | Hướng khác: không thoát |
+
 - Sát thương lên Kiếm Khách cấp 8 (phòng ngự 34): quật đuôi ~132, vồ ~163, lặn ~194, xoáy ~226, sóng ~101, tia nước ~28 mỗi nhát. Trúng 3–4 đòn lớn là chết (Khí Huyết 510); mỗi lượt hồ lô hồi ~178.
-- **Nếu thiếu giờ ở S5** (theo rủi ro của sprint): giữ 6 chiêu (bỏ Xoáy nước), dời nước dâng sang Giai đoạn 3.
+- Khoảng thở, thời gian ép và thời lượng trận đo được: [can-bang.md](../can-bang.md), mục 4.
+- S5 làm đủ 7 chiêu và nước dâng, không phải cắt gì.
 
 ## 7. Công cụ debug cho AI
 
@@ -186,8 +198,9 @@ Ngoài checklist cuối S4 và S5 trong [kế hoạch sprint](../sprint-gd0-gd2.
 - [ ] Kéo quái ra xa hơn 20 m: quái quay về và hồi đầy máu (`test_enemies`).
 - [ ] Quái không kẹt góc tường khi đuổi và khi về chỗ, kể cả khi có người đứng chắn (`test_navigation`).
 - [ ] Lính Chấp Pháp không bắn xuyên vách, không bắn hai mũi cùng lúc; áp sát thì lùi hai lần rồi đá (`test_archer`).
-- [ ] Hà Bá: mỗi chiêu đều có cách né rõ ràng (không có đòn "không thể né"); chuyển phase đúng ở 50%.
-- [ ] Sau mỗi chuỗi đòn của Hà Bá có khoảng thở đủ uống hồ lô.
+- [ ] Hà Bá: mỗi chiêu đều có cách né rõ ràng (không có đòn "không thể né") (`test_boss_attacks`); chuyển phase đúng ở 50% (`test_boss_flow`).
+- [ ] Sau mỗi chuỗi đòn của Hà Bá có khoảng thở đủ uống hồ lô (`test_boss_flow`).
+- [ ] Boss không dùng một chiêu quá hai lần liền; quái thường hồi sinh khi nghỉ, boss đã hạ thì không (`test_boss_flow`, `test_linh_dai`).
 
 ## 9. Câu hỏi mở
 

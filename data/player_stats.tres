@@ -6,5 +6,6 @@
 script = ExtResource("1_stats")
 max_health = 510.0
 max_stamina = 106.0
+max_mana = 100.0
 defense = 34.0
 attack_power = 126.875

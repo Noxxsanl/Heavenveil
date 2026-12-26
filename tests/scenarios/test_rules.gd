@@ -40,6 +40,9 @@ func run() -> void:
 		check(near(value, row[2], 0.01), "%d, phòng ngự %d → %.2f" % [row[0], row[1], value])
 	check(DamageCalculator.after_defense(0.0, 50.0) == 0.0, "sát thương thô 0 → 0, không chia cho 0")
 	check(DamageCalculator.after_defense(50.0, -20.0) == 50.0, "phòng ngự âm coi như 0")
+	print("Tên bus trong các scene đều có thật (docs/am-thanh.md, mục 2)")
+	var wrong := _unknown_buses("res://")
+	check(wrong.is_empty(), "%s" % ("đủ cả" if wrong.is_empty() else str(wrong)))
 	print("Thông số đòn (docs/dac-ta/chien-dau.md, mục 4)")
 	var expected := {
 		"atk_kiem_1": [8, 4, 15, 12, 12, 1.0, 10.0], "atk_kiem_2": [9, 4, 16, 13, 13, 1.05, 12.0],
@@ -55,3 +58,18 @@ func run() -> void:
 	for row: Array in [["atk_kiem_1", 0.0, 0.0], ["atk_kiem_2", 0.0, 0.0], ["atk_kiem_3", 0.0, 0.0], ["atk_kiem_tu_luc", 0.0, 0.0], ["atk_kiem_tu_luc", 1.0, 0.0]]:
 		var hit := DamageCalculator.compute(load("res://data/attacks/%s.tres" % row[0]), 126.875, 40.0, row[1])
 		print("        %s tụ %.0f%% vào bù nhìn: %.2f" % [row[0], row[1] * 100.0, hit.amount])
+
+
+## Các dòng gán bus không có trong default_bus_layout; Godot không báo gì, chỉ phát ra Master.
+func _unknown_buses(folder: String) -> Array[String]:
+	var wrong: Array[String] = []
+	for subfolder: String in DirAccess.get_directories_at(folder):
+		if not subfolder.begins_with(".") and subfolder != "build":
+			wrong.append_array(_unknown_buses(folder.path_join(subfolder)))
+	for file: String in DirAccess.get_files_at(folder):
+		if file.get_extension() != "tscn":
+			continue
+		for line: String in FileAccess.get_file_as_string(folder.path_join(file)).split("\n"):
+			if line.begins_with("bus = &\"") and AudioServer.get_bus_index(line.get_slice("\"", 1)) < 0:
+				wrong.append("%s: %s" % [folder.path_join(file), line])
+	return wrong

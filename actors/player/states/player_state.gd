@@ -15,8 +15,54 @@ func handle_input(event: InputEvent) -> void:
 		player.press_attack(&"attack", event)
 	elif event.is_action_pressed(&"dodge"):
 		player.buffer.push(&"dodge", player.balance.input_buffer)
+	elif event.is_action_pressed(&"art"):
+		player.press_skill(&"art", event)
+	elif event.is_action_pressed(&"cast"):
+		player.press_skill(&"cast", event)
+	elif event.is_action_pressed(&"interact"):
+		player.buffer.push(&"interact", player.balance.input_buffer)
+	elif event.is_action_pressed(&"flask"):
+		player.buffer.push(&"flask", player.balance.input_buffer)
 	elif player.separate_heavy_button and event.is_action_pressed(&"heavy_attack"):
 		player.press_attack(&"heavy_attack", event)
+
+
+## Đang rảnh tay: có phím nào chờ trong bộ đệm thì làm việc đó.
+func try_act() -> bool:
+	return (
+			try_dodge() or try_attack() or try_art() or try_cast() or try_drink()
+			or try_interact())
+
+
+## Có phím Bí Kỹ đang chờ và đủ Linh Lực thì ra Bí Kỹ. Linh Lực trừ ngay.
+func try_art() -> bool:
+	if not player.buffer.consume(&"art") or not player.mana.try_spend(player.art.mana_cost):
+		return false
+	machine.transition_to(&"Art")
+	return true
+
+
+## Có phím Pháp đang chờ và đủ Linh Lực thì niệm phép. Linh Lực chỉ trừ lúc phép bay ra, nên bị cắt
+## ngang thì không mất.
+func try_cast() -> bool:
+	if not player.buffer.consume(&"cast"):
+		return false
+	if not player.mana.has(player.spell.mana_cost):
+		player.mana.refuse()
+		return false
+	machine.transition_to(&"Cast")
+	return true
+
+
+## Có phím Hồ lô đang chờ và còn lượt thì uống.
+func try_drink() -> bool:
+	if not player.buffer.consume(&"flask"):
+		return false
+	if GameState.flask_charges <= 0:
+		player.flask_refused.emit()
+		return false
+	machine.transition_to(&"Drink")
+	return true
 
 
 ## Có phím Né đang chờ và đủ Thể Lực thì né.
@@ -56,3 +102,12 @@ func try_charge() -> bool:
 		return false
 	machine.transition_to(&"Charge")
 	return true
+
+
+## Có phím Tương tác đang chờ và đứng cạnh vật tương tác được. Trả về true khi việc đó đổi trạng thái,
+## ví dụ ngồi nghỉ ở Linh Đài.
+func try_interact() -> bool:
+	if not player.buffer.consume(&"interact") or player.interactor.target == null:
+		return false
+	player.interactor.target.interact(player)
+	return machine.current != self

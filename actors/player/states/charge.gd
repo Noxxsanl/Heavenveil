@@ -35,4 +35,4 @@ func physics_update(delta: float) -> void:
 		_full = true
 		player.show_full_charge()
 	player.facing = player.aim_direction()
-	player.move(player.move_direction() * balance.move_speed * balance.charge_move_scale, delta)
+	player.move(player.move_direction() * player.run_speed() * balance.charge_move_scale, delta)

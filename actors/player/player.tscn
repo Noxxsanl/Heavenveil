@@ -41,6 +41,17 @@
 [ext_resource type="Resource" path="res://data/attacks/atk_doat_menh.tres" id="39_execution"]
 [ext_resource type="Script" path="res://actors/player/states/execution.gd" id="40_execution"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_doat_menh.wav" id="41_execution"]
+[ext_resource type="Resource" path="res://data/skills/art_nhat_thiem.tres" id="42_art"]
+[ext_resource type="Resource" path="res://data/skills/spl_hoa_phu.tres" id="43_spell"]
+[ext_resource type="Script" path="res://components/mana_component.gd" id="44_mana"]
+[ext_resource type="Script" path="res://components/interactor.gd" id="45_interactor"]
+[ext_resource type="PackedScene" path="res://art/props/ho_lo.tscn" id="46_gourd"]
+[ext_resource type="PackedScene" path="res://art/props/linh_phu.tscn" id="47_talisman"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_hoa_phu_ban.wav" id="49_spell"]
+[ext_resource type="Script" path="res://actors/player/states/drink.gd" id="50_drink"]
+[ext_resource type="Script" path="res://actors/player/states/art.gd" id="51_art"]
+[ext_resource type="Script" path="res://actors/player/states/cast.gd" id="52_cast"]
+[ext_resource type="Script" path="res://actors/player/states/rest.gd" id="53_rest"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15y17"]
 radius = 0.3
@@ -52,6 +63,9 @@ height = 1.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_reach"]
+radius = 0.6
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
 render_priority = 0
 shader = ExtResource("16_trail")
@@ -60,6 +74,7 @@ shader = ExtResource("16_trail")
 collision_layer = 2
 collision_mask = 5
 floor_max_angle = 0.87266463
+platform_floor_layers = 1
 script = ExtResource("1_ax26v")
 balance = ExtResource("2_lsqbn")
 stats = ExtResource("4_stats")
@@ -67,6 +82,8 @@ combo = Array[ExtResource("5_attack")]([ExtResource("6_kiem1"), ExtResource("7_k
 charged_attack = ExtResource("9_tuluc")
 counter_attack = ExtResource("34_counter")
 execution_attack = ExtResource("39_execution")
+art = ExtResource("42_art")
+spell = ExtResource("43_spell")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909403176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -77,6 +94,14 @@ unique_name_in_owner = true
 
 [node name="ThanhPhongKiem" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR" instance=ExtResource("10_sword")]
 
+[node name="HoLo" parent="Model/Hips/Spine/ShoulderL/ElbowL" instance=ExtResource("46_gourd")]
+transform = Transform3D(0.258819, 0.965926, 0, -0.907673, 0.24321, 0.34202, 0.330366, -0.088521, 0.939693, 0.03, -0.29, -0.04)
+visible = false
+
+[node name="LinhPhu" parent="Model/Hips/Spine/ShoulderL/ElbowL" instance=ExtResource("47_talisman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, -0.02)
+visible = false
+
 [node name="Health" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("11_health")
@@ -85,6 +110,21 @@ script = ExtResource("11_health")
 unique_name_in_owner = true
 script = ExtResource("12_stamina")
 balance = ExtResource("2_lsqbn")
+
+[node name="Mana" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("44_mana")
+
+[node name="Interactor" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 0
+collision_mask = 128
+monitorable = false
+script = ExtResource("45_interactor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactor"]
+shape = SubResource("SphereShape3D_reach")
 
 [node name="Targeting" type="Node" parent="." node_paths=PackedStringArray("body")]
 unique_name_in_owner = true
@@ -194,6 +234,13 @@ stream = ExtResource("41_execution")
 max_distance = 25.0
 bus = &"SFX"
 
+[node name="SpellSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+stream = ExtResource("49_spell")
+max_distance = 25.0
+bus = &"SFX"
+
 [node name="PlayerListener" type="AudioListener3D" parent="."]
 script = ExtResource("29_ear")
 
@@ -222,6 +269,18 @@ script = ExtResource("26_hurt")
 
 [node name="Execution" type="Node" parent="StateMachine"]
 script = ExtResource("40_execution")
+
+[node name="Drink" type="Node" parent="StateMachine"]
+script = ExtResource("50_drink")
+
+[node name="Art" type="Node" parent="StateMachine"]
+script = ExtResource("51_art")
+
+[node name="Cast" type="Node" parent="StateMachine"]
+script = ExtResource("52_cast")
+
+[node name="Rest" type="Node" parent="StateMachine"]
+script = ExtResource("53_rest")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("27_dead")

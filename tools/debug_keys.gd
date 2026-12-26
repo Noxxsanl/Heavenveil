@@ -1,13 +1,16 @@
 class_name DebugKeys
 extends Node
-## Phím debug F1–F12, chỉ có trong bản debug: docs/kiem-thu.md, mục 4. Tới khi có main.tscn thì
-## đặt node này trong từng cảnh thử. F8 báo lỗi (S6) sẽ phải giữ lại cả trong bản phát hành.
+## Phím debug F1–F12 và console (phím `), chỉ có trong bản debug: docs/kiem-thu.md, mục 4. Tới khi có
+## main.tscn thì đặt node này trong từng cảnh thử. F8 báo lỗi (S6) sẽ phải giữ lại cả trong bản phát hành.
 
 ## Tham số dòng lệnh (sau dấu "--") để đo FPS rồi thoát, xem tools/benchmark.gd.
 const BENCHMARK_ARGUMENT := "--do-fps"
 ## Tham số dòng lệnh để vào thẳng một cảnh, ví dụ --scene=res://levels/test/test_arena.tscn. Bản
 ## build không nhận đường dẫn cảnh trực tiếp như khi chạy bằng Godot.
 const SCENE_ARGUMENT := "--scene="
+const CONSOLE := preload("res://tools/debug_console.tscn")
+## F6 cộng chừng này Linh Thạch.
+const LINH_THACH_GIFT := 10000
 
 ## Camera được F7 đổi orthographic ↔ perspective, F12 bật tắt dựng hình pixel.
 @export var camera_rig: CameraRig
@@ -23,6 +26,7 @@ var _overlay: PerformanceOverlay
 var _hitbox_view: HitboxView
 var _player_view: PlayerView
 var _enemy_view: EnemyView
+var _console: DebugConsole
 # Dòng chữ nhắc là đang bật bất tử
 var _invincible_note: CanvasLayer
 
@@ -60,6 +64,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_toggle_enemy_view()
 		KEY_F4:
 			_toggle_invincible()
+		KEY_F6:
+			GameState.add_linh_thach(LINH_THACH_GIFT)
 		KEY_F7:
 			if camera_rig != null:
 				camera_rig.toggle_projection()
@@ -72,6 +78,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_F12:
 			if camera_rig != null:
 				camera_rig.toggle_pixel_view()
+		KEY_QUOTELEFT:
+			_open_console()
 		_:
 			return
 	get_viewport().set_input_as_handled()
@@ -82,6 +90,15 @@ func _requested_scene() -> String:
 		if argument.begins_with(SCENE_ARGUMENT):
 			return argument.trim_prefix(SCENE_ARGUMENT)
 	return ""
+
+
+func _open_console() -> void:
+	if _console == null:
+		_console = CONSOLE.instantiate() as DebugConsole
+		_console.player = player
+		_console.invincible_toggled.connect(_toggle_invincible)
+		add_child(_console)
+	_console.open()
 
 
 func _toggle_hitbox_view() -> void:

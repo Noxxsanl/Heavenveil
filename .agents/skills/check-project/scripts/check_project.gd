@@ -172,8 +172,8 @@ func _is_leftover_summary(line: String) -> bool:
 
 
 ## Thoát đúng lúc một tiếng đang phát thì Godot báo còn sót luồng âm thanh, dù game không sai gì.
-## Trả về true khi mọi thứ còn sót đều là luồng âm thanh. Sót thêm thứ khác, kể cả node
-## AudioStreamPlayer, hoặc Godot không kể tên thứ nào, thì vẫn phải báo.
+## Trả về true khi mọi thứ còn sót đều là luồng âm thanh, kể cả gói dữ liệu bên trong file OGG. Sót thêm
+## thứ khác, kể cả node AudioStreamPlayer, hoặc Godot không kể tên thứ nào, thì vẫn phải báo.
 func _only_sounds_left(lines: PackedStringArray) -> bool:
 	var found: bool = false
 	for line: String in lines:
@@ -184,7 +184,8 @@ func _only_sounds_left(lines: PackedStringArray) -> bool:
 			type = line.get_slice("(", line.get_slice_count("(") - 1)
 		else:
 			continue
-		if not type.begins_with("AudioStream") or type.begins_with("AudioStreamPlayer"):
+		var is_stream := type.begins_with("AudioStream") or type.begins_with("OggPacketSequence")
+		if not is_stream or type.begins_with("AudioStreamPlayer"):
 			return false
 		found = true
 	return found

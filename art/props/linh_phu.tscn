@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="2_glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_paper"]
+resource_name = "paper"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.9, 0.72, 0.3, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.2
+shader_parameter/emission = Color(0.95, 0.5, 0.15, 1)
+shader_parameter/emission_energy = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mark"]
+resource_name = "mark"
+render_priority = 0
+shader = ExtResource("2_glow")
+shader_parameter/color = Color(1, 0.42, 0.14, 1)
+shader_parameter/intensity = 1.8
+shader_parameter/pulse_rate = 3
+shader_parameter/pulse_depth = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_paper"]
+size = Vector3(0.075, 0.17, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mark"]
+size = Vector3(0.03, 0.11, 0.012)
+
+[node name="LinhPhu" type="Node3D"]
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_paper")
+mesh = SubResource("BoxMesh_paper")
+
+[node name="Mark" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_mark")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_mark")

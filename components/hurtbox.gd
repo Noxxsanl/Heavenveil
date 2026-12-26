@@ -16,10 +16,13 @@ const GROUP := &"hurtboxes"
 
 ## Chất liệu, chọn âm khi trúng đòn (docs/am-thanh.md, mục 5).
 @export_custom(PROPERTY_HINT_ENUM, "thit,kim_loai,go,da,nuoc") var surface: StringName = &"thit"
+## Chỗ tóe hạt nằm cách tâm vùng này chừng này mét, về phía kẻ đánh; thân to thì tăng lên.
+@export_range(0.0, 3.0, 0.05, "suffix:m") var impact_offset := 0.25
 
 ## Phòng ngự của nhân vật, nhân vật gán khi vào cảnh.
 var defense := 0.0
-## Khung bất tử của cú né, do trạng thái Dodge bật tắt.
+## Khung bất tử của cú né, do trạng thái Dodge bật tắt. Boss bật lúc gầm, lúc lặn: vẫn khóa mục tiêu
+## được, khác với invulnerable.
 var iframes := false
 ## Cửa sổ Né Chuẩn đang mở, do trạng thái Dodge bật; Né Chuẩn một lần là tự đóng.
 var perfect_window := false

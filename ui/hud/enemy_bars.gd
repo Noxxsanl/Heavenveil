@@ -14,6 +14,8 @@ const BLINK_RATE := 6.0
 @export var hurtbox: Hurtbox
 ## Bỏ trống thì không có thanh Thế.
 @export var poise: PoiseComponent
+## Boss đã có thanh lớn ở đáy màn hình, nên trên đầu chỉ cần dấu khóa mục tiêu.
+@export var only_lock_mark := false
 
 ## Đang giao chiến; nhân vật bật tắt.
 var in_fight := false
@@ -30,6 +32,7 @@ var _blink := 0.0
 func _ready() -> void:
 	_box.visible = false
 	_lock_mark.visible = false
+	_health_bar.visible = not only_lock_mark
 	health.changed.connect(_on_health_changed)
 	health.damaged.connect(_on_damaged)
 	hurtbox.locked_changed.connect(_lock_mark.set_visible)
@@ -40,9 +43,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_show_left = maxf(_show_left - delta, 0.0)
 	var camera := get_viewport().get_camera_3d()
-	_box.visible = (
-			camera != null and not health.is_dead()
-			and (hurtbox.locked or _show_left > 0.0 or (in_fight and _has_poise())))
+	var with_bars := not only_lock_mark and (_show_left > 0.0 or (in_fight and _has_poise()))
+	_box.visible = camera != null and not health.is_dead() and (hurtbox.locked or with_bars)
 	if not _box.visible:
 		return
 	var at := camera.unproject_position(global_position)
@@ -57,7 +59,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 
 func _on_poise_changed(current: float, maximum: float) -> void:
-	_poise_bar.visible = maximum > 0.0
+	_poise_bar.visible = maximum > 0.0 and not only_lock_mark
 	_poise_bar.max_value = maximum
 	_poise_bar.value = current
 

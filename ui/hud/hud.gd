@@ -1,25 +1,48 @@
 class_name Hud
 extends CanvasLayer
-## HUD tạm: Khí Huyết, Thể Lực ở góc trái trên và viền tối khi người chơi trúng đòn (docs/dac-ta/
-## chien-dau.md, mục 7 và 12). Linh Lực, hồ lô, Linh Thạch thêm vào từ S5.
+## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên; hồ lô và phép ở góc trái dưới; Bí Kỹ ở góc phải
+## dưới; Linh Thạch ở góc phải trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/
+## chien-dau.md, mục 7, 9, 10 và 12). Thanh của boss là BossBar.
 
-## Thiếu Thể Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
+## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
 const BLINK_STEP := 0.1
 ## Viền tối tan hết sau chừng này giây.
 const VIGNETTE_TIME := 0.5
+## Số Linh Thạch chạy tới số mới trong chừng này giây; chữ "+N" đứng yên rồi tan trong chừng này giây.
+const STONE_COUNT_TIME := 0.5
+const STONE_GAIN_HOLD := 1.2
+const STONE_GAIN_FADE := 0.6
 
 @export var player: Player
 
-var _blink_left := 0.0
+var _stamina_blink_left := 0.0
+var _mana_blink_left := 0.0
 var _vignette_left := 0.0
+var _with_pad := false
+# Linh Thạch: tổng thật, số đang hiện (chạy dần tới tổng), và số ghi trong chữ "+N"
+var _stones := 0
+var _stones_shown := 0.0
+var _stones_gained := 0
+var _stone_tween: Tween
 
+@onready var _status: Control = %Status
 @onready var _health_bar: ProgressBar = %HealthBar
 @onready var _health_label: Label = %HealthLabel
+@onready var _mana_bar: ProgressBar = %ManaBar
+@onready var _mana_blink: ColorRect = %ManaBlink
 @onready var _stamina_bar: ProgressBar = %StaminaBar
 @onready var _stamina_blink: ColorRect = %StaminaBlink
+@onready var _flask_slot: ActionSlot = %FlaskSlot
+@onready var _spell_slot: ActionSlot = %SpellSlot
+@onready var _art_slot: ActionSlot = %ArtSlot
+@onready var _prompt: Label = %Prompt
+@onready var _stone_count: Label = %StoneCount
+@onready var _stone_gain: Label = %StoneGain
 @onready var _vignette: TextureRect = %Vignette
 @onready var _refused_sound: AudioStreamPlayer = %RefusedSound
+@onready var _empty_sound: AudioStreamPlayer = %EmptySound
+@onready var _stone_sound: AudioStreamPlayer = %StoneSound
 
 
 func _ready() -> void:
@@ -34,17 +57,49 @@ func _ready() -> void:
 	player.stamina.changed.connect(_on_stamina_changed)
 	player.stamina.refused.connect(_warn_stamina)
 	player.stamina.depleted.connect(_warn_stamina)
+	player.mana.changed.connect(_on_mana_changed)
+	player.mana.refused.connect(_warn_mana)
+	player.flask_refused.connect(_warn_flask)
+	player.interactor.target_changed.connect(_on_target_changed)
+	player.rest_started.connect(_on_rest_started)
+	player.rest_ended.connect(_status.show)
+	EventBus.flask_changed.connect(_on_flask_changed)
+	EventBus.linh_thach_changed.connect(_on_linh_thach_changed)
+	_art_slot.show_number("%d" % player.art.mana_cost)
+	_spell_slot.show_number("%d" % player.spell.mana_cost)
 	_on_health_changed(player.health.current, player.health.max_health)
 	_on_stamina_changed(player.stamina.current, player.stamina.max_stamina)
+	_on_mana_changed(player.mana.current, player.mana.max_mana)
+	_on_flask_changed(GameState.flask_charges, GameState.flask_max)
+	_stones = GameState.linh_thach
+	_show_stones(_stones)
 
 
 func _process(delta: float) -> void:
-	if _blink_left > 0.0:
-		_blink_left -= delta
-		_stamina_blink.visible = _blink_left > 0.0 and int(_blink_left / BLINK_STEP) % 2 == 0
+	_stamina_blink_left = _run_blink(_stamina_blink, _stamina_blink_left, delta)
+	_mana_blink_left = _run_blink(_mana_blink, _mana_blink_left, delta)
 	if _vignette_left > 0.0:
 		_vignette_left = maxf(_vignette_left - delta, 0.0)
 		_vignette.modulate.a = _vignette_left / VIGNETTE_TIME
+
+
+## Đổi tên phím theo thiết bị vừa dùng.
+func _input(event: InputEvent) -> void:
+	var device: Variant = InputPrompt.device_of(event)
+	if device == null or device == _with_pad:
+		return
+	_with_pad = device
+	for slot: ActionSlot in [_flask_slot, _spell_slot, _art_slot]:
+		slot.show_key(_with_pad)
+	if player != null and player.is_node_ready():
+		_on_target_changed(player.interactor.target)
+
+
+func _run_blink(rect: ColorRect, left: float, delta: float) -> float:
+	if left <= 0.0:
+		return 0.0
+	rect.visible = left > delta and int((left - delta) / BLINK_STEP) % 2 == 0
+	return left - delta
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
@@ -59,12 +114,72 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 	_stamina_bar.value = current
 
 
+func _on_mana_changed(current: float, maximum: float) -> void:
+	_mana_bar.max_value = maximum
+	_mana_bar.value = current
+	_art_slot.set_usable(current >= player.art.mana_cost)
+	_spell_slot.set_usable(current >= player.spell.mana_cost)
+
+
+func _on_flask_changed(charges: int, _maximum: int) -> void:
+	_flask_slot.show_number(str(charges))
+	_flask_slot.set_usable(charges > 0)
+
+
+func _on_linh_thach_changed(total: int) -> void:
+	# Nhận nhiều lần sát nhau thì cộng vào một chữ "+N"; mất khi chết, khi tiêu thì không hiện
+	var gained := total - _stones
+	var still_showing := _stone_tween != null and _stone_tween.is_running()
+	_stones_gained = maxi(gained, 0) + (_stones_gained if still_showing and gained > 0 else 0)
+	_stones = total
+	_stone_gain.text = "+%d" % _stones_gained if _stones_gained > 0 else ""
+	_stone_gain.modulate.a = 1.0
+	if gained > 0:
+		_stone_sound.play()
+	if _stone_tween != null:
+		_stone_tween.kill()
+	_stone_tween = create_tween()
+	_stone_tween.tween_method(_show_stones, _stones_shown, float(total), STONE_COUNT_TIME)
+	_stone_tween.tween_interval(STONE_GAIN_HOLD)
+	_stone_tween.tween_property(_stone_gain, ^"modulate:a", 0.0, STONE_GAIN_FADE)
+
+
+func _show_stones(amount: float) -> void:
+	_stones_shown = amount
+	_stone_count.text = str(roundi(amount))
+
+
 func _on_damaged(_info: DamageInfo) -> void:
 	_vignette_left = VIGNETTE_TIME
 
 
+func _on_target_changed(target: Interactable) -> void:
+	_prompt.visible = target != null
+	if target != null:
+		_prompt.text = "%s · %s" % [InputPrompt.name_of(&"interact", _with_pad), tr(target.prompt)]
+
+
+## Nghỉ ở Linh Đài: menu che màn hình, chỉ để lại số Linh Thạch.
+func _on_rest_started(_place_name: String) -> void:
+	_status.hide()
+
+
 func _warn_stamina() -> void:
-	_blink_left = BLINK_TIME
-	# Bấm né liên tục thì không chồng tiếng
-	if not _refused_sound.playing:
-		_refused_sound.play()
+	_stamina_blink_left = BLINK_TIME
+	_play_refused(_refused_sound)
+
+
+func _warn_mana() -> void:
+	_mana_blink_left = BLINK_TIME
+	_play_refused(_refused_sound)
+
+
+func _warn_flask() -> void:
+	_flask_slot.blink()
+	_play_refused(_empty_sound)
+
+
+## Bấm liên tục thì không chồng tiếng.
+func _play_refused(sound: AudioStreamPlayer) -> void:
+	if not sound.playing:
+		sound.play()

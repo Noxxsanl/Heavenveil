@@ -11,7 +11,7 @@ func exit() -> void:
 
 
 func physics_update(delta: float) -> void:
-	if try_dodge() or try_attack():
+	if try_act():
 		return
 	var direction := player.move_direction()
 	if direction.is_zero_approx():
@@ -19,4 +19,4 @@ func physics_update(delta: float) -> void:
 		return
 	player.face(direction.normalized())
 	player.model.strafing = player.targeting.is_locked()
-	player.move(direction * player.balance.move_speed, delta)
+	player.move(direction * player.run_speed(), delta)

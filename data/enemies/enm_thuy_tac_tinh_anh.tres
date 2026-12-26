@@ -9,6 +9,7 @@
 script = ExtResource("1_enemy")
 id = &"enm_thuy_tac_tinh_anh"
 name = "Thủy tặc tinh anh"
+role = &"tinh_anh"
 health = 1125.0
 defense = 40.0
 attack_power = 130.0

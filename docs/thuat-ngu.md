@@ -63,7 +63,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Bí Kỹ | Chiêu riêng của vũ khí, tốn Linh Lực | Weapon Art | action `art`; `SkillData` loại `art` |
 | Pháp | Nút dùng phép, pháp bảo, đan, lệnh bài | Cast | action `cast` |
 | Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `radial_menu` |
-| Uống hồ lô | | Drink | action `flask` |
+| Uống hồ lô | | Drink | action `flask`; trạng thái `Drink` |
 | Tương tác | Nhặt đồ, nói chuyện, nghỉ | Interact | action `interact` |
 | Khóa mục tiêu | | Lock-on | action `lock_on`; `Targeting` |
 | Tự nhắm mềm | Tự quay về kẻ địch gần trước mặt | Soft lock | `soft_lock` |
@@ -75,7 +75,12 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Vé tấn công | Quái phải giữ vé mới được ra đòn, để không bị cả đám đánh cùng lúc | Attack ticket | `EnemyDirector`, `ticket` |
 | Khựng của quái | Quái thường đứng khựng lại khi trúng đòn | Flinch | `enemy_hitstun`, trạng thái `Hurt` |
 | Đạn | Thứ bay ra từ đòn đánh xa: tên, phù | Projectile | `Projectile` |
-| Khoảng thở | Lúc boss ngừng tấn công, đủ để uống hồ lô | Breather | `breather` |
+| Khoảng thở | Lúc boss ngừng tấn công, đủ để uống hồ lô | Breather | `boss_rest_min`, `boss_rest_max`, `BossBase.roll_rest()` |
+| Chuỗi đòn | Nhiều đòn của boss nối liền nhau, chỉ có một khoảng thở ở cuối | Chain | cột `chain_next` |
+| Phase | Giai đoạn của trận boss, đổi theo Khí Huyết | Phase | `current_phase`; cột `phase`, `phase_thresholds` |
+| Gầm | Boss gầm lúc mở trận và lúc đổi phase: không nhận đòn, đẩy lùi người đứng gần | Roar | trạng thái `Roar` |
+| Chiêu riêng | Phần code của một chiêu boss có vùng gây đòn không phải hình quạt | Attack move | `AttackMove` |
+| Vòng báo | Vòng tròn đỏ trên đất, đầy dần tới lúc đòn diện rộng đánh xuống | Warning ring | `WarningRing` |
 | Khựng hình | Dừng hình rất ngắn khi đòn trúng | Hitstop | `hitstop` |
 | Rung màn hình | | Screen shake | `screen_shake` |
 | Chớp trắng | Nhân vật chớp trắng khi trúng đòn | Hit flash | `hit_flash` |
@@ -175,7 +180,13 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Trong game | Nghĩa | Tiếng Anh | Trong code |
 |---|---|---|---|
 | Linh Đài | Điểm nghỉ, lên cấp, hồi sinh | Shrine | `LinhDai`; ID `ld_<khu>_<số>` |
-| Nghỉ | Hồi đầy, nạp hồ lô, quái thường hồi sinh | Rest | `rest` |
+| Thắp | Lần đầu tương tác với một Linh Đài | Light, discover | `discover_linh_dai()` |
+| Nghỉ | Hồi đầy, nạp hồ lô, quái thường hồi sinh | Rest | `rest_at()`; trạng thái `Rest` |
+| Khu | Một level đang chơi | Level | `Level`, `area_id` |
+| Đấu trường | Chỗ đánh boss, có cửa đóng lại sau lưng | Arena | `BossArena` |
+| Cửa sương | Cửa vào đấu trường: mở thì đi xuyên qua được, vào trận thì đóng | Fog gate | `FogGate` |
+| Nước sâu | Chỗ ngập ở phase 2 của Hà Bá: chạy chậm, né ngắn | Deep water | `DeepWater`, `deep_water_run` |
+| Chỗ đứng an toàn | Vị trí trên mặt đất ghi mỗi 0,5 giây, để đặt Tàn Niệm | Safe spot | `Player.safe_spot` |
 | Truyền tống | Đi nhanh giữa các Linh Đài | Fast travel | `fast_travel` |
 | Lối tắt | Cửa mở một chiều về Linh Đài | Shortcut | `shortcut` |
 | Tụ Nghĩa Trại | Sơn trại của người chơi | Camp | `camp` |
@@ -219,7 +230,8 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Kẻ địch thường | ID `enm_<tên>`, ví dụ `enm_thuy_tac` |
 | Thủy tặc (cướp sông, cận chiến); bản tinh anh | `enm_thuy_tac`, scene `thuy_tac.tscn`; `enm_thuy_tac_tinh_anh`, scene `thuy_tac_tinh_anh.tscn` |
 | Lính Chấp Pháp (quân của Thiên Đạo, bắn tên) | `enm_linh_chap_phap`; scene `linh_chap_phap.tscn` |
-| Boss | ID `boss_<tên>`, ví dụ `boss_ha_ba` |
+| Boss | ID `boss_<tên>`; `BossBase` |
+| Hà Bá (thủy thần hóa điên, boss Hồi 1) | `boss_ha_ba`; scene `ha_ba.tscn`; chiêu `atk_ha_ba_<tên>` |
 
 ## 11. Chữ hiển thị trong game
 

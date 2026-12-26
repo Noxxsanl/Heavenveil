@@ -19,7 +19,10 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
+EventBus="*res://autoload/event_bus.gd"
 TimeScale="*res://autoload/time_scale.gd"
+GameState="*res://autoload/game_state.gd"
+AudioManager="*res://autoload/audio_manager.gd"
 
 [debug]
 

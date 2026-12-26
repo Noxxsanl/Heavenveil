@@ -34,32 +34,41 @@ res://
 │     skills/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ quests/
 ├─ dialogue/         # file .dialogue theo khu vực
-├─ actors/
+├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
 │  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019)
 │  ├─ player/        # player.tscn, player.gd, states/
-│  ├─ enemies/       # enemy_base, EnemyDirector (vé tấn công, báo tin), boss_base, states/,
-│  │                 # mỗi loài một thư mục con
+│  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
+│  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1
 │  └─ npcs/
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
-├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, HitFlash, StateMachine…
-├─ combat/           # DamageInfo, DamageCalculator, Targeting (nhắm mục tiêu), Projectile (đạn)
-├─ objects/          # LinhDai, rương, lối tắt, điểm thu thập, Tàn Niệm
-├─ levels/           # LevelLook: không khí và mức đồ họa của một khu; test/ (EnemyPost: chỗ đứng của
-│                    # quái, tới khi có EnemySpawner), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
-├─ ui/               # theme/, hud/ (EnemyBars: thanh Khí Huyết, Thế trên đầu địch), menus/, inventory/,
-│                    # forge/, star_chart/, dialogue/
+├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, HitFlash, StateMachine,
+│                    # Interactable, Interactor…
+├─ combat/           # DamageInfo, DamageCalculator, Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
+│                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
+├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường); sau này rương, lối tắt,
+│                    # điểm thu thập
+├─ levels/           # Level: gốc của một khu (âm nền, chết, hồi sinh); LevelLook: không khí và mức đồ họa;
+│                    # GroundBody, GroundSound: mặt đất dưới chân và tiếng bước; BossArena, ArenaFloor,
+│                    # DeepWater; arenas/ (đấu trường boss), test/ (EnemyPost: chỗ đứng của quái trong sân
+│                    # thử, tự dựng lại không cần nghỉ), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
+├─ ui/               # theme/, hud/ (Hud, ActionSlot, BossBar, EnemyBars), menus/ (RestMenu: menu Linh Đài),
+│                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); sau này inventory/, forge/,
+│                    # star_chart/, dialogue/
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
 │                    # HitImpact (sao, hạt, tiếng khi trúng đòn), SlashTrail (vệt chém),
-│                    # Telegraph (chớp báo đòn), DodgeRing (vệt sáng khi Né Chuẩn)
+│                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss),
+│                    # DodgeRing (vệt sáng khi Né Chuẩn)
 ├─ shaders/          # toon, foliage, water, mist, star_glow, slash_trail, impact_star,
 │                    # ground_ring (vòng báo trên đất), telegraph_glint (tia chớp báo đòn);
+│                    # water_jet, wave, whirl (chiêu nước của Hà Bá), fog_veil (cửa sương);
 │                    # pixel_edges, pixel_screen của PixelView; phần dùng chung là file .gdshaderinc
 ├─ audio/            # music/, sfx/, ambient/
-├─ art/              # characters/, enemies/, weapons/, environment/, ui/, fonts/, palette/, licenses/
-├─ tools/            # importer CSV, console debug, phím debug (DebugKeys) và các bảng của nó, đo FPS;
-│                    # art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX tạm
-│                    # (am-thanh.md, mục 13): hai thư mục này không vào bản build
+├─ art/              # characters/, enemies/, weapons/, environment/, props/ (hồ lô, linh phù), ui/, fonts/,
+│                    # palette/, licenses/
+├─ tools/            # importer CSV, console (DebugConsole), phím debug (DebugKeys) và các bảng của nó, đo
+│                    # FPS; art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX và
+│                    # nhạc tạm (am-thanh.md, mục 13): hai thư mục này không vào bản build
 ├─ tests/            # scenarios/: bài thử chạy trong test_arena (kiem-thu.md, mục 2); từ S7 thêm test GdUnit4.
 │                    # Không vào bản build
 └─ docs/             # tài liệu (.gdignore)
@@ -89,7 +98,7 @@ Main (Node)                   main.gd
 **Cấu trúc một level**
 
 ```text
-TestMarsh (Node3D)            level.gd — export: area_id, nhạc, âm nền
+TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, fader, âm nền
 ├─ WorldEnvironment
 ├─ DirectionalLight3D
 ├─ LevelLook                  mức đồ họa, bóng mây (mục 16)
@@ -99,9 +108,25 @@ TestMarsh (Node3D)            level.gd — export: area_id, nhạc, âm nền
 ├─ EnemyDirector              vé tấn công, chuyền tin giữa quái trong khu; khu có quái mới cần
 ├─ LinhDai (Node3D)           các Linh Đài, mỗi cái một linh_dai_id
 ├─ Spawns (Node3D)            EnemySpawner: tạo quái, hồi sinh khi nghỉ
+├─ BossArena (nếu có boss)    một scene trong levels/arenas/, đặt gốc ở tâm đấu trường
 ├─ Persistent (Node3D)        rương, lối tắt, Tinh Phách — mỗi cái một uid
 └─ Markers (Node3D)           Marker3D để đặt người chơi khi vào khu
 ```
+
+**Gốc `Level` và cái chết** (S5-06)
+
+- `Level.active` là khu đang chơi. Người chơi chết: Player phát `player_died` → `Level` gọi `GameState.drop_tan_niem()`, cho màn tối, đưa người chơi về Linh Đài nghỉ gần nhất (`Player.respawn()`), gọi `GameState.rest_at()` rồi phát `player_respawned`.
+- Cảnh thử nhỏ không cần Linh Đài thì để gốc là `Node3D` thường: `Level.active` là `null`, người chơi sống lại tại chỗ.
+- `Level` giữ `tan_niem_marker` và `camera_rig` để `BossArena` mượn trong lúc đánh boss: Tàn Niệm đặt trước cửa sương, khung hình lệch về phía boss (`CameraRig.partner`, QĐ-033).
+- Khi có `main.tscn`, Player, `CameraRig`, `Fader` nằm ngoài level: scene gốc gán ba biến đó lúc gắn level, như với `LevelLook`.
+
+**Đấu trường boss** (`BossArena`, S5)
+
+- Giữ scene của boss, cửa sương (`FogGate`), vùng vào, mặt sàn (`ArenaFloor`), nước (`DeepWater`), nhạc trận. Boss đã hạ (cờ trong `GameState`) thì không tạo nữa.
+- Vào vùng: đóng cửa, bật nhạc, `BossBase.start_fight()`, phát `boss_fight_started`. Người chơi hồi sinh: boss về như chưa đánh (`reset_fight()`), mở cửa, nước rút. Boss chết: mở cửa, nhạc thắng.
+- Boss không dùng navmesh: `BossBase` tự giữ mình trong vòng tròn của đấu trường. Đấu trường đặt vật cản ở giữa thì phải sửa chỗ này.
+- Mặt sàn cong là một mesh tròn xoay, không phải GridMap. `ArenaFloor.height_at()` cho độ cao ở mỗi bán kính; mesh, va chạm (`tools/art/build_arena_floor.gd`) và vòng báo đòn đều theo hàm đó. Đổi `PROFILE` thì chạy lại script dựng mesh.
+- `GroundSound` tìm mặt đất dưới chân để chọn tiếng bước: tên khối của GridMap, hoặc hỏi `GroundBody.surface_at()` nếu mặt đất dựng riêng.
 
 **Navmesh** (S4-07)
 
@@ -140,15 +165,18 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 
 | Signal | Phát bởi | Nghe bởi | Từ sprint |
 |---|---|---|---|
-| `player_died()` | Player | GameState (tạo Tàn Niệm), HUD | S5 |
-| `player_respawned(linh_dai_id)` | GameState | HUD, CameraRig | S5 |
-| `linh_dai_rested(linh_dai_id)` | LinhDai | EnemySpawner (hồi sinh quái), GameState (nạp hồ lô), SaveManager (tự lưu) | S5 |
-| `linh_dai_discovered(linh_dai_id)` | LinhDai | GameState (danh sách truyền tống) | S5 |
-| `enemy_killed(enemy_id, role)` | EnemyBase | GameState (Linh Thạch), Vạn Thú Lục, QuestManager | S5 |
+| `player_died()` | Player (trạng thái Dead, khi ngã xong) | `Level` (tạo Tàn Niệm qua `GameState`, màn tối, hồi sinh) | S5 |
+| `player_respawned(linh_dai_id)`; rỗng là chưa nghỉ ở đâu, hồi sinh ở chỗ vào khu | `Level` | `BossArena` (trận đang đánh dở về như cũ) | S5 |
+| `linh_dai_rested(linh_dai_id)`; rỗng như trên | GameState (`rest_at()`; LinhDai và lúc hồi sinh gọi) | Player (hồi đầy), EnemySpawner (hồi sinh quái), SaveManager (tự lưu) | S5 |
+| `linh_dai_discovered(linh_dai_id)` | GameState (`discover_linh_dai()`; LinhDai gọi) | QuestManager, HUD (thông báo, S11) | S5 |
+| `enemy_killed(enemy_id, role)` | EnemyBase (Linh Thạch cộng thẳng qua `GameState.add_linh_thach()`, vì số tính từ `EnemyData` của nó) | Vạn Thú Lục, QuestManager | S5 |
 | `enemy_staggered(enemy_id)` | PoiseComponent của địch | Thiên Phú dạng hook | S8 |
-| `boss_defeated(boss_id)` | BossBase | GameState (cờ), QuestManager, AudioManager | S5 |
+| `boss_fight_started(boss)` | `BossArena`: cửa sương vừa đóng | HUD (thanh máu boss) | S5 |
+| `boss_fight_ended(boss_id)` | `BossArena`: boss chết, hoặc người chơi hồi sinh | HUD | S5 |
+| `boss_defeated(boss_id)` | BossBase (tự đặt cờ `boss_id` trong `GameState`) | QuestManager; `BossArena` nghe thẳng signal `died` của boss | S5 |
 | `linh_thach_changed(total)` | GameState | HUD | S5 |
-| `tan_niem_recovered(amount)` | Tàn Niệm | Thiên Phú dạng hook | S5 |
+| `flask_changed(charges, maximum)` | GameState | HUD | S5 |
+| `tan_niem_recovered(amount)` | GameState (`recover_tan_niem()`; TanNiem gọi) | Thiên Phú dạng hook | S5 |
 | `item_collected(item_id, count)` | GameState | QuestManager, HUD (thông báo nhặt) | S9 |
 | `item_removed(item_id, count)` | GameState | QuestManager | S11 |
 | `level_up(new_level)` | GameState | HUD | S8 |
@@ -187,9 +215,10 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `HitFlash` | Player, Enemy | Các mesh cần chớp; màu ánh giữ lâu (F2) | — | S3 |
 | `PoiseComponent` | Enemy; quái thường để Thế tối đa bằng 0 | Thế tối đa, hiện tại, giảm dần; đang choáng còn bao lâu | `changed`, `broken`, `recovered` | S4 |
 | `Targeting` (`combat/`) | Player | Hướng tự nhắm mềm; mục tiêu đang khóa. Mục tiêu là `Hurtbox`, nên vật nào đánh được thì nhắm được | `target_changed(target)` | S4 |
-| `ManaComponent` | Player | Linh Lực | `changed` | S5 |
+| `ManaComponent` | Player | Linh Lực; chỉ hồi khi đánh trúng và khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
 | `StatsComponent` | Player | 8 thuộc tính, modifier, chỉ số dẫn xuất | `stats_changed` | S7 |
-| `Interactable` | Linh Đài, rương, NPC, cửa | Chữ nhắc, hành động khi tương tác | `interacted(by)` | S5 |
+| `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
+| `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
 | `StatusEffectComponent` | Player, Enemy | Thanh tích hiệu ứng ngũ hành | `status_triggered(id)` | Giai đoạn 3 |
 
@@ -213,42 +242,45 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 - Chuyển trạng thái trong `physics_update()` thì trạng thái mới chạy luôn trong nhịp đó (tối đa 4 lần), để không mất một nhịp đứng yên. Vì vậy mỗi `physics_update()` xét chuyển trước và chuyển thì `return` ngay; không chuyển mới di chuyển nhân vật, đúng một lần mỗi nhịp.
 - Phần chung của các trạng thái người chơi (ghi phím vào bộ đệm, né, ra đòn) nằm ở `PlayerState` (`actors/player/states/player_state.gd`); của quái (chạy theo navmesh, lách qua người đứng chắn, đi vòng, tìm khi mất dấu) ở `EnemyState`, thêm `EnemyCalmState` cho lúc chưa vào trận (`actors/enemies/states/`).
 - Mọi loài quái dùng chung các file trong `actors/enemies/states/`. Loài nào khác ở chỗ nào thì scene của nó thay script của đúng node đó: node `Chase` của Lính Chấp Pháp chạy `chase_ranged.gd`.
+- Boss cũng vậy, thêm trạng thái `Roar` (gầm mở trận, gầm đổi phase). `Idle`, `Roar`, `Chase`, `Attack` của nó chạy `boss_*.gd` (kế thừa `BossState`); `Recover`, `Stagger`, `Dead` dùng chung file với quái. `Chase` của boss là khoảng thở giữa hai chiêu.
 - `Targeting` tự nghe `lock_on`, lăn chuột và cần phải, không qua trạng thái, vì khóa mục tiêu dùng được trong mọi trạng thái trừ lúc chết.
 - Thứ tự trong một nhịp vật lý, theo `process_physics_priority`: ActionPlayer (−2) → Hitbox (−1) → StateMachine (0) → Player trừ giờ bộ đệm (1) → CameraRig (10). Cùng ưu tiên 0 thì theo thứ tự trong cây: `Targeting` đặt trước `StateMachine`; `EnemyBase` là node cha nên cập nhật giác quan và hồi chiêu trước khi trạng thái của nó chạy. Hitbox phải trước StateMachine: trạng thái nối đòn hay né ngay khi hết khung hiệu lực, mà Area3D báo chồng nhau trễ một nhịp, nên xét sau thì mất nhịp hiệu lực cuối.
 
 | Nhân vật | Trạng thái |
 |---|---|
-| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, Execution, Dead |
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, Execution, Rest, Dead |
 | Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Return, Dead |
 | Quái tinh anh | Như quái thường, thêm Stagger |
-| Boss | Idle, Reposition, Attack, Recover, Stagger, PhaseChange, Dead |
+| Boss | Idle, Roar, Chase, Attack, Recover, Stagger, Dead |
 
 Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 2.
 
 ## 8. Luồng một đòn đánh
 
 1. Trạng thái `Attack` chọn hướng đánh (người chơi: `Player.strike_direction()`, gồm Phản kích, khóa mục tiêu, tự nhắm mềm; quái: đang nhìn đâu đánh đó), gọi `Hitbox.begin(attack, attack_power, charge)` rồi chạy animation của đòn bằng `ActionPlayer`. Các track: góc khớp của mô hình (QĐ-026), bật `CollisionShape3D` của `Hitbox` trong khung hiệu lực, tiếng vung, vệt chém, method `open_combo_window()`. Bản debug so các mốc trong animation với `AttackData` lúc vào cảnh, lệch thì cảnh báo.
-2. `begin()` lấy một `attack_id` mới và dựng vùng chém hình quạt theo `hit_range`, `hit_arc`. Trong khung hiệu lực, `Hitbox` quét `get_overlapping_areas()` mỗi nhịp và bỏ qua hurtbox đã trúng trong lần vung này. Quét mỗi nhịp thay cho nghe `area_entered`, vì mục tiêu có thể hết bất tử khi vẫn đứng trong vùng.
+2. `begin()` lấy một `attack_id` mới và dựng vùng chém hình quạt theo `hit_range`, `hit_arc` (360 là cả vòng tròn). Trong khung hiệu lực, `Hitbox` quét `get_overlapping_areas()` mỗi nhịp và bỏ qua hurtbox đã trúng trong lần vung này. Quét mỗi nhịp thay cho nghe `area_entered`, vì mục tiêu có thể hết bất tử khi vẫn đứng trong vùng. Vách cao quá ngực đứng giữa kẻ ra đòn và mục tiêu thì chặn đòn (`blocked_by_walls`, một tia ở độ cao 1,2 m, QĐ-031); đạn, sóng, tia nước của boss tắt cờ này.
 3. `DamageCalculator.compute()` tạo `DamageInfo` theo công thức ở [du-lieu.md](du-lieu.md), mục 5.
 4. `Hurtbox.receive(info)` quyết định: Né Chuẩn, bỏ qua vì đang bất tử (cả hai trả về `false`, chưa tính là trúng) hay nhận đòn (trả về `true`). Nhát vừa né chuẩn được nhớ bằng `attack_id`, nên không trúng lại dù còn hiệu lực thêm vài khung.
 5. Bên nhận đòn: `HealthComponent.apply_damage()`, rồi `PoiseComponent.add()`; Thế vừa đầy thì ghi `info.broke_poise`, để người đánh khựng hình và rung mạnh hơn. Phản hồi: hitstop qua `TimeScale`, rung màn hình (`Player.shaken` → `CameraRig.add_trauma()`), chớp trắng (`HitFlash`), sao, hạt và âm theo chất liệu của hurtbox (`HitImpact`).
 
-`DamageInfo` (`combat/damage_info.gd`) chở mọi thứ bên nhận cần: `amount` (sát thương sau công thức), `poise_damage`, `element`, `attack_id`, `red`, `is_counter`, `broke_poise`, `knockback`, `direction` (hướng đẩy lùi), `position` (chỗ trúng, để đặt hạt và số sát thương), `attack` (đọc `hitstop`, `shake`), `source`.
+`DamageInfo` (`combat/damage_info.gd`) chở mọi thứ bên nhận cần: `amount` (sát thương sau công thức), `poise_damage`, `element`, `attack_id`, `red`, `is_counter`, `broke_poise`, `knockback`, `direction` (hướng đẩy lùi: ra xa kẻ ra đòn, hoặc `Hitbox.push_direction` nếu có, ví dụ sóng), `position` (chỗ trúng, để đặt hạt và số sát thương), `attack` (đọc `hitstop`, `shake`), `source`.
 
-`Hurtbox` (`components/hurtbox.gd`) có ba cờ. `perfect_window` xét trước: đang bật và đòn không phải chớp đỏ thì phát `perfect_dodged(info)`. Sau đó tới `iframes`; cả hai do trạng thái Dodge bật tắt theo thời gian. `invulnerable` cho lúc đã chết, Đoạt Mệnh, cảnh truyện, F4.
+`Hurtbox` (`components/hurtbox.gd`) có ba cờ. `perfect_window` xét trước: đang bật và đòn không phải chớp đỏ thì phát `perfect_dodged(info)`. Sau đó tới `iframes`; cả hai do trạng thái Dodge bật tắt theo thời gian. `invulnerable` cho lúc đã chết, Đoạt Mệnh, ngồi nghỉ, cảnh truyện, F4. Cái khác nhau: hurtbox đang `invulnerable` thì không tự nhắm và không khóa mục tiêu được, còn `iframes` thì vẫn khóa được, nên boss dùng `iframes` lúc gầm, lúc lặn.
 
-**Bước tiến:** `AttackData.lunge_speed(khung, swing_lead_f)` trả về vận tốc của từng khung, nhanh lúc đầu rồi chậm dần tới gần 0, cộng lại đúng bằng cột `lunge`. Quái lao tới mà trúng người thì dừng ngay; hết khung hiệu lực thì đứng hẳn, không trượt theo đà.
+**Bước tiến:** `AttackData.lunge_speed(khung, swing_lead_f)` trả về vận tốc của từng khung, nhanh lúc đầu rồi chậm dần tới gần 0, cộng lại đúng bằng cột `lunge`. Quái lao tới mà trúng người thì dừng ngay; hết khung hiệu lực thì đứng hẳn, không trượt theo đà. Boss còn dừng khi đã tới sát người chơi (cột `lunge_stop`): hướng chốt từ trước, chỉ quãng lao là theo người chơi.
 
-**Đạn** (`combat/projectile.gd`): đòn có cột `projectile` thì quái tạo scene đạn ở đầu khung hiệu lực và bắn theo hướng đang nhìn. Đạn mang `Hitbox` riêng, bay độc lập với người bắn, dò vách bằng một tia mỗi nhịp để không xuyên qua vách mỏng. Mỗi con giữ một viên và dùng lại.
+**Đạn** (`combat/projectile.gd`): đòn có cột `projectile` thì quái tạo scene đạn ở đầu khung hiệu lực và bắn theo hướng đang nhìn. Đạn mang `Hitbox` riêng, bay độc lập với người bắn, dò vách bằng một tia mỗi nhịp để không xuyên qua vách mỏng; tia đầu tiên đi từ thân người bắn, nên bắn sát vách cũng bị chặn. Trúng ai thì phát `struck`. Mỗi con giữ một viên và dùng lại. Phép của người chơi cũng là `Projectile`, bật `bursts` để chạm gì cũng nổ; niệm liên tiếp thì viên trước còn đang bay, nên Player giữ vài viên.
 
-**Đoạt Mệnh:** hai nhân vật chạy hai animation khớp khung nhau, `execution` của người chơi và `executed` của địch, cùng bắt đầu một nhịp (`EnemyBase.begin_execution()`). Khoảng cách giữa hai người do người chơi bước tới cho đúng `execution_gap`, nên sửa tư thế một bên thì phải xem lại bên kia.
+**Chiêu riêng của boss** (`combat/attack_move.gd`): chiêu có vùng gây đòn không phải hình quạt trước mặt (tia nước, sóng, xoáy, trồi lên từ dưới nước) là một node `AttackMove` trong scene của boss, nối với `AttackData` của nó. Trạng thái `Attack` của boss gọi `begin()`, `tick(frame, delta)` mỗi nhịp, rồi `finish()`, kể cả khi bị cắt ngang; `tick()` gọi `boss.move()` hoặc `boss.brake()` đúng một lần. Khựng hình làm số khung đứng yên vài nhịp, nên nhớ bằng cờ hay số thứ tự nhát, đừng so `frame == x` hay chia hết. Tiếng kéo dài của chiêu thì tắt bằng `fade_out()` trong `finish()`. Chiêu đánh thường, kể cả chuỗi (`chain_next`), không cần node này.
+
+**Đoạt Mệnh:** hai nhân vật chạy hai animation khớp khung nhau, `execution` của người chơi và `executed` của địch, cùng bắt đầu một nhịp (`EnemyBase.begin_execution()`). Khoảng cách giữa hai người do người chơi bước tới cho đúng `execution_gap`, nên sửa tư thế một bên thì phải xem lại bên kia. Con to hơn cỡ người thì đặt `EnemyBase.extra_reach` (Hà Bá: 0,5 m).
 
 **Animation của mô hình 3D** (QĐ-019, QĐ-026)
 
-- Mô hình xoay theo hướng nhìn (`HumanModel.update_motion()`, `snap_facing()`), nên một animation dùng cho mọi hướng; không có bộ `_down`, `_up`, `_side`.
+- Mô hình xoay theo hướng nhìn (`ActorModel.update_motion()`, `snap_facing()`), nên một animation dùng cho mọi hướng; không có bộ `_down`, `_up`, `_side`. `ActorModel` (`actors/actor_model.gd`) giữ phần quay người, chuyển dần giữa hai tư thế và nhường khớp cho animation; `HumanModel` và `HaBaModel` chỉ lo dáng riêng.
 - Dáng đứng và chạy do `HumanModel` tính bằng code mỗi nhịp vật lý. Đòn đánh, né, trúng đòn là animation khóa góc khớp, do `ActionPlayer` (`actors/human_model/action_player.gd`) chạy: khớp nào animation có track thì `HumanModel` nhường, khớp còn lại vẫn theo dáng đứng, đi. Nhờ vậy lúc tụ lực chân vẫn bước. Thuộc tính mà animation bật tắt (vùng chém, mũi tên cầm tay, dây cung) được `ActionPlayer` trả về giá trị ở khung 0 khi đòn bị cắt ngang.
 - Sửa tư thế: mở `player.tscn`, chọn `ActionPlayer`, chọn animation rồi xoay khớp trong `Model` (đã bật Editable Children cho việc này). Thêm animation mới phải có thư viện trong `actors/player/player_animations.tres`.
-- Quái có hai thư viện: `actors/enemies/enemy_animations.tres` (trúng đòn, choáng, bị Đoạt Mệnh, chết) dùng chung, và thư viện đòn riêng của loài, tên animation có tiền tố là tên thư viện, ví dụ `thuy_tac/slash`.
+- Quái có hai thư viện: `actors/enemies/enemy_animations.tres` (trúng đòn, choáng, bị Đoạt Mệnh, chết) dùng chung, và thư viện đòn riêng của loài, tên animation có tiền tố là tên thư viện, ví dụ `thuy_tac/slash`. Hà Bá khác khớp nên có một thư viện riêng đủ cả bốn động tác đó (`ha_ba_animations.tres`).
 - Vũ khí gắn vào khớp `WristR` của mô hình, cung gắn vào `ElbowL`. Đổi màu quần áo mà vẫn dùng chung mô hình: `HumanModel.materials`.
 - Hitbox nằm dưới một node `HitboxPivot` xoay theo hướng nhìn, nên một bộ hitbox dùng cho mọi hướng.
 
@@ -256,7 +288,7 @@ Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chi
 
 **Vấn đề:** kế hoạch sprint có ba chỗ cùng gán `Engine.time_scale`: hitstop (S3), chậm thời gian của Né Chuẩn (S4) và vòng chọn Pháp (S9). Khi chồng lên nhau, hiệu ứng nào kết thúc trước sẽ trả tốc độ về bình thường và xóa luôn hiệu ứng còn lại — ví dụ hitstop hết giữa lúc đang slow-mo của Né Chuẩn.
 
-**Cách làm:** mọi chỗ cần đổi tốc độ đều xin qua `TimeScale`. Tốc độ thực = tốc độ game người chơi chọn × mức chậm nhất trong các yêu cầu đang chạy. File này **thay cho** `hit_stop.gd` trong ghi chú S3 của [kế hoạch sprint](sprint-gd0-gd2.md).
+**Cách làm:** mọi chỗ cần đổi tốc độ đều xin qua `TimeScale`. Tốc độ thực = tốc độ game người chơi chọn × `debug_scale` × mức chậm nhất trong các yêu cầu đang chạy. File này **thay cho** `hit_stop.gd` trong ghi chú S3 của [kế hoạch sprint](sprint-gd0-gd2.md).
 
 Code: `autoload/time_scale.gd`.
 
@@ -266,6 +298,7 @@ Code: `autoload/time_scale.gd`.
 | Né Chuẩn | `TimeScale.request(&"perfect_dodge", balance.perfect_slow_scale, balance.perfect_slow_duration)` |
 | Mở vòng chọn Pháp | `TimeScale.request(&"radial", 0.2)`; đóng: `TimeScale.release(&"radial")` |
 | Người chơi đổi tốc độ game | `TimeScale.base_time_scale = 0.8` |
+| Lệnh `speed` của console (chỉ bản debug) | `TimeScale.debug_scale = 0.5` |
 
 - Gọi lại cùng `id` thì ghi đè (hitstop liên tiếp chỉ kéo dài, không cộng dồn).
 - Tạm dừng game dùng `get_tree().paused`, không dùng `TimeScale`: mức chậm nhất là 0,01, để không chỗ nào phải chia cho `delta` bằng 0.
@@ -329,7 +362,12 @@ Project Settings → Layer Names → 3D Physics:
 | 8 | interactable | Linh Đài, rương, NPC, cửa | — (vùng tương tác của người chơi có mask 8) |
 
 - Hitbox: `monitoring = true`. Hurtbox: `monitorable = true`, `monitoring = false`.
-- Đạn dò layer world bằng tia (mục 8), chạm thì cắm lại hoặc vỡ; `Hitbox` của nó không cần mask world. Đường nhìn của quái và của `Targeting` cũng chỉ dò layer world.
+- Đạn dò layer world bằng tia (mục 8), chạm thì cắm lại hoặc vỡ; `Hitbox` của nó không cần mask world. Đường nhìn của quái và của `Targeting`, tia dò vách của đòn cận chiến, tia tìm mặt đất của `GroundSound` cũng chỉ dò layer world.
+- Vùng phát hiện người chơi (cửa vào đấu trường, Tàn Niệm) là `Area3D` có mask player, không thuộc layer nào.
+- Người chơi và quái đặt `platform_floor_layers = 1`: chỉ coi layer world là sàn. Không thì đứng lên đầu nhau và bị kéo đi theo như trên bệ di động.
+- Cho hai thân đi xuyên nhau trong chốc lát thì dùng `add_collision_exception_with()`, đừng tắt layer: tắt layer player thì vùng phát hiện người chơi tưởng họ đã ra ngoài. Bật va chạm lại khi hai thân còn lồng vào nhau thì chúng văng ra, nên `Player.pass_through_enemies()` (Nhất Thiểm) chờ người chơi trườn ra hết, theo lối ngắn nhất không vướng vách, rồi mới trả va chạm.
+- Cộng thêm một vận tốc ngoài vào `move_and_slide()` (bị hút, bị xô) rồi trừ lại sau đó thì chỉ trừ phần vách không chặn (`Player._unblocked()`), không thì người chơi chạy tại chỗ vào vách.
+- Dời một `CharacterBody3D` đi xa (hồi sinh) thì trong bộ vật lý nó còn ở chỗ cũ thêm một nhịp: `Area3D` vừa đặt ở chỗ cũ vẫn báo chạm. `TanNiem` vì vậy đo lại khoảng cách trước khi cho nhặt.
 - Thêm layer mới thì sửa bảng này trước.
 
 ## 13. Input Map
@@ -369,7 +407,8 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 
 - Một Theme chung `ui/theme/main_theme.tres` với font pixel đủ dấu tiếng Việt, đặt ở Project Settings → GUI → Theme → Custom nên mọi `Control` tự dùng. Chữ thân là cỡ mặc định; tiêu đề đặt `theme_type_variation` là `TitleLabel` hoặc `HeadingLabel` thay vì tự đổi cỡ, vì font pixel chỉ nét ở bội số của 12 ([phong-cach-art.md](phong-cach-art.md), mục 7).
 - **Dùng được bằng tay cầm:** mỗi màn hình đặt focus ban đầu (`grab_focus()`) và nối focus giữa các nút; không có nút nào chỉ bấm được bằng chuột.
-- Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm).
+- Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm): `InputPrompt.device_of(event)` cho biết thiết bị, `InputPrompt.name_of(action, with_pad)` cho tên phím theo Input Map.
+- Menu mở khi game vẫn chạy (Linh Đài) thì người chơi ở trạng thái `Rest`; menu gọi `player.end_rest()` khi đóng. Menu dừng game (tạm dừng, console) thì đặt `process_mode` là Always.
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 

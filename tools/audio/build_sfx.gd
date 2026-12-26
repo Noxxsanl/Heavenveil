@@ -19,6 +19,8 @@ const VARIANTS: Dictionary[String, int] = {
 	"sfx_nguoi_choi_trung": 3, "sfx_hit_thit": 3, "sfx_hit_kim_loai": 3, "sfx_hit_go": 3,
 	"sfx_hit_da": 2, "sfx_hit_nuoc": 2,
 	"sfx_dich_phat_hien": 2, "sfx_dich_vung": 2, "sfx_ten_ban": 2, "sfx_dich_chet": 2,
+	"sfx_buoc_chan_co": 4, "sfx_buoc_chan_go": 4, "sfx_buoc_chan_da": 4, "sfx_buoc_chan_nuoc": 4,
+	"sfx_ha_ba_gam": 2, "sfx_ha_ba_dap": 2,
 }
 
 var _failed := false
@@ -67,6 +69,28 @@ func _write_all() -> void:
 	_report(_execution().save(FOLDER + "sfx_doat_menh.wav", 0.9, 1.3, 0.1), "sfx_doat_menh")
 	_report(_arrow_stuck().save(FOLDER + "sfx_ten_cam.wav", 0.6), "sfx_ten_cam")
 	_report(_kick().save(FOLDER + "sfx_cu_da.wav", 0.55), "sfx_cu_da")
+	# S5
+	for i: int in 4:
+		_save(_grass_step(i), "sfx_buoc_chan_co", i, 0.26)
+		_save(_wood_step(i), "sfx_buoc_chan_go", i, 0.34)
+		_save(_stone_step(i), "sfx_buoc_chan_da", i, 0.28)
+		_save(_water_step(i), "sfx_buoc_chan_nuoc", i, 0.34)
+	for i: int in 2:
+		_save(_ha_ba_roar(i), "sfx_ha_ba_gam", i, 0.9, 1.8)
+		_save(_ha_ba_slam(i), "sfx_ha_ba_dap", i, 0.85, 1.4)
+	_report(_ha_ba_jet().save(FOLDER + "sfx_ha_ba_phun.wav", 0.6, 0.0, 0.15), "sfx_ha_ba_phun")
+	_report(_ha_ba_wave().save(FOLDER + "sfx_ha_ba_song.wav", 0.75, 1.0, 0.3), "sfx_ha_ba_song")
+	_report(_ha_ba_whirl().save(FOLDER + "sfx_ha_ba_xoay.wav", 0.6, 0.0, 0.0), "sfx_ha_ba_xoay")
+	_report(_ha_ba_death().save(FOLDER + "sfx_ha_ba_chet.wav", 0.9, 1.6, 0.4), "sfx_ha_ba_chet")
+	_report(_fog_gate().save(FOLDER + "sfx_cua_suong.wav", 0.6, 0.0, 0.2), "sfx_cua_suong")
+	_report(_flask_drink().save(FOLDER + "sfx_ho_lo_uong.wav", 0.6), "sfx_ho_lo_uong")
+	_report(_flask_empty().save(FOLDER + "sfx_ho_lo_can.wav", 0.5), "sfx_ho_lo_can")
+	_report(_shrine().save(FOLDER + "sfx_linh_dai.wav", 0.6, 0.0, 0.3), "sfx_linh_dai")
+	_report(_memory_back().save(FOLDER + "sfx_tan_niem_nhat.wav", 0.55, 0.0, 0.2), "sfx_tan_niem_nhat")
+	_report(_spirit_stone().save(FOLDER + "sfx_linh_thach.wav", 0.35), "sfx_linh_thach")
+	_report(_swift_flash().save(FOLDER + "sfx_nhat_thiem.wav", 0.7, 0.8, 0.05), "sfx_nhat_thiem")
+	_report(_fire_cast().save(FOLDER + "sfx_hoa_phu_ban.wav", 0.6, 0.8, 0.05), "sfx_hoa_phu_ban")
+	_report(_fire_burst().save(FOLDER + "sfx_hoa_phu_no.wav", 0.85, 1.4, 0.1), "sfx_hoa_phu_no")
 
 
 func _light_swing(i: int) -> SoundKit:
@@ -345,6 +369,202 @@ func _enemy_fall(i: int) -> SoundKit:
 	kit.add_thump(0.16, 130.0 * tone, 60.0, 0.04, 0.5)
 	for drop: int in 4:
 		kit.add_partials(0.12 + drop * 0.07, [Vector3(480.0 + ((drop * 3 + i) % 4) * 190.0, 0.013, 0.3)], 0.6)
+	return kit
+
+
+func _grass_step(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.2, 460 + i)
+	var tone: float = [1.0, 1.12, 0.9, 1.05][i]
+	kit.add_thump(0.0, 140.0 * tone, 70.0, 0.022, 0.45)
+	for blade: int in 4:
+		kit.add_burst(0.004 + blade * 0.024, 0.012, (3000.0 + blade * 480.0) * tone, 1.2, 0.6)
+	kit.add_whoosh(0.03, 0.15, Vector3(2600, 4200, 2400) * tone, 1.1, 0.3, 0.3)
+	return kit
+
+
+func _wood_step(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.22, 470 + i)
+	var base: float = [176.0, 198.0, 160.0, 187.0][i]
+	kit.add_partials(0.0, [
+		Vector3(base, 0.045, 1.0), Vector3(base * 2.3, 0.028, 0.6), Vector3(base * 4.1, 0.014, 0.4),
+	], 0.8)
+	kit.add_burst(0.0, 0.006, 1500.0, 1.0, 0.7)
+	return kit
+
+
+func _stone_step(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.14, 480 + i)
+	var tone: float = [1.0, 1.1, 0.92, 1.05][i]
+	kit.add_thump(0.0, 180.0 * tone, 90.0, 0.02, 0.8)
+	kit.add_burst(0.0, 0.006, 2600.0 * tone, 1.1, 1.0)
+	kit.add_burst(0.035, 0.008, 3400.0 * tone, 1.1, 0.35)
+	return kit
+
+
+func _water_step(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.34, 490 + i)
+	var tone: float = [1.0, 1.14, 0.88, 1.06][i]
+	kit.add_thump(0.0, 150.0 * tone, 65.0, 0.03, 0.7)
+	kit.add_whoosh(0.0, 0.24, Vector3(700, 1700, 900) * tone, 1.0, 0.16, 1.0)
+	for drop: int in 3:
+		var pitch := 560.0 + ((drop * 2 + i) % 4) * 210.0
+		kit.add_partials(0.07 + drop * 0.06, [Vector3(pitch * tone, 0.012, 0.3)], 0.6)
+	return kit
+
+
+## Hà Bá gầm: mở trận và đổi phase.
+func _ha_ba_roar(i: int) -> SoundKit:
+	var kit := SoundKit.new(1.9, 500 + i)
+	var tone: float = [1.0, 0.88][i]
+	kit.add_roar(0.0, 1.8, Vector3(66, 104, 52) * tone, 0.5)
+	kit.add_roar(0.05, 1.5, Vector3(99, 158, 80) * tone, 0.22)
+	kit.add_whoosh(0.0, 1.6, Vector3(420, 1300, 300) * tone, 0.9, 0.3, 0.9)
+	return kit
+
+
+## Vồ, quật đuôi xuống nước: đập nặng, nước tóe lên rồi rơi lại.
+func _ha_ba_slam(i: int) -> SoundKit:
+	var kit := SoundKit.new(1.0, 510 + i)
+	var tone: float = [1.0, 0.88][i]
+	kit.add_thump(0.0, 190.0 * tone, 40.0, 0.13, 1.5)
+	kit.add_burst(0.0, 0.03, 700.0 * tone, 1.0, 1.0)
+	kit.add_whoosh(0.0, 0.7, Vector3(700, 2300, 700) * tone, 1.1, 0.14, 1.1)
+	for drop: int in 8:
+		var pitch := 420.0 + ((drop * 5 + i * 3) % 8) * 130.0
+		kit.add_partials(0.24 + drop * 0.075, [Vector3(pitch, 0.014, 0.35)], 0.6)
+	return kit
+
+
+## Phun nước: tia nước mạnh kéo dài hết 72 khung hình của đòn.
+func _ha_ba_jet() -> SoundKit:
+	var kit := SoundKit.new(1.4, 520)
+	kit.add_whoosh(0.0, 1.38, Vector3(900, 2200, 1200), 0.9, 0.18, 1.0)
+	kit.add_whoosh(0.0, 1.3, Vector3(300, 620, 380), 0.8, 0.2, 0.8)
+	for i: int in 26:
+		kit.add_burst(0.06 + i * 0.045, 0.014, 1500.0 + (i % 5) * 320.0, 1.2, 0.35)
+	return kit
+
+
+## Sóng lan: dâng lên từ trầm, rồi đổ qua.
+func _ha_ba_wave() -> SoundKit:
+	var kit := SoundKit.new(3.2, 530)
+	kit.add_whoosh(0.0, 3.1, Vector3(180, 900, 320), 1.2, 0.35, 1.2)
+	kit.add_whoosh(0.2, 2.6, Vector3(900, 2800, 1000), 1.2, 0.4, 0.5)
+	kit.add_thump(0.0, 120.0, 38.0, 0.3, 0.9)
+	return kit
+
+
+## Xoáy nước, lặp: hai luồng nước quay lệch nhau nửa vòng.
+func _ha_ba_whirl() -> SoundKit:
+	var kit := SoundKit.new(2.3, 540)
+	kit.add_bed(300.0, 0.9, 1, 0.3, 0.9)
+	for turn: int in 6:
+		kit.add_whoosh(turn * 0.36, 0.48, Vector3(500, 1500, 520), 0.8, 0.5, 0.8)
+	kit.make_loop(0.3)
+	return kit
+
+
+func _ha_ba_death() -> SoundKit:
+	var kit := SoundKit.new(3.0, 550)
+	kit.add_roar(0.0, 2.1, Vector3(96, 112, 34), 0.5)
+	kit.add_whoosh(0.0, 1.8, Vector3(900, 1200, 220), 0.9, 0.12, 0.8)
+	kit.add_thump(1.72, 170.0, 36.0, 0.16, 1.7)
+	kit.add_whoosh(1.7, 1.1, Vector3(800, 2000, 500), 1.1, 0.12, 1.2)
+	for drop: int in 7:
+		kit.add_partials(2.0 + drop * 0.11, [Vector3(430.0 + ((drop * 3) % 7) * 120.0, 0.016, 0.35)], 0.6)
+	return kit
+
+
+## Bước qua cửa sương: gió ù qua tai, lạnh dần.
+func _fog_gate() -> SoundKit:
+	var kit := SoundKit.new(1.5, 560)
+	kit.add_whoosh(0.0, 1.4, Vector3(380, 1500, 260), 0.6, 0.35, 1.0)
+	kit.add_whoosh(0.1, 1.1, Vector3(2400, 4200, 1800), 0.35, 0.4, 0.35)
+	kit.add_partials(0.25, [Vector3(392, 0.24, 0.3), Vector3(587, 0.2, 0.2)], 0.5)
+	return kit
+
+
+## Uống hồ lô: bật nút, ba ngụm. Ngụm đầu trùng lúc bắt đầu hồi máu.
+func _flask_drink() -> SoundKit:
+	var kit := SoundKit.new(0.85, 570)
+	kit.add_thump(0.02, 620.0, 260.0, 0.02, 0.9)
+	kit.add_burst(0.02, 0.006, 1800.0, 0.9, 0.5)
+	for gulp: int in 3:
+		var at := 0.28 + gulp * 0.17
+		kit.add_thump(at, 210.0 + gulp * 26.0, 330.0 + gulp * 30.0, 0.035, 0.9)
+		kit.add_burst(at + 0.03, 0.012, 900.0 + gulp * 120.0, 0.6, 0.3)
+	return kit
+
+
+## Hồ lô đã cạn: gõ vào vỏ rỗng, một cao một thấp.
+func _flask_empty() -> SoundKit:
+	var kit := SoundKit.new(0.32, 580)
+	kit.add_partials(0.0, [Vector3(512, 0.03, 1.0), Vector3(1190, 0.016, 0.45)], 1.0)
+	kit.add_partials(0.12, [Vector3(406, 0.04, 1.0), Vector3(950, 0.02, 0.4)], 0.9)
+	kit.add_burst(0.0, 0.004, 1900.0, 0.8, 0.4)
+	return kit
+
+
+## Linh Đài: lửa xanh bùng lên, chuông đồng ngân.
+func _shrine() -> SoundKit:
+	var kit := SoundKit.new(2.8, 590)
+	kit.add_whoosh(0.0, 0.8, Vector3(260, 1100, 420), 0.8, 0.25, 0.8)
+	var base := 523.0
+	kit.add_partials(0.12, [
+		Vector3(base * 0.5, 0.6, 0.4), Vector3(base, 0.55, 0.8), Vector3(base * 1.5, 0.42, 0.5),
+		Vector3(base * 2.0, 0.34, 0.35), Vector3(base * 2.76, 0.2, 0.2),
+	], 0.6)
+	kit.add_partials(0.5, [Vector3(base * 2.25, 0.4, 0.4), Vector3(base * 4.5, 0.14, 0.12)], 0.6)
+	return kit
+
+
+## Nhặt lại Tàn Niệm: bốn tiếng ngân đi lên, có hơi thở ngược lại.
+func _memory_back() -> SoundKit:
+	var kit := SoundKit.new(1.7, 600)
+	kit.add_whoosh(0.0, 0.7, Vector3(500, 2600, 3000), 0.5, 0.75, 0.6)
+	var notes: Array[float] = [440.0, 523.3, 659.3, 880.0]
+	for i: int in notes.size():
+		kit.add_partials(0.12 + i * 0.11, [
+			Vector3(notes[i], 0.22, 0.7), Vector3(notes[i] * 2.01, 0.12, 0.25),
+		], 0.6)
+	return kit
+
+
+func _spirit_stone() -> SoundKit:
+	var kit := SoundKit.new(0.5, 610)
+	kit.add_partials(0.0, [Vector3(1975, 0.05, 0.8), Vector3(3960, 0.03, 0.4)], 0.8)
+	kit.add_partials(0.06, [Vector3(2637, 0.07, 0.8), Vector3(5290, 0.03, 0.3)], 0.8)
+	return kit
+
+
+## Nhất Thiểm: vụt qua rất nhanh, thép ngân theo sau.
+func _swift_flash() -> SoundKit:
+	var kit := SoundKit.new(0.7, 620)
+	kit.add_whoosh(0.0, 0.26, Vector3(900, 5200, 1500), 0.45, 0.4, 1.2)
+	kit.add_whoosh(0.02, 0.34, Vector3(260, 1100, 300), 0.7, 0.35, 0.8)
+	kit.add_partials(0.1, [
+		Vector3(2093, 0.14, 0.4), Vector3(3140, 0.1, 0.3), Vector3(4700, 0.06, 0.2),
+	], 0.6)
+	return kit
+
+
+## Ném Hỏa Phù: bùa bén lửa rồi bay đi.
+func _fire_cast() -> SoundKit:
+	var kit := SoundKit.new(0.75, 630)
+	kit.add_whoosh(0.0, 0.7, Vector3(300, 1500, 420), 1.1, 0.2, 1.2)
+	for crackle: int in 9:
+		kit.add_burst(0.03 + crackle * 0.055, 0.004, 2200.0 + (crackle % 4) * 700.0, 0.9, 0.4)
+	kit.add_thump(0.0, 160.0, 70.0, 0.05, 0.5)
+	return kit
+
+
+func _fire_burst() -> SoundKit:
+	var kit := SoundKit.new(0.95, 640)
+	kit.add_thump(0.0, 210.0, 42.0, 0.12, 1.4)
+	kit.add_burst(0.0, 0.05, 800.0, 1.1, 1.0)
+	kit.add_whoosh(0.0, 0.8, Vector3(1300, 900, 240), 1.1, 0.06, 1.0)
+	for crackle: int in 10:
+		kit.add_burst(0.08 + crackle * 0.06, 0.005, 1800.0 + (crackle % 5) * 600.0, 0.9, 0.35)
 	return kit
 
 

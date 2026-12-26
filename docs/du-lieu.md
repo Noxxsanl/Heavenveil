@@ -142,7 +142,7 @@ Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
 | `scaling` | Như vũ khí, ví dụ `ngo_tinh:C` |
 | `requirements`, `weight` | Như vũ khí |
 
-### 4.7 `skills` → SkillData: Bí Kỹ và phép (S7)
+### 4.7 `skills` → SkillData: Bí Kỹ và phép (S7; S5–S6 tạo tay)
 
 | Cột | Ý nghĩa |
 |---|---|
@@ -158,6 +158,8 @@ Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
 | `requirements` | Yêu cầu thuộc tính |
 | `dao_tam_min`, `dao_tam_max` | Ngưỡng Đạo Tâm (thiết kế: Phật Ấn bậc cao ≥ +30, Ma Công bậc cao ≤ −30); trống là không giới hạn |
 | `effect` | ID hiệu ứng viết trong code (buff, hồi máu, tàng hình…) |
+
+Từ S5, `SkillData` mới có các cột `kind`, `mana_cost`, `base_power`, `element`, `attack`; cột khác thêm khi cần tới. Hai file: `data/skills/art_nhat_thiem.tres`, `data/skills/spl_hoa_phu.tres`.
 
 ### 4.8 `tools` → ToolData (S9)
 
@@ -189,16 +191,20 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `hitstop` | Cả hai | Giây |
 | `shake` | Cả hai | Mức rung 0–1 |
 | `knockback` | Cả hai | Quãng đẩy lùi mục tiêu (m) |
-| `hit_range`, `hit_arc` | Cả hai | Bán kính (m) và góc quét (độ, tối đa 175) của vùng chém hình quạt; `hit_range` bằng 0 thì dùng hình đặt sẵn trong scene |
+| `hit_range`, `hit_arc` | Cả hai | Bán kính (m) và góc quét (độ) của vùng chém hình quạt: nhiều nhất 175, hoặc 360 là cả vòng tròn. `hit_range` bằng 0 thì dùng hình đặt sẵn trong scene. Với tia nước, `hit_arc` là góc tia quét qua |
+| `hit_step_f` | Boss | Chiêu kéo dài, trúng nhiều nhát: cứ chừng này khung một nhát. 0 là cả đòn chỉ trúng một nhát |
 | `lunge` | Cả hai | Bước tiến khi ra đòn (m) |
+| `lunge_stop` | Boss | Đang lao tới thì dừng khi người chơi còn ở trước mặt chừng này (m, giữa hai tâm), để đánh gần không vọt qua. 0 là luôn đi hết `lunge` |
+| `pull_speed` | Boss | Hút người chơi lại gần với tốc độ này trong lúc báo đòn (m/giây) |
 | `red` | Quái | `TRUE` là đòn chớp đỏ |
 | `flash_before_f` | Quái | Chớp báo trước khung hiệu lực bao nhiêu khung |
-| `tracking_stop_f` | Quái | Ngừng xoay theo người chơi trước khung hiệu lực bao nhiêu khung |
+| `tracking_stop_f` | Quái | Ngừng xoay theo người chơi trước khung hiệu lực bao nhiêu khung. Với chiêu lặn là lúc bóng nước thôi bám theo người chơi |
 | `range_min`, `range_max` | Quái | Khoảng cách dùng chiêu (m) |
 | `weight`, `cooldown` | Quái | Trọng số khi bốc chiêu; hồi chiêu (giây) |
-| `phase` | Boss | Phase dùng được, ví dụ `1;2` |
+| `phase` | Boss | Phase dùng được, ví dụ `1;2`; trống là phase nào cũng dùng |
+| `chain_next` | Boss | ID đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo để `weight` bằng 0 cho khỏi bị bốc riêng |
 | `projectile` | Cả hai | Đường dẫn scene đạn, nếu có. Đòn có đạn thì `hit_range` bằng 0 |
-| `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn (m/giây); bay hết quãng này thì mất (m) |
+| `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn, hoặc con sóng của boss (m/giây); bay hết quãng này thì mất (m) |
 
 ### 4.12 `enemies` → EnemyData (S7)
 
@@ -212,6 +218,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `keep_min`, `keep_max` | Quái đánh xa: khoảng cách muốn giữ với người chơi (m); 0 là quái cận chiến |
 | `retreat_range`, `retreat_speed`, `retreat_time`, `retreat_limit` | Quái đánh xa: người chơi tới gần dưới mức này (m) thì lùi, với tốc độ này (m/giây), mỗi lần dài nhất chừng này giây, tối đa chừng này lần rồi mới đánh gần |
 | `weakness` | Hệ khắc |
+| `phase_thresholds` | Boss: Khí Huyết còn dưới tỉ lệ này thì sang phase kế, mỗi phase một số, ví dụ `0.5` |
 | `resists` | Kháng theo hệ |
 | `attacks` | Danh sách ID `AttackData` |
 | `loot_table` | ID bảng rơi đồ |
@@ -496,11 +503,25 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `melee_tickets`, `ranged_tickets` | 2, 1 | Số quái cận chiến, đánh xa được ra đòn cùng lúc |
 | `enemy_press_time`, `enemy_press_rest` | 3.0, 1.0 | Quái cận chiến có vé mà áp sát chừng này vẫn chưa ra được đòn thì nhường vé; nghỉ chừng này rồi mới xin lại |
 | `circle_min`, `circle_max` | 3.0, 5.0 | Quái cận chiến chờ lượt thì đi vòng ở khoảng này (m) |
-| `enemy_corpse_time` | 2.0 | Quái chết thì chừng này giây sau biến mất |
+| `enemy_corpse_time` | 2.0 | Quái chết thì chừng này giây sau biến mất; động tác ngã dài như của boss thì nằm thêm 0,8 giây sau khi ngã xong |
 | `enemy_active_range` | 30.0 | Quái cách người chơi xa hơn chừng này thì tắt AI (m) |
 | `flask_start`, `flask_cap` | 3, 10 | Lượt hồ lô (thiết kế) |
 | `flask_heal` | 0.35 | Phần Khí Huyết mỗi lượt |
 | `flask_heal_time` | 0.5 | Thời gian hồi |
+| `flask_commit_time`, `flask_duration` | 0.3, 0.9 | Uống tới mốc này thì trừ lượt và bắt đầu hồi, trước đó né được để hủy; cả động tác uống |
+| `flask_move_scale` | 0.4 | Tốc độ đi khi đang uống, so với `move_speed` |
+| `death_time`, `death_fade_time` | 1.5, 1.0 | Từ lúc gục tới lúc phát `player_died`; rồi màn tối dần |
+| `safe_spot_interval` | 0.5 | Cứ chừng này giây lại ghi chỗ đứng trên mặt đất, để đặt Tàn Niệm |
+| `boss_rest_min`, `boss_rest_max` | 1.2;0.8, 2.0;1.5 | Khoảng thở của boss sau mỗi chuỗi đòn: ngắn nhất, dài nhất, lần lượt cho phase 1, 2 |
+| `boss_pressure_max` | 4.0 | Một chuỗi đòn của boss không gây đòn liên tục quá chừng này; bài thử tự động kiểm |
+| `boss_max_repeat` | 2 | Boss không dùng một chiêu quá chừng này lần liền |
+| `boss_circle_chance` | 0.5 | Trong khoảng thở, chừng này phần số lần boss đi vòng quanh người chơi, còn lại đứng nhìn |
+| `boss_circle_min`, `boss_circle_max` | 3.5, 6.0 | Đi vòng thì giữ khoảng này (m) |
+| `boss_stand_reach` | 8.0 | Đang đứng nhìn mà người chơi ra xa hơn chừng này thì đi tới gần (m) |
+| `boss_preferred_range` | 3.5 | Không có chiêu nào hợp khoảng cách thì tới chỗ cách người chơi chừng này (m) |
+| `boss_phase_time` | 2.0 | Boss gầm mở trận, gầm đổi phase: không nhận đòn trong chừng này |
+| `boss_roar_range`, `boss_roar_push` | 8.0, 2.0 | Đứng trong chừng này mét khi boss gầm thì bị đẩy lùi chừng này mét; 8,0 là đề xuất (S5) |
+| `deep_water_run`, `deep_water_dodge` | 0.7, 0.8 | Lội nước sâu: tốc độ chạy, quãng né còn chừng này phần |
 | `base_defense` | 20 | Phòng ngự gốc |
 | `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |
 | `enhance_bonus` | 0.08 | Mỗi cấp cường hóa (thiết kế) |

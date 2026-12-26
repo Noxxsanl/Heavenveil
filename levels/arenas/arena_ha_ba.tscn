@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/boss_arena.gd" id="1_arena"]
+[ext_resource type="Script" path="res://levels/arena_floor.gd" id="2_floor"]
+[ext_resource type="Script" path="res://levels/deep_water.gd" id="3_water"]
+[ext_resource type="Resource" path="res://data/balance.tres" id="4_balance"]
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/san_ha_ba.tres" id="5_mesh"]
+[ext_resource type="Shape3D" path="res://art/environment/marsh/san_ha_ba_va_cham.tres" id="6_shape"]
+[ext_resource type="Material" path="res://art/environment/marsh/nuoc_01.tres" id="7_water"]
+[ext_resource type="PackedScene" path="res://objects/fog_gate/fog_gate.tscn" id="8_gate"]
+[ext_resource type="PackedScene" path="res://actors/enemies/ha_ba/ha_ba.tscn" id="9_boss"]
+[ext_resource type="AudioStream" path="res://audio/music/mus_boss_ha_ba.tres" id="10_music"]
+[ext_resource type="AudioStream" path="res://audio/music/mus_sting_thang.ogg" id="11_win"]
+[ext_resource type="AudioStream" path="res://audio/ambient/amb_dau_truong_nuoc.ogg" id="12_amb"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_water"]
+top_radius = 12.4
+bottom_radius = 12.4
+height = 0.001
+radial_segments = 48
+rings = 0
+cap_bottom = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_entry"]
+height = 3.0
+radius = 10.7
+
+[node name="ArenaHaBa" type="Node3D"]
+script = ExtResource("1_arena")
+boss_scene = ExtResource("9_boss")
+radius = 12
+music = ExtResource("10_music")
+victory = ExtResource("11_win")
+
+[node name="ArenaFloor" type="StaticBody3D" parent="." groups=["navmesh_source"]]
+unique_name_in_owner = true
+collision_mask = 0
+script = ExtResource("2_floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="ArenaFloor"]
+mesh = ExtResource("5_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaFloor"]
+shape = ExtResource("6_shape")
+
+[node name="DeepWater" type="Node3D" parent="." node_paths=PackedStringArray("floor_body")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+script = ExtResource("3_water")
+balance = ExtResource("4_balance")
+floor_body = NodePath("../ArenaFloor")
+
+[node name="Surface" type="MeshInstance3D" parent="DeepWater"]
+material_override = ExtResource("7_water")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_water")
+
+[node name="FogGate" parent="." instance=ExtResource("8_gate")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.9)
+
+[node name="Entry" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entry"]
+shape = SubResource("CylinderShape3D_entry")
+
+[node name="BossSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.02, -1)
+
+[node name="TanNiemPoint" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 14.6)
+
+[node name="WaterSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("12_amb")
+volume_db = -4
+unit_size = 14
+autoplay = true
+max_distance = 30
+bus = &"Ambient"

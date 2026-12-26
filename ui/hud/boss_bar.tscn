@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/boss_bar.gd" id="1_bar"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_empty"]
+bg_color = Color(0.122, 0.094, 0.114, 0.85)
+anti_aliasing = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.353, 0.271, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.525, 0.188, 0.169, 1)
+anti_aliasing = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.353, 0.271, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lag"]
+bg_color = Color(0.796, 0.655, 0.467, 1)
+anti_aliasing = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.353, 0.271, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_poise"]
+bg_color = Color(0.969, 0.643, 0.29, 1)
+anti_aliasing = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.353, 0.271, 1)
+
+[node name="BossBar" type="Control"]
+custom_minimum_size = Vector2(1000, 96)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1000
+offset_bottom = 96
+mouse_filter = 2
+script = ExtResource("1_bar")
+
+[node name="BossName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1000
+offset_bottom = 40
+theme_override_colors/font_color = Color(0.933, 0.902, 0.812, 1)
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossLag" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 46
+offset_right = 1000
+offset_bottom = 74
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_empty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lag")
+show_percentage = false
+
+[node name="BossHealth" type="ProgressBar" parent="BossLag"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_none")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+show_percentage = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BossPoise" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 150
+offset_top = 80
+offset_right = 850
+offset_bottom = 94
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_empty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_poise")
+show_percentage = false

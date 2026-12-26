@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+[ext_resource type="PackedScene" path="res://combat/hoa_phu.tscn" id="2_bolt"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_hoa_phu"
+owner = &"spl_hoa_phu"
+animation = &"cast"
+startup_f = 21
+recovery_f = 18
+cancel_from_f = 24
+motion_value = 1.3
+poise_damage = 15.0
+knockback = 0.5
+hitstop = 0.05
+shake = 0.2
+projectile = ExtResource("2_bolt")
+projectile_speed = 14.0
+projectile_range = 12.0

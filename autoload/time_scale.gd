@@ -7,6 +7,9 @@ extends Node
 ## Chậm nhất có thể. Dừng hẳn thì delta bằng 0, hỏng mọi phép chia cho delta; muốn dừng hẳn thì tạm
 ## dừng cây scene.
 const MIN_SCALE := 0.01
+## Lệnh speed của console cho phép trong khoảng này.
+const DEBUG_SCALE_MIN := 0.1
+const DEBUG_SCALE_MAX := 2.0
 ## Khung hình khựng quá lâu (nạp cảnh, biên dịch shader) thì real_delta chỉ tính chừng này giây.
 const MAX_REAL_DELTA := 0.1
 
@@ -14,6 +17,11 @@ const MAX_REAL_DELTA := 0.1
 var base_time_scale := 1.0:
 	set(value):
 		base_time_scale = clampf(value, 0.7, 1.0)
+		_apply()
+## Lệnh speed của console, nhân thêm vào tốc độ chung; chỉ bản debug đổi được.
+var debug_scale := 1.0:
+	set(value):
+		debug_scale = clampf(value, DEBUG_SCALE_MIN, DEBUG_SCALE_MAX)
 		_apply()
 ## Thời gian thực từ khung hình trước tới khung hình này, giây, cho thứ vẫn chạy trong lúc khựng hình
 ## như rung màn hình. Đừng lấy delta chia cho Engine.time_scale: ở khung hình vừa đổi tốc độ, delta
@@ -67,4 +75,4 @@ func _apply() -> void:
 	var scale := 1.0
 	for request_data: Dictionary in _requests.values():
 		scale = minf(scale, request_data["scale"])
-	Engine.time_scale = maxf(base_time_scale * scale, MIN_SCALE)
+	Engine.time_scale = maxf(base_time_scale * debug_scale * scale, MIN_SCALE)

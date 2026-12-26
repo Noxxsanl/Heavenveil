@@ -1,0 +1,1134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/ha_ba/ha_ba_model.gd" id="1_model"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_toon"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="3_glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skin"]
+resource_name = "skin"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.2, 0.38, 0.4, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scale_dark"]
+resource_name = "scale_dark"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.115, 0.225, 0.28, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_belly"]
+resource_name = "belly"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.68, 0.69, 0.52, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fin"]
+resource_name = "fin"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.62, 0.42, 0.24, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bone"]
+resource_name = "bone"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.84, 0.8, 0.66, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_maw"]
+resource_name = "maw"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.4, 0.16, 0.18, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weed"]
+resource_name = "weed"
+render_priority = 0
+shader = ExtResource("2_toon")
+shader_parameter/albedo = Color(0.33, 0.45, 0.22, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eye"]
+resource_name = "eye"
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(1, 0.66, 0.2, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/pulse_rate = 0.5
+shader_parameter/pulse_depth = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mark"]
+resource_name = "mark"
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.25, 0.85, 0.95, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/pulse_rate = 0.8
+shader_parameter/pulse_depth = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spike"]
+top_radius = 0
+bottom_radius = 0.05
+height = 0.24
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tooth"]
+top_radius = 0
+bottom_radius = 0.022
+height = 0.07
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_claw"]
+top_radius = 0
+bottom_radius = 0.034
+height = 0.22
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_hip"]
+radius = 0.46
+height = 0.92
+radial_segments = 12
+rings = 7
+
+[sub_resource type="SphereMesh" id="SphereMesh_hip_belly"]
+radius = 0.4
+height = 0.8
+radial_segments = 12
+rings = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_skirt"]
+top_radius = 0.44
+bottom_radius = 0.36
+height = 0.62
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_skirt_belly"]
+top_radius = 0.36
+bottom_radius = 0.3
+height = 0.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail1"]
+top_radius = 0.35
+bottom_radius = 0.4
+height = 0.66
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint1"]
+radius = 0.4
+height = 0.8
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail2"]
+top_radius = 0.3
+bottom_radius = 0.35
+height = 0.64
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint2"]
+radius = 0.35
+height = 0.7
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_tail_fin2"]
+left_to_right = 0.85
+size = Vector3(0.48, 0.31, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail3"]
+top_radius = 0.25
+bottom_radius = 0.3
+height = 0.6
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint3"]
+radius = 0.3
+height = 0.6
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_tail_fin3"]
+left_to_right = 0.85
+size = Vector3(0.45, 0.28, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail4"]
+top_radius = 0.2
+bottom_radius = 0.25
+height = 0.56
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint4"]
+radius = 0.25
+height = 0.5
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_tail_fin4"]
+left_to_right = 0.85
+size = Vector3(0.42, 0.25, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail5"]
+top_radius = 0.15
+bottom_radius = 0.2
+height = 0.52
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint5"]
+radius = 0.2
+height = 0.4
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_tail_fin5"]
+left_to_right = 0.85
+size = Vector3(0.39, 0.22, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail6"]
+top_radius = 0.105
+bottom_radius = 0.15
+height = 0.48
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint6"]
+radius = 0.15
+height = 0.3
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_tail_fin6"]
+left_to_right = 0.85
+size = Vector3(0.36, 0.19, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tail7"]
+top_radius = 0.05
+bottom_radius = 0.105
+height = 0.46
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_tail_joint7"]
+radius = 0.105
+height = 0.21
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="PrismMesh_tail_fin7"]
+left_to_right = 0.85
+size = Vector3(0.345, 0.16, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_fluke"]
+left_to_right = 1
+size = Vector3(0.62, 0.42, 0.035)
+
+[sub_resource type="PrismMesh" id="PrismMesh_fluke_down"]
+left_to_right = 1
+size = Vector3(0.5, 0.26, 0.035)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_waist"]
+top_radius = 0.46
+bottom_radius = 0.4
+height = 0.56
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_waist_belly"]
+top_radius = 0.38
+bottom_radius = 0.33
+height = 0.54
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_chest"]
+radius = 0.52
+height = 1.04
+radial_segments = 12
+rings = 7
+
+[sub_resource type="SphereMesh" id="SphereMesh_chest_belly"]
+radius = 0.42
+height = 0.84
+radial_segments = 12
+rings = 7
+
+[sub_resource type="PrismMesh" id="PrismMesh_back_fin1"]
+left_to_right = 0.9
+size = Vector3(0.3, 0.3, 0.035)
+
+[sub_resource type="PrismMesh" id="PrismMesh_back_fin2"]
+left_to_right = 0.9
+size = Vector3(0.3, 0.36, 0.035)
+
+[sub_resource type="PrismMesh" id="PrismMesh_back_fin3"]
+left_to_right = 0.9
+size = Vector3(0.3, 0.32, 0.035)
+
+[sub_resource type="PrismMesh" id="PrismMesh_back_fin4"]
+left_to_right = 0.9
+size = Vector3(0.3, 0.26, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rib1"]
+size = Vector3(0.5, 0.03, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rib2"]
+size = Vector3(0.44, 0.03, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rib3"]
+size = Vector3(0.38, 0.03, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_throat"]
+top_radius = 0.23
+bottom_radius = 0.31
+height = 0.4
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_throat_belly"]
+top_radius = 0.18
+bottom_radius = 0.25
+height = 0.38
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_skull"]
+radius = 0.27
+height = 0.54
+radial_segments = 12
+rings = 7
+
+[sub_resource type="BoxMesh" id="BoxMesh_snout"]
+size = Vector3(0.3, 0.13, 0.44)
+
+[sub_resource type="PrismMesh" id="PrismMesh_snout_top"]
+left_to_right = 0.5
+size = Vector3(0.28, 0.1, 0.42)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nose"]
+radius = 0.12
+height = 0.16
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_brow"]
+size = Vector3(0.44, 0.07, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_palate"]
+size = Vector3(0.24, 0.03, 0.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.052
+height = 0.104
+radial_segments = 8
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_horn"]
+top_radius = 0.05
+bottom_radius = 0.075
+height = 0.3
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_horn_tip"]
+top_radius = 0
+bottom_radius = 0.05
+height = 0.34
+radial_segments = 7
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_ear"]
+left_to_right = 0.9
+size = Vector3(0.34, 0.3, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_whisker"]
+top_radius = 0.02
+bottom_radius = 0.012
+height = 0.4
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_whisker_end"]
+top_radius = 0.012
+bottom_radius = 0
+height = 0.36
+radial_segments = 5
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_jaw"]
+size = Vector3(0.27, 0.08, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tongue"]
+size = Vector3(0.2, 0.03, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_weed1"]
+size = Vector3(0.05, 0.26, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_weed2"]
+size = Vector3(0.05, 0.34, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_weed3"]
+size = Vector3(0.05, 0.24, 0.02)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pad"]
+radius = 0.27
+height = 0.54
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_upper"]
+top_radius = 0.17
+bottom_radius = 0.135
+height = 0.52
+radial_segments = 9
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_elbow"]
+radius = 0.15
+height = 0.3
+radial_segments = 9
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fore"]
+top_radius = 0.145
+bottom_radius = 0.105
+height = 0.48
+radial_segments = 9
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_fore_fin"]
+left_to_right = 0.2
+size = Vector3(0.42, 0.2, 0.03)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hand"]
+radius = 0.14
+height = 0.24
+radial_segments = 9
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_mark"]
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[node name="HaBaModel" type="Node3D"]
+script = ExtResource("1_model")
+
+[node name="Body" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Hip" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, -0.05, 0.02)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("SphereMesh_hip")
+
+[node name="HipBelly" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.86, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, -0.06, -0.1)
+material_override = SubResource("ShaderMaterial_belly")
+mesh = SubResource("SphereMesh_hip_belly")
+
+[node name="Skirt" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, -0.36, 0.12)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_skirt")
+
+[node name="SkirtBelly" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, -0.38, 0)
+material_override = SubResource("ShaderMaterial_belly")
+mesh = SubResource("CylinderMesh_skirt_belly")
+
+[node name="Tail1" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0.12)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.33)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_tail1")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_tail_joint1")
+
+[node name="Tail2" type="Node3D" parent="Body/Tail1"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.66)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1/Tail2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.32)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("CylinderMesh_tail2")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1/Tail2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("SphereMesh_tail_joint2")
+
+[node name="Fin" type="MeshInstance3D" parent="Body/Tail1/Tail2"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.373, 0.288)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_tail_fin2")
+
+[node name="Tail3" type="Node3D" parent="Body/Tail1/Tail2"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.64)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.3)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_tail3")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_tail_joint3")
+
+[node name="Fin" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.324, 0.27)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_tail_fin3")
+
+[node name="Tail4" type="Node3D" parent="Body/Tail1/Tail2/Tail3"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.28)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("CylinderMesh_tail4")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("SphereMesh_tail_joint4")
+
+[node name="Fin" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.275, 0.252)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_tail_fin4")
+
+[node name="Tail5" type="Node3D" parent="Body/Tail1/Tail2/Tail3/Tail4"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.56)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.26)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_tail5")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_tail_joint5")
+
+[node name="Fin" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.226, 0.234)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_tail_fin5")
+
+[node name="Tail6" type="Node3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.52)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.24)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("CylinderMesh_tail6")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("SphereMesh_tail_joint6")
+
+[node name="Fin" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.177, 0.216)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_tail_fin6")
+
+[node name="Tail7" type="Node3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.48)
+
+[node name="Flesh" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.23)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_tail7")
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_tail_joint7")
+
+[node name="Fin" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.132, 0.207)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_tail_fin7")
+
+[node name="FlukeUp" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.16, 0.56)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_fluke")
+
+[node name="FlukeDown" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7"]
+transform = Transform3D(0, 0, 1, 0, -1, 0, 1, 0, 0, 0, -0.1, 0.52)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_fluke_down")
+
+[node name="Spine" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Waist" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.88, 0, 0.18, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_waist")
+
+[node name="WaistBelly" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.88, 0, 0.17, -0.1)
+material_override = SubResource("ShaderMaterial_belly")
+mesh = SubResource("CylinderMesh_waist_belly")
+
+[node name="Chest" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(1.12, 0, 0, 0, 0.86, 0, 0, 0, 0.86, 0, 0.62, 0.02)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("SphereMesh_chest")
+
+[node name="ChestBelly" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(0.95, 0, 0, 0, 0.9, 0, 0, 0, 0.86, 0, 0.56, -0.14)
+material_override = SubResource("ShaderMaterial_belly")
+mesh = SubResource("SphereMesh_chest_belly")
+
+[node name="BackFin1" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(0, 0, -1, -0.882948, 0.469472, 0, 0.469472, 0.882948, 0, 0, 0.98, 0.34)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_back_fin1")
+
+[node name="BackFin2" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(0, 0, -1, -0.882948, 0.469472, 0, 0.469472, 0.882948, 0, 0, 0.72, 0.48)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_back_fin2")
+
+[node name="BackFin3" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(0, 0, -1, -0.882948, 0.469472, 0, 0.469472, 0.882948, 0, 0, 0.42, 0.46)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_back_fin3")
+
+[node name="BackFin4" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(0, 0, -1, -0.882948, 0.469472, 0, 0.469472, 0.882948, 0, 0, 0.12, 0.42)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_back_fin4")
+
+[node name="Rib1" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(1, 0, 0, 0, 0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0.62, -0.475)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("BoxMesh_rib1")
+
+[node name="Rib2" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(1, 0, 0, 0, 0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0.45, -0.445)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("BoxMesh_rib2")
+
+[node name="Rib3" type="MeshInstance3D" parent="Body/Spine"]
+transform = Transform3D(1, 0, 0, 0, 0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0.28, -0.415)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("BoxMesh_rib3")
+
+[node name="Neck" type="Node3D" parent="Body/Spine"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, -0.1)
+
+[node name="Throat" type="MeshInstance3D" parent="Body/Spine/Neck"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.08, -0.02)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_throat")
+
+[node name="ThroatBelly" type="MeshInstance3D" parent="Body/Spine/Neck"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.05, -0.09)
+material_override = SubResource("ShaderMaterial_belly")
+mesh = SubResource("CylinderMesh_throat_belly")
+
+[node name="Head" type="Node3D" parent="Body/Spine/Neck"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -0.08)
+
+[node name="Skull" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.86, 0, 0, 0, 1.1, 0, 0.04, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("SphereMesh_skull")
+
+[node name="Snout" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.36)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("BoxMesh_snout")
+
+[node name="SnoutTop" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.32)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("PrismMesh_snout_top")
+
+[node name="Nose" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -0.56)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_nose")
+
+[node name="Brow" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0.2, -0.12)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("BoxMesh_brow")
+
+[node name="Palate" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.34)
+material_override = SubResource("ShaderMaterial_maw")
+mesh = SubResource("BoxMesh_palate")
+
+[node name="EyeL" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.175, 0.13, -0.2)
+material_override = SubResource("ShaderMaterial_eye")
+mesh = SubResource("SphereMesh_eye")
+cast_shadow = 0
+
+[node name="HornL" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(0.961262, -0.275637, 0, 0.204838, 0.714357, -0.669131, 0.184437, 0.64321, 0.743145, -0.15, 0.3, 0.1)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_horn")
+
+[node name="HornTipL" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.181243, 0.497961, -0.848048, 0.29005, 0.796905, 0.529919, -0.235, 0.5, 0.34)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_horn_tip")
+
+[node name="EarL" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(0.441159, -0.160569, 0.882948, 0.34202, 0.939693, 0, -0.829699, 0.301986, 0.469472, -0.32, 0.08, 0.1)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_ear")
+
+[node name="ToothL1" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -0.125, -0.05, -0.2)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothL2" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -0.125, -0.05, -0.3)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothL3" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -0.125, -0.05, -0.4)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothL4" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -0.125, -0.05, -0.5)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="WhiskerL" type="Node3D" parent="Body/Spine/Neck/Head"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.05, -0.5)
+
+[node name="Strand" type="MeshInstance3D" parent="Body/Spine/Neck/Head/WhiskerL"]
+transform = Transform3D(0.882948, 0.469472, 0, -0.469472, 0.882948, 0, 0, 0, 1, -0.09, -0.17, -0.02)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("CylinderMesh_whisker")
+
+[node name="StrandEnd" type="MeshInstance3D" parent="Body/Spine/Neck/Head/WhiskerL"]
+transform = Transform3D(0.984808, 0.173648, 0, -0.171958, 0.975224, 0.139173, 0.024167, -0.137059, 0.990268, -0.2, -0.5, 0.02)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("CylinderMesh_whisker_end")
+
+[node name="EyeR" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.175, 0.13, -0.2)
+material_override = SubResource("ShaderMaterial_eye")
+mesh = SubResource("SphereMesh_eye")
+cast_shadow = 0
+
+[node name="HornR" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(0.961262, 0.275637, 0, -0.204838, 0.714357, -0.669131, -0.184437, 0.64321, 0.743145, 0.15, 0.3, 0.1)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_horn")
+
+[node name="HornTipR" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.181243, 0.497961, -0.848048, -0.29005, 0.796905, 0.529919, 0.235, 0.5, 0.34)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_horn_tip")
+
+[node name="EarR" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(0.441159, 0.160569, -0.882948, -0.34202, 0.939693, 0, 0.829699, 0.301986, 0.469472, 0.32, 0.08, 0.1)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_ear")
+
+[node name="ToothR1" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.125, -0.05, -0.2)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothR2" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.125, -0.05, -0.3)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothR3" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.125, -0.05, -0.4)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothR4" type="MeshInstance3D" parent="Body/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.125, -0.05, -0.5)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="WhiskerR" type="Node3D" parent="Body/Spine/Neck/Head"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.05, -0.5)
+
+[node name="Strand" type="MeshInstance3D" parent="Body/Spine/Neck/Head/WhiskerR"]
+transform = Transform3D(0.882948, -0.469472, 0, 0.469472, 0.882948, 0, 0, 0, 1, 0.09, -0.17, -0.02)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("CylinderMesh_whisker")
+
+[node name="StrandEnd" type="MeshInstance3D" parent="Body/Spine/Neck/Head/WhiskerR"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.171958, 0.975224, 0.139173, -0.024167, -0.137059, 0.990268, 0.2, -0.5, 0.02)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("CylinderMesh_whisker_end")
+
+[node name="Jaw" type="Node3D" parent="Body/Spine/Neck/Head"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, -0.04)
+
+[node name="JawBone" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.27)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("BoxMesh_jaw")
+
+[node name="Tongue" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.26)
+material_override = SubResource("ShaderMaterial_maw")
+mesh = SubResource("BoxMesh_tongue")
+
+[node name="ToothL1" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.03, -0.2)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothL2" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.03, -0.31)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothL3" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.03, -0.42)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothR1" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.03, -0.2)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothR2" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.03, -0.31)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="ToothR3" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.03, -0.42)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_tooth")
+
+[node name="Weed1" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 0.994522, 0.104528, 0, -0.104528, 0.994522, -0.08, -0.21, -0.3)
+material_override = SubResource("ShaderMaterial_weed")
+mesh = SubResource("BoxMesh_weed1")
+
+[node name="Weed2" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 0.994522, 0.104528, 0, -0.104528, 0.994522, 0, -0.25, -0.3)
+material_override = SubResource("ShaderMaterial_weed")
+mesh = SubResource("BoxMesh_weed2")
+
+[node name="Weed3" type="MeshInstance3D" parent="Body/Spine/Neck/Head/Jaw"]
+transform = Transform3D(1, 0, 0, 0, 0.994522, 0.104528, 0, -0.104528, 0.994522, 0.08, -0.2, -0.3)
+material_override = SubResource("ShaderMaterial_weed")
+mesh = SubResource("BoxMesh_weed3")
+
+[node name="Mouth" type="Marker3D" parent="Body/Spine/Neck/Head"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, -0.6)
+
+[node name="ShoulderL" type="Node3D" parent="Body/Spine"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.74, -0.02)
+
+[node name="Pad" type="MeshInstance3D" parent="Body/Spine/ShoulderL"]
+transform = Transform3D(1, 0, 0, 0, 0.86, 0, 0, 0, 1, -0.03, 0.02, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_pad")
+
+[node name="Spike1" type="MeshInstance3D" parent="Body/Spine/ShoulderL"]
+transform = Transform3D(0.913545, -0.406737, 0, 0.400557, 0.899667, -0.173648, 0.070629, 0.158636, 0.984808, -0.12, 0.24, 0.02)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="Spike2" type="MeshInstance3D" parent="Body/Spine/ShoulderL"]
+transform = Transform3D(0.423935, -0.678438, 0, 0.674722, 0.421613, -0.083623, 0.070916, 0.044313, 0.795618, -0.25, 0.13, 0.02)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="Upper" type="MeshInstance3D" parent="Body/Spine/ShoulderL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_upper")
+
+[node name="ElbowL" type="Node3D" parent="Body/Spine/ShoulderL"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0)
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_elbow")
+
+[node name="Fore" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_fore")
+
+[node name="ForeFin" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0, -0.24, 0.2)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_fore_fin")
+
+[node name="Hand" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -0.02)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_hand")
+
+[node name="Claw1" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(0.982287, -0.187381, 0, -0.183287, -0.960822, -0.207912, 0.038959, 0.204229, -0.978148, -0.09, -0.7, -0.06)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_claw")
+
+[node name="Claw2" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, -0.978148, -0.207912, 0, 0.207912, -0.978148, 0, -0.7, -0.06)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_claw")
+
+[node name="Claw3" type="MeshInstance3D" parent="Body/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(0.982287, 0.187381, 0, 0.183287, -0.960822, -0.207912, -0.038959, 0.204229, -0.978148, 0.09, -0.7, -0.06)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_claw")
+
+[node name="ShoulderR" type="Node3D" parent="Body/Spine"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.74, -0.02)
+
+[node name="Pad" type="MeshInstance3D" parent="Body/Spine/ShoulderR"]
+transform = Transform3D(1, 0, 0, 0, 0.86, 0, 0, 0, 1, 0.03, 0.02, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_pad")
+
+[node name="Spike1" type="MeshInstance3D" parent="Body/Spine/ShoulderR"]
+transform = Transform3D(0.913545, 0.406737, 0, -0.400557, 0.899667, -0.173648, -0.070629, 0.158636, 0.984808, 0.12, 0.24, 0.02)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="Spike2" type="MeshInstance3D" parent="Body/Spine/ShoulderR"]
+transform = Transform3D(0.423935, 0.678438, 0, -0.674722, 0.421613, -0.083623, -0.070916, 0.044313, 0.795618, 0.25, 0.13, 0.02)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="Upper" type="MeshInstance3D" parent="Body/Spine/ShoulderR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_upper")
+
+[node name="ElbowR" type="Node3D" parent="Body/Spine/ShoulderR"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0)
+
+[node name="Joint" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_elbow")
+
+[node name="Fore" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_fore")
+
+[node name="ForeFin" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0, -0.24, 0.2)
+material_override = SubResource("ShaderMaterial_fin")
+mesh = SubResource("PrismMesh_fore_fin")
+
+[node name="Hand" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, -0.02)
+material_override = SubResource("ShaderMaterial_scale_dark")
+mesh = SubResource("SphereMesh_hand")
+
+[node name="Claw1" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(0.982287, -0.187381, 0, -0.183287, -0.960822, -0.207912, 0.038959, 0.204229, -0.978148, -0.09, -0.7, -0.06)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_claw")
+
+[node name="Claw2" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, -0.978148, -0.207912, 0, 0.207912, -0.978148, 0, -0.7, -0.06)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_claw")
+
+[node name="Claw3" type="MeshInstance3D" parent="Body/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(0.982287, 0.187381, 0, 0.183287, -0.960822, -0.207912, -0.038959, 0.204229, -0.978148, 0.09, -0.7, -0.06)
+material_override = SubResource("ShaderMaterial_bone")
+mesh = SubResource("CylinderMesh_claw")
+
+[node name="Marks" type="Node3D" parent="Body/Spine"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Mark1" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.72, -0.5)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="Mark2" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.72, -0.5)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="Mark3" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.5, -0.47)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="Mark4" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.5, -0.47)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="Mark5" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.28, -0.42)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="Mark6" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.28, -0.42)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="Mark7" type="MeshInstance3D" parent="Body/Spine/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, -0.47)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+
+[node name="MarkL" type="MeshInstance3D" parent="Body/Tail1/Tail2" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.343, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkR" type="MeshInstance3D" parent="Body/Tail1/Tail2" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.343, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkL" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.294, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkR" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.294, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkL" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.245, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkR" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.245, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkL" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.196, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkR" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.196, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkL" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.147, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkR" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.147, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkL" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.1029, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false
+
+[node name="MarkR" type="MeshInstance3D" parent="Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7" groups=["ha_ba_marks"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.1029, 0.03, 0.05)
+material_override = SubResource("ShaderMaterial_mark")
+mesh = SubResource("SphereMesh_mark")
+cast_shadow = 0
+visible = false

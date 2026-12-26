@@ -49,16 +49,16 @@
 
 **Bài thử trong sân** (từ S3, không cần addon)
 
-Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `test_arena`), tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
+Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `test_arena`), tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Lỗi script trong lúc chạy cũng tính là một điểm hỏng, vì Godot chỉ in ra rồi bỏ dở hàm đang chạy. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
 
 - Một bài: `<godot> --headless --path . --script tests/scenarios/run_scenario.gd -- test_combo`
 - Các bài ghi (nhanh) trong bảng thêm `--fixed-fps 60` trước `--script`: giờ game chạy nhanh hơn giờ thực nhiều lần, không thì quá hạn 100 giây.
-- `test_shake_pixels` bỏ `--headless`: bài này đo trên ảnh thật nên cần card đồ họa.
+- `test_shake_pixels` bỏ `--headless`: bài này đo trên ảnh thật nên cần card đồ họa. Nó mở một cửa sổ giành bàn phím khoảng 10 giây, đừng gõ gì lúc đó.
 - Chạy nhiều bài cùng lúc được, nhiều nhất 6 bài. Riêng `test_rules`, `test_hitstop`, `test_shake`, `test_shake_pixels` đo giờ thực nên phải chạy một mình: máy bận thì báo hỏng giả.
 
 | Bài | Kiểm gì |
 |---|---|
-| `test_rules` | `InputBuffer`, `TimeScale`, công thức sát thương, thông số đòn khớp đặc tả |
+| `test_rules` | `InputBuffer`, `TimeScale`, công thức sát thương, thông số đòn khớp đặc tả; tên bus âm thanh trong mọi scene |
 | `test_combo` | Khung hitbox, nối đòn, sát thương lên bù nhìn, một nhát trúng hai, né hủy đòn, hướng chém |
 | `test_charge` | Phân biệt nhấn với giữ, hệ số tụ lực, thiếu Thể Lực, nút đòn nặng riêng |
 | `test_dodge` | Quãng né, khung bất tử, Thể Lực, trúng đòn, choáng, gục và sống lại |
@@ -68,6 +68,13 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_archer` (nhanh) | Mũi tên: tốc độ, sát thương, né chuẩn, vách; lính Chấp Pháp giữ khoảng cách, lùi, đá, tìm đường bắn |
 | `test_poise` (nhanh) | Thế tăng giảm, choáng, Đoạt Mệnh từ mọi phía, chết vì Đoạt Mệnh; hạ tinh anh từ đầy máu; chớp đỏ |
 | `test_navigation` (nhanh) | Hơn 100 đường đi trên navmesh của `test_arena` và `test_marsh` không quẹt vách; quái chạy qua, đánh tới người chơi ở các góc khó; có người đứng chắn đường về, đường tuần; người chơi ở bên kia nước |
+| `test_flask` (nhanh) | Hồ lô: mốc trừ lượt, hồi máu, hủy bằng né, bị đánh giữa chừng, hết lượt, nạp đầy |
+| `test_skills` (nhanh) | Linh Lực, Nhất Thiểm, Hỏa Phù: tiêu, hồi, thiếu; quãng lướt, xuyên qua địch, vướng vách thì tự lách ra, đạn, niệm sát vách; vách 1 m và trụ 2 m (QĐ-031) |
+| `test_linh_dai` (nhanh) | Thắp, nghỉ, menu, quái hồi sinh; chết, hồi sinh, Tàn Niệm cả ba trường hợp. Dùng cảnh `test_boss_ha_ba` |
+| `test_boss_attacks` (nhanh) | Từng chiêu của Hà Bá: khớp bảng số, mốc chớp, sát thương, cách né, chạy vòng quanh thì vẫn trúng vồ cắn, bị cắt ngang thì dọn sạch |
+| `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh |
+| `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
+| `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Ba số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên. Ví dụ `-- test_duel 0.4 1.5 1` |
 | `test_hitstop` | Phím bấm lúc khựng hình không mất, mức rung khi gọi thẳng, tắt rung |
 | `test_shake` | Rung camera khi đòn trúng thật |
 | `test_regressions` | Các lỗi rà soát S3 tìm ra, để không quay lại; năm đòn của người chơi bước tới đúng quãng trong bảng |
@@ -89,7 +96,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `levels/test/test_font.tscn` | Theme chung và font: chuỗi thử của S2-05, mọi chữ có dấu, ký hiệu, một đoạn văn, nút bấm đi được bằng bàn phím và tay cầm. Dòng dưới cùng báo glyph còn thiếu (S2-05) | S2 |
 | `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Từ S4 có quái, chỗ đứng là `EnemyPost`: chết 3 giây và người chơi đi xa hơn 9 m thì dựng lại. Nhìn trên màn hình: hai Thủy tặc ở góc dưới (một con đi tuần), một Thủy tặc với một lính Chấp Pháp ở góc trái, Thủy tặc tinh anh ở góc phải. Vách đá chữ L cao 1 m và trụ đá 2 m để thử vòng tránh, che tầm bắn. Có HUD tạm, đủ phím F1 đến F4, F7, F10, F11, F12. Về sau là đấu trường 10 phút của cổng M1 | S3 |
 | `levels/test/test_dodge.tscn` | Một vùng đòn quanh bù nhìn, 2 giây một lượt: lượt chớp trắng xen lượt chớp đỏ có âm trầm. Để tập Né Chuẩn và Phản kích mà không vướng quái. Chỉ tiêu né: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
-| `levels/test/test_boss_ha_ba.tscn` | Đấu trường Hà Bá, Linh Đài ngay ngoài cửa sương | S5 |
+| `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
 | `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
 
 ## 4. Công cụ debug
@@ -99,7 +106,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | Phím | Việc | Từ sprint |
 |---|---|---|
 | F1 | Hiện hitbox (đỏ, chỉ trong khung hiệu lực), hurtbox (xanh lam, đang bất tử thì mờ đi) và số sát thương nổi trên đầu địch. `HitboxView` tạo các khối này khi bật, trong nhóm `debug_shape`, và xóa khi tắt. Bù nhìn luôn hiện số | S3 |
-| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa | S3 |
+| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa; từ S5 thêm Linh Lực | S3 |
 | F3 | AI (`EnemyView`): trên đầu mỗi quái là trạng thái, khung của đòn, vé tấn công, Thế, chiêu định ra và hồi chiêu; trên đất là vùng phát hiện (xanh lam), tầm của chiêu định ra (cam), đường nối tới chỗ nó tin là có người chơi (trắng) ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
 | F4 | Bất tử cho người chơi; đang bật thì góc trái dưới ghi "Bất tử (F4)" | S3 |
 | F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
@@ -115,7 +122,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 - Phím F do một node `DebugKeys` (`tools/debug_keys.gd`) trong `main.tscn` xử lý; node tự xóa khi không phải bản debug (trừ phần F8). Khi chưa có `main.tscn`, đặt `DebugKeys` trong từng cảnh thử và gán `camera_rig`, `level_look`, `player` cho nó.
 - Nếu chạy game nhúng trong editor mà phím F không tới được game, chạy game ở cửa sổ riêng.
 
-**Console** — `tools/debug_console.tscn`, gắn vào `main.tscn`, gõ `help` để xem lệnh. Mỗi lệnh thêm khi sprint tương ứng cần; tổng khoảng 3–4 giờ, lấy từ giờ dự phòng của sprint.
+**Console** — `tools/debug_console.tscn`, `DebugKeys` tạo ở lần mở đầu; gõ `help` để xem lệnh. Mở ra thì game dừng, để chữ gõ vào không thành phím điều khiển; `` ` `` hoặc Esc để đóng, phím lên để gọi lại lệnh trước. Thêm lệnh thì ghi vào `HELP` và thêm một nhánh trong `_run()` của `tools/debug_console.gd`. Mỗi lệnh thêm khi sprint tương ứng cần; tổng khoảng 3–4 giờ, lấy từ giờ dự phòng của sprint.
 
 | Lệnh | Ví dụ | Việc | Từ sprint |
 |---|---|---|---|
@@ -123,7 +130,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `god` | | Bật tắt bất tử, như F4 | S5 |
 | `heal` | | Hồi đầy, nạp hồ lô | S5 |
 | `linh_thach <n>` | `linh_thach -500` | Cộng hoặc trừ Linh Thạch | S5 |
-| `kill_all` | | Hạ mọi quái trong khu (có phát `enemy_killed`) | S5 |
+| `kill_all` | | Hạ mọi quái trong khu (có phát `enemy_killed`); boss chưa vào trận thì chừa lại | S5 |
 | `speed <x>` | `speed 0.5` | Tốc độ thời gian 0,1–2, qua `TimeScale` | S5 |
 | `spawn <enemy_id>` | `spawn enm_thuy_tac` | Tạo quái trước mặt | S7 |
 | `attr <thuộc tính> <n>` | `attr than_phap 30` | Đặt thuộc tính, bỏ qua giá và trần | S8 |

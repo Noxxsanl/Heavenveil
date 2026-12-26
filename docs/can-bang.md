@@ -1,11 +1,11 @@
-# Bảng cân bằng (khung)
+# Bảng cân bằng
 
-> **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi.
+> **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá.
 > **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); lập Google Sheets (S7).
 > **Nguồn:** công thức và số gốc ở [du-lieu.md](du-lieu.md), mục 5 và 7; tên thuộc tính ở [thuat-ngu.md](thuat-ngu.md), mục 3; thuộc tính khởi đầu của xuất thân ở [thiet-ke.md](thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring".
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 26/12/2026
 
-File này không đặt số mới: mọi bảng đều tính ra từ công thức của [du-lieu.md](du-lieu.md). Đổi công thức hoặc số gốc thì sửa du-lieu.md trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
+File này không đặt số mới: bảng ở mục 1–3 tính ra từ công thức của [du-lieu.md](du-lieu.md), bảng ở mục 4 tính và đo từ dữ liệu của game. Đổi công thức hoặc số gốc thì sửa ở nguồn trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
 
 ## 1. Thuộc tính
 
@@ -119,7 +119,49 @@ Linh Thạch rơi = mức của Hồi × hệ số vai × modifier `linh_thach_d
 - Thu khoảng 20.000 Linh Thạch: 16.000 từ quái và boss (250 quái thường, khoảng 8 tinh anh, 2 thú vương, 2 boss), thêm 25% từ rương và nhiệm vụ.
 - Lên cấp 8 → 20 tốn 12.760, khoảng 64% số thu. Phần còn lại để cường hóa, thăng phẩm, mua đồ và luyện đan.
 
-## 4. Khi lập Google Sheets (S7)
+## 4. Hà Bá (S5-10)
+
+Số gốc nằm ở `data/enemies/boss_ha_ba.tres` và `data/attacks/atk_ha_ba_*.tres`; luật chọn chiêu và cách né ở [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 5 và 6. Người chơi là Kiếm Khách cấp 8: Khí Huyết 510, phòng ngự 34; một lượt hồ lô hồi 178 và uống mất 0,9 giây.
+
+### 4.1 Nhịp chiêu
+
+Thời gian tính bằng giây. "Đánh liên tục" là từ khung hiệu lực đầu tới khung hiệu lực cuối, luật cho tối đa 4 giây. "Hở ít nhất" là phần hồi của chiêu cộng khoảng thở ngắn nhất: 1,2 giây ở phase 1, 0,8 giây ở phase 2.
+
+| Chiêu | Phase | Báo đòn | Đánh liên tục | Hở ít nhất, phase 1 | Hở ít nhất, phase 2 | Sát thương | Trúng mấy nhát thì gục |
+|---|---|---|---|---|---|---|---|
+| Quật đuôi | 1, 2 | 0,7 | 0,25 | 2,0 | 1,6 | 132 | 4 |
+| Vồ cắn | 1, 2 | 0,6 | 0,2 | 2,2 | 1,8 | 163 | 4 |
+| Phun tia nước | 1, 2 | 0,9 | 1,2 | 2,2 | 1,8 | 28 mỗi nhát, đứng yên trúng 2, đứng sát trúng tối đa 6 | 19 |
+| Lặn rồi trồi | 1, 2 | 2,2 | 0,3 | 2,7 | 2,3 | 194 | 3 |
+| Sóng | 2 | 1,0 | 3,0 | | 2,0 | 101 | 6 |
+| Combo quật rồi vồ | 2 | 0,6 rồi 0,5 | 0,95 | | 2,0 | 132 rồi 163 | 4, hoặc 2 lượt trúng cả hai |
+| Xoáy nước | 2 | 3,0 | 0,3 | | 2,6 | 226 | 3 |
+
+- Sau chiêu nào cũng đủ chỗ cho một lượt hồ lô, kể cả ở phase 2.
+- Đo trong trận thật, mỗi phase 45 giây: khoảng thở 1,20–1,93 giây ở phase 1 và 0,80–1,48 giây ở phase 2; đánh liên tục lâu nhất 1,4 giây và 3,2 giây; không chiêu nào ra quá hai lần liền (`test_boss_flow`).
+- Người chơi áp sát suốt phase 1: khoảng thở vẫn 1,25–1,92 giây. Lúc vồ cắn còn đòi cách ít nhất 3 m thì boss đứng không 3,0 giây mỗi lượt, có lúc 4,3 giây.
+- Thế của Hà Bá là 300, mỗi lần choáng xong tăng 15%: 300, 345, 397. Một nhát Đoạt Mệnh gây 454.
+
+### 4.2 Thời lượng trận
+
+Mục tiêu 2,5–4 phút ở mức Tu Sĩ. Đo ngày 26/12/2026 bằng người chơi máy của bài `test_duel`, mỗi hàng 6 trận với số ngẫu nhiên khác nhau, có dùng Nhất Thiểm và Hỏa Phù. Máy không gục hẳn: sắp gục mà hết hồ lô thì tính một lần gục, hồi đầy rồi đánh tiếp.
+
+| Tay nghề của máy | Đọc đúng chiêu | Đánh mỗi lượt hở | Hạ boss trong | Ngắn nhất – dài nhất | Số lần gục | Số lượt hồ lô |
+|---|---|---|---|---|---|---|
+| 0,4: mới chơi | 59% | 1–2 nhát | **3,0 phút** | 167–191 giây | 2–4 | 8–13 |
+| 0,6: vừa | 71% | 2–3 nhát | **2,0 phút** | 107–136 giây | 1–3 | 3–9 |
+| 0,9: giỏi | 89% | 4 nhát | **1,3 phút** | 69–99 giây | 0–1 | 0–4 |
+
+Vồ cắn và lặn lấy nhiều máu nhất: ở hai hàng đầu, vồ cắn chiếm 29–38% số máu mất, lặn 25–28%.
+
+Chạy lại một trận: `<godot> --headless --path . --fixed-fps 60 --script tests/scenarios/run_scenario.gd -- test_duel 0.6 2.5 5`. Ba số cuối là tay nghề, số nhát trung bình mỗi lượt hở, số ngẫu nhiên.
+
+### 4.3 Đề xuất
+
+- Giữ Khí Huyết 5.000 tới khi có người chơi thật: máy không ngập ngừng, không học chiêu dần, nên chỉ cho biết cỡ của con số.
+- Chơi thử ở S6 mà thấy ngắn thì nâng Khí Huyết lên 6.500. Tính theo tỉ lệ thì ba hàng trên thành khoảng 3,9, 2,6 và 1,7 phút.
+
+## 5. Khi lập Google Sheets (S7)
 
 - Tab, cột và locale của bảng tính: [du-lieu.md](du-lieu.md), mục 1, 4 và 8.
 - Các bảng ở mục 1–3 là kết quả mong đợi: công thức trong bảng tính phải cho ra đúng các số này. Test tự động cũng dùng các số đó ([kiem-thu.md](kiem-thu.md), mục 2).

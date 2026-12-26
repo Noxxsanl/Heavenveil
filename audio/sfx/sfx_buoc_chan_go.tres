@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_go_01.wav" id="1_dbnfh"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_go_02.wav" id="2_e2cj5"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_go_03.wav" id="3_8xm4v"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_go_04.wav" id="4_laka1"]
+
+[resource]
+random_pitch = 1.07
+random_volume_offset_db = 1.5
+streams_count = 4
+stream_0/stream = ExtResource("1_dbnfh")
+stream_1/stream = ExtResource("2_e2cj5")
+stream_2/stream = ExtResource("3_8xm4v")
+stream_3/stream = ExtResource("4_laka1")

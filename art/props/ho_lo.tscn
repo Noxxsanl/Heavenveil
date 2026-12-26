@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gourd"]
+resource_name = "gourd"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.79, 0.56, 0.25, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gourd_dark"]
+resource_name = "gourd_dark"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.53, 0.19, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cork"]
+resource_name = "cork"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.333, 0.239, 0.208, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_belly"]
+radius = 0.078
+height = 0.145
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_top"]
+radius = 0.05
+height = 0.095
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+top_radius = 0.014
+bottom_radius = 0.022
+height = 0.05
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cork"]
+top_radius = 0.018
+bottom_radius = 0.014
+height = 0.024
+radial_segments = 8
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_cord"]
+inner_radius = 0.026
+outer_radius = 0.044
+rings = 10
+ring_segments = 6
+
+[node name="HoLo" type="Node3D"]
+
+[node name="Belly" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+material_override = SubResource("ShaderMaterial_gourd")
+mesh = SubResource("SphereMesh_belly")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+material_override = SubResource("ShaderMaterial_gourd")
+mesh = SubResource("SphereMesh_top")
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+material_override = SubResource("ShaderMaterial_gourd")
+mesh = SubResource("CylinderMesh_neck")
+
+[node name="Cord" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+material_override = SubResource("ShaderMaterial_gourd_dark")
+mesh = SubResource("TorusMesh_cord")

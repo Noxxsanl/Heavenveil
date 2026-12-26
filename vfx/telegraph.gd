@@ -53,6 +53,7 @@ func flash(attack: AttackData, at: Node3D = null) -> void:
 	set_process(true)
 	if attack.red:
 		_red_sound.play()
+		AudioManager.duck_music()
 
 
 func is_flashing() -> bool:

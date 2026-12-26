@@ -20,10 +20,12 @@ var process_frame: Signal:
 	get:
 		return get_tree().process_frame
 var _started := Time.get_ticks_msec()
+var _script_errors := ScriptErrors.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	OS.add_logger(_script_errors)
 	InputMap.action_add_event(&"heavy_attack", _key(KEY_K))
 	_go.call_deferred()
 
@@ -53,6 +55,8 @@ func _go() -> void:
 	player = arena.get_node("Player")
 	await ticks(30)
 	await run()
+	for text: String in _script_errors.texts:
+		check(false, "lỗi script, bài thử có thể đã dừng giữa chừng: " + text)
 	print("%s: %d đạt, %d hỏng" % [get_script().resource_path.get_file(), passed, failed])
 	quit(1 if failed > 0 else 0)
 
@@ -136,6 +140,14 @@ func reset_player(at := Vector3.ZERO, facing := Vector3.ZERO) -> void:
 	if not facing.is_zero_approx():
 		player.facing = facing.normalized()
 	await ticks(3)
+
+
+## Dời người chơi ra chỗ trống này trước khi dời kẻ địch. Dời địch vào đúng chỗ người chơi còn đứng thì hai
+## thân chồng nhau, bộ vật lý đẩy lệch đi tới một mét.
+func park_player(at: Vector3) -> void:
+	player.velocity = Vector3.ZERO
+	player.global_position = at
+	await ticks(2)
 
 
 func send(action: StringName, pressed: bool, device := "") -> void:
@@ -240,3 +252,19 @@ func info(amount := 10.0, direction := Vector3.RIGHT, knockback := 0.6) -> Damag
 	result.knockback = knockback
 	result.attack = load("res://data/attacks/atk_thu_ne.tres")
 	return result
+
+
+## Gom lỗi script lúc chạy. Hàm gặp lỗi thì dừng ngay tại đó, nên không gom thì bài thử bỏ qua phần còn lại
+## mà vẫn báo đạt.
+class ScriptErrors extends Logger:
+	var texts: Array[String] = []
+
+	var _mutex := Mutex.new()
+
+	func _log_error(_function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type != ERROR_TYPE_SCRIPT:
+			return
+		_mutex.lock()
+		texts.append("%s:%d: %s" % [file, line, code if rationale.is_empty() else rationale])
+		_mutex.unlock()

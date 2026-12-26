@@ -51,6 +51,7 @@ collision_layer = 4
 collision_mask = 7
 wall_min_slide_angle = 0.0
 floor_max_angle = 0.87266463
+platform_floor_layers = 1
 script = ExtResource("1_enemy")
 balance = ExtResource("2_balance")
 

@@ -3,6 +3,8 @@ extends EnemyState
 ## gập trên lưỡi kiếm, người chơi rút kiếm ra mới ngã.
 
 const SINK_TIME := 0.5
+## Ngã xong còn nằm ít nhất chừng này giây rồi mới chìm; động tác ngã của boss dài hơn quái thường.
+const LIE_TIME := 0.8
 const SINK_DEPTH := 0.7
 ## Bị đẩy xa hơn đòn thường chừng này lần, và trượt trong chừng này giây.
 const PUSH_SCALE := 1.6
@@ -37,8 +39,9 @@ func physics_update(delta: float) -> void:
 		return
 	_time += delta
 	enemy.move(_push * maxf(1.0 - _time / PUSH_TIME, 0.0), delta)
-	var sinking := (_time - enemy.balance.enemy_corpse_time) / SINK_TIME
+	var fall_time := enemy.action.get_animation(&"dead").length
+	var sinking := (_time - maxf(enemy.balance.enemy_corpse_time, fall_time + LIE_TIME)) / SINK_TIME
 	if sinking >= 1.0:
 		enemy.queue_free()
 	elif sinking > 0.0:
-		enemy.model.position.y = -sinking * SINK_DEPTH
+		enemy.model.position.y = -sinking * (SINK_DEPTH + enemy.extra_reach)

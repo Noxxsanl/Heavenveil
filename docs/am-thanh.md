@@ -33,120 +33,22 @@ Autoload thứ 8 ([kien-truc.md](kien-truc.md), mục 4). Trước S5, âm thanh
 |---|---|
 | `play_music(stream, fade := 1.5)` | Chuyển nhạc, hai bài đan chéo nhau |
 | `stop_music(fade := 1.5)` | Tắt nhạc dần |
+| `play_sting(stream, fade := 0.4)` | Đoạn nhạc ngắn lúc thắng, lúc chết: kêu đủ to ngay, chỉ bài cũ nhỏ dần |
 | `play_ambient(stream, fade := 2.0)` | Đổi âm nền khu vực |
 | `play_sfx_3d(stream, at, volume_db := 0.0)` | Âm một lần tại một điểm, lấy từ bể 16 player |
 | `play_hit(surface, at)` | Âm trúng đòn theo chất liệu của Hurtbox |
 | `play_ui(stream)` | Âm giao diện, vẫn kêu khi game tạm dừng |
 | `play_alert(stream, at)` | Âm báo gameplay; hạ nhạc 4 dB trong 0,6 giây (mục 9) |
-| `muffle(id, on)` | Làm nghẹt nhạc và âm nền; nhiều yêu cầu chồng nhau không xóa nhau |
+| `duck_music()` | Hạ nhạc như trên, cho âm báo phát từ node của nhân vật |
+| `muffle(id, on, seconds := 0.0)` | Làm nghẹt nhạc và âm nền; nhiều yêu cầu chồng nhau không xóa nhau; có `seconds` thì tự thôi sau chừng đó giây thực |
+| `current_music()` | Bài đang phát, `null` là không có |
 
-```gdscript
-# autoload/audio_manager.gd — autoload tên AudioManager (thứ 8), không đặt class_name
-extends Node
+Code: `autoload/audio_manager.gd`.
 
-const POOL_SIZE := 16
-const MUFFLE_BUSES: Array[StringName] = [&"Music", &"Ambient"]
-const BUS_OF_KEY := {"master": &"Master", "music": &"Music", "sfx": &"SFX", "ambient": &"Ambient", "ui": &"UI"}
-const DEFAULT_VOLUMES := {"master": 80, "music": 70, "sfx": 80, "ambient": 70, "ui": 70}
-
-# Âm trúng đòn theo chất liệu của Hurtbox; mỗi file là một AudioStreamRandomizer (mục 7)
-const HIT_SOUNDS := {
-	&"thit": preload("res://audio/sfx/sfx_hit_thit.tres"),
-	&"kim_loai": preload("res://audio/sfx/sfx_hit_kim_loai.tres"),
-	&"go": preload("res://audio/sfx/sfx_hit_go.tres"),
-	&"da": preload("res://audio/sfx/sfx_hit_da.tres"),
-	&"nuoc": preload("res://audio/sfx/sfx_hit_nuoc.tres"),
-}
-
-var _music: Array[AudioStreamPlayer] = []
-var _music_index := 0
-var _music_tween: Tween
-var _ui: AudioStreamPlayer
-var _pool: Array[AudioStreamPlayer3D] = []
-var _pool_next := 0
-var _muffle_requests: Dictionary = {}
-
-
-func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	for i in 2:
-		_music.append(_make_player(&"Music"))
-	_ui = _make_player(&"UI")
-	for i in POOL_SIZE:
-		var p := AudioStreamPlayer3D.new()
-		p.bus = &"SFX"
-		p.max_distance = 25.0
-		p.process_mode = Node.PROCESS_MODE_PAUSABLE  # dừng theo game khi tạm dừng
-		add_child(p)
-		_pool.append(p)
-	_apply_volumes()
-	# Từ S12: EventBus.settings_changed.connect(_on_settings_changed)
-
-
-# Tween chạy theo thời gian game: lúc đang chậm thì fade cũng chậm theo, chấp nhận được.
-func play_music(stream: AudioStream, fade := 1.5) -> void:
-	var current := _music[_music_index]
-	if current.stream == stream and current.playing:
-		return
-	if _music_tween:
-		_music_tween.kill()
-	_music_index = 1 - _music_index
-	var next := _music[_music_index]
-	next.stream = stream
-	next.volume_db = -40.0
-	next.play()
-	_music_tween = create_tween().set_parallel()
-	_music_tween.tween_property(next, "volume_db", 0.0, fade)
-	_music_tween.tween_property(current, "volume_db", -40.0, fade)
-	_music_tween.chain().tween_callback(current.stop)
-
-
-# Dùng cho âm phải kêu tiếp sau khi node phát ra nó bị giải phóng: địch chết, tên cắm, cầu lửa nổ.
-func play_sfx_3d(stream: AudioStream, at: Vector3, volume_db := 0.0) -> void:
-	var p := _pool[_pool_next]
-	_pool_next = (_pool_next + 1) % POOL_SIZE
-	p.stream = stream
-	p.volume_db = volume_db
-	p.global_position = at
-	p.play()
-
-
-func play_hit(surface: StringName, at: Vector3) -> void:
-	play_sfx_3d(HIT_SOUNDS.get(surface, HIT_SOUNDS[&"thit"]), at)
-
-
-func play_ui(stream: AudioStream) -> void:
-	_ui.stream = stream
-	_ui.play()
-
-
-func muffle(id: StringName, on: bool) -> void:
-	if on:
-		_muffle_requests[id] = true
-	else:
-		_muffle_requests.erase(id)
-	var enabled := not _muffle_requests.is_empty()
-	for bus_name in MUFFLE_BUSES:
-		AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(bus_name), 0, enabled)
-
-
-func _apply_volumes() -> void:
-	for key in BUS_OF_KEY:
-		var v: int = DEFAULT_VOLUMES[key]
-		# Từ S6 đọc cài đặt: v = Settings.get_value("audio", key, v)
-		var bus := AudioServer.get_bus_index(BUS_OF_KEY[key])
-		AudioServer.set_bus_volume_db(bus, linear_to_db(v / 100.0))
-		AudioServer.set_bus_mute(bus, v == 0)
-
-
-func _make_player(bus_name: StringName) -> AudioStreamPlayer:
-	var p := AudioStreamPlayer.new()
-	p.bus = bus_name
-	add_child(p)
-	return p
-```
-
-`stop_music`, `play_ambient` và `play_alert` viết theo cùng kiểu; bể player cho âm 3D quay vòng, khi cả 16 đang kêu thì âm cũ nhất bị cắt.
+- Nhạc và âm nền mỗi loại có hai player để đan chéo hai bài. Tween chạy theo thời gian game: lúc đang chậm thì chuyển bài cũng chậm theo, chấp nhận được.
+- Bể player của âm 3D quay vòng: cả 16 đang kêu thì âm cũ nhất bị cắt. Bể dừng theo game khi tạm dừng.
+- Tiếng của chính nhân vật (vung kiếm, bước chân, tiếng gầm) vẫn phát từ node trong scene của nó. `AudioManager` dành cho thứ phải kêu tiếp khi node phát ra nó đã bị xóa, và cho nhạc.
+- Âm lượng năm thanh trượt đang lấy số mặc định 80, 70, 80, 70, 70; từ S6 đọc trong `Settings`.
 
 ## 4. Âm 3D nghe từ đâu
 
@@ -161,11 +63,11 @@ Mặc định Godot nghe âm 3D tại camera. Camera đặt xa và cao nên âm 
 | Loại | Cách phát |
 |---|---|
 | Vung đòn | Track Audio Playback trong AnimationPlayer của đòn, phát qua `AudioStreamPlayer3D` con của nhân vật ([kien-truc.md](kien-truc.md), mục 8) |
-| Bước chân | `HumanModel` báo bằng signal `foot_planted` mỗi lần chân chạm đất (hai lần mỗi chu kỳ sải chân); Player nghe rồi phát âm. S3 dùng tiếng bùn cho mọi mặt đường; chọn theo mặt đường ở S5 |
-| Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"`. Trước S5, `vfx/hit_impact.tscn` trong scene của mục tiêu phát âm này |
-| Địch chết, tên cắm, cầu lửa nổ | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu. Trước S5 vẫn phát từ chính node đó: xác nằm 2 giây rồi mới xóa, mũi tên dùng lại chứ không xóa, nên kịp kêu hết |
+| Bước chân | `HumanModel` báo bằng signal `foot_planted` mỗi lần chân chạm đất (hai lần mỗi chu kỳ sải chân); Player nghe rồi phát âm. `GroundSound` dò mặt đất dưới chân rồi chọn tiếng: tên khối của GridMap, hoặc `GroundBody.surface_at()` với mặt đất dựng riêng ([kien-truc.md](kien-truc.md), mục 3). Quái cũng vậy; Hà Bá báo một tiếng mỗi 1,3 m trườn |
+| Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"`. `vfx/hit_impact.tscn` trong scene của mục tiêu gọi hàm này |
+| Cầu lửa nổ, nhặt Tàn Niệm | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu. Địch chết, tên cắm vẫn phát từ chính node đó: xác nằm 2 giây rồi mới xóa, mũi tên dùng lại chứ không xóa, nên kịp kêu hết |
 | Âm báo (mục 9) | `AudioManager.play_alert()` |
-| Nhạc boss | `BossBase` gọi `play_music()` khi vào trận, `stop_music()` khi boss chết hoặc người chơi chết |
+| Nhạc boss | `BossArena` gọi `play_music()` khi vào trận, `play_sting()` khi thắng; sang phase 2 thì mở dần lớp trống (`AudioStreamSynchronized`, lớp thứ hai). Người chơi chết thì `Level` gọi `play_sting()` với `mus_sting_chet` |
 | Âm nền | Level gọi `play_ambient()` trong `_ready()`; từ S11 nghe `EventBus.area_entered` |
 
 Giá trị `surface`: `thit`, `kim_loai`, `go`, `da`, `nuoc`. Thủy tặc là `thit`; Lính Chấp Pháp mặc giáp là `kim_loai`; Hà Bá là `nuoc`.
@@ -177,11 +79,11 @@ Giá trị `surface`: `thit`, `kim_loai`, `go`, `da`, `nuoc`. Thủy tặc là `
 | Lúc | Âm thanh |
 |---|---|
 | Hitstop (0,05–0,10 giây) | Giữ nguyên. Tiếng va chạm kêu đủ trong lúc hình đứng lại chính là cảm giác "nặng" |
-| Né Chuẩn (chậm 0,3 trong 0,5 giây thực) | `muffle(&"perfect_dodge", true)`, sau 0,5 giây thực thì tắt; tiếng chuông trên bus SFX vẫn rõ |
+| Né Chuẩn (chậm 0,3 trong 0,5 giây thực) | `muffle(&"perfect_dodge", true, 0.5)`; tiếng chuông trên bus SFX vẫn rõ |
 | Vòng chọn Pháp mở | `muffle(&"radial", true)`; đóng thì tắt |
 | Menu tạm dừng | `muffle(&"pause", true)`; bể SFX tự dừng theo game |
 
-Hẹn giờ theo giây thực: `get_tree().create_timer(0.5, true, false, true)` (tham số cuối là bỏ qua `time_scale`). Không dùng `AudioServer.playback_speed_scale`, vì nó đổi tốc độ toàn bộ âm thanh, kể cả nhạc.
+Tham số cuối của `muffle()` đếm giây thực. Không dùng `AudioServer.playback_speed_scale`, vì nó đổi tốc độ toàn bộ âm thanh, kể cả nhạc.
 
 ## 7. Định dạng, đặt tên, nhập vào Godot
 
@@ -216,7 +118,7 @@ Những âm này mang thông tin cho người chơi, nên **không dùng lại c
 | `sfx_het_the_luc` | Thiếu Thể Lực để né hoặc tụ lực; Thể Lực vừa về 0 | Thanh Thể Lực nhấp nháy | 7 |
 | `sfx_ho_lo_can` | Uống khi hồ lô đã hết | Biểu tượng hồ lô xám | 9 |
 
-Đòn trắng của địch không có âm báo riêng; tiếng vung của chính đòn đó là đủ.
+`sfx_ne_chuan`, `sfx_phan_kich`, `sfx_pha_the`, `sfx_bao_do` phát từ node của nhân vật, kèm một lần gọi `duck_music()`. Đòn trắng của địch không có âm báo riêng; tiếng vung của chính đòn đó là đủ.
 
 ## 10. Danh sách SFX tới hết Giai đoạn 2 (S2-09)
 
@@ -231,9 +133,10 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_tu_luc`, `sfx_tu_luc_day` | Đang tụ lực (lặp); tiếng "ting" khi đầy | S3 | 1 + 1 | Tạm (25/12/2026) |
 | `sfx_ne` | Lướt né: gió, vạt áo | S3 | 2 | Tạm (25/12/2026) |
 | `sfx_buoc_chan_bun` | Bước chân trên bùn đất | S3 | 4 | Tạm (25/12/2026) |
-| `sfx_buoc_chan_co`, `sfx_buoc_chan_go`, `sfx_buoc_chan_da` | Bước chân trên cỏ, cầu ván, đường đá (đề xuất 25/12/2026: góc đầm của S2-08 có ba mặt đường này) | S5 | 4 mỗi loại | |
+| `sfx_buoc_chan_co`, `sfx_buoc_chan_go`, `sfx_buoc_chan_da` | Bước chân trên cỏ, cầu ván, đường đá (đề xuất 25/12/2026: góc đầm của S2-08 có ba mặt đường này) | S5 | 4 mỗi loại | Tạm (26/12/2026) |
+| `sfx_buoc_chan_nuoc` | Lội nước ở đấu trường Hà Bá (đề xuất 26/12/2026) | S5 | 4 | Tạm (26/12/2026) |
 | `sfx_nguoi_choi_trung` | Người chơi trúng đòn: va chạm và tiếng kêu | S3 | 3 | Tạm (25/12/2026) |
-| `sfx_hit_thit`, `sfx_hit_kim_loai`, `sfx_hit_go`, `sfx_hit_da`, `sfx_hit_nuoc` | Trúng đòn theo chất liệu | S3 tạm, S5-09 bản tốt | 2–3 mỗi loại | Tạm (25/12/2026) |
+| `sfx_hit_thit`, `sfx_hit_kim_loai`, `sfx_hit_go`, `sfx_hit_da`, `sfx_hit_nuoc` | Trúng đòn theo chất liệu | S3 tạm, bản thu thật để sau | 2–3 mỗi loại | Tạm (25/12/2026) |
 | `sfx_het_the_luc` | Âm báo thiếu Thể Lực (mục 9) | S3 | 1 | Tạm (25/12/2026) |
 | `sfx_ne_chuan`, `sfx_pha_the`, `sfx_phan_kich`, `sfx_bao_do` | Âm báo (mục 9) | S4 | 1 mỗi loại | Tạm (26/12/2026) |
 | `sfx_doat_menh` | Đòn Đoạt Mệnh | S4 | 1 | Tạm (26/12/2026) |
@@ -247,26 +150,26 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_ten_ban`, `sfx_ten_cam` | Lính Chấp Pháp bắn tên; tên cắm vào đất, vách | S4 | 2 + 1 | Tạm (26/12/2026) |
 | `sfx_cu_da` | Lính Chấp Pháp tung cú đá | S4 | 1 | Tạm (26/12/2026) |
 | `sfx_dich_chet` | Địch ngã xuống bùn, nước | S4 | 2 | Tạm (26/12/2026) |
-| `sfx_ha_ba_gam` | Hà Bá gầm: mở trận và đổi phase (S5-09) | S5 | 2 | |
-| `sfx_ha_ba_dap` | Vồ, quật xuống nước | S5 | 2 | |
-| `sfx_ha_ba_phun` | Phun nước | S5 | 1 | |
-| `sfx_ha_ba_song` | Sóng lan | S5 | 1 | |
-| `sfx_ha_ba_xoay` | Xoáy nước (lặp) | S5 | 1 | |
-| `sfx_ha_ba_chet` | Hà Bá chết | S5 | 1 | |
-| `sfx_cua_suong` | Bước qua cửa sương | S5 | 1 | |
+| `sfx_ha_ba_gam` | Hà Bá gầm: mở trận và đổi phase (S5-09) | S5 | 2 | Tạm (26/12/2026) |
+| `sfx_ha_ba_dap` | Vồ, quật, trồi lên, đập xuống nước | S5 | 2 | Tạm (26/12/2026) |
+| `sfx_ha_ba_phun` | Phun nước | S5 | 1 | Tạm (26/12/2026) |
+| `sfx_ha_ba_song` | Sóng lan | S5 | 1 | Tạm (26/12/2026) |
+| `sfx_ha_ba_xoay` | Xoáy nước (lặp) | S5 | 1 | Tạm (26/12/2026) |
+| `sfx_ha_ba_chet` | Hà Bá chết | S5 | 1 | Tạm (26/12/2026) |
+| `sfx_cua_suong` | Cửa sương đóng lại sau lưng | S5 | 1 | Tạm (26/12/2026) |
 
 **Tiến trình và vật thể (S5–S11)**
 
 | ID | Âm | Sprint | Biến thể | Trạng thái |
 |---|---|---|---|---|
-| `sfx_ho_lo_uong`, `sfx_ho_lo_can` | Uống hồ lô; hồ lô đã hết | S5 | 1 mỗi loại | |
-| `sfx_linh_dai` | Thắp, nghỉ ở Linh Đài | S5 | 1 | |
-| `sfx_tan_niem_nhat` | Nhặt lại Tàn Niệm | S5 | 1 | |
-| `sfx_linh_thach` | Nhận Linh Thạch | S5 | 1 | |
+| `sfx_ho_lo_uong`, `sfx_ho_lo_can` | Uống hồ lô; hồ lô đã hết | S5 | 1 mỗi loại | Tạm (26/12/2026) |
+| `sfx_linh_dai` | Thắp, nghỉ ở Linh Đài | S5 | 1 | Tạm (26/12/2026) |
+| `sfx_tan_niem_nhat` | Nhặt lại Tàn Niệm | S5 | 1 | Tạm (26/12/2026) |
+| `sfx_linh_thach` | Nhận Linh Thạch | S5 | 1 | Tạm (26/12/2026) |
 | `sfx_thap_sao`, `sfx_dot_pha` | Thắp sao trên Tinh Đồ; đột phá cảnh giới | S8 | 1 mỗi loại | |
 | `sfx_doi_vu_khi` | Đổi vũ khí | S9 | 1 | |
-| `sfx_nhat_thiem` | Bí Kỹ Nhất Thiểm (Bí Kỹ khác dùng tạm âm này) | S9 | 1 | |
-| `sfx_hoa_phu_ban`, `sfx_hoa_phu_no` | Thi triển Hỏa Phù; cầu lửa nổ (Pháp khác dùng tạm) | S9 | 1 mỗi loại | |
+| `sfx_nhat_thiem` | Bí Kỹ Nhất Thiểm (Bí Kỹ khác dùng tạm âm này) | S5, làm sớm từ S9 | 1 | Tạm (26/12/2026) |
+| `sfx_hoa_phu_ban`, `sfx_hoa_phu_no` | Thi triển Hỏa Phù; cầu lửa nổ (Pháp khác dùng tạm) | S5, làm sớm từ S9 | 1 mỗi loại | Tạm (26/12/2026) |
 | `sfx_ren`, `sfx_cuong_hoa` | Búa rèn; cường hóa thành công | S10 | 2 + 1 | |
 | `sfx_luyen_dan` | Luyện đan | S10 | 1 | |
 | `sfx_nhat_do`, `sfx_thu_thap` | Nhặt vật phẩm; hái ở điểm thu thập | S10 | 1 mỗi loại | |
@@ -285,14 +188,14 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 
 ## 11. Âm nền và nhạc tới hết Giai đoạn 2
 
-Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 hoặc CC BY, hoặc tự làm). Nhạc thật cho Demo thuê hoặc mua giấy phép từ tuần 27 ([thiet-ke.md](thiet-ke.md), mục "Việc cần chuẩn bị trước"); moodboard ở mục 12 là thứ gửi cho người soạn nhạc.
+Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 hoặc CC BY, hoặc tự làm). Các dòng của S5 đã có bản tạm (26/12/2026), tổng hợp bằng `tools/audio/build_music.gd` (mục 13). Nhạc thật cho Demo thuê hoặc mua giấy phép từ tuần 27 ([thiet-ke.md](thiet-ke.md), mục "Việc cần chuẩn bị trước"); moodboard ở mục 12 là thứ gửi cho người soạn nhạc.
 
 | ID | Dùng ở | Sprint | Ghi chú |
 |---|---|---|---|
 | `amb_dam_sang` | Bản đồ thử đầm lầy | S5 | Nước vỗ, gió qua lau, chim; lặp liền mạch |
 | `amb_linh_dai` | Quanh Linh Đài (âm 3D) | S5 | Ngân nhẹ, chuông gió |
 | `amb_dau_truong_nuoc` | Đấu trường Hà Bá trước khi vào trận | S5 | Nước sâu, tiếng ục ục |
-| `mus_boss_ha_ba` | Trận Hà Bá | S5 | Phase 2 tăng nhịp hoặc thêm lớp trống (mục 12) |
+| `mus_boss_ha_ba` | Trận Hà Bá | S5 | Hai lớp cùng nhịp 108, dài 16 ô nhịp: dây gảy (`mus_boss_ha_ba.ogg`) và trống (`mus_boss_ha_ba_trong.ogg`), gộp trong `mus_boss_ha_ba.tres`. Phase 1 lớp trống tắt, phase 2 vào dần trong 2,5 giây |
 | `mus_sting_chet` | Người chơi chết | S5 | Đoạn ngắn 2–3 giây |
 | `mus_sting_thang` | Hạ boss | S5 | Đoạn ngắn |
 | `mus_menu` | Menu chính | S12 | |
@@ -311,7 +214,7 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 | _(tự thêm)_ | | |
 
 - Nghe xong mỗi bài, ghi một dòng "lấy gì" vào bảng; link để ngoài bảng nếu dài.
-- Nhạc boss nhiều phase: Godot 4.3+ có `AudioStreamSynchronized` (phát nhiều lớp cùng nhịp, chỉnh âm lượng từng lớp) và `AudioStreamInteractive` (chuyển đoạn theo nhịp). Xem lại khi làm S5; nếu rắc rối thì đổi bài khi sang phase 2.
+- Nhạc boss nhiều phase: Godot 4.3+ có `AudioStreamSynchronized` (phát nhiều lớp cùng nhịp, chỉnh âm lượng từng lớp) và `AudioStreamInteractive` (chuyển đoạn theo nhịp). S5 dùng `AudioStreamSynchronized`, chạy ổn; `BossArena` giữ một bản riêng (`duplicate()`) để đổi âm lượng lớp không ghi vào file nhạc.
 - **Không** đưa nhạc có bản quyền vào bất kỳ bản build nào, kể cả bản thử: video playtest hay devlog đăng lên mạng có thể bị đánh dấu bản quyền.
 
 ## 13. Nguồn âm thanh và giấy phép
@@ -323,7 +226,7 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 | Sonniss GDC Game Audio Bundle | Miễn phí bản quyền, dùng được cho thương mại | Đọc file giấy phép đi kèm; không phân phối lại file gốc |
 | OpenGameArt (opengameart.org) | Mỗi file một giấy phép | Kiểm tra từng file |
 | Tự thu (foley) | Của mình | Vung cành tre, giũ vải, nước trong chậu, gõ kim loại |
-| Tự tổng hợp | Của mình | `tools/audio/build_sfx.gd`: ồn lọc dải và dao động tắt dần. Đủ để thử nhịp, chưa đủ "nặng" cho bản cuối |
+| Tự tổng hợp | Của mình | `tools/audio/build_sfx.gd` (SFX), `build_music.gd` (nhạc, âm nền): ồn lọc dải, dao động tắt dần, dây gảy, trống. Đủ để thử nhịp, chưa đủ "nặng" cho bản cuối |
 
 - **Dựng lại âm tổng hợp**, từ thư mục gốc dự án, ba lệnh theo thứ tự:
 
@@ -334,6 +237,7 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 ```
 
   Bước `wav` ghi đè mọi file `.wav` có trong `_write_all()`: đã thay âm nào bằng bản thu thật thì xóa dòng của nó ở đó trước. Bước `gom` tạo các file `AudioStreamRandomizer` và `default_bus_layout.tres`, file nào đã đủ thì giữ nguyên; muốn dựng lại một file thì xóa nó trước.
+- **Dựng lại nhạc, âm nền** (cần `ffmpeg` trong PATH để nén OGG): `<godot> --headless --path . --script tools/audio/build_music.gd -- mus_boss_ha_ba`, bỏ tên thì dựng hết, rồi `--import`. Bản mới thêm phải đặt `loop=true` trong file `.import` của nó rồi nhập lại, trừ hai đoạn `mus_sting_*`.
 - Thêm file nào là ghi ngay vào [CREDITS.md](../CREDITS.md): tên file, tác giả, link, giấy phép, ngày thêm.
 - Lưu bản sao giấy phép trong `audio/licenses/` (file `.txt`, Godot không nhập).
 

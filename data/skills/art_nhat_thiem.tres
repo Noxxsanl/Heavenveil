@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="1_skill"]
+[ext_resource type="Resource" path="res://data/attacks/atk_nhat_thiem.tres" id="2_attack"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"art_nhat_thiem"
+name = "Nhất Thiểm"
+mana_cost = 20.0
+attack = ExtResource("2_attack")

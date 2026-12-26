@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_ha_ba_song"
+owner = &"boss_ha_ba"
+animation = &"song"
+startup_f = 60
+active_f = 180
+recovery_f = 72
+motion_value = 0.8
+knockback = 2.0
+hitstop = 0.08
+shake = 0.4
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 30.0
+weight = 2.0
+cooldown = 8.0
+phase = Array[int]([2])
+projectile_speed = 8.0

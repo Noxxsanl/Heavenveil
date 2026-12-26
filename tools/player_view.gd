@@ -46,7 +46,8 @@ func _process(_delta: float) -> void:
 		"Khóa mục tiêu: %s" % (targeting.target.owner.name if targeting.is_locked() else &"—"),
 		"Phím chờ: %s" % ("—" if pending.is_empty() else String(pending)),
 		"Giữ Đánh: %.2f giây" % player.charge_held,
-		"Khí Huyết %d · Thể Lực %d" % [
-				ceili(player.health.current), floori(player.stamina.current)],
+		"Khí Huyết %d · Thể Lực %d · Linh Lực %d" % [
+				ceili(player.health.current), floori(player.stamina.current),
+				floori(player.mana.current)],
 		"Tốc độ thời gian: %.2f" % Engine.time_scale,
 	])

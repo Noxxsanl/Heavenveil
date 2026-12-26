@@ -1,0 +1,550 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/ha_ba/ha_ba.gd" id="ha_ba"]
+[ext_resource type="Script" path="res://components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://components/poise_component.gd" id="poise"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://vfx/slash_trail.gd" id="trail"]
+[ext_resource type="Script" path="res://components/hit_flash.gd" id="flash"]
+[ext_resource type="Script" path="res://actors/human_model/action_player.gd" id="action"]
+[ext_resource type="Script" path="res://tools/damage_numbers.gd" id="numbers"]
+[ext_resource type="Script" path="res://components/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://vfx/warning_ring.gd" id="ring"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_idle.gd" id="st_idle"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_roar.gd" id="st_roar"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_chase.gd" id="st_chase"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_attack.gd" id="st_attack"]
+[ext_resource type="Script" path="res://actors/enemies/states/recover.gd" id="st_recover"]
+[ext_resource type="Script" path="res://actors/enemies/states/stagger.gd" id="st_stagger"]
+[ext_resource type="Script" path="res://actors/enemies/states/dead.gd" id="st_dead"]
+[ext_resource type="Script" path="res://actors/enemies/ha_ba/water_jet.gd" id="mv_jet"]
+[ext_resource type="Script" path="res://actors/enemies/ha_ba/dive.gd" id="mv_dive"]
+[ext_resource type="Script" path="res://actors/enemies/ha_ba/wave.gd" id="mv_wave"]
+[ext_resource type="Script" path="res://actors/enemies/ha_ba/whirl.gd" id="mv_whirl"]
+[ext_resource type="Resource" path="res://data/balance.tres" id="balance"]
+[ext_resource type="Resource" path="res://data/enemies/boss_ha_ba.tres" id="data"]
+[ext_resource type="PackedScene" path="res://actors/enemies/ha_ba/ha_ba_model.tscn" id="model"]
+[ext_resource type="PackedScene" path="res://vfx/hit_impact.tscn" id="impact"]
+[ext_resource type="PackedScene" path="res://vfx/telegraph.tscn" id="telegraph"]
+[ext_resource type="PackedScene" path="res://ui/hud/enemy_bars.tscn" id="bars"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/ha_ba/ha_ba_animations.tres" id="anims"]
+[ext_resource type="Shader" path="res://shaders/slash_trail.gdshader" id="sh_slash_trail"]
+[ext_resource type="Shader" path="res://shaders/water_jet.gdshader" id="sh_water_jet"]
+[ext_resource type="Shader" path="res://shaders/wave.gdshader" id="sh_wave"]
+[ext_resource type="Shader" path="res://shaders/whirl.gdshader" id="sh_whirl"]
+[ext_resource type="Shader" path="res://shaders/ground_ring.gdshader" id="sh_ground_ring"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_gam.tres" id="s_gam"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_dap.tres" id="s_dap"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_phun.wav" id="s_phun"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_song.wav" id="s_song"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_xoay.wav" id="s_xoay"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_pha_the.wav" id="s_break"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_bun.tres" id="s_step"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_phun.tres" id="a_phun"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_lan.tres" id="a_lan"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_song.tres" id="a_song"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_xoay.tres" id="a_xoay"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.75
+height = 2.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.8
+height = 2.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jet"]
+size = Vector3(1.1, 1.8, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wave"]
+size = Vector3(24, 2.2, 0.9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
+render_priority = 0
+shader = ExtResource("sh_slash_trail")
+shader_parameter/core_color = Color(0.8, 0.93, 0.9, 0.95)
+shader_parameter/edge_color = Color(0.3, 0.6, 0.62, 0.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jet"]
+render_priority = 0
+shader = ExtResource("sh_water_jet")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_front"]
+render_priority = 0
+shader = ExtResource("sh_wave")
+shader_parameter/see_through = 0.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave_back"]
+render_priority = 0
+shader = ExtResource("sh_wave")
+shader_parameter/back = true
+shader_parameter/see_through = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whirl"]
+render_priority = 0
+shader = ExtResource("sh_whirl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 1
+shader = ExtResource("sh_ground_ring")
+shader_parameter/line_color = Color(0.85, 0.93, 0.88, 0.9)
+shader_parameter/fill_color = Color(0.05, 0.12, 0.16, 0.6)
+shader_parameter/strike_color = Color(0.85, 0.93, 0.88, 0.9)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_whirl"]
+size = Vector2(13, 13)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jet"]
+top_radius = 0.13
+bottom_radius = 0.5
+height = 11
+radial_segments = 14
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_wave"]
+subdivide_width = 40
+subdivide_depth = 8
+center_offset = Vector3(0, 0.5, 0)
+
+[sub_resource type="Curve" id="Curve_drop"]
+_data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_drop"]
+curve = SubResource("Curve_drop")
+
+[sub_resource type="Gradient" id="Gradient_drop"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4, 0.75)
+colors = PackedColorArray(0.85, 0.93, 0.88, 1, 0.46, 0.68, 0.65, 1, 0.23, 0.49, 0.5, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_drop"]
+gradient = SubResource("Gradient_drop")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_burst"]
+gravity = Vector3(0, -13, 0)
+scale_min = 0.6
+scale_max = 1.6
+scale_curve = SubResource("CurveTexture_drop")
+color_initial_ramp = SubResource("GradientTexture1D_drop")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 1.5
+emission_ring_inner_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 24
+initial_velocity_min = 4
+initial_velocity_max = 10.5
+radial_velocity_min = 0.6
+radial_velocity_max = 2.4
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_slam"]
+gravity = Vector3(0, -13, 0)
+scale_min = 0.6
+scale_max = 1.6
+scale_curve = SubResource("CurveTexture_drop")
+color_initial_ramp = SubResource("GradientTexture1D_drop")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 2.4
+emission_ring_inner_radius = 0.6
+direction = Vector3(0, 1, 0)
+spread = 30
+initial_velocity_min = 3.5
+initial_velocity_max = 9
+radial_velocity_min = 2
+radial_velocity_max = 5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_spray"]
+gravity = Vector3(0, -13, 0)
+scale_min = 0.6
+scale_max = 1.6
+scale_curve = SubResource("CurveTexture_drop")
+color_initial_ramp = SubResource("GradientTexture1D_drop")
+emission_shape = 3
+emission_box_extents = Vector3(0.3, 0.1, 4.8)
+direction = Vector3(0, 1, 0)
+spread = 60
+initial_velocity_min = 1.5
+initial_velocity_max = 4.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drop"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_drop"]
+material = SubResource("StandardMaterial3D_drop")
+size = Vector2(0.17, 0.17)
+
+[node name="HaBa" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+wall_min_slide_angle = 0.0
+floor_max_angle = 0.87266463
+platform_floor_layers = 1
+script = ExtResource("ha_ba")
+balance = ExtResource("balance")
+data = ExtResource("data")
+turn_speed = 5
+extra_reach = 0.5
+flash_points = Dictionary[StringName, NodePath]({
+&"atk_ha_ba_combo": NodePath("Model/Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7"),
+&"atk_ha_ba_lan": NodePath("Moves/Lan/DiveGlint"),
+&"atk_ha_ba_quat_duoi": NodePath("Model/Body/Tail1/Tail2/Tail3/Tail4/Tail5/Tail6/Tail7")
+})
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+unique_name_in_owner = true
+
+[node name="Telegraph" parent="Model/Body/Spine/Neck/Head/Mouth" instance=ExtResource("telegraph")]
+unique_name_in_owner = true
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0.05, -0.15)
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("health")
+
+[node name="Poise" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("poise")
+balance = ExtResource("balance")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+surface = &"nuoc"
+impact_offset = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="HitboxPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Hitbox" type="Area3D" parent="HitboxPivot" node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../..")
+blocked_by_walls = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxPivot/Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_hit")
+disabled = true
+
+[node name="SlashTrail" type="MeshInstance3D" parent="HitboxPivot"]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("ShaderMaterial_trail")
+cast_shadow = 0
+script = ExtResource("trail")
+
+[node name="Phun" type="Node3D" parent="HitboxPivot"]
+script = ExtResource("mv_jet")
+attack = ExtResource("a_phun")
+
+[node name="JetHitbox" type="Area3D" parent="HitboxPivot/Phun" node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../../..")
+blocked_by_walls = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxPivot/Phun/JetHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -6.4)
+shape = SubResource("BoxShape3D_jet")
+disabled = true
+
+[node name="Beam" type="MeshInstance3D" parent="HitboxPivot/Phun"]
+unique_name_in_owner = true
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.121869, -0.992546, 0, 0.992546, 0.121869, 0, 1, -6.35)
+material_override = SubResource("ShaderMaterial_jet")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_jet")
+
+[node name="Spray" type="GPUParticles3D" parent="HitboxPivot/Phun"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -7.4)
+cast_shadow = 0
+emitting = false
+amount = 110
+lifetime = 0.5
+visibility_aabb = AABB(-4, -2, -8, 8, 5, 16)
+process_material = SubResource("ParticleProcessMaterial_spray")
+draw_pass_1 = SubResource("QuadMesh_drop")
+
+[node name="JetSound" type="AudioStreamPlayer3D" parent="HitboxPivot/Phun"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1)
+stream = ExtResource("s_phun")
+max_distance = 35
+bus = &"SFX"
+
+[node name="Moves" type="Node3D" parent="."]
+
+[node name="Lan" type="Node3D" parent="Moves"]
+script = ExtResource("mv_dive")
+attack = ExtResource("a_lan")
+
+[node name="DiveHitbox" type="Area3D" parent="Moves/Lan" node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../../..")
+blocked_by_walls = false
+fan_height = 2.6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Moves/Lan/DiveHitbox"]
+shape = SubResource("BoxShape3D_hit")
+disabled = true
+
+[node name="DiveRing" type="MeshInstance3D" parent="Moves/Lan"]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+script = ExtResource("ring")
+
+[node name="DiveGlint" type="Node3D" parent="Moves/Lan"]
+unique_name_in_owner = true
+
+[node name="DiveSplash" type="GPUParticles3D" parent="Moves/Lan"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+emitting = false
+amount = 150
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-7, -3, -7, 14, 11, 14)
+process_material = SubResource("ParticleProcessMaterial_burst")
+draw_pass_1 = SubResource("QuadMesh_drop")
+
+[node name="DiveSound" type="AudioStreamPlayer3D" parent="Moves/Lan"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+stream = ExtResource("s_dap")
+max_distance = 35
+bus = &"SFX"
+
+[node name="Song" type="Node3D" parent="Moves"]
+script = ExtResource("mv_wave")
+attack = ExtResource("a_song")
+
+[node name="WaveHitbox" type="Area3D" parent="Moves/Song" node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../../..")
+blocked_by_walls = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Moves/Song/WaveHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_wave")
+disabled = true
+
+[node name="WaveCrest" type="Node3D" parent="Moves/Song"]
+unique_name_in_owner = true
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+
+[node name="Front" type="MeshInstance3D" parent="Moves/Song/WaveCrest"]
+material_override = SubResource("ShaderMaterial_wave_front")
+cast_shadow = 0
+extra_cull_margin = 3
+mesh = SubResource("QuadMesh_wave")
+
+[node name="Back" type="MeshInstance3D" parent="Moves/Song/WaveCrest"]
+material_override = SubResource("ShaderMaterial_wave_back")
+cast_shadow = 0
+extra_cull_margin = 3
+mesh = SubResource("QuadMesh_wave")
+
+[node name="WaveSound" type="AudioStreamPlayer3D" parent="Moves/Song"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("s_song")
+max_distance = 40
+bus = &"SFX"
+
+[node name="Xoay" type="Node3D" parent="Moves"]
+script = ExtResource("mv_whirl")
+attack = ExtResource("a_xoay")
+
+[node name="WhirlHitbox" type="Area3D" parent="Moves/Xoay" node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../../..")
+blocked_by_walls = false
+fan_height = 2.6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Moves/Xoay/WhirlHitbox"]
+shape = SubResource("BoxShape3D_hit")
+disabled = true
+
+[node name="WhirlRing" type="MeshInstance3D" parent="Moves/Xoay"]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+script = ExtResource("ring")
+
+[node name="Swirl" type="MeshInstance3D" parent="Moves/Xoay"]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("ShaderMaterial_whirl")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_whirl")
+
+[node name="WhirlSplash" type="GPUParticles3D" parent="Moves/Xoay"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+emitting = false
+amount = 170
+lifetime = 1
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-8, -3, -8, 16, 10, 16)
+process_material = SubResource("ParticleProcessMaterial_slam")
+draw_pass_1 = SubResource("QuadMesh_drop")
+
+[node name="WhirlSound" type="AudioStreamPlayer3D" parent="Moves/Xoay"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+stream = ExtResource("s_xoay")
+max_distance = 40
+bus = &"SFX"
+
+[node name="WhirlSlam" type="AudioStreamPlayer3D" parent="Moves/Xoay"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+stream = ExtResource("s_dap")
+max_distance = 40
+bus = &"SFX"
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("root")]
+unique_name_in_owner = true
+script = ExtResource("flash")
+root = NodePath("../Model")
+
+[node name="HitImpact" parent="." node_paths=PackedStringArray("hurtbox") instance=ExtResource("impact")]
+hurtbox = NodePath("../Hurtbox")
+
+[node name="ActionPlayer" type="AnimationPlayer" parent="." node_paths=PackedStringArray("model")]
+unique_name_in_owner = true
+libraries/ = ExtResource("anims")
+script = ExtResource("action")
+model = NodePath("../Model")
+
+[node name="ActionSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+max_distance = 30
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+stream = ExtResource("s_step")
+volume_db = -7
+pitch_scale = 0.6
+max_polyphony = 2
+max_distance = 18
+bus = &"SFX"
+
+[node name="VoiceSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+stream = ExtResource("s_gam")
+volume_db = 2
+max_distance = 45
+bus = &"SFX"
+
+[node name="BreakSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("s_break")
+max_distance = 35
+bus = &"SFX"
+
+[node name="Navigation" type="NavigationAgent3D" parent="."]
+unique_name_in_owner = true
+
+[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "poise") instance=ExtResource("bars")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+health = NodePath("../Health")
+hurtbox = NodePath("../Hurtbox")
+poise = NodePath("../Poise")
+only_lock_mark = true
+
+[node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+script = ExtResource("numbers")
+health = NodePath("../Health")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("st_idle")
+
+[node name="Roar" type="Node" parent="StateMachine"]
+script = ExtResource("st_roar")
+voice = ExtResource("s_gam")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("st_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("st_attack")
+
+[node name="Recover" type="Node" parent="StateMachine"]
+script = ExtResource("st_recover")
+
+[node name="Stagger" type="Node" parent="StateMachine"]
+script = ExtResource("st_stagger")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("st_dead")
+
+[editable path="Model"]

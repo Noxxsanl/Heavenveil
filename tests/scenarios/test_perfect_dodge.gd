@@ -25,6 +25,7 @@ func run() -> void:
 	await _same_swing()
 	await _counter()
 	await _slow_motion()
+	await _muffled_music()
 
 
 func _alternating_zone() -> void:
@@ -172,3 +173,18 @@ func _slow_motion() -> void:
 	var expected: Array[float] = [0.3, 0.05, 0.3, 1.0]
 	check(scales == expected, "chậm 0,3 → khựng 0,05 → chậm 0,3 → 1,0: %s" % [scales])
 	check(near(slow_ms, 500, 60), "chậm %d ms giờ thực (0,5 giây)" % slow_ms)
+
+
+func _muffled_music() -> void:
+	print("Né Chuẩn hai lần sát nhau: nhạc nghẹt tới hết lần sau")
+	AudioManager.muffle(&"perfect_dodge", true, 0.5)
+	await _real_time(0.3)
+	AudioManager.muffle(&"perfect_dodge", true, 0.5)
+	await _real_time(0.35)
+	check(AudioManager.is_muffled(), "hết giờ của lần đầu thì vẫn nghẹt")
+	await _real_time(0.3)
+	check(not AudioManager.is_muffled(), "hết giờ của lần sau thì thôi")
+
+
+func _real_time(seconds: float) -> void:
+	await get_tree().create_timer(seconds, true, false, true).timeout

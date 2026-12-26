@@ -3,7 +3,7 @@
 > **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring" và "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S5 và S8.
 > **Số liệu:** công thức và chỉ số dẫn xuất ở [du-lieu.md](../du-lieu.md), mục 5. Tên Thiên Phú, tên NPC trong tài liệu này là tên tạm.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Tạo nhân vật (S8-01)
 
@@ -50,12 +50,12 @@ S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ
 
 ## 3. Linh Đài (S5)
 
-**Tương tác** với Linh Đài là nghỉ ngay, rồi mở menu. Lần đầu tương tác thì Linh Đài được thắp: phát `linh_dai_discovered`, lưu tên và đường dẫn level để truyền tống ([nhiem-vu-va-hoi-thoai.md](nhiem-vu-va-hoi-thoai.md), mục 9).
+**Tương tác** với Linh Đài là nghỉ ngay, rồi mở menu. Lúc menu mở, người chơi ngồi xuống (trạng thái `Rest`): không nhận đòn, không nhận phím điều khiển, game không dừng. Chọn "Rời đi", hoặc bấm Esc hay B, thì đứng dậy. Lần đầu tương tác thì Linh Đài được thắp: phát `linh_dai_discovered`, lưu tên và đường dẫn level để truyền tống ([nhiem-vu-va-hoi-thoai.md](nhiem-vu-va-hoi-thoai.md), mục 9).
 
 **Nghỉ làm gì:**
 
 - Hồi đầy Khí Huyết, Linh Lực, Thể Lực; nạp đầy hồ lô.
-- Phát `linh_dai_rested`: quái thường và tinh anh hồi sinh; điểm thu thập thường hồi lại (S10); hàng của người bán có `restock = rest` được bổ sung (S10); tự lưu (S12).
+- Phát `linh_dai_rested`: quái thường và tinh anh hồi sinh, kể cả con còn sống cũng về chỗ cũ và đầy máu; điểm thu thập thường hồi lại (S10); hàng của người bán có `restock = rest` được bổ sung (S10); tự lưu (S12).
 - Ghi Linh Đài này là nơi hồi sinh.
 - **Không** đặt lại: boss đã hạ, rương, lối tắt, Tinh Phách, Tàn Niệm đang nằm trên đất.
 
@@ -74,13 +74,15 @@ S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ
 
 ## 4. Chết và Tàn Niệm (S5)
 
-1. Khí Huyết về 0 → trạng thái Dead (animation 1,5 giây) → phát `player_died` → màn tối dần 1 giây.
-2. Toàn bộ Linh Thạch đang mang thành một **Tàn Niệm** tại vị trí an toàn cuối cùng: vị trí người chơi được ghi mỗi 0,5 giây khi đang đứng trên mặt đất. Chết trong đấu trường boss thì Tàn Niệm đặt ở điểm đánh dấu trước cửa sương ([ke-dich-va-boss.md](ke-dich-va-boss.md), mục 5).
+1. Khí Huyết về 0 → trạng thái Dead (animation 1,5 giây, `death_time`) → phát `player_died` → màn tối dần 1 giây (`death_fade_time`).
+2. Toàn bộ Linh Thạch đang mang thành một **Tàn Niệm** tại vị trí an toàn cuối cùng: vị trí người chơi được ghi mỗi 0,5 giây (`safe_spot_interval`) khi đang đứng trên mặt đất. Chết trong đấu trường boss thì Tàn Niệm đặt ở điểm đánh dấu trước cửa sương ([ke-dich-va-boss.md](ke-dich-va-boss.md), mục 5).
 3. Tàn Niệm cũ chưa nhặt **mất hẳn**. Chết khi đang mang 0 Linh Thạch thì không tạo Tàn Niệm mới, nhưng Tàn Niệm cũ vẫn mất.
-4. Hồi sinh ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (mục 3).
+4. Hồi sinh ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (mục 3). Chưa nghỉ ở đâu thì đứng dậy ở chỗ vào khu, quái vẫn hồi sinh.
 5. Chạm vào Tàn Niệm là nhặt: cộng lại Linh Thạch, phát `tan_niem_recovered(amount)`.
 
-Mức Phàm Nhân không rơi Linh Thạch: bỏ qua bước 2–3, Linh Thạch vẫn ở trên người.
+Mức Phàm Nhân không rơi Linh Thạch: bỏ qua bước 2–3, Linh Thạch vẫn ở trên người. Phần này làm cùng độ khó.
+
+Code: `Level` (`levels/level.gd`) lo các bước này, trạng thái Tàn Niệm nằm trong `GameState` ([kien-truc.md](../kien-truc.md), mục 3).
 
 ## 5. Lên cấp — màn Tinh Đồ (S8-03)
 
@@ -152,7 +154,8 @@ Ngoài checklist cuối S8 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
 - [ ] Không cộng được thuộc tính quá 30 ở Điểm Tinh; sau khi đột phá Liên Tú thì lên được tới 40.
 - [ ] Chọn Ngộ Đạo Né: cửa sổ Né Chuẩn đo được là 0,195 giây (0,15 × 1,3).
 - [ ] Tẩy tủy rồi chia lại: tổng điểm và cấp không đổi; không thuộc tính nào thấp hơn mức xuất thân.
-- [ ] Chết hai lần liền không nhặt: Tàn Niệm thứ nhất biến mất, chỉ còn cái thứ hai.
+- [ ] Chết hai lần liền không nhặt: Tàn Niệm thứ nhất biến mất, chỉ còn cái thứ hai (`test_linh_dai`).
+- [ ] Nghỉ ở Linh Đài: hồi đầy, quái thường hồi sinh, Tàn Niệm vẫn nằm đó (`test_linh_dai`).
 
 ## 10. Câu hỏi mở
 

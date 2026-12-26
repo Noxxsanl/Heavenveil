@@ -84,6 +84,22 @@
 | Da | (0,76; 0,54; 0,41) | (0,70; 0,47; 0,35) | Viền giáp, đai | (0,76; 0,58; 0,33) |
 | Quần | (0,24; 0,35; 0,37) | (0,27; 0,27; 0,33) | Quần; giày | (0,20; 0,21; 0,25); (0,20; 0,16; 0,17) |
 
+**Boss Hà Bá** (S5-08, đề xuất 26/12/2026), mô hình riêng `actors/enemies/ha_ba/ha_ba_model.tscn` (`HaBaModel`):
+
+- **Dáng:** thân người lưng gù, đầu cá sấu hàm mở được, hai râu dài, vây lưng, tay có vuốt, từ hông trở xuống là đuôi rắn bảy khúc. Cao khoảng 2,6 m, gấp rưỡi người chơi. Nhìn từ xa thấy đuôi và hàm trước.
+- **Chuyển động bằng code:** thở, đầu lắc, đuôi uốn sóng theo quãng trườn và văng ra ngoài khi quay người. Chiêu thì khóa góc khớp như người.
+- **Phase 2:** vằn trên ngực và dọc đuôi sáng lên (nhóm `ha_ba_marks`).
+- Nước của chiêu dùng dải màu nước của bảng màu, không dùng trắng sáng hay đỏ sáng; vòng báo trên đất thì đỏ, vì hai chiêu có vòng đều là đòn đỏ.
+
+| Vật liệu | Màu | Vật liệu | Màu |
+|---|---|---|---|
+| Da (`skin`) | (0,20; 0,38; 0,40) | Vuốt, răng, sừng (`bone`) | (0,84; 0,80; 0,66) |
+| Vảy lưng (`scale_dark`) | (0,115; 0,225; 0,28) | Trong miệng (`maw`) | (0,40; 0,16; 0,18) |
+| Bụng (`belly`) | (0,68; 0,69; 0,52) | Rong bám (`weed`) | (0,33; 0,45; 0,22) |
+| Vây (`fin`) | (0,62; 0,42; 0,24) | Mắt, vằn sáng (`eye`, `mark`) | Phát sáng, dùng `star_glow` |
+
+**Đạo cụ của S5:** hồ lô (`art/props/ho_lo.tscn`) và linh phù (`linh_phu.tscn`) nằm sẵn trong tay trái người chơi, animation bật tắt; Linh Đài (`objects/linh_dai/`) là trụ đá có bốn bia nhỏ và một ngọn lửa xanh ngọc, chưa thắp thì không có lửa; Tàn Niệm (`objects/tan_niem/`) là đốm lửa bay bồng bềnh trên một vòng sáng; cửa sương (`objects/fog_gate/`) là hai lớp màn sương, đóng thì dày lên.
+
 ## 4. Animation
 
 | Animation | Cách làm | Ghi chú |
@@ -93,9 +109,10 @@
 | `attack1`, `attack2`, `attack3`, `charge`, `charge_attack`, `counter_attack`, `execution`, `dodge`, `dodge_back`, `hurt`, `dead` | AnimationPlayer khóa góc khớp trong Godot (QĐ-026); thư viện `actors/player/player_animations.tres` | Bản tạm của S3-09 và S4, đủ để thử nhịp. Thời lượng theo bảng thông số đòn. `charge` chỉ khóa nửa người trên nên chân vẫn bước |
 | Kẻ địch: `hurt`, `stagger`, `executed`, `dead` | Như trên; thư viện chung `actors/enemies/enemy_animations.tres` | `executed` khớp từng khung với `execution` của người chơi |
 | Kẻ địch: `slash`, `stab` của Thủy tặc; `shoot`, `kick` của Lính Chấp Pháp | Như trên; mỗi loài một thư viện trong thư mục của nó | Tư thế chuẩn bị giữ tới lúc chớp báo rồi mới ra đòn |
-| `drink`, `art`, `cast` | Như trên | Làm ở S5 |
+| `drink`, `nhat_thiem`, `cast`, `rest` | Như trên, trong thư viện của người chơi | S5. Bí Kỹ mỗi chiêu một animation, tên theo Bí Kỹ. `drink` chỉ khóa nửa người trên nên vẫn bước được |
+| Hà Bá: `quat_duoi`, `vo`, `phun`, `lan`, `song`, `quat_duoi_nhanh`, `vo_nhanh`, `xoay`, `roar`, `stagger`, `executed`, `dead` | Như trên; thư viện `actors/enemies/ha_ba/ha_ba_animations.tres`, không dùng thư viện chung vì khác khớp | Bản tạm của S5. Hai cái có đuôi `_nhanh` là của combo |
 
-- Thông số dáng (góc vung, độ nghiêng, độ cứng lò xo…) là biến `@export` của `HumanModel`, chỉnh trong Inspector; không phải số cân bằng. Tóc, đuôi dây thừng, hai vạt áo chạy theo lò xo nên có quán tính khi đổi hướng và dừng.
+- Thông số dáng (góc vung, độ nghiêng, độ cứng lò xo…) là biến `@export` của `HumanModel`, `HaBaModel`, chỉnh trong Inspector; không phải số cân bằng. Tóc, đuôi dây thừng, hai vạt áo chạy theo lò xo nên có quán tính khi đổi hướng và dừng.
 - Animation không chia hướng: mô hình xoay về hướng đánh rồi chạy một animation duy nhất. Tên animation theo [quy-uoc.md](quy-uoc.md), mục 1.
 - **Đòn đánh:** AnimationPlayer quyết định mỗi tư thế giữ bao lâu theo bảng ở [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 4. Tư thế vung rõ nhất trùng khung hiệu lực.
 - **Đòn của quái:** tư thế chuẩn bị phải đọc được từ xa, kéo dài ít nhất 0,4 giây ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 13).
@@ -143,6 +160,12 @@
 | 19 | `co_vien_02` | Viền cỏ phủ hai cạnh kề | Trên nền | Cỏ ở phía +x và +z |
 | 20 | `co_vien_03` | Viền cỏ ở một góc | Trên nền | Cỏ ở góc +x +z |
 
+- **Sàn đấu trường Hà Bá** (`san_ha_ba.tres`, va chạm `san_ha_ba_va_cham.tres`): một mesh tròn xoay bán kính 12 m, đảo đá lát ở giữa, vòng ngoài trũng thành lòng nước. Dựng bằng `tools/art/build_arena_floor.gd` theo `ArenaFloor.PROFILE`; ghi đè cả hai file:
+
+```text
+<godot> --headless --path . --script tools/art/build_arena_floor.gd
+```
+
 - **Vật trang trí** (`art/environment/marsh/`, trừ hai scene cuối):
   - Bụi lau `bui_lau_01.tscn` (cao), `bui_lau_02.tscn` (thấp): lá mỏng và thân có bông, lay theo gió, không viền. Lá luôn quay mặt về camera nên xoay bụi thế nào cũng được.
   - Đèn lồng `den_long_01.tscn`: cột gỗ, đèn treo đung đưa (`Sway`), một `OmniLight3D` trong nhóm `lamp_lights` tầm 4,5 m.
@@ -178,6 +201,7 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - Thiết kế cho 1080p; thử đọc trên màn laptop thật.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓.
 - Nút đang được chọn bằng tay cầm có viền sáng rõ.
+- **HUD** (S5, đề xuất): ba thanh ở góc trái trên; ô hồ lô và phép ở góc trái dưới, Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 
 ## 8. Hiệu ứng
 
@@ -187,6 +211,7 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - Tụ lực đầy: nhân vật lóe xanh ngọc một lần.
 - Né Chuẩn: người lóe xanh lam và một vệt sáng xanh quét quanh chỗ vừa né (`DodgeRing`), cùng kiểu vẽ với vệt chém; tan hết đúng lúc thời gian hết chậm.
 - Địch đang choáng: người nhấp nháy màu hổ phách `den_1` chừng nào còn Đoạt Mệnh được.
+- Chiêu nước của Hà Bá: tia nước, sóng, xoáy là mesh có shader riêng (`water_jet`, `wave`, `whirl`), mép cắt gọn theo bậc như các hiệu ứng khác; vòng báo (`WarningRing`) ôm theo mặt đất và mặt nước, đầy dần tới lúc đánh rồi chớp.
 - Vệt chém của quái màu đất, để không lẫn với vệt xanh ngọc của người chơi. Mũi tên có vệt sáng vàng nhạt phía sau và to hơn thật 1,7 lần, vì đúng tỉ lệ thì mỏng hơn 1 pixel.
 - Hạt (tia lửa, bụi, nước, bông lau): quad nhỏ 0,03–0,06 m, thành 1–3 pixel trên ảnh dựng; không làm mờ, màu lấy từ bảng màu. Dùng lại `GPUParticles3D`.
 - Phẩm vũ khí: shader viền sáng theo màu phẩm (Giai đoạn 3).
@@ -194,6 +219,7 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 ## 9. File và nhập vào Godot
 
 - Mô hình dựng trong Godot nằm cùng scene của nó (`actors/human_model/`, sau này `actors/enemies/<loài>/`). Sau này dùng Blender (QĐ-026) thì file glTF nằm trong `art/characters/` hoặc `art/enemies/` ([kien-truc.md](kien-truc.md), mục 2).
+- Đạo cụ cầm tay nằm trong `art/props/`, gốc ở chỗ tay nắm.
 - Vũ khí là một scene trong `art/weapons/`: gốc ở chỗ tay nắm, lưỡi dọc theo −Z. Gắn làm con của khớp `WristR`.
 - Ảnh khối của đầm có gốc là script trong `tools/art/` (mục 5). Ảnh vẽ tay (icon, UI): file gốc `.aseprite` hoặc `.pxo` và PNG xuất ra nằm cùng thư mục trong `art/`. Tên file `snake_case`, không dấu.
 - Thiết lập nhập ảnh: Lossless, không mipmap, filter Nearest ([SETUP.md](SETUP.md), mục 10.5).

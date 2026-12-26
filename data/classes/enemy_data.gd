@@ -6,6 +6,16 @@ extends Resource
 @export var id: StringName
 ## Tên hiển thị.
 @export var name: String
+## Vai, quyết định Linh Thạch rơi: thường, tinh anh, thú vương, boss.
+@export_custom(PROPERTY_HINT_ENUM, "thuong,tinh_anh,thu_vuong,boss") var role: StringName = &"thuong"
+## Hồi; 0 là Mở đầu.
+@export_range(0, 5, 1) var act := 1
+## Linh Thạch rơi; 0 là tự tính theo Hồi và vai.
+@export var linh_thach := 0
+## Hệ khắc nó, dùng từ S7.
+@export var weakness: StringName = &""
+## Boss: Khí Huyết còn dưới tỉ lệ này thì sang phase kế. Phần tử đầu là ngưỡng sang phase 2.
+@export var phase_thresholds: Array[float] = []
 
 @export_group("Chỉ số")
 ## Khí Huyết tối đa.
@@ -37,6 +47,13 @@ extends Resource
 
 @export_group("Chiêu")
 @export var attacks: Array[AttackData] = []
+
+
+## Linh Thạch rơi khi bị hạ (docs/du-lieu.md, mục 5.9).
+func linh_thach_reward(balance: BalanceConfig) -> int:
+	if linh_thach > 0:
+		return linh_thach
+	return balance.linh_thach_by_act[act] * balance.role_mult.get(role, 1)
 
 
 ## Quái đánh xa giữ khoảng cách và dùng vé đánh xa.

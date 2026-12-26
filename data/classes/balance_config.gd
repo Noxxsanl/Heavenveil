@@ -54,6 +54,26 @@ extends Resource
 ## Chờ sau lần tiêu cuối rồi mới hồi.
 @export var stamina_regen_delay: float
 
+@export_group("Hồ lô")
+## Số lượt lúc mới chơi, và nhiều nhất.
+@export var flask_start: int
+@export var flask_cap: int
+## Mỗi lượt hồi chừng này phần Khí Huyết tối đa, trong chừng này giây.
+@export var flask_heal: float
+@export var flask_heal_time: float
+## Nâng hồ lô tới mốc này thì trừ lượt và bắt đầu hồi; trước đó né được để hủy.
+@export var flask_commit_time: float
+## Cả động tác uống, và tốc độ đi trong lúc uống so với move_speed.
+@export var flask_duration: float
+@export var flask_move_scale: float
+
+@export_group("Linh Đài và chết")
+## Từ lúc gục tới lúc phát player_died, rồi màn tối dần trong chừng này giây.
+@export var death_time: float
+@export var death_fade_time: float
+## Cứ chừng này giây lại ghi chỗ đứng an toàn, để đặt Tàn Niệm.
+@export var safe_spot_interval: float
+
 @export_group("Trúng đòn")
 ## Tốc độ thời gian khi khựng hình.
 @export var hitstop_scale: float
@@ -72,8 +92,11 @@ extends Resource
 @export var poise_decay_delay: float
 ## Phần Thế tối đa giảm mỗi giây.
 @export var poise_decay_rate: float
-## Quái tinh anh choáng bao lâu khi bị Phá Thế.
+## Quái tinh anh, boss choáng bao lâu khi bị Phá Thế.
 @export var stagger_time_elite: float
+@export var stagger_time_boss: float
+## Thế tối đa của boss nhân thêm chừng này sau mỗi lần choáng.
+@export var poise_growth: float
 ## Đứng trong khoảng này quanh địch đang choáng thì Đánh thành Đoạt Mệnh, mét.
 @export var execution_range: float
 ## Đoạt Mệnh bước tới cách địch chừng này, giữa hai tâm, mét.
@@ -83,6 +106,8 @@ extends Resource
 ## Tự nhắm mềm: cả góc của hình nón quanh hướng đánh (độ), và tầm (mét).
 @export var soft_lock_angle: float
 @export var soft_lock_range: float
+## Tầm tự nhắm của phép, mét.
+@export var spell_lock_range: float
 ## Mục tiêu đang khóa xa hơn chừng này (mét) thì nhả khóa.
 @export var lock_on_range: float
 ## Mục tiêu đang khóa khuất tầm nhìn quá chừng này giây thì nhả khóa.
@@ -118,3 +143,35 @@ extends Resource
 @export var enemy_corpse_time: float
 ## Quái cách người chơi xa hơn chừng này thì tắt AI, mét.
 @export var enemy_active_range: float
+
+@export_group("Boss")
+## Khoảng thở sau mỗi chuỗi đòn, giây: ngắn nhất và dài nhất, lần lượt cho từng phase.
+@export var boss_rest_min: Array[float]
+@export var boss_rest_max: Array[float]
+## Một chuỗi đòn không gây đòn liên tục quá chừng này giây.
+@export var boss_pressure_max: float
+## Không dùng một chiêu quá chừng này lần liền.
+@export var boss_max_repeat: int
+## Trong khoảng thở: chừng này phần số lần đi vòng quanh người chơi ở khoảng circle_min tới circle_max
+## mét, còn lại đứng nhìn. Đang đứng nhìn mà người chơi ra xa hơn stand_reach mét thì đi tới gần.
+@export var boss_circle_chance: float
+@export var boss_circle_min: float
+@export var boss_circle_max: float
+@export var boss_stand_reach: float
+## Không có chiêu nào hợp khoảng cách thì tới chỗ cách người chơi chừng này mét, nơi nhiều chiêu dùng
+## được nhất.
+@export var boss_preferred_range: float
+## Đổi phase: bất tử và gầm trong chừng này giây; người chơi đứng trong boss_roar_range mét bị đẩy lùi
+## boss_roar_push mét, không mất máu.
+@export var boss_phase_time: float
+@export var boss_roar_range: float
+@export var boss_roar_push: float
+## Lội nước sâu: tốc độ chạy và quãng né còn chừng này phần.
+@export var deep_water_run: float
+@export var deep_water_dodge: float
+
+@export_group("Kinh tế")
+## Linh Thạch của một con quái thường theo Hồi, bắt đầu từ Mở đầu (0).
+@export var linh_thach_by_act: Array[int]
+## Vai của kẻ địch → nhân thêm chừng này lần.
+@export var role_mult: Dictionary[StringName, int]

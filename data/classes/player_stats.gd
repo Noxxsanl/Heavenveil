@@ -6,6 +6,8 @@ extends Resource
 
 @export var max_health := 1.0
 @export var max_stamina := 1.0
+## Linh Lực tối đa, theo Thần Thức.
+@export var max_mana := 1.0
 @export var defense := 0.0
 ## Công của vũ khí đang cầm.
 @export var attack_power := 0.0

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_ha_ba_combo_2"
+owner = &"boss_ha_ba"
+animation = &"vo_nhanh"
+startup_f = 30
+active_f = 12
+recovery_f = 72
+motion_value = 1.2
+hit_range = 2.6
+hit_arc = 70.0
+lunge = 4.0
+lunge_stop = 1.7
+knockback = 1.5
+hitstop = 0.08
+shake = 0.45
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 8.0
+weight = 0.0

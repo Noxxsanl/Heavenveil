@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_combo_2.tres" id="2_next"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_ha_ba_combo"
+owner = &"boss_ha_ba"
+animation = &"quat_duoi_nhanh"
+startup_f = 36
+active_f = 15
+recovery_f = 0
+hit_range = 4.2
+hit_arc = 175.0
+knockback = 0.8
+hitstop = 0.08
+shake = 0.4
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 4.0
+weight = 2.0
+cooldown = 5.0
+phase = Array[int]([2])
+chain_next = ExtResource("2_next")

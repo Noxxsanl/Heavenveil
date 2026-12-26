@@ -13,7 +13,7 @@ func enter(msg: Dictionary = {}) -> void:
 	offset.y = 0.0
 	if not offset.is_zero_approx():
 		player.facing = offset.normalized()
-	_approach = offset.length() - player.balance.execution_gap
+	_approach = offset.length() - player.balance.execution_gap - target.extra_reach
 	player.hurtbox.invulnerable = true
 	target.begin_execution(player.global_position)
 	player.start_attack(player.execution_attack, 0.0)

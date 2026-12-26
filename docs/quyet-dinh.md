@@ -44,6 +44,9 @@
 | QĐ-028 | Né Chuẩn vừa kích hoạt thì người chơi bất tử ngay và được Đánh ngay, không phải chờ mốc 0,40 giây của cú né. Nhát vừa né chuẩn không trúng lại được. Phản kích tự quay về kẻ vừa ra đòn nếu nó trong 4 m | Thời gian chậm chỉ dài 0,5 giây thực, tức 0,15 giây thời gian game; chờ tới 0,40 giây mới được Đánh thì Phản kích luôn ra sau khi hết chậm, phần thưởng mất cảm giác | Đã chốt (25/12/2026) | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 5, 6 |
 | QĐ-029 | Quái thường không bị khựng từ lúc chớp báo đòn tới hết khung hiệu lực (đặc tả cũ: chỉ trong khung hiệu lực). Trúng đòn lúc khác vẫn khựng, kể cả đang lấy đà trước chớp và đang hồi | Các nhát của người chơi cách nhau 13, 17 và nhiều nhất 38 khung; quái cần 18 khung khựng + 30 khung báo đòn = 48 khung, nên theo đặc tả cũ thì một quái bị đánh liên tục không bao giờ ra được đòn. Theo cách mới, chớp hiện ở khung 33, đòn tới ở khung 48; người chơi thấy chớp vẫn kịp hủy đòn để né | Đã chốt (25/12/2026) | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 8; [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 2 |
 | QĐ-030 | Thủy tặc tinh anh ở S4 chỉ là bản thử: đổi màu và có thanh Thế, chưa thêm chiêu | S4 chỉ cần một kẻ địch có Thế để thử Phá Thế và Đoạt Mệnh; chiêu riêng của tinh anh là nội dung Giai đoạn 3 | Đã chốt (25/12/2026) | [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 4 |
+| QĐ-031 | Vách cao quá ngực (từ 2 m) chặn đòn cận chiến của cả hai bên, tên và phép; vách 1 m thì không. Trả lời CQ-10, phương án (a) | Nấp sau trụ có tác dụng với mọi loại đòn. Dò bằng một tia ngang ngực, 1,2 m, từ người ra đòn tới mục tiêu, cùng độ cao với đường tên bay. Thứ tự bay tới mục tiêu (tên, sóng) thì tự dò vách riêng hoặc không bị chặn | Đề xuất (26/12/2026), đã làm ở S5 | [kien-truc.md](kien-truc.md), mục 8; [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 4 |
+| QĐ-032 | Bí Kỹ và Pháp bấm bằng chuột hay bàn phím đều ngắm theo con trỏ; bấm bằng tay cầm thì theo hướng cần. Sau đó tự xoay về địch gần hướng ngắm: phép tới 12 m, Bí Kỹ tới 5,9 m (quãng lướt cộng tầm chém) | Phím mặc định của Pháp là Q, bấm lúc tay phải vẫn cầm chuột, nên ngắm theo con trỏ như nút Đánh (QĐ-027). Riêng nút Đánh bấm bằng phím thì vẫn theo hướng chạy | Đề xuất (26/12/2026), đã làm ở S5 | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 10 |
+| QĐ-033 | Trong trận boss, khung hình lệch về phía boss 35% quãng cách, nhiều nhất 3,4 m | Khung hình cao 11,25 m, đấu trường rộng 24 m: camera chỉ bám người chơi thì boss ở đầu kia nằm ngoài khung hình, không thấy nó báo đòn. Phóng khung hình ra thì sai mật độ pixel đã chốt ở QĐ-021 | Đề xuất (26/12/2026), đã làm ở S5 | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 11; `partner_*` của `CameraRig` |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -98,6 +101,8 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S3-04 | Track frame sprite trong AnimationPlayer | Track góc các khớp của `HumanModel` (QĐ-019, QĐ-026) |
 | S3-09 | Animation tạm cho kiếm, 3 hướng | Animation 3D một bộ cho mọi hướng (QĐ-019), khóa bằng AnimationPlayer (QĐ-026) |
 | S4-08 | Animation tạm cho 2 quái: báo đòn, đánh, trúng đòn, chết; 3 hướng | Mô hình 3D dựng từ khối (QĐ-019), động tác khóa góc khớp (QĐ-026), một bộ cho mọi hướng |
+| S5-08 | Sprite tạm boss (128 px) + đạo cụ hồ lô, Linh Đài | Mô hình 3D dựng từ khối (QĐ-019): Hà Bá có đuôi bảy khúc uốn bằng code, hồ lô cầm tay, bùa Hỏa Phù, Linh Đài, Tàn Niệm |
+| S5-09 | Âm trúng đòn từ thư viện miễn phí | Bốn bộ âm trúng đòn đã có từ S3, tổng hợp bằng script. S5 làm tiếng gầm và âm của boss, cùng cách; không tải gì |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -116,7 +121,7 @@ Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cộ
 | CQ-07 | Bán thương mại hay làm portfolio, miễn phí | | Cứ giả định **có thể bán**: không dùng asset giấy phép phi thương mại (CC BY-NC) ngay từ đầu, tránh phải thay sau | Trước khi đưa asset ngoài đầu tiên vào dự án (S1–S2) |
 | CQ-08 | Giấy phép của repo | Giữ mọi quyền (mặc định khi không ghi giấy phép), hoặc mở mã nguồn một phần | Giữ mọi quyền khi repo còn private | Khi định công khai repo |
 | CQ-09 | Animation đòn đánh của mô hình 3D làm bằng gì | (a) AnimationPlayer khóa góc các khớp ngay trong Godot; (b) Blender: rig xương, xuất glTF; (c) dáng tính bằng code như dáng chạy | (a): mô hình đã có khớp đặt tên sẵn (`%ShoulderL`, `%ElbowL`…), làm và chỉnh ngay trong editor, AnimationPlayer vẫn khóa hitbox, âm thanh cùng dòng thời gian; sang (b) nếu cần dáng mềm hơn. **Đã chốt (25/12/2026):** (a) (QĐ-026) | Đã chốt |
-| CQ-10 | Đòn cận chiến có xuyên vách không. Hiện nay có, cả của người chơi lẫn của quái: đứng hai bên trụ đá cao 2 m, dày 1 m vẫn chém trúng nhau. Tên, tự nhắm, khóa mục tiêu và Đoạt Mệnh thì bị vách chặn | (a) Vách cao quá ngực chặn đòn, vách thấp 1 m thì không; (b) giữ như hiện nay | (a): nấp sau trụ có tác dụng với mọi loại đòn; dò bằng một tia ngang ngực như mũi tên | S5, trước khi dựng đấu trường Hà Bá |
+| CQ-10 | Đòn cận chiến có xuyên vách không. Hiện nay có, cả của người chơi lẫn của quái: đứng hai bên trụ đá cao 2 m, dày 1 m vẫn chém trúng nhau. Tên, tự nhắm, khóa mục tiêu và Đoạt Mệnh thì bị vách chặn | (a) Vách cao quá ngực chặn đòn, vách thấp 1 m thì không; (b) giữ như hiện nay | (a): nấp sau trụ có tác dụng với mọi loại đòn; dò bằng một tia ngang ngực như mũi tên. **Đã chốt (26/12/2026):** (a), bạn cho làm theo đề xuất (QĐ-031); đổi lại được ở `Hitbox.blocked_by_walls` | Đã chốt |
 
 ## 3. Lịch nghỉ Tết 2027 (CQ-01)
 
@@ -169,6 +174,21 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 3 (S4) | Mũi tên đẩy lùi 0,3 m, bay về chỗ người chơi đang đứng, không đón đầu | Không đẩy lùi; bắn đón đầu |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 3 (S4) | Lính Chấp Pháp lùi mỗi lần tối đa 1,2 giây; hết chỗ lùi thì tính như hết lượt; đá xong mới được lùi tiếp | Lượt lùi hồi lại theo thời gian |
 | [phong-cach-art.md](phong-cach-art.md), mục 3 (S4) | Dáng và màu của Thủy tặc, bản tinh anh, Lính Chấp Pháp | Chỉnh sau khi xem trong game |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 9 (S5) | Hồ lô hồi dần trong 0,5 giây; đã trừ lượt thì hồi đủ, kể cả khi bị đánh trúng, đang né hay đang đánh | Trúng đòn thì ngừng hồi |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 7 (S5) | Một nhát trúng nhiều địch thì hồi Linh Lực theo từng địch | Mỗi nhát chỉ hồi một lần |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 10 (S5) | Bí Kỹ trừ Linh Lực lúc bấm; phép trừ lúc bay ra, nên bị đánh cắt ngang khi đang niệm thì không mất. Hết niệm thì hướng tính lại một lần, để phép vẫn bay về phía mục tiêu đã dời chỗ | Cả hai trừ lúc bấm; giữ hướng lúc bấm |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 10 (S5) | Nhất Thiểm không bất tử khi lướt; né được từ lúc hết khung hiệu lực | Bất tử trong lúc lướt |
+| [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 3 (S5) | Vào menu Linh Đài thì ngồi xuống, không nhận đòn, tới khi Rời đi | Vẫn đứng, quái đánh được |
+| [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 4 (S5) | Chưa nghỉ ở Linh Đài nào thì hồi sinh ở chỗ vào khu; quái vẫn hồi sinh, hồ lô vẫn đầy | Hồi sinh tại chỗ chết |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 5 (S5) | Tới ngưỡng máu thì boss bỏ dở chiêu để gầm; riêng đang choáng hoặc đang bị Đoạt Mệnh thì đợi xong mới gầm | Đánh nốt chiêu rồi mới gầm |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 5 (S5) | "Không tấn công liên tục quá 4 giây" tính từ khung hiệu lực đầu tới khung hiệu lực cuối của một chuỗi, vì trong khoảng đó người chơi chỉ né được | Tính cả thời gian báo đòn |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 6 (S5) | Vồ cắn dùng được từ 0 m | 3–8 m như kế hoạch: áp sát suốt phase 1 thì boss đứng không 3–4 giây giữa hai chiêu |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 6 (S5) | Cú vồ dừng khi còn cách người chơi 1,7 m (`lunge_stop`) | Luôn lao đủ quãng: chạy vòng sát quanh boss thì không bao giờ trúng |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 6 (S5) | Tầm, góc quét, đẩy lùi, khựng hình của từng chiêu; bề rộng tia nước 1,1 m; sóng ôm trọn bề ngang đấu trường; xoáy hút 2,5 m/giây | Chỉnh sau khi đánh thử |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 6 (S5) | Giữ Khí Huyết 5.000 như đặc tả. Đo bằng người chơi máy: tay nghề mới khoảng 3,0 phút, vừa 2,0 phút, giỏi 1,3 phút ([can-bang.md](can-bang.md), mục 4) | Nâng lên 6.500 nếu đánh thử thấy ngắn |
+| [phong-cach-art.md](phong-cach-art.md), mục 3 (S5) | Dáng và màu của Hà Bá: thân người, đầu cá sấu, đuôi rắn bảy khúc; phase 2 thì vằn trên thân sáng lên | Chỉnh sau khi xem trong game |
+| [am-thanh.md](am-thanh.md), mục 3 (S5) | Nhạc trận, hai đoạn nhạc ngắn, âm nền tổng hợp bằng script như SFX; phase 2 thêm lớp trống | Tìm nhạc có giấy phép dùng được, hoặc đặt làm |
+| [kiem-thu.md](kiem-thu.md), mục 4 (S5) | Console mở ra thì game dừng; `kill_all` bỏ qua boss chưa vào trận | Game vẫn chạy phía sau |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 | Mọi xuất thân bắt đầu với áo tử tù (Phòng ngự 6) | Mỗi xuất thân một bộ giáp |

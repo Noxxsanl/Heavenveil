@@ -120,11 +120,13 @@ Mỗi lỗi một mục theo mẫu ở [kiem-thu.md](../kiem-thu.md), mục 8.
 
 ## 8. Review S4
 
-- **Đã xong:**
-- **Chưa xong (lý do):**
-- **Giờ dự kiến / thực tế:** 32,5 / …
-- **Điều học được:**
-- **Điều chỉnh cho sprint sau:**
+Soạn ngày 26/12/2026 khi mở S5, lấy từ nhật ký; phần chờ bạn chơi thử thì ghi rõ.
+
+- **Đã xong:** code của cả chín việc, từ S4-01 tới S4-09. 16 bài thử tự động đều đạt lúc mở S5.
+- **Chưa xong (lý do):** chín việc còn "Chờ test": bạn chưa chơi thử theo mục 3. Bốn ý của checklist ở mục 7 máy đã kiểm, bạn tích sau khi chơi.
+- **Giờ dự kiến / thực tế:** 32,5 / chưa ghi. Bạn điền cột "Giờ thực tế" nếu muốn theo dõi.
+- **Điều học được:** nhịp chớp báo và khựng đòn phải tính cùng nhịp combo của người chơi (QĐ-029), nếu không quái bị đánh liên tục sẽ không bao giờ ra được đòn. Đo quãng bước tới bằng máy mới thấy đòn kiếm của S3 trượt dài hơn bảng.
+- **Điều chỉnh cho sprint sau:** S5 làm luôn mà chưa chờ chơi thử S3 và S4. Chơi thử thấy số nào chưa ổn thì sửa một lượt cho cả ba sprint. CQ-10 chốt trong S5 theo đề xuất (a).
 
 ## 9. Bàn giao
 

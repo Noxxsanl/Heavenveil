@@ -21,11 +21,12 @@
 | Charge | Giữ Đánh quá 0,35 giây (`charge_threshold`) | Thả → đòn tụ lực; Né → hủy, không mất Thể Lực | Đi chậm còn 40% (`charge_move_scale`); xoay theo hướng ngắm. Đã né để hủy thì phải nhấn lại mới tụ tiếp, dù nút vẫn giữ |
 | Dodge | Nhấn Né khi đủ Thể Lực | Từ 0,40 giây (`dodge_cancel_from`) được Đánh hoặc Né tiếp; vừa Né Chuẩn thì được Đánh ngay (mục 6); hết → Idle | Hướng né theo cần; không nghiêng cần thì lùi ra sau, quãng ngắn hơn 30% (`backstep_scale`), mặt giữ hướng cũ (QĐ-027) |
 | Hurt | Trúng đòn | Hết 0,30 giây (`player_hitstun`) → Idle | Được Né từ 0,15 giây (`hurt_dodge_from`) |
-| Drink | Nhấn Hồ lô khi còn lượt | Mục 9 | |
-| Art | Nhấn Bí Kỹ khi đủ Linh Lực | Hết animation → Idle | |
-| Cast | Nhấn Pháp | Hết animation → Idle | |
+| Drink | Nhấn Hồ lô khi còn lượt | Trước 0,3 giây: Né → Dodge, không mất lượt; hết 0,9 giây → Idle | Mục 9 |
+| Art | Nhấn Bí Kỹ khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc bấm |
+| Cast | Nhấn Pháp khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc phép bay ra |
 | Execution | Nhấn Đánh trong 2,0 m quanh địch đang choáng (mục 8) | Hết animation → Idle | Bất tử suốt đòn |
-| Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài (S5) | Trước S5: tạm sống lại tại chỗ sau 2,5 giây |
+| Rest | Tương tác với Linh Đài | Chọn "Rời đi" trong menu → Idle | Ngồi xuống, không nhận đòn, không nhận phím điều khiển ([nhan-vat-va-tien-trien.md](nhan-vat-va-tien-trien.md), mục 3) |
+| Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài | Cảnh thử không có gốc `Level` thì sống lại tại chỗ sau 2,5 giây |
 
 Sau khi hết choáng, có 0,5 giây (`stun_immunity`) trong đó đòn kế tiếp vẫn trừ máu nhưng không làm choáng lại — tránh bị khóa liên hoàn.
 
@@ -70,12 +71,14 @@ Thời gian tính bằng khung hình ở 60 FPS (8 khung ≈ 0,13 giây). "Nối
 | `atk_kiem_tu_luc` | 2,6 m | 170° | 1,2 m | 1,5 m |
 | `atk_kiem_phan_kich` | 2,4 m | 120° | 1,2 m | 0,9 m |
 | `atk_doat_menh` | 2,4 m | 60° | Bước tới cách địch 1,1 m (`execution_gap`) | 0 |
+| `atk_nhat_thiem` (đề xuất, S5) | 1,9 m | 150° | 4,0 m, chỉ trong khung hiệu lực | 0,8 m |
 
 - Vùng chém là hình quạt quanh hướng đánh, cao 1,9 m, đỉnh lùi 0,3 m ra sau người để địch đứng sát vẫn trúng. Một nhát trúng mọi mục tiêu trong vùng, mỗi mục tiêu một lần.
 - Bước tiến đi từ 3 khung (`swing_lead_f`) trước khung hiệu lực tới hết khung hiệu lực, nhanh lúc đầu rồi chậm dần, tổng đúng bằng số trong bảng. Bù nhìn đứng yên nên chỉ lắc mạnh hơn theo đẩy lùi; quái thì bị đẩy đúng quãng đó.
 - Đánh thường không tốn Thể Lực (thiết kế).
 - Tụ lực: hệ số đòn và Thế tăng đều theo thời gian giữ, từ 0,35 đến 1,0 giây (`charge_max_time`). Thể Lực trừ lúc thả.
-- Nhất Thiểm tốn 20 Linh Lực (cột `mana_cost` của `SkillData`).
+- Vách cao quá ngực (từ 2 m) đứng giữa người đánh và mục tiêu thì chặn đòn, của cả người chơi lẫn quái; vách 1 m thì không (QĐ-031 trong [quyet-dinh.md](../quyet-dinh.md)).
+- Nhất Thiểm tốn 20 Linh Lực (cột `mana_cost` của `SkillData`), đánh trúng không hồi Linh Lực.
 - Mỗi đòn một animation dùng cho mọi hướng: mô hình xoay về hướng đánh rồi mới ra đòn ([kien-truc.md](../kien-truc.md), mục 8; QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)).
 
 ## 5. Né
@@ -125,7 +128,7 @@ Dòng thời gian một cú né thường:
 **Linh Lực**
 
 - Tối đa theo Thần Thức. Không tự hồi theo thời gian.
-- Hồi khi đánh trúng theo cột `mana_gain` của đòn; hồi đầy ở Linh Đài.
+- Hồi khi đánh trúng theo cột `mana_gain` của đòn; một nhát trúng mấy địch thì hồi bấy nhiêu lần. Hồi đầy ở Linh Đài.
 - Thiếu Linh Lực: nút không phản hồi, có âm báo và thanh nháy.
 - Ma Công đốt Khí Huyết theo `health_cost`, nhưng không làm người chơi chết (còn ít nhất 1).
 
@@ -150,15 +153,17 @@ Dòng thời gian một cú né thường:
   - 0–0,3 giây: nâng hồ lô. Né để hủy, không mất lượt.
   - Tại 0,3 giây: trừ lượt, bắt đầu hồi 35% Khí Huyết tối đa trong 0,5 giây.
   - 0,3–0,9 giây: khóa động tác, đi chậm còn 40%.
-- Bị đánh sau mốc 0,3 giây vẫn hồi đủ, không mất lượt oan. Đây là cách hiểu "uống bị đánh trúng thì vẫn hợp lý" của S5-04.
+- Bị đánh sau mốc 0,3 giây vẫn hồi đủ, không mất lượt oan. Đây là cách hiểu "uống bị đánh trúng thì vẫn hợp lý" của S5-04. Bị đánh trước mốc đó thì không mất lượt.
 - Hết lượt: không có động tác, chỉ âm báo và biểu tượng hồ lô nháy.
 - Dược dẫn (S10) áp buff tại lúc trừ lượt.
 
 ## 10. Bí Kỹ và Pháp (S5)
 
-- **Bí Kỹ:** dùng Bí Kỹ đang lắp trên vũ khí đang cầm. Nhất Thiểm lướt tới 4 m trong khung hiệu lực, chém xuyên qua; hướng lướt là hướng của mục tiêu tự nhắm, nếu không có thì theo hướng cần.
+- **Bí Kỹ:** dùng Bí Kỹ đang lắp trên vũ khí đang cầm. Nhất Thiểm lướt tới 4 m trong khung hiệu lực, chém xuyên qua; hướng lướt là hướng của mục tiêu tự nhắm, trong 5,9 m (quãng lướt cộng tầm chém), nếu không có thì theo hướng ngắm. Lướt xuyên qua thân địch mà không đẩy nó đi; hết đà khi còn ở trong thân một con to thì được trườn ra ngoài. Vách thì chặn lại. Không bất tử khi lướt.
+- **Hướng ngắm** (QĐ-032): bấm bằng chuột hoặc bàn phím thì theo con trỏ, bấm bằng tay cầm thì theo hướng cần; đang khóa mục tiêu thì luôn về phía nó.
 - **Pháp:** nhấn là dùng món đang chọn trong vòng chọn. Trước S9 chưa có vòng chọn nên luôn là Hỏa Phù.
-- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`).
+- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`). Hồi 0,3 giây, né được từ 0,4 giây. Sức mạnh gốc 90 ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13), hệ số đòn 1,3 và Thế 15 (đề xuất); chưa nhân bậc ăn theo của pháp khí, có từ S9. Chạm gì cũng nổ, mỗi lá bùa chỉ trúng một địch; đứng sát vách mà niệm thì nổ ngay trên vách. Trúng thì khựng hình và rung như đòn kiếm. Niệm xong thì nhắm lại một lần, nên mục tiêu dời chỗ trong lúc niệm vẫn trúng.
+- Bị đánh cắt ngang khi đang niệm thì không mất Linh Lực. Bí Kỹ đã trừ lúc bấm nên bị cắt ngang vẫn mất.
 - Giữ Pháp quá 0,25 giây mở vòng chọn (S9): [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6.
 
 ## 11. Nhắm mục tiêu (S4)
@@ -176,7 +181,10 @@ Dòng thời gian một cú né thường:
 - Khi khóa, chạy hướng nào mặt cũng nhìn mục tiêu; đòn đánh và tụ lực luôn về phía nó, không theo hướng cần hay con trỏ. Né vẫn lộn theo hướng cần; không bấm hướng thì lùi ra xa nó.
 - Đổi mục tiêu: lăn chuột xuống là sang con kế tiếp theo chiều kim đồng hồ quanh người chơi, lăn lên là ngược lại; gạt cần phải là sang con gần nhất về phía đó trên màn hình, mỗi lần gạt đổi một lần.
 - Nhả khóa khi mục tiêu xa hơn 15 m, khuất tầm nhìn quá 1,5 giây (`lock_break_time`), hoặc đã chết. Không tự nhảy sang con khác. Người chơi chết thì cũng nhả.
-- Máu và Thế của mục tiêu hiện ngay trên đầu nó, kèm dấu ▼. Camera cố định nên khóa mục tiêu không xoay camera.
+- Máu và Thế của mục tiêu hiện ngay trên đầu nó, kèm dấu ▼; boss thì chỉ có dấu ▼, thanh của nó ở đáy màn hình. Camera cố định nên khóa mục tiêu không xoay camera.
+- Boss gầm, lặn thì không nhận đòn nhưng vẫn giữ khóa.
+
+**Khung hình trong trận boss** (QĐ-033): lệch về phía boss 35% quãng cách, nhiều nhất 3,4 m, để thấy boss báo đòn khi nó ở đầu kia đấu trường.
 
 ## 12. Phản hồi khi trúng đòn (S3)
 
@@ -199,7 +207,7 @@ Dòng thời gian một cú né thường:
 
 - Mọi đòn của địch có tư thế chuẩn bị: ít nhất 0,4 giây với quái thường, 0,5 giây với đòn nặng của boss.
 - **Chớp trắng:** tia sáng bốn cánh lóe trên vũ khí, hoặc ở chỗ ra đòn khi không dùng vũ khí (cú đá thì ở bàn chân), 0,25 giây (15 khung, cột `flash_before_f`) trước khung hiệu lực. Đây là nhịp để né.
-- **Chớp đỏ:** đòn không Né Chuẩn được. Chớp 0,4 giây (24 khung) trước khung hiệu lực, tia dài hơn, kèm âm trầm riêng; đòn diện rộng có thêm vòng tròn trên mặt đất (làm cùng đòn diện rộng đầu tiên, S5; vùng thử né trong `test_dodge` đã có). Người không phân biệt được màu vẫn nhận ra nhờ âm thanh và hình dạng.
+- **Chớp đỏ:** đòn không Né Chuẩn được. Chớp 0,4 giây (24 khung) trước khung hiệu lực, tia dài hơn, kèm âm trầm riêng; đòn diện rộng có thêm vòng tròn trên mặt đất, đầy dần tới lúc đánh (`WarningRing`: lặn và xoáy nước của Hà Bá). Người không phân biệt được màu vẫn nhận ra nhờ âm thanh và hình dạng.
 - Màu trắng và đỏ ở độ sáng này **chỉ dành cho báo đòn**; hiệu ứng khác không dùng.
 - Địch ngừng xoay theo người chơi 0,15 giây (9 khung, cột `tracking_stop_f`) trước khung hiệu lực, để né ngang có tác dụng.
 
@@ -221,7 +229,9 @@ Ngoài checklist cuối S3, S4, S5 và cổng M1 trong [kế hoạch sprint](../
 - [ ] Hitstop chồng lên slow-mo của Né Chuẩn không làm slow-mo kết thúc sớm (`test_perfect_dodge`).
 - [ ] Địch đứng lệch hướng đánh tới 30° mà không khóa mục tiêu: đòn vẫn xoay về và trúng (`test_targeting`).
 - [ ] Hai combo đủ phá Thế quái tinh anh, nhấn Đánh tiếp thì Đoạt Mệnh (`test_poise`).
-- [ ] Uống hồ lô bị đánh sau mốc 0,3 giây vẫn hồi đủ.
+- [ ] Uống hồ lô bị đánh sau mốc 0,3 giây vẫn hồi đủ (`test_flask`).
+- [ ] Bí Kỹ, phép tốn đúng Linh Lực; đánh trúng thì hồi; thiếu thì không ra chiêu và có báo (`test_skills`).
+- [ ] Đứng hai bên trụ 2 m không chém trúng nhau; hai bên vách 1 m thì trúng (`test_skills`).
 
 ## 16. Câu hỏi mở
 

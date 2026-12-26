@@ -1,7 +1,8 @@
 extends PlayerState
 ## Né: lộn theo hướng đang bấm; không bấm hướng thì lùi ra sau, mặt vẫn nhìn hướng cũ (QĐ-027).
-## Khung bất tử, quãng né, lúc được làm việc khác lấy từ BalanceConfig. Đòn chạm vào ngay đầu cú né
-## là Né Chuẩn: bất tử luôn và được Đánh ngay (docs/dac-ta/chien-dau.md, mục 6; QĐ-028).
+## Khung bất tử, quãng né, lúc được làm việc khác lấy từ BalanceConfig; lội nước sâu thì né ngắn hơn.
+## Đòn chạm vào ngay đầu cú né là Né Chuẩn: bất tử luôn và được Đánh ngay (docs/dac-ta/chien-dau.md,
+## mục 6; QĐ-028).
 
 var _time := 0.0
 var _direction := Vector3.ZERO
@@ -24,6 +25,7 @@ func enter(_msg: Dictionary = {}) -> void:
 		_distance = player.balance.dodge_distance
 		player.facing = _direction
 		player.action.start(&"dodge", 0.03)
+	_distance *= player.ground_dodge_scale
 
 
 func exit() -> void:

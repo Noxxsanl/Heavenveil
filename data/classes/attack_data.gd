@@ -3,7 +3,6 @@ extends Resource
 ## Thông số một đòn của người chơi hoặc kẻ địch: docs/du-lieu.md, mục 4.11. Cột có đuôi _f tính bằng
 ## khung hình ở 60 FPS, đếm từ khung đầu tiên của đòn. Bảng số của bộ chiêu kiếm:
 ## docs/dac-ta/chien-dau.md, mục 4. Tới S6 tạo tay; từ S7 importer CSV ghi đè, nên giữ đúng tên cột.
-## Cột phase của boss thêm vào khi S5 cần tới.
 
 const FRAMES_PER_SECOND := 60.0
 
@@ -35,18 +34,26 @@ const FRAMES_PER_SECOND := 60.0
 
 @export_group("Tiêu hao và hồi")
 @export var stamina_cost := 0.0
-## Linh Lực hồi khi trúng (ManaComponent, S5).
+## Linh Lực hồi khi trúng (ManaComponent).
 @export var mana_gain := 0.0
 
 @export_group("Vùng chém và di chuyển")
-## Bán kính vùng chém, tính từ tâm người đánh.
+## Bán kính vùng chém, tính từ tâm người đánh; 0 là dùng hình đặt sẵn trong scene.
 @export_range(0.0, 20.0, 0.05, "suffix:m") var hit_range := 0.0
-## Bề rộng vùng chém: góc quét chia đều hai bên hướng đánh.
-@export_range(0.0, 175.0, 1.0, "suffix:°") var hit_arc := 0.0
+## Bề rộng vùng chém: góc quét chia đều hai bên hướng đánh, nhiều nhất 175. 360 là cả vòng tròn quanh
+## tâm. Với tia nước là góc tia quét qua.
+@export_range(0.0, 360.0, 1.0, "suffix:°") var hit_arc := 0.0
+## Đòn kéo dài trúng nhiều nhát: cứ chừng này khung một nhát. 0 là cả đòn chỉ trúng một nhát.
+@export_range(0, 60, 1, "suffix:khung") var hit_step_f := 0
 ## Bước tiến khi ra đòn.
 @export_range(0.0, 20.0, 0.05, "suffix:m") var lunge := 0.0
+## Boss lao tới thì dừng khi người chơi còn ở trước mặt chừng này (giữa hai tâm), để đánh gần không vọt
+## qua người chơi; 0 là luôn đi hết bước tiến.
+@export_range(0.0, 20.0, 0.05, "suffix:m") var lunge_stop := 0.0
 ## Quãng đẩy lùi mục tiêu.
 @export_range(0.0, 20.0, 0.05, "suffix:m") var knockback := 0.0
+## Chiêu hút người chơi lại gần với tốc độ này trong lúc báo đòn.
+@export_range(0.0, 10.0, 0.1, "suffix:m/s") var pull_speed := 0.0
 
 @export_group("Phản hồi khi trúng")
 @export_range(0.0, 0.5, 0.01, "suffix:s") var hitstop := 0.0
@@ -69,10 +76,16 @@ const FRAMES_PER_SECOND := 60.0
 @export_range(0.0, 10.0, 0.5) var weight := 1.0
 ## Hồi chiêu, tính từ lúc đòn trước kết thúc.
 @export_range(0.0, 60.0, 0.1, "suffix:s") var cooldown := 0.0
+## Boss dùng chiêu này ở những phase nào; bỏ trống là phase nào cũng dùng.
+@export var phase: Array[int] = []
+## Đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo
+## thì để weight bằng 0 cho khỏi bị bốc riêng.
+@export var chain_next: AttackData
 
 @export_group("Đạn")
 ## Scene đạn (Projectile) bắn ra ở đầu khung hiệu lực; đòn có đạn thì hit_range để 0.
 @export var projectile: PackedScene
+## Đạn, hoặc con sóng của boss, bay với tốc độ này.
 @export_range(0.0, 60.0, 0.5, "suffix:m/s") var projectile_speed := 0.0
 ## Bay hết quãng này thì mất.
 @export_range(0.0, 60.0, 0.5, "suffix:m") var projectile_range := 0.0
@@ -81,6 +94,17 @@ const FRAMES_PER_SECOND := 60.0
 ## Tổng số khung của đòn.
 func total_f() -> int:
 	return startup_f + active_f + recovery_f
+
+
+## Tổng số khung từ đầu đòn này tới hết đòn cuối của chuỗi.
+func chain_f() -> int:
+	return total_f() + (chain_next.chain_f() if chain_next != null else 0)
+
+
+## Khoảng áp lực của chuỗi: từ khung hiệu lực đầu tới hết khung hiệu lực cuối, tính bằng khung
+## (docs/can-bang.md). Trong khoảng này người chơi chỉ né, chưa đánh trả được.
+func pressure_f() -> int:
+	return active_f if chain_next == null else active_f + recovery_f + chain_next.startup_f + chain_next.pressure_f()
 
 
 ## Vận tốc bước tiến ở khung này, m/giây. Bước tiến đi từ lead_f khung trước khung hiệu lực tới hết

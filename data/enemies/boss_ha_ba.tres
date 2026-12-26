@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_quat_duoi.tres" id="3_quat_duoi"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_vo.tres" id="4_vo"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_phun.tres" id="5_phun"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_lan.tres" id="6_lan"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_song.tres" id="7_song"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_combo.tres" id="8_combo"]
+[ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_xoay.tres" id="9_xoay"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"boss_ha_ba"
+name = "Hà Bá"
+role = &"boss"
+weakness = &"tho"
+phase_thresholds = Array[float]([0.5])
+health = 5000.0
+defense = 60.0
+attack_power = 160.0
+poise = 300.0
+walk_speed = 2.5
+run_speed = 4.5
+detect_range = 40.0
+leash_range = 100.0
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_quat_duoi"), ExtResource("4_vo"), ExtResource("5_phun"), ExtResource("6_lan"), ExtResource("7_song"), ExtResource("8_combo"), ExtResource("9_xoay")])
