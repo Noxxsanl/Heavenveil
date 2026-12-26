@@ -1,6 +1,6 @@
 ---
 name: finish-task
-description: "Kết thúc một việc trong sprint. Kiểm tra, rà soát code, đối chiếu định nghĩa \"xong\", cập nhật nhật ký sprint và CHANGELOG, gợi ý câu lệnh commit. Dùng khi người dùng nói đã xong, muốn chốt, hoặc chuẩn bị commit một việc."
+description: "Kết thúc một việc hoặc một nhóm việc trong sprint. Kiểm tra, rà soát code, đối chiếu định nghĩa \"xong\", cập nhật nhật ký sprint và CHANGELOG, ghi bàn giao cho phiên sau, viết docs/context.md khi sprint hết việc, gợi ý câu lệnh commit. Dùng khi người dùng nói đã xong, muốn chốt, hoặc chuẩn bị commit một việc."
 argument-hint: "[mã việc, ví dụ S1-05]"
 ---
 

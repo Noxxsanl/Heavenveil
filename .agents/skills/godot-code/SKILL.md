@@ -9,7 +9,9 @@ description: "Quy ước viết code và scene Godot 4.8 của dự án này, v�
 
 ## Đọc trước khi viết
 
-Đọc đúng mục cần dùng. Đã đọc trong cuộc trò chuyện này thì không đọc lại.
+Lấy đúng mục bằng lệnh `doc` của `context.gd` (`.agents/AGENTS.md`, phần Đọc ít mà đủ), ví dụ `doc kien-truc 6-8`; không mở cả file. Đã đọc trong cuộc trò chuyện này thì không đọc lại.
+
+Cần biết một lớp có hàm, signal nào: `code <đường dẫn>`, ví dụ `code components`. Chỉ mở file khi sẽ sửa nó, hoặc phải biết bên trong nó làm gì.
 
 | Đụng tới | Đọc |
 |---|---|

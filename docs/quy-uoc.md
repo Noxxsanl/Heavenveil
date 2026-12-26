@@ -2,7 +2,7 @@
 
 > **Mục đích:** quy ước viết code GDScript, dựng scene, đặt tên, dùng Git, nhịp sprint và viết tài liệu. Mở rộng mục "Quy ước chung" và "Thế nào là xong" trong [phụ lục kế hoạch sprint](sprint-gd0-gd2.md#3-phụ-lục); chỗ nào khác phụ lục thì theo tài liệu này và ghi lý do.
 > **Dùng khi:** viết code, tạo scene, commit, cập nhật nhật ký sprint, viết hoặc sửa tài liệu.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Đặt tên
 
@@ -123,6 +123,13 @@ Không dùng board Kanban ([quyet-dinh.md](quyet-dinh.md), QĐ-017). Mỗi sprin
 - Lỗi ghi ở mục "Lỗi" của nhật ký sprint, kèm mức P0–P3 ([kiem-thu.md](kiem-thu.md), mục 8). Lỗi chưa sửa xong khi hết sprint thì chép sang nhật ký sprint sau.
 - Cuối sprint: review theo mẫu trong phụ lục, chép vào nhật ký sprint; chọn việc cho sprint sau.
 - Trễ quá 2 tuần ở một cổng: cắt theo bảng "Khi bị trễ" của phụ lục, không kéo dài cả kế hoạch.
+
+**Chuyển từ phiên này sang phiên khác**
+
+- Mỗi phiên làm một nhóm 2–4 việc, theo mục "Thứ tự làm" của nhật ký sprint.
+- Hết phiên mà sprint còn việc: ghi mục "Bàn giao" của nhật ký, tối đa 30 dòng, thay bản cũ.
+- Mọi việc của sprint đã code xong: viết lại [context.md](context.md), tả cả dự án tới lúc đó. Sprint sau chỉ đọc file này và kế hoạch của mình, không đọc nhật ký cũ.
+- Lấy tài liệu theo từng mục bằng `context.gd` (`.agents/AGENTS.md`, phần Đọc ít mà đủ). Script tìm theo tên mục, nên trong nhật ký giữ đúng ba tên "Việc trong sprint", "Thứ tự làm", "Bàn giao"; trong các tài liệu khác giữ kiểu đề mục `## 3. Tên mục`.
 
 **Thế nào là "xong"**
 

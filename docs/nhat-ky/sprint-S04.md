@@ -125,3 +125,8 @@ Mỗi lỗi một mục theo mẫu ở [kiem-thu.md](../kiem-thu.md), mục 8.
 - **Giờ dự kiến / thực tế:** 32,5 / …
 - **Điều học được:**
 - **Điều chỉnh cho sprint sau:**
+
+## 9. Bàn giao
+
+- Chín việc đã code xong ngày 26/12/2026, đều "Chờ test". Bối cảnh cho S5: [context.md](../context.md).
+- Việc kế tiếp: bạn chơi thử theo mục 3 và chốt CQ-10, rồi gõ `/next-sprint` để review S4 và mở S5.
