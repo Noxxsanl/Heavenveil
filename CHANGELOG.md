@@ -4,8 +4,17 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
+## [0.1.0] — 26/12/2026
+
+Bản cho người chơi thử của cổng M1, gồm việc của S3 đến S6.
+
 ### Thêm
 
+- 26/12/2026: màn hình chính, menu Tạm dừng, Cài đặt và Đổi phím, dùng được trọn bằng tay cầm (S6-01, S6-05). Cài đặt lưu trong `user://settings.cfg`: năm âm lượng, mức đồ họa, toàn màn hình, rung màn hình, đòn nặng ở nút riêng, phím của từng hành động.
+- 26/12/2026: Thí Luyện, đấu trường 10 phút đánh theo đợt (`levels/test/test_thi_luyen.tscn`): 12 đợt khó dần, bảng kết quả khi hết giờ và sau khi hạ Hà Bá, bảng gợi ý phím mờ dần khi đã quen (S6-02).
+- 26/12/2026: F8 báo lỗi trong mọi bản build: chụp màn hình, ghi chú, thông tin máy và trận đang đánh, lưu ra `user://bug_reports/` (S6-01). Mỗi buổi chơi có một sổ ghi ở `user://playtest/`.
+- 26/12/2026: sáu âm giao diện tạm, tổng hợp bằng script; giao diện tự phóng theo cỡ cửa sổ.
+- 26/12/2026: năm bài thử tự động mới, trong đó có người chơi máy đánh Thí Luyện.
 - 26/12/2026: boss mẫu Hà Bá, chơi thử trong `levels/test/test_boss_ha_ba.tscn` (S5-01, S5-02, S5-03, S5-08, S5-10):
   - `BossBase`: hai phase, bốc chiêu theo khoảng cách, hồi chiêu và trọng số, có khoảng thở giữa hai chiêu; gầm lúc vào trận và lúc đổi phase.
   - Bảy chiêu: quật đuôi, vồ cắn, phun tia nước, lặn rồi trồi; phase 2 thêm sóng, combo và xoáy nước. Phase 2 nước dâng, chỉ đảo giữa còn khô.
@@ -40,6 +49,8 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 26/12/2026: mở game thì vào màn hình chính, không vào thẳng cảnh đầm lầy. Bản build tự mở toàn màn hình; máy chỉ có GPU tích hợp tự dùng mức đồ họa Thấp.
+- 26/12/2026: đòn nặng ở nút riêng mặc định là F và RT; phím Space hiện là "Space".
 - 26/12/2026: HUD mới: ba thanh Khí Huyết, Linh Lực, Thể Lực; ô hồ lô, phép, Bí Kỹ có tên phím; số Linh Thạch; chữ nhắc tương tác.
 - 26/12/2026: vách cao từ 2 m chặn đòn cận chiến của cả hai bên; vách 1 m thì không ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-031).
 - 26/12/2026: chết trong khu có Linh Đài thì hồi sinh ở đó; cảnh thử nhỏ vẫn sống lại tại chỗ.
@@ -51,6 +62,9 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Sửa
 
+- 26/12/2026: ngồi xuống Linh Đài bằng tay cầm thì không đứng dậy được, vì Godot 4.8 không gán sẵn nút A, B cho menu.
+- 26/12/2026: bóp cò hoặc đẩy cần tay cầm một lần bị tính thành nhiều lần nhấn.
+- 26/12/2026: rời trận Hà Bá giữa chừng thì nhạc trận tắt theo; màn tối gọi chồng nhau không còn làm kẹt cảnh.
 - 26/12/2026: đứng sát vách mà bắn thì mũi tên cắm vào vách, không bay xuyên qua nữa.
 - 26/12/2026: đòn đánh bước tới đúng quãng trong bảng thông số. Trước đó bốn đòn kiếm của S3 trượt thêm 0,1–0,5 m theo đà.
 

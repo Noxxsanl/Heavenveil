@@ -184,6 +184,13 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Nghỉ | Hồi đầy, nạp hồ lô, quái thường hồi sinh | Rest | `rest_at()`; trạng thái `Rest` |
 | Khu | Một level đang chơi | Level | `Level`, `area_id` |
 | Đấu trường | Chỗ đánh boss, có cửa đóng lại sau lưng | Arena | `BossArena` |
+| Thí Luyện | Sân đánh quái theo đợt trong 10 phút, dùng để chơi thử | Trial | `Trial`, `test_thi_luyen` |
+| Đợt | Một tốp quái ra cùng lúc trong Thí Luyện | Wave | `WaveData`, `WaveSet`, `WaveDirector` |
+| Màn hình chính | Menu đầu tiên khi mở game | Main menu | `MainMenu` |
+| Tạm dừng | Menu dừng trận đang chơi | Pause menu | `PauseMenu`; action `pause` |
+| Cài đặt | Âm lượng, đồ họa, trợ năng, phím | Settings | `Settings`, `SettingsMenu` |
+| Đổi phím | Màn gán lại phím cho từng hành động | Key bindings | `KeyBindMenu`, `rebind()` |
+| Báo lỗi | F8: ảnh màn hình kèm ghi chú | Bug report | `BugReport` |
 | Cửa sương | Cửa vào đấu trường: mở thì đi xuyên qua được, vào trận thì đóng | Fog gate | `FogGate` |
 | Nước sâu | Chỗ ngập ở phase 2 của Hà Bá: chạy chậm, né ngắn | Deep water | `DeepWater`, `deep_water_run` |
 | Chỗ đứng an toàn | Vị trí trên mặt đất ghi mỗi 0,5 giây, để đặt Tàn Niệm | Safe spot | `Player.safe_spot` |

@@ -42,6 +42,12 @@ func _ready() -> void:
 	_spawn_boss()
 
 
+## Rời khu giữa trận (về màn hình chính): không để nhạc boss kêu tiếp ở chỗ khác.
+func _exit_tree() -> void:
+	if in_fight:
+		AudioManager.stop_music()
+
+
 ## Kéo một điểm vào trong đấu trường, cách mép ít nhất margin mét.
 func clamp_inside(point: Vector3, margin: float) -> Vector3:
 	var offset := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)

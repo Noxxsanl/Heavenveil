@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức các buổi chơi thử để qua cổng M1 và M2: chuẩn bị, kịch bản buổi chơi, phiếu hỏi, cách ghi và tổng hợp kết quả.
 > **Dùng khi:** S6-02, S6-03 (cổng M1); S12 (cổng M2); mỗi lần tự chơi thử sau khi chỉnh số liệu.
 > **Nguồn:** [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S6 và S12.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Các đợt chơi thử
 
@@ -22,14 +22,15 @@
 
 ## 3. Chuẩn bị
 
-- [ ] Xuất bản build theo [kiem-thu.md](kiem-thu.md), mục 7: bỏ "Export With Debug" (chỉ còn F8 báo lỗi); ghi số phiên bản.
+- [ ] Bản build: `build/Heavenveil_v0.1.0_windows.zip`, đã kèm hướng dẫn ([huong-dan-choi-thu.txt](huong-dan-choi-thu.txt)) và giấy phép. Sửa game thì xuất lại theo [kiem-thu.md](kiem-thu.md), mục 7.
 - [ ] Chạy thử chính file zip sẽ gửi, trên một máy khác nếu có.
-- [ ] Độ khó Tu Sĩ (checklist cổng M1).
+- [ ] Độ khó Tu Sĩ (checklist cổng M1). Bản 0.1.0 chỉ có mức này, không phải chọn.
 - [ ] Tay cầm đã cắm và nhận; âm thanh bật.
 - [ ] Phần mềm quay: Xbox Game Bar (`Win + Alt + R` bắt đầu và dừng quay, `Win + Alt + M` bật mic) hoặc OBS Studio. Quay màn hình và giọng nói, không quay mặt.
 - [ ] In hoặc mở sẵn bảng quan sát (mục 6) và phiếu hỏi (mục 7, mục 8).
 - [ ] Đồng hồ bấm giờ; đếm số lần thử boss.
-- [ ] Xóa save và thư mục báo lỗi cũ trong `%APPDATA%\Heavenveil\` để bắt đầu sạch.
+- [ ] Xóa thư mục `%APPDATA%\Heavenveil\` để bắt đầu sạch: cài đặt, phím đã đổi, sổ ghi, báo lỗi cũ.
+- [ ] Nhiều người chơi trên một máy: thoát hẳn game rồi mở lại cho người kế tiếp. Không thì họ không thấy bảng gợi ý phím, và hai người ghi chung một sổ.
 
 ## 4. Xin đồng ý
 
@@ -44,8 +45,8 @@
 | Phút | Việc | Lời dẫn |
 |---|---|---|
 | 0–3 | Giới thiệu, xin đồng ý | "Vừa chơi vừa nói to điều bạn đang nghĩ: định làm gì, thấy gì lạ." |
-| 3–13 | Đấu trường 10 phút | "Dùng tay cầm hoặc bàn phím, chơi như ở nhà." Không giải thích nút |
-| 13–30 | Boss mẫu Hà Bá: tối đa 6 lần thử hoặc 15 phút | "Giờ thử đánh boss." |
+| 3–13 | Thí Luyện: nút đầu ở màn hình chính, hết 10 phút tự hiện bảng kết quả | "Dùng tay cầm hoặc bàn phím, chơi như ở nhà." Không giải thích nút |
+| 13–30 | "Đánh Hà Bá" ở màn hình chính, hoặc ngay trên bảng kết quả: tối đa 6 lần thử hoặc 15 phút | "Giờ thử đánh boss." |
 | 30–40 | Phiếu hỏi (mục 7), hỏi thêm về những lúc đáng chú ý | "Lúc phút thứ 8 bạn dừng lại, lúc đó bạn nghĩ gì?" |
 
 **Quy tắc khi quan sát**
@@ -54,6 +55,9 @@
 - Người chơi hỏi "nút nào làm gì" thì trả lời ngắn và ghi lại: checklist M1 tính số lần hỏi.
 - Không cãi, không giải thích ý đồ thiết kế. Hỏi "bạn mong nó làm gì?" thay vì "bạn có biết là…".
 - Ghi giờ trên video cạnh mỗi ghi chú để sau này tua lại.
+- Hết 10 phút, đừng nói gì trước bảng kết quả: nút họ tự chọn (Đánh tiếp, Đánh Hà Bá, Về màn hình chính) là câu trả lời thật nhất cho "có muốn đánh tiếp không". Game ghi lại lựa chọn này.
+
+**Game tự ghi giúp bạn.** Mỗi lần mở game có một sổ trong `%APPDATA%\Heavenveil\playtest\`: tới đợt mấy, chết lúc nào vì đòn nào, thử boss lần thứ mấy, boss còn bao nhiêu máu, số lần Né Chuẩn và Đoạt Mệnh, nút đã chọn ở bảng kết quả. File chỉ nằm trên máy chơi, không gửi đi đâu, không có tên người chơi. Báo lỗi F8 có kèm một bản.
 
 ## 6. Bảng quan sát
 
@@ -118,7 +122,8 @@ Viết lại ghi chép trong vòng 24 giờ sau mỗi buổi, khi còn nhớ. Sa
 
 ## 10. Lưu kết quả và riêng tư
 
-- Kết quả tổng hợp ghi vào `docs/nhat-ky/playtest-M1.md` (đợt M2: `playtest-M2.md`), theo mẫu dưới.
+- Kết quả tổng hợp ghi vào [nhat-ky/playtest-M1.md](nhat-ky/playtest-M1.md), đã có mẫu điền sẵn khung (đợt M2: `playtest-M2.md`). Mẫu gốc ở dưới.
+- Số lần thử boss, đợt tới được, lựa chọn lúc hết giờ: lấy từ sổ ghi trong thư mục `playtest`, khỏi đếm tay. Người chơi ở xa thì nhờ họ nén hai thư mục `playtest` và `bug_reports` gửi về.
 - Trong repo chỉ có mã P1, P2…; không ghi tên, tuổi chính xác, liên lạc của người chơi.
 - Video, phiếu hỏi gốc, thư mục báo lỗi F8 lưu **ngoài repo**; xóa sau khi review cổng như đã hứa với người chơi.
 - Lỗi tìm được ghi vào mục "Lỗi" của nhật ký sprint theo [kiem-thu.md](kiem-thu.md), mục 8.

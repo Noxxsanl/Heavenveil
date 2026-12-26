@@ -75,6 +75,11 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh |
 | `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
 | `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Ba số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên. Ví dụ `-- test_duel 0.4 1.5 1` |
+| `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
+| `test_settings` (nhanh) | Ghi, đọc lại, file hỏng; đổi phím có hiệu lực ngay, đổi chỗ, khôi phục; đòn nặng ở nút riêng; cò tay cầm bóp một lần chỉ ra một nhát |
+| `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |
+| `test_bug_report` (nhanh) | F8: nội dung báo cáo, không lộ tên người dùng Windows; mở đè lên Tạm dừng, console rồi đóng theo mọi thứ tự thì game vẫn chạy lại |
+| `test_thi_luyen` (nhanh) | Nhịp các đợt, chỗ quái ra, chết và nghỉ giữa đợt, hết giờ ở cả ba lúc (đang đánh, đang nghỉ, chết), bảng kết quả, gợi ý phím, sổ ghi |
 | `test_hitstop` | Phím bấm lúc khựng hình không mất, mức rung khi gọi thẳng, tắt rung |
 | `test_shake` | Rung camera khi đòn trúng thật |
 | `test_regressions` | Các lỗi rà soát S3 tìm ra, để không quay lại; năm đòn của người chơi bước tới đúng quãng trong bảng |
@@ -83,20 +88,23 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_shake_pixels` | Ảnh trên màn hình dời bao nhiêu điểm ảnh khi rung |
 
 - Con số cân bằng đổi thì sửa số mong đợi trong bài thử ở cùng commit.
+- Bài thử dùng file cài đặt và thư mục sổ ghi riêng, xóa khi xong, nên không đụng tới cài đặt thật và `user://playtest/` trên máy.
+- Điều hướng menu của Godot chỉ nhận phím tới ngoài nhịp vật lý: `await process_frame` trước khi gửi phím cho menu.
 - Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
-- Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
+- Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), nhấn phím và nút tay cầm cho menu (`press_key()`, `press_pad()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
 
 ## 3. Cảnh thử
 
 | Scene | Có gì | Từ sprint |
 |---|---|---|
 | `levels/test/test_camera.tscn` | Nền ô cờ 1 m, 25 cột cao thấp, khối đỏ chạy vòng 12 giây (dừng 1 giây ở mỗi góc) thay cho nhân vật; CameraRig và F7 (S1-05). Dùng khi chỉnh camera mà chưa cần nhân vật | S1 |
-| `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Đã nướng navmesh nhưng chưa đặt quái (S4-07). Nhân vật 3D đánh và né được, HUD tạm, CameraRig, LevelLook, đủ phím F1 đến F4, F7, F10, F11, F12. Là main scene tạm của dự án ([kien-truc.md](kien-truc.md), mục 3) | S1 |
+| `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Đã nướng navmesh nhưng chưa đặt quái (S4-07). Nhân vật 3D đánh và né được, HUD tạm, CameraRig, LevelLook, đủ phím F1 đến F4, F7, F10, F11, F12. Ảnh nền của màn hình chính chụp ở đây | S1 |
 | `levels/test/test_input.tscn` | Bấm phím, nút chuột hay nút tay cầm thì hiện tên hành động; hiện cả hành động đang giữ, vector `move` và `aim`, tên tay cầm đang cắm (S1-03) | S1 |
 | `levels/test/test_font.tscn` | Theme chung và font: chuỗi thử của S2-05, mọi chữ có dấu, ký hiệu, một đoạn văn, nút bấm đi được bằng bàn phím và tay cầm. Dòng dưới cùng báo glyph còn thiếu (S2-05) | S2 |
-| `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Từ S4 có quái, chỗ đứng là `EnemyPost`: chết 3 giây và người chơi đi xa hơn 9 m thì dựng lại. Nhìn trên màn hình: hai Thủy tặc ở góc dưới (một con đi tuần), một Thủy tặc với một lính Chấp Pháp ở góc trái, Thủy tặc tinh anh ở góc phải. Vách đá chữ L cao 1 m và trụ đá 2 m để thử vòng tránh, che tầm bắn. Có HUD tạm, đủ phím F1 đến F4, F7, F10, F11, F12. Về sau là đấu trường 10 phút của cổng M1 | S3 |
+| `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Từ S4 có quái, chỗ đứng là `EnemyPost`: chết 3 giây và người chơi đi xa hơn 9 m thì dựng lại. Nhìn trên màn hình: hai Thủy tặc ở góc dưới (một con đi tuần), một Thủy tặc với một lính Chấp Pháp ở góc trái, Thủy tặc tinh anh ở góc phải. Vách đá chữ L cao 1 m và trụ đá 2 m để thử vòng tránh, che tầm bắn. Có HUD tạm, đủ phím F1 đến F4, F7, F10, F11, F12. Đấu trường 10 phút của cổng M1 là cảnh riêng, `test_thi_luyen` | S3 |
 | `levels/test/test_dodge.tscn` | Một vùng đòn quanh bù nhìn, 2 giây một lượt: lượt chớp trắng xen lượt chớp đỏ có âm trầm. Để tập Né Chuẩn và Phản kích mà không vướng quái. Chỉ tiêu né: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
-| `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
+| `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Hạ được boss thì 6 giây sau hiện bảng kết quả (S6). Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
+| `levels/test/test_thi_luyen.tscn` | **Thí Luyện**, đấu trường 10 phút của cổng M1 (S6-02): sân 22×22 m, quái ra theo đợt từ 8 chỗ quanh sân, 12 đợt rồi quay vòng từ đợt 7; bảng đợt ở `data/waves/thi_luyen.tres`. Có Linh Đài "Sân Luyện": nghỉ hoặc chết giữa đợt thì đánh lại đợt đó. Hết giờ thì đánh nốt đợt đang dở rồi hiện bảng kết quả. Bản debug vào thẳng một đợt bằng `--wave=12` sau dấu `--`. Vào từ màn hình chính | S6 |
 | `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
 
 ## 4. Công cụ debug
@@ -147,24 +155,30 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 
 **Báo lỗi bằng F8**
 
-1. Chụp màn hình ngay khi bấm (trước khi hiện hộp ghi chú): `get_viewport().get_texture().get_image()`.
-2. Tạm dừng game, hiện hộp để người chơi gõ vài dòng mô tả.
+Autoload `BugReport` (`tools/bug_report.tscn`), dùng được ở mọi màn hình, kể cả khi menu khác đang mở.
+
+1. Tạm dừng game, chụp màn hình trước khi hiện khung ghi chú.
+2. Hiện khung để người chơi gõ vài dòng mô tả. Ctrl+Enter để lưu nhanh; Esc hoặc B để thôi.
 3. Ghi vào `user://bug_reports/<năm-tháng-ngày_giờ-phút-giây>/`:
    - `screenshot.png`
    - `note.txt`: lời người chơi
-   - `info.txt`: phiên bản game, hệ điều hành, tên GPU (`RenderingServer.get_video_adapter_name()`), scene, vị trí người chơi, state hiện tại, FPS
-   - `godot.log`: bản sao của `user://logs/godot.log`
+   - `info.txt`: phiên bản game, hệ điều hành, CPU, GPU, cỡ cửa sổ, mức đồ họa, FPS, thiết bị đang dùng, scene; vị trí, trạng thái, Khí Huyết của người chơi và từng con quái
+   - `godot.log`: bản sao của `user://logs/godot.log`. Bản release chỉ ghi file này xuống đĩa khi có lỗi, nên báo cáo không có nó tức là chưa có lỗi nào
+   - `buoi_choi.txt`: sổ ghi buổi chơi (`Trial`), có trong Thí Luyện và trận Hà Bá
    - `save_snapshot.json`: trạng thái hiện tại (từ S12)
-4. Mở thư mục đó cho người chơi thấy (`OS.shell_open`), để họ nén lại gửi cho bạn.
+4. Báo đã ghi ở đâu, có nút "Mở thư mục" và "Chơi tiếp". Không tự mở Explorer, vì cửa sổ đó che mất game giữa trận.
+
+Đường dẫn thư mục cá nhân trong hai file cuối thay bằng `~`, vì trong đó có tên người dùng Windows.
 
 ## 5. Smoke test (tối đa 10 phút)
 
 Chạy trước mỗi lần gộp vào `main`. Bỏ qua dòng của hệ thống chưa làm tới.
 
-- [ ] Chạy từ menu chính (từ S12; trước đó chạy `main.tscn`), không có lỗi đỏ mới trong Debugger → Errors.
+- [ ] Chạy từ màn hình chính, không có lỗi đỏ mới trong Debugger → Errors.
 - [ ] Đi lại bằng bàn phím – chuột và bằng tay cầm.
 - [ ] Combo 3 đòn, tụ lực, né vào bù nhìn.
 - [ ] Hạ 1 quái; nghỉ Linh Đài; quái hồi sinh.
+- [ ] Tạm dừng, đổi một phím, F8 lưu một báo cáo, chơi tiếp được.
 - [ ] Chết một lần, quay lại nhặt Tàn Niệm.
 - [ ] (S8) Lên 1 cấp. (S9) Đổi vũ khí, mở vòng chọn. (S10) Cường hóa 1 lần. (S11) Nhận một nhiệm vụ. (S12) Lưu, thoát, tải lại.
 
@@ -193,7 +207,7 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tests/*` (script dựng ảnh khối, âm tạm và bài thử, đã đặt), từ S7 thêm `addons/gdUnit4/*`, để công cụ và test không nằm trong bản build.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
 - [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
-- [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`. Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).
+- [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`, kèm [huong-dan-choi-thu.txt](huong-dan-choi-thu.txt) và văn bản giấy phép của Godot (`Engine.get_license_text()`) tới khi có màn Ghi công (S12). Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).
 - [ ] Từ S12: gắn tag `v<phiên bản>` để GitHub Actions xuất ([dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 9).
 
 ## 8. Báo lỗi
@@ -230,7 +244,8 @@ Mỗi lỗi là một mục trong phần "Lỗi" của nhật ký sprint đang l
 - **Số để ghi vào nhật ký:** đo tự động bằng bản build debug, chờ máy ổn định 12 giây, chạy lần lượt mức Thấp và mức Chuẩn, mỗi mức 8 giây, rồi tự thoát (khoảng 35 giây). Kết quả in ra màn hình lệnh và ghi nối vào `%APPDATA%\Heavenveil\benchmark.txt`. Từ thư mục `build/windows/`:
   - GPU mặc định: `Heavenveil.console.exe --position 0,0 --disable-vsync -- --do-fps`
   - GPU tích hợp: thêm `--gpu-index 1` ngay sau tên file.
-  - Cảnh khác cảnh chính: thêm `--scene=res://levels/test/test_arena.tscn` sau dấu `--`. Bỏ `--do-fps` đi thì vào chơi luôn cảnh đó; chỉ có trong bản debug.
+  - Cảnh chính giờ là màn hình chính, nên luôn thêm `--scene=res://levels/test/test_arena.tscn` (hoặc cảnh khác) sau dấu `--`. Bỏ `--do-fps` đi thì vào chơi luôn cảnh đó; chỉ có trong bản debug.
+  - 12 quái cho cổng M1: `-- --windowed --scene=res://levels/test/test_thi_luyen.tscn --wave=12 --do-fps`. Người chơi đứng yên và bất tử trong lúc đo.
 - Để cửa sổ hiện trên màn hình và không đụng vào máy khi đang đo: đẩy cửa sổ ra ngoài màn hình làm GPU tích hợp chậm đi rõ rệt. Đo từng GPU một.
 - Đo 2–3 lượt. Muốn biết một thay đổi làm hình nặng lên hay nhẹ đi thì so cột thời gian GPU, vì cột này gần như không đổi giữa các lượt; FPS trên GTX 1650 dao động nhiều theo lúc CPU bận hay rảnh.
 - **Khi nào:** S2-04 (2 preset trên cả GTX 1650 và GPU tích hợp); cổng M1 (đánh đông quái: 12 quái); cổng M2 (bản đồ thử).

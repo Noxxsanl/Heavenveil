@@ -30,9 +30,8 @@ var _origin := Vector2.ZERO
 
 func _enter_tree() -> void:
 	get_viewport().size_changed.connect(_layout)
-	# Lần đầu vào cây thì node con chưa sẵn sàng, _ready() lo. Gắn lại thì cửa sổ có thể đã đổi cỡ
-	if is_node_ready():
-		_layout()
+	# Gắn lại vào cây thì cửa sổ có thể đã đổi cỡ
+	_layout()
 
 
 func _ready() -> void:
@@ -93,6 +92,9 @@ func get_world_viewport() -> Viewport:
 
 
 func _layout() -> void:
+	# Lần đầu vào cây, hoặc cửa sổ đổi cỡ lúc cảnh đang nạp: node con chưa sẵn sàng, _ready() lo
+	if not is_node_ready():
+		return
 	var window := get_viewport().get_visible_rect().size
 	# Cửa sổ thu nhỏ hết cỡ thì cao 0
 	if window.y < 1.0:

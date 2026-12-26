@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/control_hints.gd" id="1_hints"]
+
+[node name="ControlHints" type="CanvasLayer"]
+layer = 9
+script = ExtResource("1_hints")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.86)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_right = -24.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="List" type="VBoxContainer" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6

@@ -30,3 +30,9 @@ signal linh_thach_changed(total: int)
 signal flask_changed(charges: int, maximum: int)
 @warning_ignore("unused_signal")
 signal tan_niem_recovered(amount: int)
+## Người chơi vừa đổi một cài đặt. section là "input" thì key là tên hành động, hoặc rỗng khi khôi phục cả bộ.
+@warning_ignore("unused_signal")
+signal settings_changed(section: String, key: String)
+## Người chơi vừa chuyển giữa tay cầm và bàn phím, chuột: chữ nhắc phím vẽ lại.
+@warning_ignore("unused_signal")
+signal input_device_changed(with_pad: bool)

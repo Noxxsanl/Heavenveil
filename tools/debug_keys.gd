@@ -1,7 +1,7 @@
 class_name DebugKeys
 extends Node
 ## Phím debug F1–F12 và console (phím `), chỉ có trong bản debug: docs/kiem-thu.md, mục 4. Tới khi có
-## main.tscn thì đặt node này trong từng cảnh thử. F8 báo lỗi (S6) sẽ phải giữ lại cả trong bản phát hành.
+## main.tscn thì đặt node này trong từng cảnh thử. F8 báo lỗi là autoload BugReport, có trong mọi bản.
 
 ## Tham số dòng lệnh (sau dấu "--") để đo FPS rồi thoát, xem tools/benchmark.gd.
 const BENCHMARK_ARGUMENT := "--do-fps"
@@ -49,11 +49,14 @@ func _ready() -> void:
 		var benchmark := Benchmark.new()
 		benchmark.level_look = level_look
 		add_child(benchmark)
+		if player != null:
+			# Đứng yên giữa đám quái mà không chết, để số quái không đổi trong lúc đo
+			player.set_invincible(true)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo:
+	if key == null or not key.pressed or key.echo or BugReport.is_open():
 		return
 	match key.physical_keycode:
 		KEY_F1:

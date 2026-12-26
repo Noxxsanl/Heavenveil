@@ -26,18 +26,40 @@ var _script_errors := ScriptErrors.new()
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	OS.add_logger(_script_errors)
-	InputMap.action_add_event(&"heavy_attack", _key(KEY_K))
+	# File riêng của lượt chạy này: không đọc, không ghi vào cài đặt thật trên máy
+	DirAccess.remove_absolute(settings_path())
+	Settings.use_file(settings_path())
+	Trial.folder = "user://playtest_thu_%d" % OS.get_process_id()
 	_go.call_deferred()
 
 
+## Cảnh đang thử rời cây trước node này, nên tới đây sổ ghi của nó đã viết xong.
+func _exit_tree() -> void:
+	if not DirAccess.dir_exists_absolute(Trial.folder):
+		return
+	for file: String in DirAccess.get_files_at(Trial.folder):
+		DirAccess.remove_absolute(Trial.folder.path_join(file))
+	DirAccess.remove_absolute(Trial.folder)
+
+
 func _process(_delta: float) -> void:
-	if Time.get_ticks_msec() - _started > 100000:
+	if Time.get_ticks_msec() - _started > time_limit() * 1000:
 		print("QUÁ GIỜ: %d đạt, %d hỏng" % [passed, failed])
 		quit(2)
 
 
+## Chạy quá chừng này giây thực thì coi như treo.
+func time_limit() -> int:
+	return 100
+
+
 func quit(code: int) -> void:
+	DirAccess.remove_absolute(settings_path())
 	get_tree().quit(code)
+
+
+func settings_path() -> String:
+	return "user://settings_thu_%d.cfg" % OS.get_process_id()
 
 
 func _go() -> void:
@@ -50,6 +72,10 @@ func _go() -> void:
 	var posts := arena.get_node_or_null("Enemies")
 	if posts != null and not keeps_enemies():
 		posts.free()
+	# Sổ ghi buổi chơi thử hiện bảng kết quả và dừng game, lại ghi ra đĩa
+	var trial := arena.get_node_or_null("Trial")
+	if trial != null and not keeps_trial():
+		trial.free()
 	root.add_child(arena)
 	get_tree().current_scene = arena
 	player = arena.get_node("Player")
@@ -70,6 +96,10 @@ func keeps_zone() -> bool:
 
 
 func keeps_enemies() -> bool:
+	return false
+
+
+func keeps_trial() -> bool:
 	return false
 
 
@@ -167,6 +197,18 @@ func tap(action: StringName, held := 3, device := "") -> void:
 func press_key(code: Key) -> void:
 	for pressed: bool in [true, false]:
 		var event := _key(code)
+		# Các hành động ui_* của Godot so theo chữ trên phím, không theo vị trí
+		event.keycode = code
+		event.pressed = pressed
+		Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+## Nhấn rồi thả một nút tay cầm, không qua Input Map: cho menu.
+func press_pad(button: JoyButton) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
 		event.pressed = pressed
 		Input.parse_input_event(event)
 	Input.flush_buffered_events()

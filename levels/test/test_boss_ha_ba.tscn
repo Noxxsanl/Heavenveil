@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://actors/enemies/enemy_director.gd" id="director"]
 [ext_resource type="Resource" path="res://data/balance.tres" id="balance"]
 [ext_resource type="Script" path="res://levels/level_look.gd" id="look"]
-[ext_resource type="Resource" path="res://data/graphics/chuan.tres" id="chuan"]
 [ext_resource type="Material" path="res://art/environment/marsh/nuoc_01.tres" id="water"]
 [ext_resource type="Script" path="res://tools/debug_keys.gd" id="debug"]
 [ext_resource type="NavigationMesh" path="res://levels/test/test_boss_ha_ba_nav.tres" id="nav"]
@@ -26,6 +25,10 @@
 [ext_resource type="PackedScene" path="res://art/environment/marsh/thuyen_01.tscn" id="boat"]
 [ext_resource type="PackedScene" path="res://vfx/bong_lau.tscn" id="fluff"]
 [ext_resource type="PackedScene" path="res://vfx/suong_nuoc.tscn" id="mist"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://ui/menus/result_menu.tscn" id="result_menu"]
+[ext_resource type="PackedScene" path="res://ui/hud/control_hints.tscn" id="hints"]
+[ext_resource type="Script" path="res://levels/test/trial.gd" id="trial"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.52, 0.66, 0.85, 1)
@@ -629,7 +632,6 @@ script = ExtResource("look")
 world_environment = NodePath("../WorldEnvironment")
 camera_rig = NodePath("../CameraRig")
 water_material = ExtResource("water")
-preset = ExtResource("chuan")
 cloud_shadow = 0.35
 
 [node name="DebugKeys" type="Node" parent="." node_paths=PackedStringArray("camera_rig", "level_look", "player")]
@@ -637,3 +639,16 @@ script = ExtResource("debug")
 camera_rig = NodePath("../CameraRig")
 level_look = NodePath("../LevelLook")
 player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("pause_menu")]
+player = NodePath("../Player")
+
+[node name="ControlHints" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hints")]
+player = NodePath("../Player")
+
+[node name="ResultMenu" parent="." instance=ExtResource("result_menu")]
+
+[node name="Trial" type="Node" parent="." node_paths=PackedStringArray("player", "result_menu")]
+script = ExtResource("trial")
+player = NodePath("../Player")
+result_menu = NodePath("../ResultMenu")

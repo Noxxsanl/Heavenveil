@@ -5,12 +5,12 @@
 [ext_resource type="PackedScene" path="res://camera/camera_rig.tscn" id="3_rig"]
 [ext_resource type="Script" path="res://tools/debug_keys.gd" id="4_debug"]
 [ext_resource type="Script" path="res://levels/level_look.gd" id="5_look"]
-[ext_resource type="Resource" path="res://data/graphics/chuan.tres" id="6_chuan"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" path="res://actors/enemies/training_dummy/training_dummy.tscn" id="8_dummy"]
 [ext_resource type="PackedScene" path="res://levels/test/pulse_zone.tscn" id="9_zone"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thu_ne_do.tres" id="10_red"]
 [ext_resource type="PackedScene" path="res://art/environment/marsh/den_long_01.tscn" id="p_lantern"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dodge"]
 sky_top_color = Color(0.52, 0.66, 0.85, 1)
@@ -91,11 +91,13 @@ player = NodePath("../Player")
 script = ExtResource("5_look")
 world_environment = NodePath("../WorldEnvironment")
 camera_rig = NodePath("../CameraRig")
-preset = ExtResource("6_chuan")
 cloud_shadow = 0.35
 
 [node name="DebugKeys" type="Node" parent="." node_paths=PackedStringArray("camera_rig", "level_look", "player")]
 script = ExtResource("4_debug")
 camera_rig = NodePath("../CameraRig")
 level_look = NodePath("../LevelLook")
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("pause_menu")]
 player = NodePath("../Player")

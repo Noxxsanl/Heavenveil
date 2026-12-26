@@ -17,10 +17,10 @@ const HELP: Dictionary[String, String] = {
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
 const KILLING_BLOW := 1000000.0
+const HOLD_ID := &"console"
 
 var player: Player
 
-var _was_paused := false
 var _last_command := ""
 
 @onready var _log: RichTextLabel = %Log
@@ -33,10 +33,15 @@ func _ready() -> void:
 	_say("Gõ help để xem lệnh. Phím ` hoặc Esc để đóng.")
 
 
+func _exit_tree() -> void:
+	if visible:
+		TimeScale.hold_pause(HOLD_ID, false)
+
+
 ## Trước ô nhập: phím ` phải đóng console chứ không thành chữ.
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if not visible or key == null or not key.pressed:
+	if not visible or key == null or not key.pressed or BugReport.is_open():
 		return
 	match key.physical_keycode:
 		KEY_QUOTELEFT, KEY_ESCAPE:
@@ -55,8 +60,7 @@ func open() -> void:
 	if visible:
 		return
 	visible = true
-	_was_paused = get_tree().paused
-	get_tree().paused = true
+	TimeScale.hold_pause(HOLD_ID, true)
 	_line.clear()
 	_line.grab_focus()
 
@@ -65,7 +69,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
-	get_tree().paused = _was_paused
+	TimeScale.hold_pause(HOLD_ID, false)
 
 
 ## Chạy một dòng lệnh, trả về câu trả lời.

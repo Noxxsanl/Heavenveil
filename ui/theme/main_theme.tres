@@ -80,6 +80,46 @@ border_width_bottom = 2
 border_color = Color(0.482, 0.353, 0.271, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.263, 0.2, 0.227, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.353, 0.271, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track_filled"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.796, 0.655, 0.467, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.482, 0.353, 0.271, 1)
+anti_aliasing = false
+
+[sub_resource type="Gradient" id="Gradient_grabber"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.933, 0.902, 0.812, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber"]
+gradient = SubResource("Gradient_grabber")
+width = 12
+height = 28
+
+[sub_resource type="Gradient" id="Gradient_grabber_focus"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0.878, 0.627, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber_focus"]
+gradient = SubResource("Gradient_grabber_focus")
+width = 16
+height = 32
+
 [resource]
 default_font = ExtResource("1_font")
 default_font_size = 24
@@ -97,6 +137,13 @@ Button/styles/pressed = SubResource("StyleBoxFlat_button_pressed")
 HeadingLabel/base_type = &"Label"
 HeadingLabel/colors/font_color = Color(0.827, 0.733, 0.424, 1)
 HeadingLabel/font_sizes/font_size = 36
+HSlider/icons/grabber = SubResource("GradientTexture2D_grabber")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture2D_grabber")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_grabber_focus")
+HSlider/styles/focus = SubResource("StyleBoxFlat_focus")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_track_filled")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_track_filled")
+HSlider/styles/slider = SubResource("StyleBoxFlat_track")
 Label/colors/font_color = Color(0.933, 0.902, 0.812, 1)
 Label/constants/line_spacing = 10
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")

@@ -19,7 +19,6 @@ const STONE_GAIN_FADE := 0.6
 var _stamina_blink_left := 0.0
 var _mana_blink_left := 0.0
 var _vignette_left := 0.0
-var _with_pad := false
 # Linh Thạch: tổng thật, số đang hiện (chạy dần tới tổng), và số ghi trong chữ "+N"
 var _stones := 0
 var _stones_shown := 0.0
@@ -65,6 +64,8 @@ func _ready() -> void:
 	player.rest_ended.connect(_status.show)
 	EventBus.flask_changed.connect(_on_flask_changed)
 	EventBus.linh_thach_changed.connect(_on_linh_thach_changed)
+	EventBus.input_device_changed.connect(func(_with_pad: bool) -> void: _name_keys())
+	EventBus.settings_changed.connect(_on_settings_changed)
 	_art_slot.show_number("%d" % player.art.mana_cost)
 	_spell_slot.show_number("%d" % player.spell.mana_cost)
 	_on_health_changed(player.health.current, player.health.max_health)
@@ -83,16 +84,16 @@ func _process(delta: float) -> void:
 		_vignette.modulate.a = _vignette_left / VIGNETTE_TIME
 
 
-## Đổi tên phím theo thiết bị vừa dùng.
-func _input(event: InputEvent) -> void:
-	var device: Variant = InputPrompt.device_of(event)
-	if device == null or device == _with_pad:
-		return
-	_with_pad = device
+func _on_settings_changed(section: String, _key: String) -> void:
+	if section == Settings.INPUT:
+		_name_keys()
+
+
+## Viết lại tên phím: người chơi vừa đổi phím, hoặc vừa chuyển giữa tay cầm và bàn phím.
+func _name_keys() -> void:
 	for slot: ActionSlot in [_flask_slot, _spell_slot, _art_slot]:
-		slot.show_key(_with_pad)
-	if player != null and player.is_node_ready():
-		_on_target_changed(player.interactor.target)
+		slot.show_key()
+	_on_target_changed(player.interactor.target)
 
 
 func _run_blink(rect: ColorRect, left: float, delta: float) -> float:
@@ -156,7 +157,7 @@ func _on_damaged(_info: DamageInfo) -> void:
 func _on_target_changed(target: Interactable) -> void:
 	_prompt.visible = target != null
 	if target != null:
-		_prompt.text = "%s · %s" % [InputPrompt.name_of(&"interact", _with_pad), tr(target.prompt)]
+		_prompt.text = "%s · %s" % [InputPrompt.name_of(&"interact"), tr(target.prompt)]
 
 
 ## Nghỉ ở Linh Đài: menu che màn hình, chỉ để lại số Linh Thạch.

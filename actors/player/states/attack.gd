@@ -48,7 +48,7 @@ func physics_update(delta: float) -> void:
 func handle_input(event: InputEvent) -> void:
 	super(event)
 	# Nhấn lần nữa tức là lần nhấn của đòn này đã nhả
-	if event.is_action_pressed(&"attack"):
+	if Settings.pressed(event, &"attack"):
 		_held = false
 		player.action.resume()
 

@@ -30,6 +30,7 @@ res://
 │  ├─ balance.tres   # hằng số cân bằng chung
 │  ├─ player_stats.tres # chỉ số tạm của người chơi; bỏ khi có StatsComponent (S7)
 │  ├─ graphics/      # mức đồ họa thap.tres, chuan.tres (GraphicsPreset, mục 16)
+│  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
 │     skills/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ quests/
@@ -50,9 +51,12 @@ res://
 │                    # điểm thu thập
 ├─ levels/           # Level: gốc của một khu (âm nền, chết, hồi sinh); LevelLook: không khí và mức đồ họa;
 │                    # GroundBody, GroundSound: mặt đất dưới chân và tiếng bước; BossArena, ArenaFloor,
-│                    # DeepWater; arenas/ (đấu trường boss), test/ (EnemyPost: chỗ đứng của quái trong sân
-│                    # thử, tự dựng lại không cần nghỉ), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
-├─ ui/               # theme/, hud/ (Hud, ActionSlot, BossBar, EnemyBars), menus/ (RestMenu: menu Linh Đài),
+│                    # DeepWater; WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
+│                    # (EnemyPost: chỗ đứng của quái trong sân thử, tự dựng lại không cần nghỉ; Trial: ghi
+│                    # lại một buổi chơi thử), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
+├─ ui/               # theme/, hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints), menus/
+│                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
+│                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); sau này inventory/, forge/,
 │                    # star_chart/, dialogue/
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
@@ -67,7 +71,7 @@ res://
 ├─ art/              # characters/, enemies/, weapons/, environment/, props/ (hồ lô, linh phù), ui/, fonts/,
 │                    # palette/, licenses/
 ├─ tools/            # importer CSV, console (DebugConsole), phím debug (DebugKeys) và các bảng của nó, đo
-│                    # FPS; art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX và
+│                    # FPS, BugReport (F8 báo lỗi); art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX và
 │                    # nhạc tạm (am-thanh.md, mục 13): hai thư mục này không vào bản build
 ├─ tests/            # scenarios/: bài thử chạy trong test_arena (kiem-thu.md, mục 2); từ S7 thêm test GdUnit4.
 │                    # Không vào bản build
@@ -90,7 +94,7 @@ Main (Node)                   main.gd
 └─ Fader (CanvasLayer)        màn đen khi chuyển khu
 ```
 
-- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Chơi mới hoặc Tiếp tục → mở `main.tscn` → `SceneManager` gắn level. Khi chưa có menu chính, main scene tạm là `levels/test/test_marsh.tscn` (đặt ở S1-01), để bản build mở thẳng cảnh thử.
+- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Chơi mới hoặc Tiếp tục → mở `main.tscn` → `SceneManager` gắn level. Tới khi có `main.tscn` (S11), menu chính mở thẳng các cảnh thử: Thí Luyện và trận Hà Bá.
 - Đổi khu vực chỉ thay con của `LevelRoot`; Player, camera, HUD giữ nguyên nên không mất trạng thái.
 - `SceneManager.load_level(level_path, spawn_id)`: làm tối → giải phóng level cũ → tạo level mới → đặt Player tại `spawn_id` (một Linh Đài hoặc `Marker3D`) → phát `EventBus.area_entered` → làm sáng.
 - Trước S11 (chưa có `SceneManager`), các bản thử chỉ có một level, đặt thẳng trong `main.tscn`.
@@ -151,6 +155,7 @@ TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, 
 | 7 | `SaveManager` | `autoload/save_manager.gd` | `GameState` ↔ JSON | S12 |
 | 8 | `AudioManager` | `autoload/audio_manager.gd` | Nhạc, âm nền, SFX, bus | S5 |
 | 9 | `SceneManager` | `autoload/scene_manager.gd` | Chuyển khu vực, truyền tống | S11 |
+| 10 | `BugReport` | `tools/bug_report.tscn` | F8: chụp màn hình, ghi chú, lưu ra `user://bug_reports/`; có trong mọi bản build | S6 |
 
 **Quy tắc**
 
@@ -189,7 +194,8 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `reputation_changed(faction_id, rank)` | GameState | Màn danh vọng | S11 |
 | `dao_tam_changed(value)` | GameState | UI, NPC | S11 |
 | `game_saved(slot)`, `game_loaded(slot)` | SaveManager | HUD (biểu tượng đang lưu) | S12 |
-| `settings_changed(section, key)` | Settings | Hệ thống áp cài đặt | S12 |
+| `settings_changed(section, key)`; `section` là `input` thì `key` là tên hành động, rỗng khi khôi phục cả bộ | Settings | Player, CameraRig, LevelLook, AudioManager, HUD | S6 |
+| `input_device_changed(with_pad)` | Settings | HUD, bảng gợi ý phím: đổi tên phím | S6 |
 
 ```gdscript
 # autoload/event_bus.gd — chỉ chứa signal, không chứa logic
@@ -299,9 +305,11 @@ Code: `autoload/time_scale.gd`.
 | Mở vòng chọn Pháp | `TimeScale.request(&"radial", 0.2)`; đóng: `TimeScale.release(&"radial")` |
 | Người chơi đổi tốc độ game | `TimeScale.base_time_scale = 0.8` |
 | Lệnh `speed` của console (chỉ bản debug) | `TimeScale.debug_scale = 0.5` |
+| Menu dừng hẳn game | `TimeScale.hold_pause(&"pause", true)`; đóng menu: `TimeScale.hold_pause(&"pause", false)` |
 
 - Gọi lại cùng `id` thì ghi đè (hitstop liên tiếp chỉ kéo dài, không cộng dồn).
-- Tạm dừng game dùng `get_tree().paused`, không dùng `TimeScale`: mức chậm nhất là 0,01, để không chỗ nào phải chia cho `delta` bằng 0.
+- Tạm dừng hẳn thì gọi `hold_pause()`, không xin tốc độ bằng 0: mức chậm nhất là 0,01, để không chỗ nào phải chia cho `delta` bằng 0. Chỉ `TimeScale` gán `get_tree().paused`; mỗi menu giữ bằng `id` riêng, game chạy lại khi không còn ai giữ. Từng menu tự nhớ trạng thái cũ rồi trả lại thì hai menu mở chồng, đóng lệch thứ tự là game kẹt đứng (lỗi của S6).
+- Khung F8 mở đè lên menu khác được, nên menu nào nhận phím trong lúc game dừng phải bỏ qua khi `BugReport.is_open()`; kế thừa `GameMenu` là có sẵn.
 - Thứ vẫn chạy trong lúc khựng hình (rung màn hình) dùng `TimeScale.real_delta`, không lấy `delta / Engine.time_scale`: Godot chốt tốc độ ở đầu khung hình, nên `delta` của khung hình vừa trúng đòn vẫn theo tốc độ cũ và phép chia ra số lớn gấp 20 lần.
 - Đo thời gian trong gameplay (bộ đệm phím, khung bất tử) bằng tổng `delta`, tức thời gian game, để hitstop không "ăn" mất các khoảng đó.
 
@@ -389,11 +397,14 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 | `lock_on` | Chuột giữa | R3 | Joypad Button 8 | Tùy chọn |
 | `swap_weapon` | 1, 2 | D-pad ←, → | Joypad Button 13, 14 | Tùy chọn |
 | `pause` | Esc | Start / Menu | Joypad Button 6 | |
-| `heavy_attack` | (chưa gán) | (chưa gán) | — | Chỉ dùng khi bật trợ năng "đòn nặng ở nút riêng" |
+| `heavy_attack` | F | RT | Joypad Axis 5 + | Chỉ dùng khi bật trợ năng "đòn nặng ở nút riêng" |
+| `ui_accept`, `ui_cancel` | Enter, Space; Esc | A; B | Joypad Button 0; 1 | Xác nhận, quay lại trong menu. Hành động có sẵn của Godot nhưng mặc định không có nút tay cầm, nên dự án khai lại (S6) |
 | `aim_left`, `aim_right`, `aim_up`, `aim_down` | — (dùng vị trí con trỏ chuột) | Cần phải | Joypad Axis 2, 3 | Đổi mục tiêu khi khóa (S4), chọn ô vòng chọn (S9); deadzone 0,5 |
 
 - Không có hành động nào bắt bấm nhiều nút cùng lúc (yêu cầu trợ năng của tài liệu thiết kế).
 - Gợi ý nút trên màn hình đọc từ Input Map, nên đổi phím thì gợi ý đổi theo.
+- Bảng trên là phím mặc định. `Settings` đọc phím người chơi đã đổi trong `user://settings.cfg` rồi sửa Input Map lúc mở game. Hành động đổi được nằm trong `Settings.ACTIONS`; thêm hành động mới (`swap_weapon` ở S9) thì thêm vào đó và vào `InputPrompt.ACTION_NAMES`.
+- Xét một phím vừa nhấn trong `_unhandled_input()` thì gọi `Settings.pressed(event, action)`, đừng gọi `event.is_action_pressed(action)`: hành động có thể gán vào cò hoặc cần tay cầm, mà bóp cò thì sự kiện tới liên tục và lần nào Godot cũng báo là nhấn. `Input.is_action_just_pressed_by_event()` không thay được: sự kiện tới trong nhịp vật lý thì nó báo "vừa nhấn" muộn một nhịp, và giao diện phóng to thì sự kiện chuột là bản sao nên nó không nhận ra.
 - Lăn chuột để đổi mục tiêu khi khóa: `Targeting` đọc thẳng `InputEventMouseButton`, không qua Input Map.
 - Phím debug (F1–F12) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
 
@@ -407,8 +418,10 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 
 - Một Theme chung `ui/theme/main_theme.tres` với font pixel đủ dấu tiếng Việt, đặt ở Project Settings → GUI → Theme → Custom nên mọi `Control` tự dùng. Chữ thân là cỡ mặc định; tiêu đề đặt `theme_type_variation` là `TitleLabel` hoặc `HeadingLabel` thay vì tự đổi cỡ, vì font pixel chỉ nét ở bội số của 12 ([phong-cach-art.md](phong-cach-art.md), mục 7).
 - **Dùng được bằng tay cầm:** mỗi màn hình đặt focus ban đầu (`grab_focus()`) và nối focus giữa các nút; không có nút nào chỉ bấm được bằng chuột.
-- Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm): `InputPrompt.device_of(event)` cho biết thiết bị, `InputPrompt.name_of(action, with_pad)` cho tên phím theo Input Map.
+- Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm): `Settings.with_pad` cho biết thiết bị, `EventBus.input_device_changed` báo khi đổi, `InputPrompt.name_of(action)` cho tên phím theo Input Map.
 - Menu mở khi game vẫn chạy (Linh Đài) thì người chơi ở trạng thái `Rest`; menu gọi `player.end_rest()` khi đóng. Menu dừng game (tạm dừng, console) thì đặt `process_mode` là Always.
+- Menu mới kế thừa `GameMenu` (`ui/menus/game_menu.gd`): lo mở, đóng, đặt focus đầu tiên, nút quay lại, trả focus về chỗ cũ khi menu con đóng, và âm của nút. Menu con là node con của menu gọi nó, mở bằng `open_child()`.
+- Giao diện vẽ cho cửa sổ 1920×1080. `Settings` đặt `content_scale_factor` theo cửa sổ: từ 1080p trở lên thì phóng theo nấc 0,5 để font pixel còn nét, nhỏ hơn thì thu vừa khít.
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 
@@ -440,7 +453,7 @@ Cách đo: [kiem-thu.md](kiem-thu.md), mục 10. Kết quả ghi vào nhật ký
 
 - `LevelLook` (`levels/level_look.gd`) áp mức đồ họa vào khu: mỗi level một node, trỏ tới `WorldEnvironment`, `CameraRig` và vật liệu nước của khu. Đèn và hạt cần đổi theo mức thì cho vào nhóm `lamp_lights`, `ambient_particles`.
 - `LevelLook` cũng đặt `cloud_shadow`, tham số shader toàn cục cho độ đậm của bóng mây (Project Settings → Globals → Shader Globals). Trong nhà để 0.
-- Trước khi có `Settings` (S6), mức đang dùng là biến `preset` của `LevelLook`; F11 đổi khi thử.
+- Mức đang dùng đọc từ `Settings` (`video/preset`), đổi trong Cài đặt là áp ngay. Máy chỉ có GPU tích hợp mặc định `thap`, máy khác `chuan`. F11 đổi tạm khi thử, không ghi vào cài đặt.
 - Khi có `main.tscn`, `CameraRig` nằm ngoài level nên không gán sẵn trong Inspector được: scene gốc gán `camera_rig` cho `LevelLook` lúc gắn level, và gán `level_look` của level mới cho `DebugKeys`.
 
 ## 17. Những điều không làm

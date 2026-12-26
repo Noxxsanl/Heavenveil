@@ -67,8 +67,8 @@ var facing := Vector3.BACK
 var buffer := InputBuffer.new()
 ## Đã giữ nút tụ lực bao lâu, tính từ lúc nhấn.
 var charge_held := 0.0
-## Trợ năng "đòn nặng ở nút riêng" (S6 nối với Cài đặt): giữ Đánh không tụ lực nữa, nhấn
-## heavy_attack là vào tụ lực.
+## Trợ năng "đòn nặng ở nút riêng", lấy trong Cài đặt: giữ Đánh không tụ lực nữa, nhấn heavy_attack
+## là vào tụ lực.
 var separate_heavy_button := false
 ## Còn trong khoảng này thì trúng đòn vẫn mất máu nhưng không choáng.
 var stun_immunity_left := 0.0
@@ -144,6 +144,8 @@ func _ready() -> void:
 	mana.setup(stats.max_mana)
 	hurtbox.defense = stats.defense
 	EventBus.linh_dai_rested.connect(_on_linh_dai_rested)
+	EventBus.settings_changed.connect(_on_settings_changed)
+	separate_heavy_button = Settings.is_on("gameplay", "heavy_attack_button")
 	safe_spot = global_position
 	hurtbox.hit_received.connect(_on_hit_received)
 	hurtbox.perfect_dodged.connect(_on_perfect_dodged)
@@ -428,6 +430,11 @@ func _on_perfect_dodged(info: DamageInfo) -> void:
 func _on_linh_dai_rested(_linh_dai_id: StringName) -> void:
 	if not health.is_dead():
 		revive()
+
+
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == "gameplay" and key == "heavy_attack_button":
+		separate_heavy_button = Settings.is_on(section, key)
 
 
 ## Tầm tự nhắm của đòn: phép xa hơn, Bí Kỹ lướt tới đâu thì nhắm tới đó.

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="WaveSet" format=3]
+
+[ext_resource type="Script" path="res://data/classes/wave_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://data/classes/wave_data.gd" id="2_wave"]
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac.tscn" id="tt"]
+[ext_resource type="PackedScene" path="res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn" id="cp"]
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn" id="ta"]
+
+[sub_resource type="Resource" id="Resource_dot_01"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt")])
+
+[sub_resource type="Resource" id="Resource_dot_02"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt")])
+
+[sub_resource type="Resource" id="Resource_dot_03"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("cp")])
+
+[sub_resource type="Resource" id="Resource_dot_04"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt"), ExtResource("tt")])
+
+[sub_resource type="Resource" id="Resource_dot_05"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt"), ExtResource("cp"), ExtResource("cp")])
+
+[sub_resource type="Resource" id="Resource_dot_06"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("ta"), ExtResource("tt")])
+
+[sub_resource type="Resource" id="Resource_dot_07"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("cp")])
+
+[sub_resource type="Resource" id="Resource_dot_08"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("cp"), ExtResource("cp")])
+
+[sub_resource type="Resource" id="Resource_dot_09"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("ta"), ExtResource("ta")])
+
+[sub_resource type="Resource" id="Resource_dot_10"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("cp"), ExtResource("cp"), ExtResource("cp")])
+
+[sub_resource type="Resource" id="Resource_dot_11"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("ta"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("cp"), ExtResource("cp")])
+
+[sub_resource type="Resource" id="Resource_dot_12"]
+script = ExtResource("2_wave")
+enemies = Array[PackedScene]([ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("tt"), ExtResource("cp"), ExtResource("cp"), ExtResource("cp"), ExtResource("cp")])
+
+[resource]
+script = ExtResource("1_set")
+waves = Array[ExtResource("2_wave")]([SubResource("Resource_dot_01"), SubResource("Resource_dot_02"), SubResource("Resource_dot_03"), SubResource("Resource_dot_04"), SubResource("Resource_dot_05"), SubResource("Resource_dot_06"), SubResource("Resource_dot_07"), SubResource("Resource_dot_08"), SubResource("Resource_dot_09"), SubResource("Resource_dot_10"), SubResource("Resource_dot_11"), SubResource("Resource_dot_12")])
+loop_from = 7
+rest_time = 6.0

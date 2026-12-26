@@ -12,10 +12,10 @@
 [ext_resource type="PackedScene" path="res://vfx/bong_lau.tscn" id="5_bong"]
 [ext_resource type="PackedScene" path="res://vfx/suong_nuoc.tscn" id="6_suong"]
 [ext_resource type="Script" path="res://levels/level_look.gd" id="7_look"]
-[ext_resource type="Resource" path="res://data/graphics/chuan.tres" id="8_chuan"]
 [ext_resource type="Material" path="res://art/environment/marsh/nuoc_01.tres" id="9_nuoc"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="10_hud"]
 [ext_resource type="NavigationMesh" path="res://levels/test/test_marsh_nav.tres" id="nav_marsh"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mrsh1"]
 sky_top_color = Color(0.52, 0.66, 0.85, 1)
@@ -569,11 +569,13 @@ script = ExtResource("7_look")
 world_environment = NodePath("../WorldEnvironment")
 camera_rig = NodePath("../CameraRig")
 water_material = ExtResource("9_nuoc")
-preset = ExtResource("8_chuan")
 cloud_shadow = 0.35
 
 [node name="DebugKeys" type="Node" parent="." unique_id=600420346 node_paths=PackedStringArray("camera_rig", "level_look", "player")]
 script = ExtResource("3_d8kvi")
 camera_rig = NodePath("../CameraRig")
 level_look = NodePath("../LevelLook")
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("pause_menu")]
 player = NodePath("../Player")

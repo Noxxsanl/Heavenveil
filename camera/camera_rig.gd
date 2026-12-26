@@ -87,7 +87,7 @@ const SHAKE_STEP := 0.03
 ## Mức rung giảm chừng này mỗi giây thực.
 @export_range(0.1, 10.0, 0.1, "suffix:/s") var shake_decay := 1.5
 
-## Tắt được trong Cài đặt (S6).
+## Theo khóa gameplay/screen_shake của Cài đặt.
 var shake_enabled := true
 ## Kẻ cần nhìn thấy cùng lúc với target. BossArena gán khi mở trận và bỏ khi hết trận.
 var partner: Node3D
@@ -112,6 +112,8 @@ func _ready() -> void:
 	var player := target as Player
 	if player != null:
 		player.shaken.connect(add_trauma)
+	shake_enabled = Settings.is_on("gameplay", "screen_shake")
+	EventBus.settings_changed.connect(_on_settings_changed)
 
 
 func _process(_delta: float) -> void:
@@ -160,6 +162,11 @@ func snap_to_target() -> void:
 		_partner_shift = _wanted_shift()
 		global_position = target.global_position + _partner_shift
 	reset_physics_interpolation()
+
+
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == "gameplay" and key == "screen_shake":
+		shake_enabled = Settings.is_on(section, key)
 
 
 func _wanted_shift() -> Vector3:

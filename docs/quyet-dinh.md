@@ -47,6 +47,10 @@
 | QĐ-031 | Vách cao quá ngực (từ 2 m) chặn đòn cận chiến của cả hai bên, tên và phép; vách 1 m thì không. Trả lời CQ-10, phương án (a) | Nấp sau trụ có tác dụng với mọi loại đòn. Dò bằng một tia ngang ngực, 1,2 m, từ người ra đòn tới mục tiêu, cùng độ cao với đường tên bay. Thứ tự bay tới mục tiêu (tên, sóng) thì tự dò vách riêng hoặc không bị chặn | Đề xuất (26/12/2026), đã làm ở S5 | [kien-truc.md](kien-truc.md), mục 8; [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 4 |
 | QĐ-032 | Bí Kỹ và Pháp bấm bằng chuột hay bàn phím đều ngắm theo con trỏ; bấm bằng tay cầm thì theo hướng cần. Sau đó tự xoay về địch gần hướng ngắm: phép tới 12 m, Bí Kỹ tới 5,9 m (quãng lướt cộng tầm chém) | Phím mặc định của Pháp là Q, bấm lúc tay phải vẫn cầm chuột, nên ngắm theo con trỏ như nút Đánh (QĐ-027). Riêng nút Đánh bấm bằng phím thì vẫn theo hướng chạy | Đề xuất (26/12/2026), đã làm ở S5 | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 10 |
 | QĐ-033 | Trong trận boss, khung hình lệch về phía boss 35% quãng cách, nhiều nhất 3,4 m | Khung hình cao 11,25 m, đấu trường rộng 24 m: camera chỉ bám người chơi thì boss ở đầu kia nằm ngoài khung hình, không thấy nó báo đòn. Phóng khung hình ra thì sai mật độ pixel đã chốt ở QĐ-021 | Đề xuất (26/12/2026), đã làm ở S5 | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 11; `partner_*` của `CameraRig` |
+| QĐ-034 | "Đấu trường 10 phút" của cổng M1 là cảnh riêng, tên trong game là Thí Luyện: quái ra theo 12 đợt khó dần rồi quay vòng, chết thì đánh lại đợt đó, hết giờ thì hỏi muốn làm gì tiếp | `test_arena` là sân thử đòn, quái đứng yên một chỗ nên không có gì để đo sau 10 phút. Nút người chơi tự chọn lúc hết giờ trả lời thẳng câu "có muốn đánh tiếp không" của cổng M1 | Đề xuất (26/12/2026), đã làm ở S6 | [can-bang.md](can-bang.md), mục 6; [playtest.md](playtest.md), mục 5 |
+| QĐ-035 | Game mở ra ở màn hình chính, thay cho cảnh đầm lầy. Đồ họa tự chọn mức Thấp trên máy chỉ có GPU tích hợp | Người chơi thử dùng bản release, không có tham số dòng lệnh để chọn cảnh | Đề xuất (26/12/2026), đã làm ở S6 | [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7–8 |
+| QĐ-036 | Game tự ghi một sổ cho mỗi buổi chơi vào `user://playtest/`, chỉ trên máy người chơi, không có tên, không gửi đi đâu | Đếm tay số lần chết, lần thử boss trong lúc quan sát thì dễ sót; người chơi ở xa thì không quan sát được. Bỏ khi hết chơi thử | Đề xuất (26/12/2026), đã làm ở S6 | [playtest.md](playtest.md), mục 5, 10; `levels/test/trial.gd` |
+| QĐ-037 | Chỉ `TimeScale` được dừng hẳn game, mỗi menu xin bằng một `id` (`hold_pause()`) | F8, console, Tạm dừng, bảng kết quả mở chồng lên nhau được. Từng menu tự nhớ trạng thái cũ thì đóng lệch thứ tự là game kẹt đứng | Đề xuất (26/12/2026), đã làm ở S6 | [kien-truc.md](kien-truc.md), mục 9 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -103,6 +107,8 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S4-08 | Animation tạm cho 2 quái: báo đòn, đánh, trúng đòn, chết; 3 hướng | Mô hình 3D dựng từ khối (QĐ-019), động tác khóa góc khớp (QĐ-026), một bộ cho mọi hướng |
 | S5-08 | Sprite tạm boss (128 px) + đạo cụ hồ lô, Linh Đài | Mô hình 3D dựng từ khối (QĐ-019): Hà Bá có đuôi bảy khúc uốn bằng code, hồ lô cầm tay, bùa Hỏa Phù, Linh Đài, Tàn Niệm |
 | S5-09 | Âm trúng đòn từ thư viện miễn phí | Bốn bộ âm trúng đòn đã có từ S3, tổng hợp bằng script. S5 làm tiếng gầm và âm của boss, cùng cách; không tải gì |
+| S6, ghi chú kỹ thuật | `remap()` xóa phím cũ cùng loại thiết bị rồi gán phím mới | `Settings.rebind()`: phím mới đang thuộc hành động khác thì hai hành động đổi chỗ, nên không hành động nào mất phím |
+| S6-02, demo cuối sprint | Đấu trường 10 phút | Cảnh `test_thi_luyen` (QĐ-034) |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -189,6 +195,12 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [phong-cach-art.md](phong-cach-art.md), mục 3 (S5) | Dáng và màu của Hà Bá: thân người, đầu cá sấu, đuôi rắn bảy khúc; phase 2 thì vằn trên thân sáng lên | Chỉnh sau khi xem trong game |
 | [am-thanh.md](am-thanh.md), mục 3 (S5) | Nhạc trận, hai đoạn nhạc ngắn, âm nền tổng hợp bằng script như SFX; phase 2 thêm lớp trống | Tìm nhạc có giấy phép dùng được, hoặc đặt làm |
 | [kiem-thu.md](kiem-thu.md), mục 4 (S5) | Console mở ra thì game dừng; `kill_all` bỏ qua boss chưa vào trận | Game vẫn chạy phía sau |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (S6) | Đòn nặng ở nút riêng mặc định là F và RT; khóa mục tiêu, phép, Bí Kỹ giữ nguyên | Phím khác, chọn sau khi thử tay cầm thật |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (S6) | Giao diện phóng theo nấc nửa lần từ 1080p trở lên, nhỏ hơn thì thu vừa khít | Thanh trượt cỡ chữ riêng |
+| [kiem-thu.md](kiem-thu.md), mục 4 (S6) | F8 không tự mở Explorer, chỉ có nút "Mở thư mục" | Tự mở như bản đặc tả đầu: cửa sổ che mất game giữa trận |
+| [can-bang.md](can-bang.md), mục 6 (S6) | Bảng 12 đợt của Thí Luyện, nghỉ 6 giây, quay lại từ đợt 7 | Chỉnh sau khi có người chơi thử |
+| [chien-dau.md](dac-ta/chien-dau.md) (S6) | Bảng gợi ý phím ở mép phải: làm đủ 3 lần thì dòng đó mất | Một màn hướng dẫn trước khi vào trận |
+| [am-thanh.md](am-thanh.md) (S6) | Sáu âm giao diện tổng hợp bằng script; ảnh nền màn hình chính là ảnh chụp góc đầm | Tìm âm có giấy phép; vẽ ảnh riêng |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 | Mọi xuất thân bắt đầu với áo tử tù (Phòng ngự 6) | Mỗi xuất thân một bộ giáp |

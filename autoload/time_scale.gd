@@ -31,6 +31,8 @@ var real_delta := 0.0
 var _last_tick := 0
 # id → {"scale": float, "until": int}; until = -1 nghĩa là giữ tới khi release()
 var _requests: Dictionary[StringName, Dictionary] = {}
+# Những nơi đang giữ game dừng hẳn
+var _pause_holders: Dictionary[StringName, bool] = {}
 
 
 func _ready() -> void:
@@ -69,6 +71,16 @@ func request(id: StringName, scale: float, duration := -1.0) -> void:
 func release(id: StringName) -> void:
 	if _requests.erase(id):
 		_apply()
+
+
+## Dừng hẳn game (on), hoặc thôi giữ. Mỗi menu giữ bằng id riêng và game chạy lại khi không còn ai giữ, nên
+## menu mở chồng lên nhau rồi đóng theo thứ tự nào cũng không bỏ quên game đang dừng.
+func hold_pause(id: StringName, on: bool) -> void:
+	if on:
+		_pause_holders[id] = true
+	else:
+		_pause_holders.erase(id)
+	get_tree().paused = not _pause_holders.is_empty()
 
 
 func _apply() -> void:

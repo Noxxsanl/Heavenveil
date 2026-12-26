@@ -1,0 +1,41 @@
+THIÊN MẠC - BẢN CHƠI THỬ 0.1.0
+================================
+
+Cảm ơn bạn đã chơi thử. Mất khoảng 30-40 phút.
+Đây là bản đang làm dở: hình và tiếng còn tạm, chưa có cốt truyện, tắt game là mất tiến độ.
+
+
+1. MỞ GAME
+
+- Giải nén cả file zip ra một thư mục, rồi mở Heavenveil.exe. Không phải cài gì.
+- Windows có thể hiện khung xanh "Windows protected your PC", vì game chưa có chữ ký số.
+  Bấm "More info" (Thông tin thêm), rồi "Run anyway" (Vẫn chạy).
+- Lần mở đầu tiên có thể đứng hình vài giây.
+- Chơi bằng tay cầm hoặc bàn phím và chuột đều được. Đổi phím ở Cài đặt > Đổi phím.
+
+
+2. CHƠI GÌ TRƯỚC
+
+- "Thí Luyện (10 phút)": đánh từng đợt địch. Hết giờ thì game hỏi bạn muốn làm gì tiếp.
+- "Đánh Hà Bá": trận với một con trùm. Thua thì đứng dậy ở chỗ nghỉ, quay lại đánh tiếp.
+  Thử tối đa 6 lần, hoặc khoảng 15 phút. Chán lúc nào thì dừng lúc đó, không sao cả.
+
+Game có nhắc phím ở mép phải màn hình. Chỗ nào không hiểu thì cứ ghi lại: đó là thứ cần biết nhất.
+
+
+3. THẤY LỖI, HOẶC CÓ ĐIỀU MUỐN NÓI
+
+- Nhấn F8 bất cứ lúc nào. Game tự dừng và chụp màn hình; bạn gõ vài chữ rồi bấm Lưu.
+- Game giật: vào Cài đặt, đổi Đồ họa sang Thấp.
+- Muốn thoát: nhấn Esc (tay cầm: Start), rồi chọn "Thoát game".
+
+
+4. GỬI LẠI
+
+- Nhấn Windows + R, gõ %APPDATA%\Heavenveil rồi Enter.
+- Nén hai thư mục này lại và gửi cho người đưa game cho bạn:
+    playtest       game tự ghi: tới đợt mấy, ngã vì đòn nào, thử trùm mấy lần
+    bug_reports    những gì bạn đã lưu bằng F8 (không có thư mục này nếu bạn chưa bấm F8)
+- Game không tự gửi gì qua mạng. Hai thư mục trên không ghi tên bạn. Báo lỗi F8 có kèm ảnh màn hình
+  của game, đời máy, đời card đồ họa và bản Windows.
+- Chơi xong muốn xóa: xóa thư mục vừa giải nén và thư mục %APPDATA%\Heavenveil.

@@ -10,10 +10,6 @@ const MUFFLE_BUSES: Array[StringName] = [&"Music", &"Ambient"]
 const BUS_OF_KEY: Dictionary[String, StringName] = {
 	"master": &"Master", "music": &"Music", "sfx": &"SFX", "ambient": &"Ambient", "ui": &"UI",
 }
-## Phần trăm mặc định của năm thanh trượt; từ S6 đọc trong Settings.
-const DEFAULT_VOLUMES: Dictionary[String, int] = {
-	"master": 80, "music": 70, "sfx": 80, "ambient": 70, "ui": 70,
-}
 ## Âm báo gameplay: nhạc nhỏ đi chừng này rồi trả lại sau chừng này giây.
 const DUCK_DB := -4.0
 const DUCK_TIME := 0.6
@@ -60,6 +56,7 @@ func _ready() -> void:
 		_pool.append(player)
 	for key: String in BUS_OF_KEY:
 		_apply_volume(key)
+	EventBus.settings_changed.connect(_on_settings_changed)
 
 
 ## Chuyển nhạc, hai bài đan chéo nhau trong fade giây. Đang phát đúng bài đó thì thôi.
@@ -151,11 +148,17 @@ func _end_muffle(id: StringName, request: int) -> void:
 		muffle(id, false)
 
 
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == "audio":
+		_apply_volume(key)
+
+
+## Âm lượng của một bus theo thanh trượt trong Cài đặt.
 func _apply_volume(key: String) -> void:
-	var percent := DEFAULT_VOLUMES[key]
+	var percent: int = Settings.value("audio", key)
 	var bus := AudioServer.get_bus_index(BUS_OF_KEY[key])
 	var extra := _duck_db if key == "music" else 0.0
-	AudioServer.set_bus_volume_db(bus, linear_to_db(percent / 100.0) + extra)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxi(percent, 1) / 100.0) + extra)
 	AudioServer.set_bus_mute(bus, percent == 0)
 
 

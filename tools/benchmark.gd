@@ -33,9 +33,9 @@ func _run() -> void:
 		"%s · %s · cửa sổ %s · %s" % [
 				Time.get_datetime_string_from_system(false, true),
 				RenderingServer.get_video_adapter_name(),
-				Vector2i(get_viewport().get_visible_rect().size), level_look.owner.scene_file_path]]
+				get_window().size, level_look.owner.scene_file_path]]
 	await get_tree().create_timer(START_UP).timeout
-	for path: String in LevelLook.PRESET_PATHS:
+	for path: String in LevelLook.PRESET_PATHS.values():
 		var preset := load(path) as GraphicsPreset
 		level_look.apply_preset(preset)
 		await get_tree().create_timer(WARM_UP).timeout

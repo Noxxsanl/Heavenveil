@@ -214,7 +214,7 @@ Dòng thời gian một cú né thường:
 ## 14. Độ khó và trợ năng
 
 - Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Đổi được bất cứ lúc nào trong Cài đặt (thiết kế).
-- **S6:** đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
+- **S6** (đã làm 26/12/2026): đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`, mặc định F và RT) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
 - **S9:** vòng chọn có chế độ nhấn để mở và nhấn để đóng.
 - **S12:** tốc độ game 70–100%; tắt rung tay cầm; ẩn gợi ý nút.
 - Không QTE, không bắt bấm liên tục (thiết kế).

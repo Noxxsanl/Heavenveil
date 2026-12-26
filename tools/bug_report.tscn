@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/bug_report.gd" id="1_report"]
+
+[node name="BugReport" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+visible = false
+script = ExtResource("1_report")
+
+[node name="Shade" type="ColorRect" parent="."]
+color = Color(0.03, 0.02, 0.04, 0.72)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+
+[node name="Form" type="VBoxContainer" parent="Center/Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Form"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Báo lỗi, góp ý"
+horizontal_alignment = 1
+
+[node name="Ask" type="Label" parent="Center/Panel/Form"]
+layout_mode = 2
+text = "Bạn vừa làm gì và thấy gì lạ? Ảnh màn hình đã chụp sẵn.
+Ctrl+Enter để lưu nhanh."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Note" type="TextEdit" parent="Center/Panel/Form"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+placeholder_text = "Ví dụ: né vào góc tường thì bị kẹt"
+wrap_mode = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Save" type="Button" parent="Center/Panel/Form/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lưu"
+
+[node name="Cancel" type="Button" parent="Center/Panel/Form/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Thôi"
+
+[node name="Done" type="VBoxContainer" parent="Center/Panel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DoneTitle" type="Label" parent="Center/Panel/Done"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Đã ghi lại, cảm ơn bạn"
+horizontal_alignment = 1
+
+[node name="Path" type="Label" parent="Center/Panel/Done"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(812, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Done"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="OpenFolder" type="Button" parent="Center/Panel/Done/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mở thư mục"
+
+[node name="Resume" type="Button" parent="Center/Panel/Done/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Chơi tiếp"

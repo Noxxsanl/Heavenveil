@@ -1,11 +1,11 @@
 # Bảng cân bằng
 
-> **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá.
+> **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá, từ S6 thêm Thí Luyện và cách chỉnh số theo lời người chơi thử.
 > **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); lập Google Sheets (S7).
 > **Nguồn:** công thức và số gốc ở [du-lieu.md](du-lieu.md), mục 5 và 7; tên thuộc tính ở [thuat-ngu.md](thuat-ngu.md), mục 3; thuộc tính khởi đầu của xuất thân ở [thiet-ke.md](thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring".
 > **Cập nhật:** 26/12/2026
 
-File này không đặt số mới: bảng ở mục 1–3 tính ra từ công thức của [du-lieu.md](du-lieu.md), bảng ở mục 4 tính và đo từ dữ liệu của game. Đổi công thức hoặc số gốc thì sửa ở nguồn trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
+File này không đặt số mới: bảng ở mục 1–3 tính ra từ công thức của [du-lieu.md](du-lieu.md), bảng ở mục 4 và 6 tính và đo từ dữ liệu của game. Đổi công thức hoặc số gốc thì sửa ở nguồn trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
 
 ## 1. Thuộc tính
 
@@ -166,3 +166,58 @@ Chạy lại một trận: `<godot> --headless --path . --fixed-fps 60 --script 
 - Tab, cột và locale của bảng tính: [du-lieu.md](du-lieu.md), mục 1, 4 và 8.
 - Các bảng ở mục 1–3 là kết quả mong đợi: công thức trong bảng tính phải cho ra đúng các số này. Test tự động cũng dùng các số đó ([kiem-thu.md](kiem-thu.md), mục 2).
 - Từ lúc có bảng tính, số trong bảng tính là đúng ([du-lieu.md](du-lieu.md), đoạn đầu). Đổi số trong bảng tính thì tính lại các bảng ở đây.
+
+## 6. Thí Luyện (S6-04)
+
+Đấu trường 10 phút của cổng M1, cảnh `test_thi_luyen`. Bảng đợt ở `data/waves/thi_luyen.tres`; sửa trong Inspector là có hiệu lực.
+
+### 6.1 Bảng đợt
+
+TT là Thủy tặc, CP là lính Chấp Pháp, TA là Thủy tặc tinh anh. Hết đợt 12 thì quay lại đợt 7. Có 10 giây trước đợt đầu, 6 giây nghỉ giữa hai đợt.
+
+| Đợt | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TT | 1 | 2 | 1 | 3 | 2 | 1 | 4 | 3 | | 4 | 3 | 8 |
+| CP | | | 1 | | 2 | | 1 | 2 | | 3 | 2 | 4 |
+| TA | | | | | | 1 | | | 2 | | 1 | |
+
+Mỗi đợt đầu dạy một thứ: đợt 1 đánh một con, đợt 3 có tên bay, đợt 6 có thanh Thế. Đợt 12 có 12 con, bằng giới hạn hiệu năng của một khu.
+
+### 6.2 Đo bằng người chơi máy
+
+Ngày 26/12/2026, bài `test_waves`, mỗi hàng là trung bình hai lượt. Ô ghi số giây đánh, số nhát trúng, và số lần chết nếu có.
+
+| Đợt | Mới chơi (0,4) | Vừa (0,6) | Giỏi (0,9) |
+|---|---|---|---|
+| 1–4 | 5–13 giây, 0–3 nhát | 4–13 giây, 0–4 nhát | 4–12 giây, 0–2 nhát |
+| 5 | 28 giây, 4 nhát | 24 giây, 7 nhát | 18 giây, 3 nhát |
+| 6 | 12 giây, 3 nhát | 9 giây, 1 nhát | 13 giây, 3 nhát |
+| 7 | 22 giây, 8 nhát | 20 giây, 5 nhát | 15 giây, 2 nhát |
+| 8 | 21 giây, 7 nhát | 26 giây, 3 nhát | 28 giây, 6 nhát, chết 0,5 |
+| 9 | 14 giây, 3 nhát | 15 giây, 4 nhát | 9 giây, 0 nhát |
+| 10 | 73 giây, 26 nhát, chết 1,5 | 32 giây, 4 nhát | 21 giây, 3 nhát |
+| 11 | 39 giây, 9 nhát, chết 0,5 | 21 giây, 6 nhát | 30 giây, 5 nhát |
+| 12 | 74 giây, 25 nhát, chết 1 | 49 giây, 13 nhát, chết 0,5 | 34 giây, 9 nhát |
+| **Cả 12 đợt** | **5,3 phút đánh, chết 3 lần** | **3,8 phút, chết 0,5 lần** | **3,3 phút, chết 0,5 lần** |
+
+- Cộng giờ nghỉ thì cả ba tay nghề đều qua đợt 12 trước phút thứ 7, rồi gặp lại đợt 7–12 tới hết giờ.
+- Bộ đợt đầu tiên nhẹ hơn và nghỉ 8 giây: máy tay nghề 0,4 không chết lần nào tới đợt 11, nên đã tăng quái ở đợt 7 trở đi và rút giờ nghỉ.
+- Hai lượt mỗi hàng là ít: đọc như cỡ của con số, đừng so chênh lệch vài giây.
+
+### 6.3 Người chơi thử nói gì thì chỉnh số nào
+
+Mỗi lần chỉnh một số, chỉnh khoảng 10–20%, chạy lại bài thử ghi ở cột cuối, rồi mới chỉnh số kế tiếp.
+
+| Nghe hoặc thấy | Chỉnh | Ở đâu | Đang là | Kiểm lại bằng |
+|---|---|---|---|---|
+| "Chém nhẹ hều, không thấy trúng" | `hitstop`, `shake` của từng đòn | `data/attacks/atk_kiem_*.tres` | Khựng 0,05 giây; nhát 3 là 0,07; tụ lực 0,08 | `test_rules` |
+| "Chém chậm, bấm không ăn" | Khung lấy đà, khung hồi, cửa sổ nối đòn | `data/attacks/atk_kiem_*.tres` | [chien-dau.md](dac-ta/chien-dau.md), mục 4 | `test_rules`, `test_combo`; animation phải khớp số khung |
+| "Né rồi mà vẫn trúng" | `iframes_start` nhỏ hơn, `iframes_end` lớn hơn | `data/balance.tres` | 0,10 và 0,40 giây | `test_dodge`, `test_perfect_dodge` |
+| Không ai ra được Né Chuẩn, hoặc ra mà không biết | `perfect_window`, `perfect_slow_duration` | `data/balance.tres` | 0,15 và 0,5 giây | `test_perfect_dodge` |
+| "Bị đánh hội đồng" | Số vé ra đòn cùng lúc `melee_tickets`, `ranged_tickets`; hồi chiêu của từng đòn | `data/balance.tres`; `data/attacks/` | 2 cận chiến, 1 đánh xa | `test_enemies` |
+| "Đứng chờ địch lâu quá" | Như trên, theo chiều ngược lại | Như trên | | `test_enemies` |
+| Thí Luyện quá dễ, quá khó ở một đợt | Số quái của đợt đó, `rest_time` | `data/waves/thi_luyen.tres` | Mục 6.1 | `test_waves` |
+| Hạ Hà Bá trong dưới 3 lần thử, hoặc trận dưới 2,5 phút | Khí Huyết 5.000 lên 6.500 | `data/enemies/boss_ha_ba.tres` | 5.000 | `test_duel`, `test_boss_flow` |
+| Quá 6 lần chưa thắng, chết vì hết máu | Giảm sát thương chiêu làm chết nhiều nhất (sổ ghi có tên chiêu) | `data/attacks/atk_ha_ba_*.tres` | Mục 4.1 | `test_duel`, `test_boss_attacks` |
+| Quá 6 lần chưa thắng, "không kịp thấy đòn" | Thời gian báo đòn dài hơn, đừng giảm sát thương | `data/attacks/atk_ha_ba_*.tres` | Mục 4.1 | `test_boss_attacks`; animation phải khớp số khung |
+| "Boss không cho thở" | Khoảng thở sau chiêu: `boss_rest_min`, `boss_rest_max` | `data/balance.tres` | Mục 4.1 | `test_boss_flow` |

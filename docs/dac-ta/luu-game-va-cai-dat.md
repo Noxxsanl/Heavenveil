@@ -162,7 +162,7 @@ func _migrate_1_to_2(data: Dictionary) -> Dictionary:
 | Mục | Khóa | Giá trị | Mặc định |
 |---|---|---|---|
 | `audio` | `master`, `music`, `sfx`, `ambient`, `ui` | 0–100 | 80, 70, 80, 70, 70 |
-| `video` | `preset` | `thap`, `chuan` | `chuan` |
+| `video` | `preset` | `thap`, `chuan` | `chuan`; máy chỉ có GPU tích hợp thì `thap` |
 | `video` | `window_mode` | `fullscreen`, `windowed` | `fullscreen` |
 | `video` | `vsync` | đúng / sai | đúng |
 | `video` | `show_fps` | đúng / sai | sai |
@@ -175,6 +175,9 @@ func _migrate_1_to_2(data: Dictionary) -> Dictionary:
 | `gameplay` | `language` | `vi` | `vi` |
 | `input` | tên hành động | danh sách phím (dạng từ điển, xem dưới) | không có khóa = phím mặc định |
 
+- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`. **Để S12-02:** `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `radial_toggle` (S9), `language`.
+- `window_mode` là `windowed` thì cửa sổ bằng 85% màn hình, đặt ở giữa. Chạy bản build với `-- --windowed` thì giữ nguyên cửa sổ, để thử và đo FPS; chạy từ Godot cũng vậy.
+- Giao diện tự phóng theo cửa sổ: từ 1080p trở lên theo nấc nửa lần, vì font pixel chỉ nét ở bội số của 12; nhỏ hơn thì thu vừa khít, không dưới 0,5 lần.
 - Âm lượng: `AudioServer.set_bus_volume_db(bus, linear_to_db(v / 100.0))`; 0 thì tắt tiếng bus.
 - Tốc độ game: `TimeScale.base_time_scale = game_speed / 100.0` ([kien-truc.md](../kien-truc.md), mục 9).
 - **Thứ tự áp:** `Settings` (autoload thứ 3) chỉ đọc file và áp phần của nó (Input Map, cửa sổ). `TimeScale` và `AudioManager` đứng sau nên tự đọc `Settings` trong `_ready()` và nghe `settings_changed`.
@@ -197,7 +200,9 @@ func _event_to_dict(e: InputEvent) -> Dictionary:
 
 - Dùng `physical_keycode` (vị trí phím) để WASD vẫn đúng chỗ trên bàn phím khác kiểu.
 - Có nút "Khôi phục mặc định" cho từng thiết bị.
-- Không cho gán một phím cho hai hành động trong cùng nhóm chiến đấu: hỏi đổi chỗ hai hành động.
+- Phím đang thuộc hành động khác thì hỏi có đổi chỗ hai hành động không, với mọi hành động chứ không riêng nhóm chiến đấu. Nhờ vậy không hành động nào bị mất phím.
+- Không gán được: F1–F12, `` ` ``, phím Windows, Print Screen, lăn chuột, cần phải. Chờ 5 giây không nhấn gì thì thôi; Esc để thôi, trừ lúc đang đổi phím Tạm dừng.
+- File hỏng một phần thì bù đúng phần đó bằng mặc định, kể cả khi chỉ phím của một loại thiết bị bị hỏng.
 
 ## 8. Menu chính và menu tạm dừng (S12-03)
 
@@ -214,17 +219,19 @@ func _event_to_dict(e: InputEvent) -> Dictionary:
 
 Góc màn hình hiện phiên bản game (`application/config/version`).
 
-**Menu tạm dừng** — `pause` mở; `get_tree().paused = true`; các menu đặt `process_mode = PROCESS_MODE_WHEN_PAUSED`.
+**Bản S6** (`ui/menus/main_menu.tscn`, là cảnh chính của dự án tới khi có `main.tscn`): Thí Luyện, Đánh Hà Bá, Cài đặt, Thoát game; vào cảnh nào cũng như người chơi mới. S12 thay bằng bảng trên.
+
+**Menu tạm dừng** — `pause` mở, dừng game bằng `TimeScale.hold_pause()`; các menu kế thừa `GameMenu`, chạy cả khi game dừng. Không mở được lúc đang nghỉ ở Linh Đài hoặc đã chết. S6 đã có Tiếp tục, Cài đặt, Về màn hình chính, Thoát game, chưa tự lưu.
 
 | Mục | Từ sprint |
 |---|---|
-| Tiếp tục | S12 |
+| Tiếp tục | S6 |
 | Túi đồ, Trang bị | S9 |
 | Nhật ký nhiệm vụ | S11 |
 | Vạn Thú Lục | S10 |
-| Cài đặt (kèm độ khó của ô đang chơi) | S12 |
-| Về menu chính (tự lưu trước) | S12 |
-| Thoát game (tự lưu trước) | S12 |
+| Cài đặt (kèm độ khó của ô đang chơi) | S6; độ khó: S12 |
+| Về màn hình chính (tự lưu trước) | S6; tự lưu: S12 |
+| Thoát game (tự lưu trước) | S6; tự lưu: S12 |
 
 ## 9. Build tự động (S12-04)
 

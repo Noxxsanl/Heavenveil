@@ -130,7 +130,17 @@ Máy đã kiểm cả bốn ý, bạn tích sau khi chơi.
 - [ ] Nghỉ ở Linh Đài hồi sinh quái thường nhưng không hồi sinh boss đã hạ.
 - [ ] Bí Kỹ và Pháp tốn đúng Linh Lực.
 
-## 8. Bàn giao
+## 8. Review S5
+
+Soạn ngày 26/12/2026 khi mở S6, lấy từ nhật ký; phần chờ bạn chơi thử thì ghi rõ.
+
+- **Đã xong:** code của cả mười việc, từ S5-01 tới S5-10; hai lượt rà soát độc lập, không còn lỗi P0, P1 nào chưa sửa.
+- **Chưa xong (lý do):** mười việc còn "Chờ test": bạn chưa chơi thử theo mục 3. Bốn ý của checklist ở mục 7 máy đã kiểm, bạn tích sau khi chơi.
+- **Giờ dự kiến / thực tế:** 31,5 / chưa ghi. Bạn điền cột "Giờ thực tế" nếu muốn theo dõi.
+- **Điều học được:** người chơi máy đánh trọn trận cho biết sớm trận dài hay ngắn, chiêu nào lấy nhiều máu, trước khi có người chơi thật. Bài thử dừng giữa chừng vì lỗi script vẫn báo đạt, nên giờ lỗi script nào cũng tính là hỏng.
+- **Điều chỉnh cho sprint sau:** S6 làm luôn mà chưa chờ bạn chơi thử S3, S4, S5: bản build của S6 gom cả ba vào một chỗ để thử một lượt. Khí Huyết của Hà Bá giữ 5.000 tới khi có người chơi thật.
+
+## 9. Bàn giao
 
 - Mười việc đã code xong ngày 26/12/2026, đều "Chờ test". Bối cảnh cho S6: [context.md](../context.md).
 - Việc kế tiếp: bạn chơi thử S3, S4, S5 theo mục 3 của ba nhật ký, rồi gõ `/next-sprint` để review S5 và mở S6.

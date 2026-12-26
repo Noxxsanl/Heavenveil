@@ -213,6 +213,8 @@ func _check_poise() -> void:
 	_boss.health.setup(5000.0)
 	await park_player(Vector3(0, 0.05, 9))
 	_boss.global_position = Vector3(0, 0.03, 0)
+	# Vật lý còn thấy boss ở chỗ cũ thêm một nhịp: đặt người chơi vào ngay thì có lúc bị đẩy ra ngoài tầm
+	await ticks(2)
 	await reset_player(Vector3(0, 0.05, 2.4), Vector3.FORWARD)
 	check(_boss.poise.max_poise == 300.0, "Thế 300")
 	_boss.poise.add(299.0)
@@ -220,8 +222,9 @@ func _check_poise() -> void:
 	await ticks(2)
 	check(_boss_state() == &"Stagger" and near(_boss.poise.stagger_left, 3.0, 0.1), "choáng %.1f giây" % _boss.poise.stagger_left)
 	var full := _boss.health.current
+	var gap := _flat(player.global_position - _boss.global_position).length()
 	await tap(&"attack")
-	check(state() == "Execution", "cách 2,4 m vẫn Đoạt Mệnh được vì thân to (%s)" % state())
+	check(state() == "Execution", "cách %.2f m vẫn Đoạt Mệnh được vì thân to (%s)" % [gap, state()])
 	await wait_state(["Idle"])
 	var expected := DamageCalculator.after_defense(player.stats.attack_power * EXECUTION.motion_value, 60.0)
 	check(near(full - _boss.health.current, expected, 0.5), "mất %.0f máu" % (full - _boss.health.current))

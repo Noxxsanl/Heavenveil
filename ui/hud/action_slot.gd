@@ -20,7 +20,7 @@ var _blink_left := 0.0
 
 func _ready() -> void:
 	_icon.texture = icon
-	show_key(false)
+	show_key()
 
 
 func _process(delta: float) -> void:
@@ -34,8 +34,9 @@ func show_number(text: String) -> void:
 	_number.text = text
 
 
-func show_key(with_pad: bool) -> void:
-	_key.text = InputPrompt.name_of(action, with_pad)
+## Viết tên phím của thiết bị đang dùng.
+func show_key() -> void:
+	_key.text = InputPrompt.name_of(action)
 
 
 func set_usable(usable: bool) -> void:

@@ -91,6 +91,47 @@ func _write_all() -> void:
 	_report(_swift_flash().save(FOLDER + "sfx_nhat_thiem.wav", 0.7, 0.8, 0.05), "sfx_nhat_thiem")
 	_report(_fire_cast().save(FOLDER + "sfx_hoa_phu_ban.wav", 0.6, 0.8, 0.05), "sfx_hoa_phu_ban")
 	_report(_fire_burst().save(FOLDER + "sfx_hoa_phu_no.wav", 0.85, 1.4, 0.1), "sfx_hoa_phu_no")
+	# S6: giao diện
+	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
+	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
+	_report(_menu_notes([587.0, 440.0], 0.05).save(FOLDER + "ui_tro_lai.wav", 0.3), "ui_tro_lai")
+	_report(_menu_refused().save(FOLDER + "ui_khong_duoc.wav", 0.34), "ui_khong_duoc")
+	_report(_menu_page(true).save(FOLDER + "ui_mo_menu.wav", 0.34), "ui_mo_menu")
+	_report(_menu_page(false).save(FOLDER + "ui_dong_menu.wav", 0.3), "ui_dong_menu")
+
+
+## Gõ nhẹ lên gỗ, cho con trỏ đi qua từng dòng của menu.
+func _menu_tap(freq: float, decay: float) -> SoundKit:
+	var kit := SoundKit.new(0.12, 700)
+	kit.add_partials(0.0, [Vector3(freq, decay, 1.0), Vector3(freq * 2.7, decay * 0.4, 0.3)], 1.0)
+	kit.add_burst(0.0, 0.004, 2600.0, 1.0, 0.25)
+	return kit
+
+
+## Vài nốt đàn gảy nối nhau: đi lên là đồng ý, đi xuống là quay lại.
+func _menu_notes(notes: Array[float], gap: float) -> SoundKit:
+	var kit := SoundKit.new(0.42, 710)
+	for i: int in notes.size():
+		kit.add_pluck(i * gap, notes[i], 0.32, 0.55, 1.0)
+	return kit
+
+
+## Hai tiếng gõ đục: không làm được.
+func _menu_refused() -> SoundKit:
+	var kit := SoundKit.new(0.24, 720)
+	for i: int in 2:
+		kit.add_partials(i * 0.08, [Vector3(196, 0.035, 1.0), Vector3(392, 0.02, 0.3)], 1.0)
+		kit.add_burst(i * 0.08, 0.006, 420.0, 1.0, 0.5)
+	return kit
+
+
+## Mở, đóng menu: tiếng lật giấy, kèm một nốt đàn.
+func _menu_page(opening: bool) -> SoundKit:
+	var kit := SoundKit.new(0.5, 730 if opening else 731)
+	var sweep := Vector3(1200, 3400, 2200) if opening else Vector3(2600, 1900, 900)
+	kit.add_whoosh(0.0, 0.2, sweep, 0.8, 0.35, 0.7)
+	kit.add_pluck(0.04, 440.0 if opening else 330.0, 0.4, 0.4, 0.8)
+	return kit
 
 
 func _light_swing(i: int) -> SoundKit:

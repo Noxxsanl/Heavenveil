@@ -2,13 +2,13 @@ class_name LevelLook
 extends Node
 ## Không khí của một khu và mức đồ họa đang dùng. Mỗi level đặt một node này, trỏ tới môi trường,
 ## CameraRig và vật liệu nước của nó. Bóng mây là của riêng từng khu; các thứ khác theo
-## GraphicsPreset. Trước khi có Settings (S6), mức đồ họa lấy từ biến preset; F11 đổi khi thử.
+## GraphicsPreset, chọn trong Cài đặt (khóa video/preset). F11 đổi tạm khi thử, không ghi vào Cài đặt.
 ## Đèn và hạt cần theo mức đồ họa thì cho vào nhóm lamp_lights, ambient_particles.
 
-## Danh sách mức đồ họa, từ nhẹ tới nặng.
-const PRESET_PATHS: Array[String] = [
-	"res://data/graphics/thap.tres", "res://data/graphics/chuan.tres",
-]
+## Mức đồ họa theo giá trị của khóa video/preset, từ nhẹ tới nặng.
+const PRESET_PATHS: Dictionary[String, String] = {
+	"thap": "res://data/graphics/thap.tres", "chuan": "res://data/graphics/chuan.tres",
+}
 const WATER_SHADER := preload("res://shaders/water.gdshader")
 const WATER_PLAIN_SHADER := preload("res://shaders/water_plain.gdshader")
 
@@ -16,9 +16,11 @@ const WATER_PLAIN_SHADER := preload("res://shaders/water_plain.gdshader")
 @export var camera_rig: CameraRig
 ## Vật liệu mặt nước của khu; bỏ trống nếu khu không có nước.
 @export var water_material: ShaderMaterial
-@export var preset: GraphicsPreset
 ## Độ đậm của bóng mây trôi trên mặt đất; 0 là trời quang hoặc trong nhà.
 @export_range(0.0, 1.0, 0.05) var cloud_shadow := 0.0
+
+## Mức đang áp; null khi chưa áp.
+var preset: GraphicsPreset
 
 # LevelLook vào cảnh sau cùng. Khi chuyển khu, level cũ có thể rời đi sau khi level mới đã vào;
 # nhờ biến này nó không xóa bóng mây của level mới
@@ -33,9 +35,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	# Bản sao riêng, để bật tắt sương không ghi vào Environment dùng chung của scene
 	world_environment.environment = world_environment.environment.duplicate() as Environment
-	if preset != null:
-		# Đợi các node anh em sẵn sàng rồi mới chỉnh
-		apply_preset.call_deferred(preset)
+	EventBus.settings_changed.connect(_on_settings_changed)
+	# Đợi các node anh em sẵn sàng rồi mới chỉnh
+	_apply_setting.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -65,6 +67,15 @@ func apply_preset(value: GraphicsPreset) -> void:
 
 ## Chuyển sang mức kế tiếp trong PRESET_PATHS, hết thì quay lại đầu (phím F11).
 func cycle_preset() -> void:
-	var current: int = PRESET_PATHS.find(preset.resource_path) if preset != null else -1
-	var next: String = PRESET_PATHS[(current + 1) % PRESET_PATHS.size()]
-	apply_preset(load(next) as GraphicsPreset)
+	var paths := PRESET_PATHS.values()
+	var current := paths.find(preset.resource_path) if preset != null else -1
+	apply_preset(load(paths[(current + 1) % paths.size()]) as GraphicsPreset)
+
+
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == "video" and key == "preset":
+		_apply_setting()
+
+
+func _apply_setting() -> void:
+	apply_preset(load(PRESET_PATHS[Settings.value("video", "preset")]) as GraphicsPreset)

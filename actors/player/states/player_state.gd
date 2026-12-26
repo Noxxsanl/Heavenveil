@@ -11,19 +11,19 @@ var player: Player:
 
 
 func handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"attack"):
+	if Settings.pressed(event, &"attack"):
 		player.press_attack(&"attack", event)
-	elif event.is_action_pressed(&"dodge"):
+	elif Settings.pressed(event, &"dodge"):
 		player.buffer.push(&"dodge", player.balance.input_buffer)
-	elif event.is_action_pressed(&"art"):
+	elif Settings.pressed(event, &"art"):
 		player.press_skill(&"art", event)
-	elif event.is_action_pressed(&"cast"):
+	elif Settings.pressed(event, &"cast"):
 		player.press_skill(&"cast", event)
-	elif event.is_action_pressed(&"interact"):
+	elif Settings.pressed(event, &"interact"):
 		player.buffer.push(&"interact", player.balance.input_buffer)
-	elif event.is_action_pressed(&"flask"):
+	elif Settings.pressed(event, &"flask"):
 		player.buffer.push(&"flask", player.balance.input_buffer)
-	elif player.separate_heavy_button and event.is_action_pressed(&"heavy_attack"):
+	elif player.separate_heavy_button and Settings.pressed(event, &"heavy_attack"):
 		player.press_attack(&"heavy_attack", event)
 
 

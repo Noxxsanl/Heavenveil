@@ -4,12 +4,12 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
 
 ![Góc đầm lau sậy ở cổng M0](docs/anh/ra-chat-m0.png)
 
-**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.0.2`. S3, S4 và S5 đã code xong, đang chờ chơi thử:
+**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.1.0`. S3 đến S6 đã code xong, bản build cho người chơi thử đã sẵn sàng. Mở game là tới màn hình chính, chọn:
 
-- `levels/test/test_boss_ha_ba.tscn`: đánh boss mẫu Hà Bá hai phase; hồ lô, Bí Kỹ Nhất Thiểm, phép Hỏa Phù; chết thì hồi sinh ở Linh Đài và quay lại nhặt Linh Thạch.
-- `levels/test/test_arena.tscn`: combo ba đòn, tụ lực, Né Chuẩn và Phản kích, khóa mục tiêu, đánh Thủy tặc và lính bắn tên, Phá Thế rồi Đoạt Mệnh quái tinh anh.
+- **Thí Luyện:** đấu trường 10 phút, đánh Thủy tặc, lính bắn tên và quái tinh anh theo từng đợt; combo ba đòn, tụ lực, Né Chuẩn và Phản kích, Phá Thế rồi Đoạt Mệnh.
+- **Đánh Hà Bá:** boss mẫu hai phase; hồ lô, Bí Kỹ Nhất Thiểm, phép Hỏa Phù; chết thì hồi sinh ở Linh Đài và quay lại nhặt Linh Thạch.
 
-Tiếp theo: S6, đưa bản build cho 3–5 người chơi thử, chỉnh cảm giác đánh, trợ năng cơ bản (cổng M1).
+Tiếp theo: 3–5 người chơi thử theo [docs/playtest.md](docs/playtest.md), chỉnh số theo kết quả, rồi quyết định cổng M1.
 
 ## Bắt đầu
 

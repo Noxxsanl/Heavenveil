@@ -179,8 +179,8 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 
 | ID | Âm | Sprint | Trạng thái |
 |---|---|---|---|
-| `ui_di_chuyen`, `ui_chon`, `ui_tro_lai`, `ui_khong_duoc` | Di chuyển con trỏ; xác nhận; quay lại; thao tác không hợp lệ | S6 | |
-| `ui_mo_menu`, `ui_dong_menu` | Mở, đóng menu | S6 | |
+| `ui_di_chuyen`, `ui_chon`, `ui_tro_lai`, `ui_khong_duoc` | Di chuyển con trỏ; xác nhận; quay lại; thao tác không hợp lệ | S6 | Tạm (26/12/2026) |
+| `ui_mo_menu`, `ui_dong_menu` | Mở, đóng menu | S6 | Tạm (26/12/2026) |
 | `ui_trang_bi`, `ui_vong_chon` | Đổi trang bị; mở vòng chọn | S9 | |
 | `ui_mua_ban` | Mua, bán | S10 | |
 | `ui_nhiem_vu_moi`, `ui_nhiem_vu_xong` | Nhiệm vụ mới, cập nhật; hoàn thành | S11 | |

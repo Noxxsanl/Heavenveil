@@ -23,9 +23,12 @@ func reveal(seconds: float) -> void:
 func _fade_to(amount: float, seconds: float) -> void:
 	if _tween != null:
 		_tween.kill()
-	_tween = create_tween()
-	_tween.tween_method(_set_shade, _shade.color.a, amount, seconds)
-	await _tween.finished
+	var tween := create_tween()
+	_tween = tween
+	tween.tween_method(_set_shade, _shade.color.a, amount, seconds)
+	# Không đợi tín hiệu finished: bị lần gọi sau thay thì tween không bao giờ báo, bên gọi treo mãi
+	while tween.is_running() and is_inside_tree():
+		await get_tree().process_frame
 
 
 func _set_shade(amount: float) -> void:

@@ -1,0 +1,76 @@
+class_name PauseMenu
+extends GameMenu
+## Menu Tạm dừng: phím pause mở và đóng. Đang nghỉ ở Linh Đài, đã chết, hoặc game đang dừng vì việc khác
+## (console, báo lỗi) thì không mở.
+
+const MAIN_MENU := "res://ui/menus/main_menu.tscn"
+## Tên của menu này khi xin dừng game, xin làm nghẹt nhạc.
+const HOLD_ID := &"pause"
+
+@export var player: Player
+
+@onready var _resume: Button = %Resume
+@onready var _settings: Button = %Settings
+@onready var _main_menu: Button = %MainMenu
+@onready var _quit: Button = %Quit
+@onready var _settings_menu: SettingsMenu = %SettingsMenu
+
+
+func _setup() -> void:
+	first_focus = _resume
+	_resume.pressed.connect(close)
+	_settings.pressed.connect(open_child.bind(_settings_menu))
+	_main_menu.pressed.connect(_leave)
+	_quit.pressed.connect(func() -> void: get_tree().quit())
+
+
+func _exit_tree() -> void:
+	# Cảnh bị thay trong lúc đang dừng thì cảnh sau vẫn phải chạy
+	if _is_pausing():
+		_release()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if BugReport.is_open():
+		return
+	if visible:
+		if Settings.pressed(event, &"pause"):
+			get_viewport().set_input_as_handled()
+			close()
+		else:
+			super(event)
+	elif Settings.pressed(event, &"pause") and _can_pause():
+		get_viewport().set_input_as_handled()
+		open()
+
+
+func open() -> void:
+	TimeScale.hold_pause(HOLD_ID, true)
+	AudioManager.muffle(HOLD_ID, true)
+	super()
+
+
+func close() -> void:
+	_release()
+	super()
+
+
+func _can_pause() -> bool:
+	if get_tree().paused or player == null or player.health.is_dead():
+		return false
+	return player.machine.current.name != &"Rest"
+
+
+## Menu này, hoặc menu con của nó, đang giữ game dừng.
+func _is_pausing() -> bool:
+	return visible or _settings_menu.visible or _settings_menu.is_key_menu_open()
+
+
+func _release() -> void:
+	TimeScale.hold_pause(HOLD_ID, false)
+	AudioManager.muffle(HOLD_ID, false)
+
+
+func _leave() -> void:
+	close()
+	get_tree().change_scene_to_file(MAIN_MENU)
