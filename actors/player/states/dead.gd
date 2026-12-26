@@ -9,8 +9,13 @@ var _time := 0.0
 func enter(_msg: Dictionary = {}) -> void:
 	_time = 0.0
 	player.hurtbox.invulnerable = true
+	player.targeting.enabled = false
 	player.buffer.clear()
 	player.action.start(&"dead", 0.06)
+
+
+func exit() -> void:
+	player.targeting.enabled = true
 
 
 func physics_update(delta: float) -> void:

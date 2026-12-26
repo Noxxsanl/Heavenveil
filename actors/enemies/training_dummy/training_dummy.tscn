@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://components/hit_flash.gd" id="6_flash"]
 [ext_resource type="PackedScene" path="res://vfx/hit_impact.tscn" id="7_impact"]
 [ext_resource type="Script" path="res://tools/damage_numbers.gd" id="8_numbers"]
+[ext_resource type="PackedScene" path="res://ui/hud/enemy_bars.tscn" id="9_bars"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
 height = 1.8
@@ -311,6 +312,11 @@ script = ExtResource("6_flash")
 root = NodePath("../Body")
 
 [node name="HitImpact" parent="." node_paths=PackedStringArray("hurtbox") instance=ExtResource("7_impact")]
+hurtbox = NodePath("../Hurtbox")
+
+[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox") instance=ExtResource("9_bars")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+health = NodePath("../Health")
 hurtbox = NodePath("../Hurtbox")
 
 [node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]

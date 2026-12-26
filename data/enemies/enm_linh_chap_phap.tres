@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_ban.tres" id="3_ban"]
+[ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_da.tres" id="4_da"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"enm_linh_chap_phap"
+name = "Lính Chấp Pháp"
+health = 300.0
+defense = 25.0
+attack_power = 90.0
+walk_speed = 2.5
+run_speed = 4.0
+detect_range = 12.0
+leash_range = 20.0
+keep_min = 7.0
+keep_max = 10.0
+retreat_range = 4.0
+retreat_speed = 3.0
+retreat_time = 1.2
+retreat_limit = 2
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_ban"), ExtResource("4_da")])

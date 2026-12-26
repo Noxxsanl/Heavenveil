@@ -1,8 +1,8 @@
 class_name SlashTrail
 extends MeshInstance3D
 ## Vệt chém: dải lưỡi liềm dài rộng đúng bằng vùng chém của đòn. Nhân vật gọi prepare() lúc bắt đầu
-## đòn, animation gọi play() lúc bắt đầu vung. Từ đó vệt tự chạy hết, kể cả khi đòn bị hủy bằng cú né:
-## đi theo người nhưng không xoay theo. Đặt làm con của HitboxPivot.
+## đòn, animation gọi play() lúc bắt đầu vung. Từ đó vệt tự chạy hết, kể cả khi đòn bị hủy bằng cú
+## né: đi theo người nhưng không xoay theo. Đặt làm con của HitboxPivot.
 
 const SEGMENTS := 24
 ## Mép trong của dải, so với bán kính vùng chém.
@@ -39,7 +39,7 @@ func prepare(attack: AttackData) -> void:
 ## trên xuống. pitch_deg: ngửa cả vệt lên chừng này. height: độ cao tâm vệt so với chân.
 func play(roll_deg: float, pitch_deg: float, height: float) -> void:
 	if not _meshes.has(_attack):
-		_meshes[_attack] = _build_mesh(_attack.hit_range, deg_to_rad(_attack.hit_arc))
+		_meshes[_attack] = build_band(_attack.hit_range, deg_to_rad(_attack.hit_arc))
 	mesh = _meshes[_attack]
 	_height = height
 	var tilt := Basis(Vector3.RIGHT, deg_to_rad(pitch_deg)) * Basis(Vector3.BACK, deg_to_rad(roll_deg))
@@ -49,22 +49,17 @@ func play(roll_deg: float, pitch_deg: float, height: float) -> void:
 	_set_progress(0.0)
 
 
-func _set_progress(value: float) -> void:
-	_progress = minf(value, DONE)
-	set_instance_shader_parameter(&"progress", _progress)
-	visible = _progress < DONE
-	set_physics_process(visible)
-
-
-## Dải nằm ngang quanh hướng -Z, từ bên phải (+x) sang bên trái.
-func _build_mesh(radius: float, arc: float) -> ArrayMesh:
+## Dải nằm ngang quanh hướng -Z, từ bên phải (+x) sang bên trái. inner: mép trong so với radius.
+static func build_band(
+		radius: float, arc: float, inner := INNER, segments := SEGMENTS
+) -> ArrayMesh:
 	var vertices: PackedVector3Array = []
 	var uvs: PackedVector2Array = []
-	for i: int in SEGMENTS + 1:
-		var part := float(i) / SEGMENTS
+	for i: int in segments + 1:
+		var part := float(i) / segments
 		var angle := (0.5 - part) * arc
 		var direction := Vector3(sin(angle), 0.0, -cos(angle))
-		vertices.append(direction * radius * INNER)
+		vertices.append(direction * radius * inner)
 		uvs.append(Vector2(part, 0.0))
 		vertices.append(direction * radius)
 		uvs.append(Vector2(part, 1.0))
@@ -75,3 +70,10 @@ func _build_mesh(radius: float, arc: float) -> ArrayMesh:
 	var built := ArrayMesh.new()
 	built.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLE_STRIP, arrays)
 	return built
+
+
+func _set_progress(value: float) -> void:
+	_progress = minf(value, DONE)
+	set_instance_shader_parameter(&"progress", _progress)
+	visible = _progress < DONE
+	set_physics_process(visible)

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/dodge_ring.gd" id="1_ring"]
+[ext_resource type="Shader" path="res://shaders/slash_trail.gdshader" id="2_trail"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 0
+shader = ExtResource("2_trail")
+shader_parameter/core_color = Color(0.74, 0.93, 0.98, 0.95)
+shader_parameter/edge_color = Color(0.29, 0.6, 0.83, 0.65)
+
+[node name="DodgeRing" type="MeshInstance3D"]
+visible = false
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+script = ExtResource("1_ring")

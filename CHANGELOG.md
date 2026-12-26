@@ -6,6 +6,14 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Thêm
 
+- 26/12/2026: Né Chuẩn và Phản kích (S4-01): né sát lúc trúng đòn thì thời gian chậm lại, đòn Đánh kế tiếp mạnh hơn và tự quay về kẻ vừa đánh. Cảnh tập `levels/test/test_dodge.tscn` có đòn chớp trắng xen đòn chớp đỏ.
+- 26/12/2026: hai kẻ địch đầu tiên, Thủy tặc và lính Chấp Pháp bắn tên (S4-04, S4-05, S4-08):
+  - `EnemyBase` và các trạng thái dùng chung: đứng gác, đi tuần, đuổi, ra đòn, hồi, khựng, choáng, quay về chỗ, chết. Tìm đường bằng navmesh (S4-07).
+  - `EnemyDirector` chia vé tấn công: cùng lúc nhiều nhất hai con cận chiến và một con đánh xa ra đòn.
+  - Báo đòn bằng tia sáng (S4-06): trắng là né chuẩn được, đỏ kèm âm trầm là không.
+- 26/12/2026: thanh Thế, Phá Thế và Đoạt Mệnh (S4-02); Thủy tặc tinh anh để thử; thanh Khí Huyết và Thế nổi trên đầu địch.
+- 26/12/2026: tự nhắm mềm khi đánh; khóa mục tiêu bằng chuột giữa hoặc R3, đổi mục tiêu bằng lăn chuột hoặc cần phải (S4-03).
+- 26/12/2026: 15 file âm thanh tạm cho S4, tổng hợp bằng script; phím debug F3 xem AI của quái; sáu bài thử tự động mới trong `tests/scenarios/`.
 - 25/12/2026: chiến đấu cơ bản, thử trong sân `levels/test/test_arena.tscn` (S3-01 đến S3-08):
   - Combo ba đòn kiếm có bộ đệm phím 0,2 giây, giữ nút để tụ lực, né có khung bất tử, trúng đòn, gục rồi sống lại tại chỗ.
   - Khí Huyết, Thể Lực; đánh bằng chuột thì chém theo con trỏ, né không bấm hướng thì lùi ra sau ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-027).
@@ -21,9 +29,15 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 26/12/2026: `test_arena` có năm kẻ địch, vách đá chữ L và trụ đá.
+- 26/12/2026: đặc tả sửa theo bản đã làm: né chuẩn xong được đánh ngay, quái thường không khựng từ lúc chớp báo, tinh anh của S4 chỉ là bản thử ([docs/quyet-dinh.md](docs/quyet-dinh.md), QĐ-028 đến QĐ-030).
 - 25/12/2026: `test_marsh` có thêm thanh Khí Huyết và Thể Lực; người chơi chém, né được ở mọi cảnh.
 - 25/12/2026: phần chạy của người chơi chuyển từ `player.gd` sang các trạng thái trong `actors/player/states/` (S3-02).
 - 25/12/2026: đặc tả chiến đấu, bảng dữ liệu và kiến trúc sửa theo bản đã làm: né và tụ lực cần đủ Thể Lực, rung màn hình tính tuyến tính, con trỏ chuột chiếu ngang tầm thân.
+
+### Sửa
+
+- 26/12/2026: đòn đánh bước tới đúng quãng trong bảng thông số. Trước đó bốn đòn kiếm của S3 trượt thêm 0,1–0,5 m theo đà.
 
 ## [0.0.2] — 25/12/2026
 

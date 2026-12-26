@@ -55,6 +55,15 @@ func run() -> void:
 	check(player.global_position.is_finite() and player.velocity.is_finite(), "vị trí vẫn là số: %s" % player.global_position)
 	await wait_state(["Idle"])
 
+	print("Bước tiến đúng bằng số trong bảng, không trượt thêm theo đà")
+	for attack: AttackData in player.combo + ([player.charged_attack, player.counter_attack] as Array[AttackData]):
+		await reset_player(Vector3.ZERO, Vector3.BACK)
+		player.machine.transition_to(&"Attack", {"attack": attack})
+		await wait_state(["Idle"])
+		await ticks(5)
+		var gone := player.global_position.z
+		check(near(gone, attack.lunge, 0.04), "%s: %.2f m, bảng ghi %.2f" % [attack.id, gone, attack.lunge])
+
 	print("Giữ Đánh sẵn từ giữa phần hồi của Chém 3")
 	for hold_from: int in [22, 30, 38]:
 		await reset_player()

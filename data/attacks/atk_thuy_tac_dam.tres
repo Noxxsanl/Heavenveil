@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_thuy_tac_dam"
+owner = &"enm_thuy_tac"
+animation = &"thuy_tac/stab"
+startup_f = 42
+active_f = 9
+recovery_f = 54
+motion_value = 1.3
+hit_range = 1.6
+hit_arc = 50.0
+lunge = 3.0
+knockback = 0.9
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_min = 2.2
+range_max = 4.5
+weight = 2.0
+cooldown = 3.0

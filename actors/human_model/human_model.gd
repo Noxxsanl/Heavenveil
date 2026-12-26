@@ -2,8 +2,8 @@ class_name HumanModel
 extends Node3D
 ## Mô hình người dựng từ khối cơ bản, tô toon (QĐ-019); mặt trước là trục -Z, gốc ở lòng bàn chân.
 ## Dáng đứng, đi, chạy tính bằng code: đứng thở và đảo mắt nhìn quanh; đi và chạy có nhịp bước theo
-## quãng đường, bàn chân chạm đất đứng yên một chỗ, người đổ về trước, tay vung, nghiêng khi rẽ; tóc,
-## vạt áo, đầu dây lưng đung đưa có quán tính.
+## quãng đường, bàn chân chạm đất đứng yên một chỗ, người đổ về trước, tay vung, nghiêng khi rẽ;
+## tóc, vạt áo, đầu dây lưng đung đưa có quán tính.
 ## Đòn đánh, né, trúng đòn do AnimationPlayer khóa góc khớp (QĐ-026): ActionPlayer gọi
 ## set_animated_joints() để mô hình nhường những khớp đó.
 ## Node cha (Player, sau này NPC và quái hình người) gọi update_motion() mỗi nhịp vật lý. Chỉ là
@@ -24,6 +24,11 @@ const SWORD_RUN := Vector3(0.28, -0.42, 0.86)
 @export_range(1.0, 40.0, 0.5, "suffix:rad/s") var turn_speed := 14.0
 ## Tốc độ quay người khi đang ra đòn, né: đòn chỉ khởi động hơn 0,1 giây nên phải quay kịp.
 @export_range(1.0, 100.0, 0.5, "suffix:rad/s") var action_turn_speed := 45.0
+
+@export_group("Trang phục")
+## Đổi màu mà vẫn dùng chung mô hình: tên vật liệu gốc (resource_name: robe, skin, hair…) → vật
+## liệu thay cho nó.
+@export var materials: Dictionary[StringName, Material] = {}
 
 @export_group("Dáng chạy")
 ## Quãng đường của một chu kỳ khi đi thật chậm.
@@ -121,6 +126,7 @@ func _ready() -> void:
 	_joints = [
 		_hips, _spine, _head, _shoulder_l, _shoulder_r, _elbow_l, _elbow_r, _wrist_r,
 		_thigh_l, _thigh_r, _knee_l, _knee_r, _ankle_l, _ankle_r]
+	_apply_materials()
 
 
 ## Gọi mỗi nhịp vật lý. velocity: vận tốc thật của nhân vật, chỉ dùng phần nằm ngang. facing:
@@ -169,6 +175,18 @@ func snap_facing(facing: Vector3) -> void:
 	_yaw = atan2(-facing.x, -facing.z)
 	_yaw_rate = 0.0
 	global_rotation.y = _yaw
+
+
+func _apply_materials() -> void:
+	if materials.is_empty():
+		return
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		var part := node as MeshInstance3D
+		if part.material_override == null:
+			continue
+		var swapped: Material = materials.get(StringName(part.material_override.resource_name))
+		if swapped != null:
+			part.material_override = swapped
 
 
 func _turn(facing: Vector3, delta: float) -> void:

@@ -1,12 +1,12 @@
 class_name DamageNumbers
 extends Node3D
-## Số sát thương nổi lên từ vị trí của node này, để thử đòn và cân bằng. Chỉ có trong bản debug. Chữ vẽ
-## trên lớp UI nên vẫn nét khi cảnh dựng ở ảnh thấp. Kẻ địch chỉ hiện số khi bật F1; bù nhìn để
+## Số sát thương nổi lên từ vị trí của node này, để thử đòn và cân bằng. Chỉ có trong bản debug. Chữ
+## vẽ trên lớp UI nên vẫn nét khi cảnh dựng ở ảnh thấp. Kẻ địch chỉ hiện số khi bật F1; bù nhìn để
 ## always_on nên lúc nào cũng hiện.
 
-## Nhóm để phím F1 bật tắt.
-const GROUP := &"damage_numbers"
 const POOL_SIZE := 8
+## Nằm trên thanh máu của kẻ địch (EnemyBars, lớp 5).
+const LAYER := 6
 const LIFETIME := 0.8
 ## Quãng nổi lên, mét.
 const RISE := 0.7
@@ -14,8 +14,8 @@ const RISE := 0.7
 @export var health: HealthComponent
 @export var always_on := false
 
-## Phím F1 bật tắt.
-var enabled := false
+## Phím F1 bật tắt, chung cho mọi kẻ địch, kể cả con sinh ra sau khi bấm.
+static var enabled := false
 
 var _labels: Array[Label] = []
 # Mỗi nhãn: đã hiện bao lâu, và lệch sang ngang bao nhiêu mét để hai số liền nhau không đè lên nhau
@@ -28,8 +28,8 @@ func _ready() -> void:
 	if not OS.is_debug_build():
 		queue_free()
 		return
-	add_to_group(GROUP)
 	var layer := CanvasLayer.new()
+	layer.layer = LAYER
 	add_child(layer)
 	for i: int in POOL_SIZE:
 		var label := Label.new()

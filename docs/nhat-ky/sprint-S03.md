@@ -4,7 +4,7 @@
 > **Mục đích:** theo dõi giờ thực tế, trạng thái từng việc, ghi chú các buổi làm và review cuối sprint.
 > **Kế hoạch:** [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), mục S3. Chỗ đã được thay: [quyet-dinh.md](../quyet-dinh.md), mục 1.
 > **Demo cuối sprint:** đánh bù nhìn với combo, tụ lực và né; đòn trúng có cảm giác "nặng".
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Việc trong sprint
 
@@ -99,9 +99,11 @@ Mỗi lỗi một mục theo mẫu ở [kiem-thu.md](../kiem-thu.md), mục 8. H
 - P3: tiếng trúng đòn sau cắt tiếng trước; số sát thương sót lại node ở bản phát hành. Hai lỗi này sửa theo mã nguồn Godot, chưa có phép thử riêng; các lỗi ở trên đều dựng lại được trước khi sửa và hết sau khi sửa.
 - P3: ba số chỉnh được còn nằm trong code, chuyển vào `BalanceConfig`; thứ tự `Hitbox` trước `StateMachine` chỉ nhờ vị trí trong scene, giờ đặt bằng `process_physics_priority`.
 
-Chép từ S2, chưa cần sửa: nước chặn người bằng khối vô hình cao 1 m, nên đạn bay qua hồ sẽ vỡ. Xem lại khi làm quái bắn xa.
+**Tìm ra khi làm S4 (26/12/2026), đã sửa:** bước tiến của bốn đòn kiếm trượt thêm 0,1–0,5 m so với cột "bước tiến" ở mục 3, vì chạy đều rồi mới phanh. Giờ đi đúng quãng trong bảng, nên nếu bạn đã đánh thử trước 26/12 thì tầm với của đòn sẽ ngắn hơn một chút.
 
-**Cần để ý từ S5:** khi đang có tiếng phát lúc thoát game, Godot in "resources still in use at exit" và `check-project` đếm thành lỗi. Có nhạc nền thì cảnh nào cũng vậy; phải cho script kiểm tra bỏ qua đúng trường hợp này trước khi làm nhạc nền.
+Chép từ S2: nước chặn người bằng khối vô hình cao 1 m. S4 đã xem lại: tên bay ở 1,2 m nên qua được mặt hồ.
+
+**Đã xử lý ngày 26/12/2026:** khi đang có tiếng phát lúc thoát game, Godot in "resources still in use at exit" và `check-project` từng đếm thành lỗi. Có nhạc nền thì cảnh nào cũng vậy, nên script kiểm tra giờ bỏ qua đúng trường hợp này ([sprint-S04.md](sprint-S04.md), mục 6).
 
 ## 7. Checklist cuối sprint
 

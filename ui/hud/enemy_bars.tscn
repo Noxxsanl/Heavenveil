@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/enemy_bars.gd" id="1_bars"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_empty"]
+bg_color = Color(0.122, 0.094, 0.114, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.122, 0.094, 0.114, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.525, 0.188, 0.169, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.122, 0.094, 0.114, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_poise"]
+bg_color = Color(0.969, 0.643, 0.29, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.122, 0.094, 0.114, 1)
+anti_aliasing = false
+
+[node name="EnemyBars" type="Node3D"]
+script = ExtResource("1_bars")
+
+[node name="Layer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Box" type="VBoxContainer" parent="Layer"]
+unique_name_in_owner = true
+offset_right = 120.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="LockMark" type="Label" parent="Layer/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.878, 0.627, 1)
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+text = "▼"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Layer/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_empty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+show_percentage = false
+
+[node name="PoiseBar" type="ProgressBar" parent="Layer/Box"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(120, 10)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_empty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_poise")
+show_percentage = false

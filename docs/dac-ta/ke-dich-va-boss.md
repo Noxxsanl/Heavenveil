@@ -3,14 +3,14 @@
 > **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu" và "Quái, yêu thú & ma thú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S4–S5.
 > **Số liệu:** v0 đề xuất. Cột dữ liệu: `EnemyData` và `AttackData` ở [du-lieu.md](../du-lieu.md), mục 4.11–4.12.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Nguyên tắc công bằng
 
 1. Mọi đòn có báo trước theo quy ước ở [chien-dau.md](chien-dau.md), mục 13.
 2. Sau mỗi đòn có khoảng hở để đánh trả: quái thường ít nhất 0,5 giây.
 3. Cùng lúc tối đa **2 quái cận chiến và 1 quái đánh xa** được tấn công (vé tấn công, mục 2). Các quái khác đi vòng chờ.
-4. Không tấn công từ ngoài màn hình mà không có âm báo.
+4. Không tấn công từ ngoài màn hình mà không có âm báo. Quái thường: chỉ bắt đầu ra đòn khi đang ở trong khung hình.
 5. Ngừng xoay theo người chơi 0,15 giây trước khung hiệu lực.
 6. Boss có khoảng thở đủ dài để uống hồ lô (0,9 giây) sau mỗi chuỗi đòn.
 
@@ -21,26 +21,32 @@
 | Trạng thái | Làm gì | Chuyển đi |
 |---|---|---|
 | Idle | Đứng gác tại chỗ | Thấy người chơi → Chase |
-| Patrol (tùy chọn) | Đi tuần giữa các điểm đặt sẵn | Thấy người chơi → Chase |
-| Chase | Đuổi bằng `NavigationAgent3D` | Trong tầm một chiêu và có vé → Attack; mất dấu 6 giây hoặc xa chỗ đứng quá `leash_range` → Return |
+| Patrol (tùy chọn) | Đi tuần giữa các điểm đặt sẵn, tới mỗi điểm nghỉ 2,5 giây | Thấy người chơi → Chase |
+| Chase | Đuổi bằng `NavigationAgent3D`, mất dấu thì tới chỗ thấy lần cuối rồi nhìn quanh | Trong tầm một chiêu và có vé → Attack; mất dấu 6 giây, xa chỗ đứng quá `leash_range`, hoặc người chơi đã chết → Return |
 | Attack | Chọn chiêu (mục 5), chạy animation | Hết đòn → Recover |
 | Recover | Đứng hở, trả vé tấn công | Hết thời gian hồi của đòn → Chase |
-| Hurt | Khựng 0,3 giây; không vào Hurt khi đang ở khung hiệu lực | Hết → Chase |
+| Hurt | Khựng 0,3 giây, bị đẩy lùi. Không vào Hurt từ lúc chớp báo tới hết khung hiệu lực (QĐ-029), và khi có thanh Thế | Hết → Chase |
 | Stagger | Chỉ tinh anh và boss: choáng khi Thế đầy | Hết → Chase |
-| Return | Đi về chỗ đứng ban đầu | Tới nơi → hồi đầy máu → Idle |
-| Dead | Phát `enemy_killed`, rơi đồ, tắt va chạm | Biến mất sau 2 giây |
+| Return | Chạy về chỗ đứng ban đầu, không để ý người chơi; có người đứng chắn thì lách qua | Tới nơi, hoặc tới sát bên khi có người đứng đúng chỗ đó → hồi đầy máu, Thế về 0 → Idle; bị đánh → Chase |
+| Dead | Phát `enemy_killed`, rơi đồ (cả hai từ S5), tắt va chạm | Nằm 2 giây rồi chìm xuống đất, biến mất |
 
 **Nhận biết người chơi**
 
 - Thấy: trong `detect_range`, trong góc nhìn 120°, và có đường nhìn (raycast chỉ chạm layer world).
-- Bị đánh trúng thì biết ngay. Nghe tiếng đánh nhau trong 4 m thì quay sang.
-- Khi phát hiện người chơi, báo cho quái khác trong 6 m cùng vào trận.
+- Bị đánh trúng thì biết ngay. Nghe tiếng đánh nhau trong 4 m thì quay sang nhìn 3 giây.
+- Khi phát hiện người chơi, báo cho quái khác trong 6 m cùng vào trận. Con được báo không báo tiếp, để không kéo cả khu; con đang quay về chỗ thì không nghe theo.
+
+**Chọn chiêu của quái thường**
+
+- Quái cận chiến bốc một chiêu đã hồi theo trọng số, rồi tiến hoặc lùi cho vừa tầm chiêu đó. Đang quá gần mà có chiêu khác vừa tầm thì dùng chiêu khác.
+- Hồi chiêu tính từ lúc đòn kết thúc. Đòn bị cắt trước chớp báo thì không tính hồi chiêu.
+- Thấy người chơi mà không có đường tới, ví dụ ở bên kia nước, thì đứng nhìn và nhường vé.
 
 **Vé tấn công**
 
 - Một `EnemyDirector` trong mỗi level giữ 2 vé cận chiến và 1 vé đánh xa.
 - Quái phải xin được vé mới vào Attack; trả vé khi hết Recover, khi bị choáng hoặc khi chết.
-- Quái cận chiến không có vé thì giữ khoảng cách 3–5 m và đi vòng quanh người chơi.
+- Quái cận chiến không có vé thì giữ khoảng cách 3–5 m và đi vòng quanh người chơi. Có vé mà áp sát 3 giây vẫn chưa ra được đòn thì nhường vé, 1 giây sau mới xin lại.
 
 **Hồi sinh**
 
@@ -69,10 +75,21 @@
 
 Trong `AttackData`, thời gian ghi bằng khung hình: nhân số giây với 60 (0,5 giây = 30 khung).
 
+**Vùng đánh và di chuyển** (v0, bạn đã duyệt 25/12/2026, trừ dòng tên ghi "đề xuất"). Đòn của quái trúng người chơi: hitstop 0,06 giây, rung 0,35 ([chien-dau.md](chien-dau.md), mục 12).
+
+| ID | Tầm (`hit_range`) | Góc quét (`hit_arc`) | Bước tiến (`lunge`) | Đẩy lùi (`knockback`) |
+|---|---|---|---|---|
+| `atk_thuy_tac_chem` | 2,2 m | 120° | 0,6 m | 0,5 m |
+| `atk_thuy_tac_dam` | 1,6 m | 50° | 3,0 m | 0,9 m |
+| `atk_chap_phap_ban` | Đạn, không có vùng chém | — | 0 | 0,3 m (đề xuất 26/12/2026) |
+| `atk_chap_phap_da` | 1,8 m | 90° | 0,3 m | 2,0 m |
+
+Tên của `atk_chap_phap_ban` bay ngang ở độ cao 1,2 m nên qua được mặt nước (khối chặn nước cao 1 m), chạm vách thì cắm lại 1,2 giây, bay hết 18 m (`projectile_range`) thì mất. Tên bay về chỗ người chơi đang đứng lúc ngừng xoay, không đón đầu; trúng người thì mất, bị né thì bay tiếp.
+
 **Hành vi riêng**
 
 - **Thủy tặc:** tiến thẳng tới người chơi. Đòn lao tới có thời gian hồi dài (0,9 giây) — cơ hội phản đòn rõ ràng cho người mới.
-- **Lính Chấp Pháp:** giữ khoảng cách 7–10 m. Người chơi tới gần dưới 4 m thì lùi (3 m/giây), lùi tối đa 2 lần rồi mới đá. Tên bay thẳng, không đổi hướng; không bắn khi mũi tên trước còn đang bay.
+- **Lính Chấp Pháp:** giữ khoảng cách 7–10 m. Người chơi tới gần dưới 4 m thì lùi (3 m/giây), lùi tối đa 2 lần rồi mới đá. Mỗi lần lùi dài nhất 1,2 giây; hết chỗ lùi thì tính như đã lùi hết lượt. Hết lượt thì tiến lại để đá, đá xong mới được lùi tiếp. Tên bay thẳng, không đổi hướng; không bắn khi mũi tên trước còn đang bay, hoặc khi có vách che: lúc đó đi tìm chỗ bắn được.
 
 **Ước lượng với Kiếm Khách cấp 8:** khoảng 5 đòn chém để hạ Thủy tặc; Thủy tặc cần khoảng 7 đòn chém ngang để hạ Kiếm Khách (Khí Huyết 510). Cách tính ở [du-lieu.md](../du-lieu.md), mục 5.5.
 
@@ -80,6 +97,7 @@ Trong `AttackData`, thời gian ghi bằng khung hình: nhân số giây với 6
 
 - Dùng lại scene của quái thường; đổi màu bằng shader; thêm 1 chiêu và thanh Thế (thiết kế).
 - v0: Khí Huyết ×2,5, sức công ×1,3, Linh Thạch ×5.
+- **Bản thử của S4** (QĐ-030): Thủy tặc tinh anh `enm_thuy_tac_tinh_anh` (scene `thuy_tac_tinh_anh.tscn`, kế thừa `thuy_tac.tscn`), đổi màu, to hơn một chút và có thanh Thế, chưa thêm chiêu. Khí Huyết 1.125, sức công 130, Thế 80. Hai combo đủ gây 94 Thế và khoảng 688 sát thương, Đoạt Mệnh khoảng 470, tổng 1.158: đánh đúng bài thì vừa đủ hạ.
 
 ## 5. BossBase (S5-01)
 
@@ -155,17 +173,19 @@ Thủy thần hóa điên vì linh khí ô uế, boss cuối Hồi 1 (thiết k�
 Bật bằng phím F3 trong bản debug ([kiem-thu.md](../kiem-thu.md), mục 4):
 
 - Nhãn trạng thái hiện tại trên đầu mỗi quái.
-- Vòng tầm phát hiện và tầm chiêu.
-- Quái nào đang giữ vé tấn công.
-- Chiêu boss vừa chọn và hồi chiêu còn lại.
+- Vòng tầm phát hiện (chưa vào trận thì chỉ có phần trong góc nhìn) và tầm của chiêu định ra; đường nối tới chỗ quái tin là có người chơi.
+- Quái nào đang giữ vé tấn công, khung của đòn, Thế, mất dấu bao lâu.
+- Chiêu định ra (boss: chiêu vừa chọn) và hồi chiêu còn lại.
 
 ## 8. Chỉ tiêu chấp nhận
 
-Ngoài checklist cuối S4 và S5 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
+Ngoài checklist cuối S4 và S5 trong [kế hoạch sprint](../sprint-gd0-gd2.md). Trong ngoặc là bài thử tự động kiểm ý đó ([kiem-thu.md](../kiem-thu.md), mục 2):
 
-- [ ] Ba Thủy tặc cùng đuổi: không bao giờ quá 2 con cùng ra đòn.
-- [ ] Đứng yên sau lưng quái: quái vẫn xoay lại được trước khi ra đòn, nhưng né ngang sau chớp trắng luôn tránh được.
-- [ ] Kéo quái ra xa hơn 20 m: quái quay về và hồi đầy máu.
+- [ ] Ba Thủy tặc cùng đuổi: không bao giờ quá 2 con cùng ra đòn (`test_enemies`).
+- [ ] Đứng yên sau lưng quái: quái vẫn xoay lại được trước khi ra đòn, nhưng né ngang sau chớp trắng luôn tránh được (`test_enemies`).
+- [ ] Kéo quái ra xa hơn 20 m: quái quay về và hồi đầy máu (`test_enemies`).
+- [ ] Quái không kẹt góc tường khi đuổi và khi về chỗ, kể cả khi có người đứng chắn (`test_navigation`).
+- [ ] Lính Chấp Pháp không bắn xuyên vách, không bắn hai mũi cùng lúc; áp sát thì lùi hai lần rồi đá (`test_archer`).
 - [ ] Hà Bá: mỗi chiêu đều có cách né rõ ràng (không có đòn "không thể né"); chuyển phase đúng ở 50%.
 - [ ] Sau mỗi chuỗi đòn của Hà Bá có khoảng thở đủ uống hồ lô.
 

@@ -31,10 +31,22 @@ func try_dodge() -> bool:
 
 ## Có phím Đánh (hoặc nút đòn nặng riêng) đang chờ thì ra đòn.
 func try_attack() -> bool:
-	if player.take_press(&"attack"):
-		machine.transition_to(&"Attack")
+	return try_strike(player.combo[0]) or (player.take_press(&"heavy_attack") and try_charge())
+
+
+## Có phím Đánh đang chờ thì ra đòn này. Đứng gần kẻ đang choáng thì ra Đoạt Mệnh thay cho nó; không
+## thì vừa Né Chuẩn ra Phản kích.
+func try_strike(attack: AttackData) -> bool:
+	if not player.take_press(&"attack"):
+		return false
+	var victim := player.execution_target()
+	if victim != null:
+		machine.transition_to(&"Execution", {"target": victim})
 		return true
-	return player.take_press(&"heavy_attack") and try_charge()
+	var counters := player.counter_left > 0.0
+	machine.transition_to(
+			&"Attack", {"attack": player.counter_attack if counters else attack})
+	return true
 
 
 ## Đủ Thể Lực cho đòn tụ lực thì vào tụ lực. Thể Lực chỉ trừ lúc thả.
@@ -44,8 +56,3 @@ func try_charge() -> bool:
 		return false
 	machine.transition_to(&"Charge")
 	return true
-
-
-## Đồng hồ cộng dồn delta đã tới mốc này chưa, bỏ qua sai số làm tròn của phép cộng.
-func reached(time: float, mark: float) -> bool:
-	return time > mark - 0.0001

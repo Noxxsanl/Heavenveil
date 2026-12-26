@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+[ext_resource type="Resource" path="res://data/enemies/enm_linh_chap_phap.tres" id="2_data"]
+[ext_resource type="PackedScene" path="res://art/weapons/cung_chap_phap.tscn" id="3_bow"]
+[ext_resource type="PackedScene" path="res://art/weapons/mui_ten.tscn" id="4_arrow"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/enemy_animations.tres" id="5_common"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/linh_chap_phap/linh_chap_phap_animations.tres" id="6_anims"]
+[ext_resource type="Script" path="res://actors/enemies/states/chase_ranged.gd" id="7_chase"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_coat"]
+resource_name = "coat"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.17, 0.32, 0.4, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_coat_dark"]
+resource_name = "coat_dark"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.1, 0.2, 0.27, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_steel"]
+resource_name = "steel"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.5, 0.54, 0.55, 1)
+shader_parameter/band_high = 0.4
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gold"]
+resource_name = "gold"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.76, 0.58, 0.33, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pants_dark"]
+resource_name = "pants_dark"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.2, 0.21, 0.25, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_boot"]
+resource_name = "boot"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.2, 0.16, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plume"]
+resource_name = "plume"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.93, 0.9, 0.81, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cuirass"]
+top_radius = 0.183
+bottom_radius = 0.158
+height = 0.31
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_skirt_plate"]
+top_radius = 0.168
+bottom_radius = 0.195
+height = 0.13
+radial_segments = 10
+rings = 1
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_pauldron"]
+radius = 0.092
+height = 0.092
+radial_segments = 10
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_helmet"]
+radius = 0.136
+height = 0.15
+radial_segments = 10
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_brim"]
+top_radius = 0.137
+bottom_radius = 0.172
+height = 0.035
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spike"]
+top_radius = 0.006
+bottom_radius = 0.026
+height = 0.09
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_plume"]
+top_radius = 0.034
+bottom_radius = 0.008
+height = 0.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_neck_guard"]
+size = Vector3(0.21, 0.13, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cheek"]
+size = Vector3(0.018, 0.12, 0.075)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bracer"]
+top_radius = 0.072
+bottom_radius = 0.062
+height = 0.13
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_quiver"]
+top_radius = 0.055
+bottom_radius = 0.045
+height = 0.44
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_fletch"]
+size = Vector3(0.012, 0.12, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+size = Vector3(0.12, 0.1, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_boot"]
+top_radius = 0.066
+bottom_radius = 0.06
+height = 0.2
+radial_segments = 10
+rings = 1
+
+[node name="LinhChapPhap" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+flash_points = Dictionary[StringName, NodePath]({
+&"atk_chap_phap_da": NodePath("Model/Hips/ThighR/KneeR/AnkleR")
+})
+
+[node name="Model" parent="."]
+materials = Dictionary[StringName, Material]({
+&"hair": SubResource("ShaderMaterial_coat_dark"),
+&"pants": SubResource("ShaderMaterial_pants_dark"),
+&"robe": SubResource("ShaderMaterial_coat"),
+&"robe_dark": SubResource("ShaderMaterial_coat_dark"),
+&"rope": SubResource("ShaderMaterial_gold"),
+&"straw": SubResource("ShaderMaterial_boot")
+})
+
+[node name="SkirtPlate" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.86, 0, -0.045, 0)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("CylinderMesh_skirt_plate")
+
+[node name="Star" parent="Model/Hips/Spine"]
+visible = false
+
+[node name="Lapel" parent="Model/Hips/Spine"]
+visible = false
+
+[node name="Cuirass" type="MeshInstance3D" parent="Model/Hips/Spine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.225, 0)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("CylinderMesh_cuirass")
+
+[node name="ChestPlate" type="MeshInstance3D" parent="Model/Hips/Spine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.14)
+material_override = SubResource("ShaderMaterial_gold")
+mesh = SubResource("BoxMesh_plate")
+
+[node name="Quiver" type="MeshInstance3D" parent="Model/Hips/Spine"]
+transform = Transform3D(0.9135, 0.4067, 0, -0.4067, 0.9135, 0, 0, 0, 1, 0.05, 0.26, 0.19)
+material_override = SubResource("ShaderMaterial_boot")
+mesh = SubResource("CylinderMesh_quiver")
+
+[node name="Fletch1" type="MeshInstance3D" parent="Model/Hips/Spine/Quiver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.26, 0)
+material_override = SubResource("ShaderMaterial_plume")
+mesh = SubResource("BoxMesh_fletch")
+
+[node name="Fletch2" type="MeshInstance3D" parent="Model/Hips/Spine/Quiver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.26, 0.02)
+material_override = SubResource("ShaderMaterial_plume")
+mesh = SubResource("BoxMesh_fletch")
+
+[node name="Fletch3" type="MeshInstance3D" parent="Model/Hips/Spine/Quiver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0.26, -0.025)
+material_override = SubResource("ShaderMaterial_plume")
+mesh = SubResource("BoxMesh_fletch")
+
+[node name="Bangs" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsMid" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockL" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="HairTail" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="Helmet" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.168, 0.006)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("SphereMesh_helmet")
+
+[node name="Brim" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.172, 0.006)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("CylinderMesh_brim")
+
+[node name="Spike" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.355, 0.006)
+material_override = SubResource("ShaderMaterial_gold")
+mesh = SubResource("CylinderMesh_spike")
+
+[node name="Plume" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.788, -0.6157, 0, 0.6157, 0.788, 0, 0.4, 0.085)
+material_override = SubResource("ShaderMaterial_plume")
+mesh = SubResource("CylinderMesh_plume")
+
+[node name="NeckGuard" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.9613, 0.2756, 0, -0.2756, 0.9613, 0, 0.095, 0.128)
+material_override = SubResource("ShaderMaterial_coat_dark")
+mesh = SubResource("BoxMesh_neck_guard")
+
+[node name="CheekL" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.118, 0.09, 0)
+material_override = SubResource("ShaderMaterial_coat_dark")
+mesh = SubResource("BoxMesh_cheek")
+
+[node name="CheekR" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.118, 0.09, 0)
+material_override = SubResource("ShaderMaterial_coat_dark")
+mesh = SubResource("BoxMesh_cheek")
+
+[node name="Pauldron" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderL"]
+transform = Transform3D(0.8829, -0.4695, 0, 0.4695, 0.8829, 0, 0, 0, 1, -0.012, -0.012, 0)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("SphereMesh_pauldron")
+
+[node name="Bracer" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("CylinderMesh_bracer")
+
+[node name="CungChapPhap" parent="Model/Hips/Spine/ShoulderL/ElbowL" instance=ExtResource("3_bow")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.25, -0.005)
+
+[node name="Pauldron" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderR"]
+transform = Transform3D(0.8829, 0.4695, 0, -0.4695, 0.8829, 0, 0, 0, 1, 0.012, -0.012, 0)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("SphereMesh_pauldron")
+
+[node name="Bracer" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("CylinderMesh_bracer")
+
+[node name="Telegraph" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+
+[node name="MuiTen" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR" instance=ExtResource("4_arrow")]
+visible = false
+
+[node name="Boot" type="MeshInstance3D" parent="Model/Hips/ThighL/KneeL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = SubResource("ShaderMaterial_boot")
+mesh = SubResource("CylinderMesh_boot")
+
+[node name="Foot" parent="Model/Hips/ThighL/KneeL/AnkleL"]
+material_override = SubResource("ShaderMaterial_boot")
+
+[node name="Boot" type="MeshInstance3D" parent="Model/Hips/ThighR/KneeR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = SubResource("ShaderMaterial_boot")
+mesh = SubResource("CylinderMesh_boot")
+
+[node name="Foot" parent="Model/Hips/ThighR/KneeR/AnkleR"]
+material_override = SubResource("ShaderMaterial_boot")
+
+[node name="Hurtbox" parent="."]
+surface = &"kim_loai"
+
+[node name="ActionPlayer" parent="."]
+libraries/ = ExtResource("5_common")
+libraries/linh_chap_phap = ExtResource("6_anims")
+
+[node name="Chase" parent="StateMachine"]
+script = ExtResource("7_chase")
+
+[editable path="Model"]

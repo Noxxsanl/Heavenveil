@@ -1,9 +1,9 @@
 class_name ActionPlayer
 extends AnimationPlayer
-## AnimationPlayer của nhân vật dùng HumanModel: chạy đòn đánh, né, trúng đòn (QĐ-026). Mỗi animation
-## khóa góc các khớp của mô hình; ngoài ra có track bật hitbox, tiếng vung, gọi hàm mở cửa sổ nối đòn.
-## Khớp nào animation có track thì HumanModel nhường, khớp còn lại vẫn theo dáng đứng, đi.
-## Đồng hồ của một đòn là frame(), nên khựng hình thì đòn cũng đứng lại.
+## AnimationPlayer của nhân vật dùng HumanModel: chạy đòn đánh, né, trúng đòn (QĐ-026). Mỗi
+## animation khóa góc các khớp của mô hình; ngoài ra có track bật hitbox, tiếng vung, gọi hàm mở cửa
+## sổ nối đòn. Khớp nào animation có track thì HumanModel nhường, khớp còn lại vẫn theo dáng đứng,
+## đi. Đồng hồ của một đòn là frame(), nên khựng hình thì đòn cũng đứng lại.
 
 ## Đầu mỗi nhịp vật lý: Hitbox (−1) và các trạng thái (0) đọc được khung vừa tới.
 const PHYSICS_PRIORITY := -2
@@ -25,6 +25,7 @@ func _ready() -> void:
 
 ## Chạy animation từ khung 0; tư thế đang có chuyển dần sang nó trong fade giây.
 func start(animation: StringName, fade: float) -> void:
+	_restore_props()
 	model.set_animated_joints(_joints_in(animation), fade)
 	_in_action = true
 	speed_scale = 1.0
@@ -40,6 +41,7 @@ func start(animation: StringName, fade: float) -> void:
 func release() -> void:
 	if not _in_action:
 		return
+	_restore_props()
 	_in_action = false
 	model.set_animated_joints([], RELEASE_FADE)
 	if is_playing():
@@ -74,7 +76,9 @@ func check_attack(attack: AttackData, hitbox_shape: CollisionShape3D) -> void:
 	var shape_path := NodePath("%s:disabled" % root.get_path_to(hitbox_shape))
 	var shape_track := animation.find_track(shape_path, Animation.TYPE_VALUE)
 	if shape_track < 0:
-		push_warning("%s: animation không bật hitbox" % attack.id)
+		# Đòn bắn đạn thì đạn mang hitbox riêng
+		if attack.projectile == null:
+			push_warning("%s: animation không bật hitbox" % attack.id)
 	else:
 		for key: int in animation.track_get_key_count(shape_track):
 			var time := animation.track_get_key_time(shape_track, key)
@@ -89,6 +93,22 @@ func check_attack(attack: AttackData, hitbox_shape: CollisionShape3D) -> void:
 			if animation.method_track_get_name(track, key) == &"open_combo_window":
 				var time := animation.track_get_key_time(track, key)
 				_compare(attack, "mở cửa sổ nối đòn", time, attack.combo_from_f)
+
+
+## Đưa các thuộc tính mà động tác vừa rồi bật tắt (mũi tên cầm tay, dây cung, vùng chém) về giá trị
+## ở khung 0. Động tác có thể bị cắt ngang lúc chúng còn đang bật.
+func _restore_props() -> void:
+	if not _in_action:
+		return
+	var animation := get_animation(assigned_animation)
+	var root := get_node(root_node)
+	for track: int in animation.get_track_count():
+		if animation.track_get_type(track) != Animation.TYPE_VALUE:
+			continue
+		var path := animation.track_get_path(track)
+		var node := root.get_node(NodePath(path.get_concatenated_names()))
+		node.set_indexed(
+				NodePath(path.get_concatenated_subnames()), animation.track_get_key_value(track, 0))
 
 
 func _compare(attack: AttackData, what: String, time: float, expected_f: int) -> void:

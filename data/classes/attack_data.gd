@@ -3,7 +3,7 @@ extends Resource
 ## Thông số một đòn của người chơi hoặc kẻ địch: docs/du-lieu.md, mục 4.11. Cột có đuôi _f tính bằng
 ## khung hình ở 60 FPS, đếm từ khung đầu tiên của đòn. Bảng số của bộ chiêu kiếm:
 ## docs/dac-ta/chien-dau.md, mục 4. Tới S6 tạo tay; từ S7 importer CSV ghi đè, nên giữ đúng tên cột.
-## Cột của quái và boss (range_min, weight, phase…) thêm vào khi S4 cần tới.
+## Cột phase của boss thêm vào khi S5 cần tới.
 
 const FRAMES_PER_SECOND := 60.0
 
@@ -27,7 +27,7 @@ const FRAMES_PER_SECOND := 60.0
 @export_group("Sát thương")
 ## Hệ số đòn.
 @export var motion_value := 1.0
-## Lượng Thế gây ra (PoiseComponent, S4).
+## Lượng Thế gây ra (PoiseComponent).
 @export var poise_damage := 0.0
 ## Hệ số đòn và Thế khi tụ lực đầy; 0 là đòn không tụ lực được.
 @export var motion_value_max := 0.0
@@ -58,11 +58,43 @@ const FRAMES_PER_SECOND := 60.0
 @export var red := false
 ## Chớp báo trước khung hiệu lực bao nhiêu khung.
 @export_range(0, 120, 1, "suffix:khung") var flash_before_f := 0
+## Ngừng xoay theo người chơi trước khung hiệu lực bao nhiêu khung, để né ngang có tác dụng.
+@export_range(0, 120, 1, "suffix:khung") var tracking_stop_f := 0
+
+@export_group("Chọn chiêu (kẻ địch)")
+## Người chơi ở trong khoảng này (giữa hai tâm) thì dùng được chiêu.
+@export_range(0.0, 50.0, 0.1, "suffix:m") var range_min := 0.0
+@export_range(0.0, 50.0, 0.1, "suffix:m") var range_max := 0.0
+## Trọng số khi bốc chiêu.
+@export_range(0.0, 10.0, 0.5) var weight := 1.0
+## Hồi chiêu, tính từ lúc đòn trước kết thúc.
+@export_range(0.0, 60.0, 0.1, "suffix:s") var cooldown := 0.0
+
+@export_group("Đạn")
+## Scene đạn (Projectile) bắn ra ở đầu khung hiệu lực; đòn có đạn thì hit_range để 0.
+@export var projectile: PackedScene
+@export_range(0.0, 60.0, 0.5, "suffix:m/s") var projectile_speed := 0.0
+## Bay hết quãng này thì mất.
+@export_range(0.0, 60.0, 0.5, "suffix:m") var projectile_range := 0.0
 
 
 ## Tổng số khung của đòn.
 func total_f() -> int:
 	return startup_f + active_f + recovery_f
+
+
+## Vận tốc bước tiến ở khung này, m/giây. Bước tiến đi từ lead_f khung trước khung hiệu lực tới hết
+## khung hiệu lực, tổng cộng đúng bằng lunge.
+func lunge_speed(frame: int, lead_f: int) -> float:
+	return speed_over(lunge, frame - startup_f + lead_f, lead_f + active_f)
+
+
+## Đi distance mét trong count khung, nhanh lúc đầu rồi chậm dần tới gần đứng yên: vận tốc ở khung
+## thứ step, đếm từ 0. Ngoài khoảng đó thì bằng 0.
+static func speed_over(distance: float, step: int, count: int) -> float:
+	if step < 0 or step >= count:
+		return 0.0
+	return distance * 2.0 * (count - step - 0.5) / (count * count) * FRAMES_PER_SECOND
 
 
 ## charge: phần tụ lực 0..1. Đòn không tụ lực được thì luôn trả về motion_value.

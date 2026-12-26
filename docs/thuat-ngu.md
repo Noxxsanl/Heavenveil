@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -58,19 +58,23 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Né | Lộn né, có khung bất tử | Dodge | action `dodge` |
 | Khung bất tử | Khoảng thời gian không nhận sát thương | I-frames | `iframes` |
 | Né Chuẩn | Né sát lúc trúng đòn: chậm thời gian, đòn sau thành phản kích | Perfect Dodge | `perfect_dodge` |
-| Phản kích | Đòn đánh ngay sau Né Chuẩn | Counter | `counter` |
+| Phản kích | Đòn đánh ngay sau Né Chuẩn | Counter | `counter`; đòn `atk_kiem_phan_kich` |
+| Cửa sổ Né Chuẩn, cửa sổ phản kích | Khoảng đầu cú né mà trúng đòn thì thành Né Chuẩn; khoảng sau đó mà Đánh thì thành Phản kích | Perfect window, Counter window | `perfect_window`, `counter_window` |
 | Bí Kỹ | Chiêu riêng của vũ khí, tốn Linh Lực | Weapon Art | action `art`; `SkillData` loại `art` |
 | Pháp | Nút dùng phép, pháp bảo, đan, lệnh bài | Cast | action `cast` |
 | Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `radial_menu` |
 | Uống hồ lô | | Drink | action `flask` |
 | Tương tác | Nhặt đồ, nói chuyện, nghỉ | Interact | action `interact` |
-| Khóa mục tiêu | | Lock-on | action `lock_on` |
+| Khóa mục tiêu | | Lock-on | action `lock_on`; `Targeting` |
 | Tự nhắm mềm | Tự quay về kẻ địch gần trước mặt | Soft lock | `soft_lock` |
 | Đổi vũ khí | | Swap weapon | action `swap_weapon` |
-| Phá Thế, choáng | Thế đầy làm địch choáng | Stagger | `stagger` |
-| Đoạt Mệnh | Đòn kết liễu khi địch choáng | Execution | `execution` |
-| Báo đòn | Tư thế và chớp sáng trước đòn của địch | Telegraph | `telegraph` |
+| Phá Thế, choáng | Thế đầy làm địch choáng | Poise break, Stagger | signal `broken` của `PoiseComponent`; trạng thái `Stagger` |
+| Đoạt Mệnh | Đòn kết liễu khi địch choáng | Execution | `execution`; đòn `atk_doat_menh` |
+| Báo đòn | Tư thế và chớp sáng trước đòn của địch | Telegraph | `Telegraph`, `telegraph` |
 | Chớp đỏ | Đòn không Né Chuẩn được, phải né ra xa | Red flash | cờ `red` trong `AttackData` |
+| Vé tấn công | Quái phải giữ vé mới được ra đòn, để không bị cả đám đánh cùng lúc | Attack ticket | `EnemyDirector`, `ticket` |
+| Khựng của quái | Quái thường đứng khựng lại khi trúng đòn | Flinch | `enemy_hitstun`, trạng thái `Hurt` |
+| Đạn | Thứ bay ra từ đòn đánh xa: tên, phù | Projectile | `Projectile` |
 | Khoảng thở | Lúc boss ngừng tấn công, đủ để uống hồ lô | Breather | `breather` |
 | Khựng hình | Dừng hình rất ngắn khi đòn trúng | Hitstop | `hitstop` |
 | Rung màn hình | | Screen shake | `screen_shake` |
@@ -213,6 +217,8 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Dòng: quái, yêu thú, ma thú, dị thú | `family` = `quai`, `yeu_thu`, `ma_thu`, `di_thu` |
 | Vai: thường, tinh anh, thú vương, boss | `role` = `thuong`, `tinh_anh`, `thu_vuong`, `boss` |
 | Kẻ địch thường | ID `enm_<tên>`, ví dụ `enm_thuy_tac` |
+| Thủy tặc (cướp sông, cận chiến); bản tinh anh | `enm_thuy_tac`, scene `thuy_tac.tscn`; `enm_thuy_tac_tinh_anh`, scene `thuy_tac_tinh_anh.tscn` |
+| Lính Chấp Pháp (quân của Thiên Đạo, bắn tên) | `enm_linh_chap_phap`; scene `linh_chap_phap.tscn` |
 | Boss | ID `boss_<tên>`, ví dụ `boss_ha_ba` |
 
 ## 11. Chữ hiển thị trong game

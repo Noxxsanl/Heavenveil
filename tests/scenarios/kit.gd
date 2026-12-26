@@ -1,6 +1,10 @@
 extends Node
-## Khung chung của các bài thử trong sân thử: nạp test_arena, gửi phím, chuột, nút tay cầm thật qua Input,
-## đọc trạng thái mỗi nhịp vật lý. Bài thử kế thừa file này và viết lại run(). Cách chạy: docs/kiem-thu.md, mục 2.
+## Khung chung của các bài thử trong sân thử: nạp test_arena (hoặc cảnh khác, xem scene_path()), gửi phím,
+## chuột, nút tay cầm thật qua Input, đọc trạng thái mỗi nhịp vật lý. Bài thử kế thừa file này và viết lại
+## run(). Cách chạy: docs/kiem-thu.md, mục 2.
+
+## Nhóm của quái do bài thử tự dựng.
+const SPAWNED := &"thu"
 
 var arena: Node3D
 var player: Player
@@ -35,11 +39,15 @@ func quit(code: int) -> void:
 
 
 func _go() -> void:
-	arena = (load("res://levels/test/test_arena.tscn") as PackedScene).instantiate()
+	arena = (load(scene_path()) as PackedScene).instantiate()
 	# Vùng thử né chỉ dùng ở phép thử riêng
-	var zone := arena.get_node("Training/VungThuNe")
-	if not keeps_zone():
+	var zone := arena.get_node_or_null("Training/VungThuNe")
+	if zone != null and not keeps_zone():
 		zone.free()
+	# Quái cũng vậy: để lại thì nó đánh vào người chơi giữa bài thử khác
+	var posts := arena.get_node_or_null("Enemies")
+	if posts != null and not keeps_enemies():
+		posts.free()
 	root.add_child(arena)
 	get_tree().current_scene = arena
 	player = arena.get_node("Player")
@@ -49,7 +57,15 @@ func _go() -> void:
 	quit(1 if failed > 0 else 0)
 
 
+func scene_path() -> String:
+	return "res://levels/test/test_arena.tscn"
+
+
 func keeps_zone() -> bool:
+	return false
+
+
+func keeps_enemies() -> bool:
 	return false
 
 
@@ -96,6 +112,16 @@ func wait_state(names: Array[String], limit := 400) -> int:
 	return -1
 
 
+## Chờ tới khi điều kiện đúng, nhiều nhất limit nhịp. Trả về false nếu chờ mãi không được.
+func wait_until(condition: Callable, limit := 1200) -> bool:
+	for i: int in limit:
+		if condition.call():
+			return true
+		await physics_frame
+	print("  (chờ quá %d nhịp, trạng thái %s)" % [limit, state()])
+	return false
+
+
 func reset_player(at := Vector3.ZERO, facing := Vector3.ZERO) -> void:
 	for action: StringName in [&"attack", &"dodge", &"heavy_attack", &"move_up", &"move_down", &"move_left", &"move_right"]:
 		if Input.is_action_pressed(action):
@@ -106,6 +132,7 @@ func reset_player(at := Vector3.ZERO, facing := Vector3.ZERO) -> void:
 	player.velocity = Vector3.ZERO
 	player.global_position = at
 	player.stun_immunity_left = 0.0
+	player.counter_left = 0.0
 	if not facing.is_zero_approx():
 		player.facing = facing.normalized()
 	await ticks(3)
@@ -122,6 +149,15 @@ func tap(action: StringName, held := 3, device := "") -> void:
 	send(action, true, device)
 	await ticks(held)
 	send(action, false, device)
+
+
+## Nhấn rồi thả một phím không nằm trong Input Map, như F1–F12.
+func press_key(code: Key) -> void:
+	for pressed: bool in [true, false]:
+		var event := _key(code)
+		event.pressed = pressed
+		Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _event(action: StringName, device: String) -> InputEvent:
@@ -161,6 +197,40 @@ func move_mouse(at: Vector2) -> void:
 
 func dummy(node_name: String) -> TrainingDummy:
 	return arena.get_node("Training/" + node_name)
+
+
+## Dựng một con quái, quay mặt về facing. attacks: chỉ cho nó dùng các chiêu này.
+func spawn_enemy(
+		scene: PackedScene, at: Vector3, facing := Vector3.BACK, attacks: Array[AttackData] = []
+) -> EnemyBase:
+	var enemy := scene.instantiate() as EnemyBase
+	enemy.data = enemy.data.duplicate() as EnemyData
+	if not attacks.is_empty():
+		enemy.data.attacks = attacks
+	enemy.position = at
+	enemy.basis = Basis.looking_at(facing)
+	enemy.add_to_group(SPAWNED)
+	arena.add_child(enemy)
+	await ticks(2)
+	return enemy
+
+
+## Chỉ giữ giác quan, không cho đi hay đánh.
+func freeze(enemy: EnemyBase) -> void:
+	# Có thể vừa kịp ra đòn trong nhịp đầu
+	enemy.machine.transition_to(&"Idle")
+	enemy.machine.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func unfreeze(enemy: EnemyBase) -> void:
+	enemy.machine.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+## Xóa mọi con quái dựng bằng spawn_enemy().
+func clear_enemies() -> void:
+	for node: Node in get_tree().get_nodes_in_group(SPAWNED):
+		node.queue_free()
+	await ticks(2)
 
 
 func info(amount := 10.0, direction := Vector3.RIGHT, knockback := 0.6) -> DamageInfo:

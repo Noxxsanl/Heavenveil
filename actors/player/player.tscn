@@ -33,6 +33,14 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_bun.tres" id="31_step"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tu_luc.wav" id="32_hum"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_tu_luc_day.wav" id="33_full"]
+[ext_resource type="Resource" path="res://data/attacks/atk_kiem_phan_kich.tres" id="34_counter"]
+[ext_resource type="PackedScene" path="res://vfx/dodge_ring.tscn" id="35_ring"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ne_chuan.wav" id="36_perfect"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_phan_kich.wav" id="37_counter"]
+[ext_resource type="Script" path="res://combat/targeting.gd" id="38_target"]
+[ext_resource type="Resource" path="res://data/attacks/atk_doat_menh.tres" id="39_execution"]
+[ext_resource type="Script" path="res://actors/player/states/execution.gd" id="40_execution"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_doat_menh.wav" id="41_execution"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15y17"]
 radius = 0.3
@@ -57,6 +65,8 @@ balance = ExtResource("2_lsqbn")
 stats = ExtResource("4_stats")
 combo = Array[ExtResource("5_attack")]([ExtResource("6_kiem1"), ExtResource("7_kiem2"), ExtResource("8_kiem3")])
 charged_attack = ExtResource("9_tuluc")
+counter_attack = ExtResource("34_counter")
+execution_attack = ExtResource("39_execution")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909403176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -75,6 +85,12 @@ script = ExtResource("11_health")
 unique_name_in_owner = true
 script = ExtResource("12_stamina")
 balance = ExtResource("2_lsqbn")
+
+[node name="Targeting" type="Node" parent="." node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+script = ExtResource("38_target")
+balance = ExtResource("2_lsqbn")
+body = NodePath("..")
 
 [node name="Hurtbox" type="Area3D" parent="."]
 unique_name_in_owner = true
@@ -110,6 +126,9 @@ visible = false
 material_override = SubResource("ShaderMaterial_trail")
 cast_shadow = 0
 script = ExtResource("15_trail")
+
+[node name="DodgeRing" parent="." instance=ExtResource("35_ring")]
+unique_name_in_owner = true
 
 [node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("root")]
 unique_name_in_owner = true
@@ -154,6 +173,27 @@ volume_db = -3.0
 max_distance = 25.0
 bus = &"SFX"
 
+[node name="PerfectDodgeSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("36_perfect")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="CounterSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("37_counter")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="ExecutionSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("41_execution")
+max_distance = 25.0
+bus = &"SFX"
+
 [node name="PlayerListener" type="AudioListener3D" parent="."]
 script = ExtResource("29_ear")
 
@@ -179,6 +219,9 @@ script = ExtResource("25_dodge")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("26_hurt")
+
+[node name="Execution" type="Node" parent="StateMachine"]
+script = ExtResource("40_execution")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("27_dead")

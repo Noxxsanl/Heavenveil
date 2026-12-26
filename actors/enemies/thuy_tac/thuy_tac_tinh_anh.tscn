@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac.tscn" id="1_thuy_tac"]
+[ext_resource type="Resource" path="res://data/enemies/enm_thuy_tac_tinh_anh.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vest"]
+resource_name = "elite_vest"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.33, 0.23, 0.31, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dark"]
+resource_name = "elite_dark"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.2, 0.15, 0.18, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sash"]
+resource_name = "elite_sash"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.8, 0.5, 0.22, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skin"]
+resource_name = "elite_skin"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.7, 0.47, 0.35, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pants"]
+resource_name = "elite_pants"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.27, 0.27, 0.33, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[node name="ThuyTacTinhAnh" instance=ExtResource("1_thuy_tac")]
+data = ExtResource("2_data")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.18, 0, 0, 0, 1.13, 0, 0, 0, 1.18, 0, 0, 0)
+materials = Dictionary[StringName, Material]({
+&"hair": SubResource("ShaderMaterial_dark"),
+&"pants": SubResource("ShaderMaterial_pants"),
+&"robe": SubResource("ShaderMaterial_vest"),
+&"robe_dark": SubResource("ShaderMaterial_dark"),
+&"rope": SubResource("ShaderMaterial_sash"),
+&"sash": SubResource("ShaderMaterial_sash"),
+&"skin": SubResource("ShaderMaterial_skin"),
+&"skin_tan": SubResource("ShaderMaterial_skin"),
+&"vest_dark": SubResource("ShaderMaterial_dark")
+})
+
+[node name="EnemyBars" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+
+[node name="DamageNumbers" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)

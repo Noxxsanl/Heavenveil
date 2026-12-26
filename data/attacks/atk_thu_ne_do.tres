@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_thu_ne_do"
+owner = &"enm_bu_nhin"
+startup_f = 48
+active_f = 24
+recovery_f = 48
+motion_value = 1.0
+knockback = 0.6
+hitstop = 0.06
+shake = 0.35
+red = true
+flash_before_f = 24

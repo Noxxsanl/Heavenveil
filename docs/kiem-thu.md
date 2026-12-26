@@ -2,14 +2,14 @@
 
 > **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
 > **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Các tầng kiểm thử
 
 | Tầng | Kiểm cái gì | Công cụ | Khi nào |
 |---|---|---|---|
 | Test tự động | Công thức và logic không cần scene: cấp, giá, sát thương, rơi đồ, lưu và tải | GdUnit4 (từ S7) | Sau mỗi lần sửa công thức; trước khi gộp |
-| Bài thử trong sân | Chiến đấu chạy thật trong `test_arena`: bộ đệm phím, combo, tụ lực, né, hitstop, rung | `tests/scenarios/` (mục 2) | Sau mỗi lần sửa người chơi, đòn đánh, camera; trước khi gộp |
+| Bài thử trong sân | Chiến đấu chạy thật trong cảnh thử: bộ đệm phím, combo, tụ lực, né, Né Chuẩn, nhắm mục tiêu, AI của quái, Thế, hitstop, rung | `tests/scenarios/` (mục 2) | Sau mỗi lần sửa người chơi, kẻ địch, đòn đánh, camera; trước khi gộp |
 | Cảnh thử | Cảm giác đánh và cơ chế: đòn, né, AI, boss | Scene trong `levels/test/` cùng phím debug | Hằng ngày |
 | Smoke test | Vòng chơi cơ bản vẫn chạy | Mục 5 | Trước mỗi lần gộp vào `main` |
 | Hồi quy | Hệ thống đã xong không bị hỏng | Mục 6 | Cuối sprint; trước khi xuất bản build |
@@ -49,11 +49,12 @@
 
 **Bài thử trong sân** (từ S3, không cần addon)
 
-Mỗi bài trong `tests/scenarios/` nạp `test_arena`, tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
+Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `test_arena`), tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
 
 - Một bài: `<godot> --headless --path . --script tests/scenarios/run_scenario.gd -- test_combo`
-- `test_stress` thêm `--fixed-fps 60` trước `--script`, để 6 phút giờ game chạy xong trong hạn 100 giây.
+- Các bài ghi (nhanh) trong bảng thêm `--fixed-fps 60` trước `--script`: giờ game chạy nhanh hơn giờ thực nhiều lần, không thì quá hạn 100 giây.
 - `test_shake_pixels` bỏ `--headless`: bài này đo trên ảnh thật nên cần card đồ họa.
+- Chạy nhiều bài cùng lúc được, nhiều nhất 6 bài. Riêng `test_rules`, `test_hitstop`, `test_shake`, `test_shake_pixels` đo giờ thực nên phải chạy một mình: máy bận thì báo hỏng giả.
 
 | Bài | Kiểm gì |
 |---|---|
@@ -61,27 +62,33 @@ Mỗi bài trong `tests/scenarios/` nạp `test_arena`, tự gửi phím, chuộ
 | `test_combo` | Khung hitbox, nối đòn, sát thương lên bù nhìn, một nhát trúng hai, né hủy đòn, hướng chém |
 | `test_charge` | Phân biệt nhấn với giữ, hệ số tụ lực, thiếu Thể Lực, nút đòn nặng riêng |
 | `test_dodge` | Quãng né, khung bất tử, Thể Lực, trúng đòn, choáng, gục và sống lại |
+| `test_perfect_dodge` | Đòn chạm ở từng nhịp của cú né: Né Chuẩn, bất tử hay trúng; đòn chớp đỏ; Phản kích; thời gian chậm chồng với khựng hình. Dùng cảnh `test_dodge` |
+| `test_targeting` (nhanh) | Hình nón tự nhắm, thứ tự ưu tiên, vách che; khóa, đổi, nhả mục tiêu bằng chuột và tay cầm; chạy và né khi đang khóa |
+| `test_enemies` (nhanh) | Tầm nhìn, nghe, báo tin; tắt AI khi ở xa; mốc chớp báo, hitbox và sát thương của Thủy tặc; khựng; vé tấn công với ba con; mất dấu, quay về, chết, dựng lại |
+| `test_archer` (nhanh) | Mũi tên: tốc độ, sát thương, né chuẩn, vách; lính Chấp Pháp giữ khoảng cách, lùi, đá, tìm đường bắn |
+| `test_poise` (nhanh) | Thế tăng giảm, choáng, Đoạt Mệnh từ mọi phía, chết vì Đoạt Mệnh; hạ tinh anh từ đầy máu; chớp đỏ |
+| `test_navigation` (nhanh) | Hơn 100 đường đi trên navmesh của `test_arena` và `test_marsh` không quẹt vách; quái chạy qua, đánh tới người chơi ở các góc khó; có người đứng chắn đường về, đường tuần; người chơi ở bên kia nước |
 | `test_hitstop` | Phím bấm lúc khựng hình không mất, mức rung khi gọi thẳng, tắt rung |
 | `test_shake` | Rung camera khi đòn trúng thật |
-| `test_regressions` | Các lỗi rà soát S3 tìm ra, để không quay lại |
-| `test_stress` | Bấm ngẫu nhiên 6 phút giờ game, không kẹt trạng thái; bù nhìn hồi máu, đổ, dựng lại |
+| `test_regressions` | Các lỗi rà soát S3 tìm ra, để không quay lại; năm đòn của người chơi bước tới đúng quãng trong bảng |
+| `test_stress` (nhanh) | Bấm ngẫu nhiên 6 phút giờ game, không kẹt trạng thái; bù nhìn hồi máu, đổ, dựng lại |
 | `test_sound` | Vẽ độ to của bus SFX ra chữ để đọc bằng mắt; chỉ tự kiểm là có thu được âm |
 | `test_shake_pixels` | Ảnh trên màn hình dời bao nhiêu điểm ảnh khi rung |
 
 - Con số cân bằng đổi thì sửa số mong đợi trong bài thử ở cùng commit.
 - Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
-- Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`.
+- Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
 
 ## 3. Cảnh thử
 
 | Scene | Có gì | Từ sprint |
 |---|---|---|
 | `levels/test/test_camera.tscn` | Nền ô cờ 1 m, 25 cột cao thấp, khối đỏ chạy vòng 12 giây (dừng 1 giây ở mỗi góc) thay cho nhân vật; CameraRig và F7 (S1-05). Dùng khi chỉnh camera mà chưa cần nhân vật | S1 |
-| `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Nhân vật 3D đánh và né được, HUD tạm, CameraRig, LevelLook, đủ phím F1, F2, F4, F7, F10, F11, F12. Là main scene tạm của dự án ([kien-truc.md](kien-truc.md), mục 3) | S1 |
+| `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Đã nướng navmesh nhưng chưa đặt quái (S4-07). Nhân vật 3D đánh và né được, HUD tạm, CameraRig, LevelLook, đủ phím F1 đến F4, F7, F10, F11, F12. Là main scene tạm của dự án ([kien-truc.md](kien-truc.md), mục 3) | S1 |
 | `levels/test/test_input.tscn` | Bấm phím, nút chuột hay nút tay cầm thì hiện tên hành động; hiện cả hành động đang giữ, vector `move` và `aim`, tên tay cầm đang cắm (S1-03) | S1 |
 | `levels/test/test_font.tscn` | Theme chung và font: chuỗi thử của S2-05, mọi chữ có dấu, ký hiệu, một đoạn văn, nút bấm đi được bằng bàn phím và tay cầm. Dòng dưới cùng báo glyph còn thiếu (S2-05) | S2 |
-| `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Có HUD tạm, đủ phím F1, F2, F4, F7, F10, F11, F12. S4 thêm 2 loại quái; về sau là đấu trường 10 phút của cổng M1 | S3 |
-| `levels/test/test_dodge.tscn` | Bù nhìn ra đòn đều mỗi 2 giây, có chớp trắng; xen kẽ đòn chớp đỏ. Dùng cho chỉ tiêu né ở [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
+| `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Từ S4 có quái, chỗ đứng là `EnemyPost`: chết 3 giây và người chơi đi xa hơn 9 m thì dựng lại. Nhìn trên màn hình: hai Thủy tặc ở góc dưới (một con đi tuần), một Thủy tặc với một lính Chấp Pháp ở góc trái, Thủy tặc tinh anh ở góc phải. Vách đá chữ L cao 1 m và trụ đá 2 m để thử vòng tránh, che tầm bắn. Có HUD tạm, đủ phím F1 đến F4, F7, F10, F11, F12. Về sau là đấu trường 10 phút của cổng M1 | S3 |
+| `levels/test/test_dodge.tscn` | Một vùng đòn quanh bù nhìn, 2 giây một lượt: lượt chớp trắng xen lượt chớp đỏ có âm trầm. Để tập Né Chuẩn và Phản kích mà không vướng quái. Chỉ tiêu né: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
 | `levels/test/test_boss_ha_ba.tscn` | Đấu trường Hà Bá, Linh Đài ngay ngoài cửa sương | S5 |
 | `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
 
@@ -92,8 +99,8 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | Phím | Việc | Từ sprint |
 |---|---|---|
 | F1 | Hiện hitbox (đỏ, chỉ trong khung hiệu lực), hurtbox (xanh lam, đang bất tử thì mờ đi) và số sát thương nổi trên đầu địch. `HitboxView` tạo các khối này khi bật, trong nhóm `debug_shape`, và xóa khi tắt. Bù nhìn luôn hiện số | S3 |
-| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. S4 thêm cửa sổ Né Chuẩn (ánh vàng) | S3 |
-| F3 | AI: trạng thái từng quái, vòng tầm phát hiện và tầm chiêu, vé tấn công, chiêu boss vừa chọn ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
+| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa | S3 |
+| F3 | AI (`EnemyView`): trên đầu mỗi quái là trạng thái, khung của đòn, vé tấn công, Thế, chiêu định ra và hồi chiêu; trên đất là vùng phát hiện (xanh lam), tầm của chiêu định ra (cam), đường nối tới chỗ nó tin là có người chơi (trắng) ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
 | F4 | Bất tử cho người chơi; đang bật thì góc trái dưới ghi "Bất tử (F4)" | S3 |
 | F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
 | F6 | +10.000 Linh Thạch | S5 |
@@ -161,12 +168,12 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 | Hệ thống | Chỉ tiêu ở | Hay hỏng khi |
 |---|---|---|
 | Đòn, né, bộ đệm phím | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | Sửa animation, đổi thông số đòn, sửa `TimeScale` |
-| Kẻ địch, boss | [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 8 | Sửa navmesh, đổi level |
+| Kẻ địch, boss | [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 8 | Đổi level mà quên nướng lại navmesh; sửa `enemy_base.tscn` |
 | Nhân vật, Linh Đài | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 9 | Sửa `StatsComponent`, modifier |
 | Trang bị, chế tạo | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 14 | Nhập lại CSV, đổi công thức |
 | Nhiệm vụ, hội thoại | [dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 | Đổi tên ID, sửa file thoại |
 | Lưu game, cài đặt | [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 10 | Thêm hoặc đổi trường trong `GameState` |
-| Animation 3 hướng | [kien-truc.md](kien-truc.md), mục 8 | Thêm frame cho một hướng mà quên hướng khác |
+| Animation đòn đánh | [kien-truc.md](kien-truc.md), mục 8 | Đổi số khung trong `AttackData` mà quên sửa animation; sửa một bên của cặp `execution`, `executed` |
 
 ## 7. Xuất bản build
 

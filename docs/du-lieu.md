@@ -2,7 +2,7 @@
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
 > **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; viết importer (S7-03).
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 **Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Khi đã có bảng tính, giá trị trong bảng tính là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
@@ -197,7 +197,8 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `range_min`, `range_max` | Quái | Khoảng cách dùng chiêu (m) |
 | `weight`, `cooldown` | Quái | Trọng số khi bốc chiêu; hồi chiêu (giây) |
 | `phase` | Boss | Phase dùng được, ví dụ `1;2` |
-| `projectile` | Cả hai | Đường dẫn scene đạn, nếu có |
+| `projectile` | Cả hai | Đường dẫn scene đạn, nếu có. Đòn có đạn thì `hit_range` bằng 0 |
+| `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn (m/giây); bay hết quãng này thì mất (m) |
 
 ### 4.12 `enemies` → EnemyData (S7)
 
@@ -208,6 +209,8 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `poise` | Thế tối đa; 0 là không có thanh Thế (quái thường) |
 | `walk_speed`, `run_speed` | m/giây |
 | `detect_range`, `leash_range` | Tầm phát hiện; khoảng cách tối đa rời chỗ đứng trước khi quay về (m) |
+| `keep_min`, `keep_max` | Quái đánh xa: khoảng cách muốn giữ với người chơi (m); 0 là quái cận chiến |
+| `retreat_range`, `retreat_speed`, `retreat_time`, `retreat_limit` | Quái đánh xa: người chơi tới gần dưới mức này (m) thì lùi, với tốc độ này (m/giây), mỗi lần dài nhất chừng này giây, tối đa chừng này lần rồi mới đánh gần |
 | `weakness` | Hệ khắc |
 | `resists` | Kháng theo hệ |
 | `attacks` | Danh sách ID `AttackData` |
@@ -473,15 +476,28 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `player_hitstun` | 0.30 | Thời gian choáng nhẹ khi người chơi trúng đòn |
 | `hurt_dodge_from` | 0.15 | Từ lúc này trong khi choáng được Né |
 | `stun_immunity` | 0.5 | Sau khi hết choáng, đòn kế tiếp không gây choáng lại |
+| `poise_break_hitstop`, `poise_break_shake` | 0.10, 0.50 | Hitstop (giây) và mức rung khi Phá Thế |
 | `poise_decay_delay` | 2.0 | Không bị đánh trong khoảng này thì Thế bắt đầu giảm |
 | `poise_decay_rate` | 0.15 | Phần Thế tối đa giảm mỗi giây |
 | `stagger_time_boss`, `stagger_time_elite` | 3.0, 2.5 | Thời gian choáng khi Phá Thế |
 | `poise_growth` | 1.15 | Thế tối đa của boss nhân thêm sau mỗi lần choáng |
 | `execution_range` | 2.0 | Tầm Đoạt Mệnh (m) |
-| `execution_mv` | 4.0 | Hệ số đòn của Đoạt Mệnh |
+| `execution_gap` | 1.1 | Đoạt Mệnh bước tới cách địch chừng này (m, giữa hai tâm) |
 | `soft_lock_angle`, `soft_lock_range` | 70, 4.0 | Hình nón tự nhắm khi cận chiến (độ, m) |
 | `spell_lock_range` | 12.0 | Tầm tự nhắm của phép (m) |
 | `lock_on_range`, `lock_break_time` | 15.0, 1.5 | Tầm khóa; mất tầm nhìn quá thời gian này thì nhả khóa |
+| `enemy_hitstun` | 0.30 | Quái thường trúng đòn thì khựng chừng này |
+| `enemy_view_angle` | 120 | Góc nhìn của quái (độ) |
+| `enemy_aim_angle` | 70 | Người chơi ở trong hình nón này trước mặt thì quái mới ra đòn (độ) |
+| `enemy_patrol_rest` | 2.5 | Đi tuần tới một điểm thì nghỉ chừng này rồi đi tiếp |
+| `enemy_hear_range`, `enemy_alert_range` | 4.0, 6.0 | Nghe tiếng đánh nhau trong chừng này; phát hiện người chơi thì báo cho quái trong chừng này (m) |
+| `enemy_listen_time` | 3.0 | Nghe tiếng đánh nhau thì quay sang nhìn chừng này |
+| `enemy_lose_time` | 6.0 | Mất dấu người chơi chừng này giây thì quay về |
+| `melee_tickets`, `ranged_tickets` | 2, 1 | Số quái cận chiến, đánh xa được ra đòn cùng lúc |
+| `enemy_press_time`, `enemy_press_rest` | 3.0, 1.0 | Quái cận chiến có vé mà áp sát chừng này vẫn chưa ra được đòn thì nhường vé; nghỉ chừng này rồi mới xin lại |
+| `circle_min`, `circle_max` | 3.0, 5.0 | Quái cận chiến chờ lượt thì đi vòng ở khoảng này (m) |
+| `enemy_corpse_time` | 2.0 | Quái chết thì chừng này giây sau biến mất |
+| `enemy_active_range` | 30.0 | Quái cách người chơi xa hơn chừng này thì tắt AI (m) |
 | `flask_start`, `flask_cap` | 3, 10 | Lượt hồ lô (thiết kế) |
 | `flask_heal` | 0.35 | Phần Khí Huyết mỗi lượt |
 | `flask_heal_time` | 0.5 | Thời gian hồi |

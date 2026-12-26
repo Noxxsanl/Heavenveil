@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.64, 0.49, 0.35, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_steel"]
+resource_name = "steel"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.61, 0.63, 0.59, 1)
+shader_parameter/band_high = 0.35
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_feather"]
+resource_name = "feather"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.93, 0.9, 0.81, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shaft"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.72
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_head"]
+top_radius = 0.0
+bottom_radius = 0.03
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_vane_a"]
+size = Vector3(0.075, 0.006, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vane_b"]
+size = Vector3(0.006, 0.075, 0.14)
+
+[node name="MuiTen" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.36)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_shaft")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.77)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("CylinderMesh_head")
+
+[node name="VaneA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+material_override = SubResource("ShaderMaterial_feather")
+mesh = SubResource("BoxMesh_vane_a")
+
+[node name="VaneB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+material_override = SubResource("ShaderMaterial_feather")
+mesh = SubResource("BoxMesh_vane_b")

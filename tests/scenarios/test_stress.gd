@@ -77,6 +77,10 @@ func run() -> void:
 	for needed: String in ["Idle", "Move", "Attack", "Charge", "Dodge", "Hurt", "Dead"]:
 		check(visits.get(needed, 0) > 0, "có vào %s: %d lần" % [needed, visits.get(needed, 0)])
 	await ticks(20)
+	# Chậm lúc Né Chuẩn tính bằng giờ thực, còn --fixed-fps chạy 20 nhịp chỉ mất vài chục mili giây
+	var limit := Time.get_ticks_msec() + int(player.balance.perfect_slow_duration * 1000.0) + 500
+	while Engine.time_scale < 1.0 and Time.get_ticks_msec() < limit:
+		await physics_frame
 	check(is_equal_approx(Engine.time_scale, 1.0), "tốc độ thời gian về 1")
 
 	print("Bù nhìn")

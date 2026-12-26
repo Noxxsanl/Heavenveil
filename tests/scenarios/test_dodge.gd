@@ -96,10 +96,11 @@ func run() -> void:
 		send(&"move_up", false)
 		send(&"dodge", false)
 		await game_time(0.7)
-		table.append("%d:%s" % [lead, "trúng" if hits[0] > 0 else "tránh"])
+		var perfect := player.counter_left > 0.0
+		table.append("%d:%s" % [lead, "chuẩn" if perfect else "trúng" if hits[0] > 0 else "tránh"])
 	print("        né trước n khung → ", "  ".join(table))
-	check(table.has("8:tránh") and table.has("14:tránh"), "né trước 8–14 khung thì xuyên qua đòn")
-	check(table.has("2:trúng"), "né quá muộn thì vẫn trúng")
+	check(table.has("14:tránh") and table.has("18:tránh"), "né trước 14–18 khung thì xuyên qua đòn nhờ khung bất tử")
+	check(table.has("2:chuẩn") and table.has("6:chuẩn"), "né sát lúc đòn tới thì là Né Chuẩn")
 	zone.queue_free()
 
 	print("Trúng đòn: đẩy lùi, choáng, miễn choáng")

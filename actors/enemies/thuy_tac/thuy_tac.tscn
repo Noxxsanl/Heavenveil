@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/enm_thuy_tac.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="PackedScene" path="res://art/weapons/dao_thuy_tac.tscn" id="4_dao"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/enemy_animations.tres" id="5_common"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/thuy_tac/thuy_tac_animations.tres" id="6_anims"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vest"]
+resource_name = "vest"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.45, 0.35, 0.26, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vest_dark"]
+resource_name = "vest_dark"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.29, 0.22, 0.19, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sash"]
+resource_name = "sash"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.53, 0.19, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skin"]
+resource_name = "skin_tan"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.76, 0.54, 0.41, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pants"]
+resource_name = "pants_teal"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.24, 0.35, 0.37, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_upper"]
+top_radius = 0.068
+bottom_radius = 0.06
+height = 0.28
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_forearm"]
+top_radius = 0.058
+bottom_radius = 0.044
+height = 0.24
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+top_radius = 0.054
+bottom_radius = 0.052
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_torso"]
+top_radius = 0.19
+bottom_radius = 0.165
+height = 0.4
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sash"]
+top_radius = 0.17
+bottom_radius = 0.165
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_scarf"]
+radius = 0.13
+height = 0.13
+radial_segments = 10
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_scarf_band"]
+top_radius = 0.13
+bottom_radius = 0.128
+height = 0.05
+radial_segments = 10
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_scarf_tail"]
+size = Vector3(0.07, 0.2, 0.02)
+
+[sub_resource type="SphereMesh" id="SphereMesh_scarf_knot"]
+radius = 0.032
+height = 0.06
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_beard"]
+size = Vector3(0.09, 0.05, 0.03)
+
+[node name="ThuyTac" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.05, 0, 0, 0, 1.03, 0, 0, 0, 1.05, 0, 0, 0)
+materials = Dictionary[StringName, Material]({
+&"hair": SubResource("ShaderMaterial_vest_dark"),
+&"pants": SubResource("ShaderMaterial_pants"),
+&"robe": SubResource("ShaderMaterial_vest"),
+&"robe_dark": SubResource("ShaderMaterial_vest_dark"),
+&"rope": SubResource("ShaderMaterial_sash"),
+&"skin": SubResource("ShaderMaterial_skin")
+})
+
+[node name="Sash" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.82, 0, 0.055, 0)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("CylinderMesh_sash")
+
+[node name="Panel" parent="Model/Hips/SkirtFront"]
+visible = false
+
+[node name="Panel" parent="Model/Hips/SkirtBack"]
+transform = Transform3D(0.8, 0, 0, 0, 0.45, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Torso" parent="Model/Hips/Spine"]
+mesh = SubResource("CylinderMesh_torso")
+
+[node name="Star" parent="Model/Hips/Spine"]
+visible = false
+
+[node name="Bangs" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsMid" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockL" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="HairTail" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="Scarf" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.97, -0.2784, 0, 0.24, 1.1252, 0, 0.176, 0.022)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("SphereMesh_scarf")
+
+[node name="ScarfBand" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.97, -0.2784, 0, 0.24, 1.1252, 0, 0.176, 0.022)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("CylinderMesh_scarf_band")
+
+[node name="ScarfKnot" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.14, 0.145)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("SphereMesh_scarf_knot")
+
+[node name="ScarfTailA" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(-0.866, 0.5, 0, -0.4698, -0.8138, 0.342, 0.171, 0.2962, 0.9397, 0.13, 0.065, 0.165)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("PrismMesh_scarf_tail")
+
+[node name="ScarfTailB" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(-0.9848, 0.1736, 0, -0.1504, -0.8529, 0.5, 0.0868, 0.4924, 0.866, 0.08, 0.035, 0.18)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("PrismMesh_scarf_tail")
+
+[node name="Beard" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 0.055, -0.09)
+material_override = SubResource("ShaderMaterial_vest_dark")
+mesh = SubResource("BoxMesh_beard")
+
+[node name="UpperSleeve" parent="Model/Hips/Spine/ShoulderL"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_upper")
+
+[node name="Sleeve" parent="Model/Hips/Spine/ShoulderL/ElbowL"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_forearm")
+
+[node name="Band" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+material_override = SubResource("ShaderMaterial_vest_dark")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="UpperSleeve" parent="Model/Hips/Spine/ShoulderR"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_upper")
+
+[node name="Sleeve" parent="Model/Hips/Spine/ShoulderR/ElbowR"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_forearm")
+
+[node name="Band" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+material_override = SubResource("ShaderMaterial_vest_dark")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="DaoThuyTac" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR" instance=ExtResource("4_dao")]
+
+[node name="ActionPlayer" parent="."]
+libraries/ = ExtResource("5_common")
+libraries/thuy_tac = ExtResource("6_anims")
+
+[editable path="Model"]

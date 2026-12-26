@@ -1,11 +1,13 @@
 extends SceneTree
-## Tổng hợp SFX tạm bằng công thức (docs/am-thanh.md, mục 10 và 13): tự làm nên không vướng giấy phép.
-## Ba lệnh theo thứ tự, từ thư mục gốc dự án (<godot> là bản console, docs/SETUP.md, mục 3):
-##   <godot> --headless --path . --script tools/audio/build_sfx.gd -- wav
-##   <godot> --headless --path . --import
-##   <godot> --headless --path . --script tools/audio/build_sfx.gd -- gom
-## Bước cuối gom các biến thể thành AudioStreamRandomizer và dựng bố cục bus. Chạy lại sẽ ghi đè file
-## cũ. Đã thay một âm bằng bản thu thật thì xóa dòng của nó trong _write_all() trước khi chạy lại.
+## Tổng hợp SFX tạm bằng công thức (docs/am-thanh.md, mục 10 và 13): tự làm nên không vướng giấy
+## phép. Ba lệnh theo thứ tự, từ thư mục gốc dự án (<godot> là bản console, docs/SETUP.md, mục 3):
+##     <godot> --headless --path . --script tools/audio/build_sfx.gd -- wav
+##     <godot> --headless --path . --import
+##     <godot> --headless --path . --script tools/audio/build_sfx.gd -- gom
+## Bước wav dựng lại vẫn ra đúng file cũ, vì hạt ngẫu nhiên cố định. Bước gom gom các biến thể
+## thành AudioStreamRandomizer và dựng bố cục bus; file nào đã đủ thì giữ nguyên, muốn dựng lại thì
+## xóa file đó trước. Đã thay một âm bằng bản thu thật thì xóa dòng của nó trong _write_all() trước
+## khi chạy lại.
 
 const SoundKit := preload("res://tools/audio/sound_kit.gd")
 
@@ -16,6 +18,7 @@ const VARIANTS: Dictionary[String, int] = {
 	"sfx_kiem_vung": 3, "sfx_kiem_vung_nang": 2, "sfx_ne": 2, "sfx_buoc_chan_bun": 4,
 	"sfx_nguoi_choi_trung": 3, "sfx_hit_thit": 3, "sfx_hit_kim_loai": 3, "sfx_hit_go": 3,
 	"sfx_hit_da": 2, "sfx_hit_nuoc": 2,
+	"sfx_dich_phat_hien": 2, "sfx_dich_vung": 2, "sfx_ten_ban": 2, "sfx_dich_chet": 2,
 }
 
 var _failed := false
@@ -51,6 +54,19 @@ func _write_all() -> void:
 	_report(_charge_hum().save(FOLDER + "sfx_tu_luc.wav", 0.35, 0.0, 0.0), "sfx_tu_luc")
 	_report(_charge_full().save(FOLDER + "sfx_tu_luc_day.wav", 0.5), "sfx_tu_luc_day")
 	_report(_out_of_stamina().save(FOLDER + "sfx_het_the_luc.wav", 0.5), "sfx_het_the_luc")
+	# S4
+	for i: int in 2:
+		_save(_enemy_shout(i), "sfx_dich_phat_hien", i, 0.6, 1.2)
+		_save(_enemy_swing(i), "sfx_dich_vung", i, 0.6)
+		_save(_bow_shot(i), "sfx_ten_ban", i, 0.6)
+		_save(_enemy_fall(i), "sfx_dich_chet", i, 0.75, 1.2)
+	_report(_perfect_dodge().save(FOLDER + "sfx_ne_chuan.wav", 0.62, 0.0, 0.2), "sfx_ne_chuan")
+	_report(_counter_hit().save(FOLDER + "sfx_phan_kich.wav", 0.85, 1.2), "sfx_phan_kich")
+	_report(_red_warning().save(FOLDER + "sfx_bao_do.wav", 0.75, 1.3, 0.05), "sfx_bao_do")
+	_report(_poise_break().save(FOLDER + "sfx_pha_the.wav", 0.85, 1.0, 0.3), "sfx_pha_the")
+	_report(_execution().save(FOLDER + "sfx_doat_menh.wav", 0.9, 1.3, 0.1), "sfx_doat_menh")
+	_report(_arrow_stuck().save(FOLDER + "sfx_ten_cam.wav", 0.6), "sfx_ten_cam")
+	_report(_kick().save(FOLDER + "sfx_cu_da.wav", 0.55), "sfx_cu_da")
 
 
 func _light_swing(i: int) -> SoundKit:
@@ -195,6 +211,143 @@ func _out_of_stamina() -> SoundKit:
 	return kit
 
 
+## Né Chuẩn: tiếng chuông ngân, và một luồng gió chậm lại dần.
+func _perfect_dodge() -> SoundKit:
+	var kit := SoundKit.new(1.3, 340)
+	var base := 987.0
+	kit.add_partials(0.0, [
+		Vector3(base * 0.5, 0.42, 0.45), Vector3(base, 0.34, 1.0), Vector3(base * 1.19, 0.26, 0.4),
+		Vector3(base * 1.56, 0.2, 0.3), Vector3(base * 2.0, 0.18, 0.45), Vector3(base * 2.74, 0.1, 0.25),
+		Vector3(base * 4.07, 0.05, 0.2),
+	], 0.8)
+	kit.add_whoosh(0.0, 0.6, Vector3(3800, 1500, 420), 0.5, 0.12, 0.55)
+	return kit
+
+
+## Phản kích trúng: tiếng thép sáng trên nền một cú đập trầm.
+func _counter_hit() -> SoundKit:
+	var kit := SoundKit.new(0.7, 350)
+	var base := 1480.0
+	kit.add_partials(0.0, [
+		Vector3(base, 0.13, 0.9), Vector3(base * 1.41, 0.1, 0.6), Vector3(base * 2.09, 0.07, 0.5),
+		Vector3(base * 2.96, 0.04, 0.4), Vector3(base * 0.5, 0.09, 0.5),
+	], 0.55)
+	kit.add_thump(0.0, 230.0, 48.0, 0.1, 1.0)
+	kit.add_burst(0.0, 0.01, 4800.0, 0.8, 0.9)
+	kit.add_burst(0.006, 0.05, 520.0, 1.0, 0.7)
+	return kit
+
+
+## Báo đòn đỏ: tiếng tù và trầm gằn lên hai nhịp, có họa âm cao để loa laptop vẫn nghe ra.
+func _red_warning() -> SoundKit:
+	var kit := SoundKit.new(0.62, 360)
+	var phase := 0.0
+	for i: int in kit.samples.size():
+		var time := float(i) / SoundKit.RATE
+		phase += TAU * lerpf(104.0, 92.0, time / 0.62) / SoundKit.RATE
+		var beat := 0.62 + 0.38 * cos(TAU * time / 0.2)
+		var shape := minf(time / 0.012, 1.0) * exp(-time / 0.42) * beat
+		var value := 0.0
+		for h: int in range(1, 9):
+			value += sin(phase * h + h * 0.7) / pow(h, 0.75)
+		kit.samples[i] = value * shape
+	kit.add_thump(0.0, 150.0, 55.0, 0.09, 1.6)
+	return kit
+
+
+## Phá Thế: tiếng cồng, đập một cái rồi ngân dài.
+func _poise_break() -> SoundKit:
+	var kit := SoundKit.new(1.9, 370)
+	var base := 138.0
+	kit.add_partials(0.0, [
+		Vector3(base, 0.6, 1.0), Vector3(base * 1.52, 0.5, 0.75), Vector3(base * 2.03, 0.42, 0.8),
+		Vector3(base * 2.61, 0.36, 0.6), Vector3(base * 3.37, 0.3, 0.55), Vector3(base * 4.29, 0.24, 0.45),
+		Vector3(base * 5.48, 0.18, 0.35), Vector3(base * 7.13, 0.12, 0.3), Vector3(base * 9.4, 0.08, 0.2),
+	], 0.6)
+	# Mặt cồng rung lên sau cú đập
+	kit.add_whoosh(0.0, 0.9, Vector3(900, 1900, 600), 0.45, 0.14, 0.5)
+	kit.add_thump(0.0, 200.0, 52.0, 0.12, 1.2)
+	kit.add_burst(0.0, 0.012, 2600.0, 1.0, 0.8)
+	return kit
+
+
+## Đoạt Mệnh: thép xuyên qua, dư âm trầm.
+func _execution() -> SoundKit:
+	var kit := SoundKit.new(1.1, 380)
+	kit.add_burst(0.0, 0.007, 4200.0, 0.8, 1.0)
+	kit.add_thump(0.0, 260.0, 42.0, 0.16, 1.4)
+	kit.add_burst(0.004, 0.06, 480.0, 0.9, 1.0)
+	kit.add_partials(0.0, [
+		Vector3(1240, 0.18, 0.5), Vector3(1861, 0.13, 0.35), Vector3(2790, 0.08, 0.25), Vector3(620, 0.2, 0.3),
+	], 0.5)
+	kit.add_whoosh(0.02, 0.8, Vector3(1300, 520, 180), 0.6, 0.1, 0.5)
+	return kit
+
+
+## Địch quát lên khi thấy người chơi: giọng vút cao, có lẫn hơi.
+func _enemy_shout(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.42, 390 + i)
+	var pitch: Vector2 = [Vector2(148, 232), Vector2(176, 262)][i]
+	kit.add_grunt(0.0, 0.36, pitch, 0.5)
+	kit.add_whoosh(0.0, 0.2, Vector3(700, 1500, 900), 0.8, 0.3, 0.3)
+	return kit
+
+
+## Đao bản to của Thủy tặc: gió trầm và dày hơn kiếm của người chơi.
+func _enemy_swing(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.34, 400 + i)
+	var tone: float = [1.0, 0.88][i]
+	kit.add_whoosh(0.0, 0.34, Vector3(300, 1050, 340) * tone, 0.7, 0.34, 1.0)
+	kit.add_whoosh(0.03, 0.2, Vector3(900, 2300, 1000) * tone, 0.6, 0.35, 0.3)
+	kit.add_grunt(0.0, 0.15, Vector2(165, 128) * tone, 0.12)
+	return kit
+
+
+## Bắn tên: dây cung bật, rồi mũi tên xé gió bay đi.
+func _bow_shot(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.4, 410 + i)
+	var base: float = [196.0, 175.0][i]
+	kit.add_partials(0.0, [
+		Vector3(base, 0.07, 1.0), Vector3(base * 2.02, 0.05, 0.6), Vector3(base * 3.05, 0.035, 0.45),
+		Vector3(base * 5.1, 0.018, 0.3),
+	], 0.7)
+	kit.add_burst(0.0, 0.006, 3000.0, 0.9, 0.8)
+	kit.add_whoosh(0.01, 0.34, Vector3(3400, 2400, 1300), 0.35, 0.16, 0.7)
+	return kit
+
+
+## Tên cắm: tiếng "phập", rồi cán tên còn rung.
+func _arrow_stuck() -> SoundKit:
+	var kit := SoundKit.new(0.36, 420)
+	kit.add_thump(0.0, 260.0, 95.0, 0.03, 1.0)
+	kit.add_burst(0.0, 0.008, 1900.0, 0.9, 0.9)
+	kit.add_partials(0.004, [Vector3(118, 0.05, 0.5), Vector3(243, 0.035, 0.35)], 0.8)
+	return kit
+
+
+## Cú đá: ống quần quạt gió, trầm và ngắn.
+func _kick() -> SoundKit:
+	var kit := SoundKit.new(0.26, 430)
+	kit.add_whoosh(0.0, 0.24, Vector3(260, 820, 300), 0.85, 0.36, 1.0)
+	for flap: int in 3:
+		kit.add_burst(0.03 + flap * 0.03, 0.01, 1000.0 + flap * 150.0, 0.9, 0.35)
+	kit.add_grunt(0.02, 0.12, Vector2(172, 140), 0.14)
+	return kit
+
+
+## Địch ngã xuống bùn, nước. Animation phát đúng lúc thân chạm đất.
+func _enemy_fall(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.6, 440 + i)
+	var tone: float = [1.0, 0.9][i]
+	kit.add_thump(0.0, 150.0 * tone, 46.0, 0.08, 1.2)
+	kit.add_burst(0.0, 0.04, 420.0 * tone, 1.0, 0.9)
+	kit.add_whoosh(0.0, 0.38, Vector3(1100, 1700, 600) * tone, 0.95, 0.1, 0.6)
+	kit.add_thump(0.16, 130.0 * tone, 60.0, 0.04, 0.5)
+	for drop: int in 4:
+		kit.add_partials(0.12 + drop * 0.07, [Vector3(480.0 + ((drop * 3 + i) % 4) * 190.0, 0.013, 0.3)], 0.6)
+	return kit
+
+
 func _save(kit: SoundKit, sound: String, index: int, peak: float, drive := 0.0) -> void:
 	var file := "%s_%02d.wav" % [sound, index + 1]
 	_report(kit.save(FOLDER + file, peak, drive), file)
@@ -202,6 +355,10 @@ func _save(kit: SoundKit, sound: String, index: int, peak: float, drive := 0.0) 
 
 func _build_randomizers() -> void:
 	for sound: String in VARIANTS:
+		if ResourceLoader.exists(FOLDER + sound + ".tres"):
+			var made := load(FOLDER + sound + ".tres") as AudioStreamRandomizer
+			if made != null and made.streams_count == VARIANTS[sound]:
+				continue
 		var randomizer := AudioStreamRandomizer.new()
 		randomizer.random_pitch = 1.07
 		randomizer.random_volume_offset_db = 1.5
@@ -219,6 +376,8 @@ func _build_randomizers() -> void:
 
 ## Năm bus theo docs/am-thanh.md, mục 2. Âm lượng do AudioManager đặt (S5).
 func _build_bus_layout() -> void:
+	if ResourceLoader.exists(BUS_LAYOUT_PATH):
+		return
 	AudioServer.bus_count = 5
 	var names: Array[String] = ["Master", "Music", "SFX", "Ambient", "UI"]
 	for i: int in range(1, names.size()):

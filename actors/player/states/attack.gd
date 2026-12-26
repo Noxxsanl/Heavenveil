@@ -1,10 +1,10 @@
 extends PlayerState
-## Ra một đòn theo AttackData: các đòn của combo, và đòn tụ lực lúc thả. Tư thế, khung bật hitbox,
-## tiếng vung, vệt chém và lúc mở cửa sổ nối đòn nằm trong animation; ở đây lo hướng đánh, bước tiến,
-## nối đòn, né hủy và phân biệt nhấn với giữ.
-## Nhấn Đánh thì vào đòn ngay. Tới lúc sắp vung mà nút vẫn chưa nhả thì đứng lại ở tư thế lấy đà: nhả
-## ra là chém tiếp, giữ quá charge_threshold thì sang Charge, bấm Né thì né luôn. Nhờ vậy nhấn nhanh
-## không bị trễ, mà giữ nút cũng không ra đòn thường trước rồi mới tụ lực.
+## Ra một đòn theo AttackData: các đòn của combo, đòn tụ lực lúc thả, Phản kích. Tư thế, khung bật
+## hitbox, tiếng vung, vệt chém và lúc mở cửa sổ nối đòn nằm trong animation; ở đây lo hướng đánh,
+## bước tiến, nối đòn, né hủy và phân biệt nhấn với giữ.
+## Nhấn Đánh thì vào đòn ngay. Tới lúc sắp vung mà nút vẫn chưa nhả thì đứng lại ở tư thế lấy đà:
+## nhả ra là chém tiếp, giữ quá charge_threshold thì sang Charge, bấm Né thì né luôn. Nhờ vậy nhấn
+## nhanh không bị trễ, mà giữ nút cũng không ra đòn thường trước rồi mới tụ lực.
 
 var _attack: AttackData
 var _combo_open := false
@@ -12,14 +12,14 @@ var _combo_open := false
 var _held := false
 
 
-## msg: "attack" là đòn cần ra (bỏ trống: đòn đầu của combo), "charge" là phần tụ lực 0..1.
+## msg: "attack" là đòn cần ra, "charge" là phần tụ lực 0..1.
 func enter(msg: Dictionary = {}) -> void:
-	_attack = msg.get("attack", player.combo[0])
+	_attack = msg["attack"]
 	_combo_open = false
 	_held = (
 			not player.separate_heavy_button and player.combo.has(_attack)
 			and Input.is_action_pressed(&"attack"))
-	player.facing = player.aim_direction()
+	player.facing = player.strike_direction(_attack)
 	player.start_attack(_attack, msg.get("charge", 0.0))
 
 
@@ -33,17 +33,14 @@ func physics_update(delta: float) -> void:
 	var frame := player.action.frame()
 	if _attack.cancel_from_f > 0 and frame >= _attack.cancel_from_f and try_dodge():
 		return
-	if _combo_open and player.take_press(&"attack"):
-		machine.transition_to(&"Attack", {"attack": _next_attack()})
+	if _combo_open and try_strike(_next_attack()):
 		return
 	if frame >= _attack.total_f():
 		machine.transition_to(&"Idle")
 		return
-	var lunge_from := _attack.startup_f - player.balance.swing_lead_f
-	var lunge_to := _attack.startup_f + _attack.active_f
-	if frame >= lunge_from and frame < lunge_to and not _held:
-		var seconds := (lunge_to - lunge_from) / AttackData.FRAMES_PER_SECOND
-		player.move(player.facing * (_attack.lunge / seconds), delta)
+	var speed := _attack.lunge_speed(frame, player.balance.swing_lead_f)
+	if speed > 0.0 and not _held:
+		player.move(player.facing * speed, delta)
 	else:
 		player.brake(delta)
 
@@ -71,7 +68,7 @@ func _wait_for_release() -> bool:
 		if try_dodge():
 			return true
 		player.action.hold()
-		player.facing = player.aim_direction()
+		player.facing = player.strike_direction(_attack)
 	if not reached(player.charge_held, player.balance.charge_threshold):
 		return false
 	if try_charge():
@@ -82,7 +79,7 @@ func _wait_for_release() -> bool:
 	return false
 
 
-## Đòn kế trong combo; null nếu đây là đòn cuối hoặc không thuộc combo.
+## Đòn kế trong combo; null nếu là đòn cuối hoặc không nối tiếp được. Phản kích tính như đòn đầu.
 func _next_attack() -> AttackData:
-	var index := player.combo.find(_attack)
+	var index := 0 if _attack == player.counter_attack else player.combo.find(_attack)
 	return player.combo[index + 1] if index >= 0 and index + 1 < player.combo.size() else null

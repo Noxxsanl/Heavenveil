@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_chem.tres" id="3_chem"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_dam.tres" id="4_dam"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"enm_thuy_tac_tinh_anh"
+name = "Thủy tặc tinh anh"
+health = 1125.0
+defense = 40.0
+attack_power = 130.0
+poise = 80.0
+walk_speed = 2.5
+run_speed = 4.2
+detect_range = 8.0
+leash_range = 20.0
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_chem"), ExtResource("4_dam")])

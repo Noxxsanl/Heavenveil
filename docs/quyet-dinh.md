@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi một chỗ mọi quyết định kỹ thuật và thiết kế đã chốt hoặc đang đề xuất, kèm lý do; danh sách câu hỏi cần chốt và hạn chốt.
 > **Dùng khi:** trước khi đổi một cách làm đã có; khi đặc tả có chỗ ghi "(đề xuất)"; đầu mỗi sprint, xem câu hỏi nào sắp tới hạn.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 **Trạng thái**
 
@@ -41,6 +41,9 @@
 | QĐ-025 | Nghỉ Tết 2027 từ 01/02 tới 14/02; S4 kéo tới 21/02; S5–S12 lùi 1 tuần. M1: 21/03/2027, M2: 13/06/2027. Trả lời CQ-01, phương án A | Mùng 1 Tết là thứ Bảy 06/02/2027, nên đợt nghỉ cũ (01–07/02) hết đúng mùng 2. Nghỉ trọn Tết, không phải đuổi giờ | Đã chốt (25/12/2026) | Mục 3; ngày mới trong [sprint-gd0-gd2.md](sprint-gd0-gd2.md) và [playtest.md](playtest.md), mục 1 |
 | QĐ-026 | Animation đòn đánh làm bằng AnimationPlayer khóa góc các khớp của `HumanModel` ngay trong Godot. Trả lời CQ-09, phương án (a) | Mô hình có sẵn khớp đặt tên (`%ShoulderR`, `%ElbowR`…); tư thế, hitbox, âm thanh, cửa sổ combo nằm chung một dòng thời gian, sửa được ngay trong editor. Cần dáng mềm hơn thì chuyển sang Blender sau | Đã chốt (25/12/2026) | [kien-truc.md](kien-truc.md), mục 8; [phong-cach-art.md](phong-cach-art.md), mục 4 |
 | QĐ-027 | Né khi không bấm hướng: lùi ra sau, quãng ngắn hơn 30%. Đánh bằng chuột: đòn theo con trỏ, chiếu ở ngang thân người (lúc chốt ghi "xuống mặt đất", sửa khi làm S3 vì chỉ vào thân địch thì tia chiếu chạm đất ở phía sau địch); đánh bằng tay cầm: theo hướng cần | Lùi ra sau hợp với bản năng tránh đòn trước mặt, quãng ngắn để né có hướng vẫn lợi hơn. Người dùng chuột ngắm được mà không phải quay người bằng phím chạy | Đã chốt (25/12/2026) | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 2, 11 |
+| QĐ-028 | Né Chuẩn vừa kích hoạt thì người chơi bất tử ngay và được Đánh ngay, không phải chờ mốc 0,40 giây của cú né. Nhát vừa né chuẩn không trúng lại được. Phản kích tự quay về kẻ vừa ra đòn nếu nó trong 4 m | Thời gian chậm chỉ dài 0,5 giây thực, tức 0,15 giây thời gian game; chờ tới 0,40 giây mới được Đánh thì Phản kích luôn ra sau khi hết chậm, phần thưởng mất cảm giác | Đã chốt (25/12/2026) | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 5, 6 |
+| QĐ-029 | Quái thường không bị khựng từ lúc chớp báo đòn tới hết khung hiệu lực (đặc tả cũ: chỉ trong khung hiệu lực). Trúng đòn lúc khác vẫn khựng, kể cả đang lấy đà trước chớp và đang hồi | Các nhát của người chơi cách nhau 13, 17 và nhiều nhất 38 khung; quái cần 18 khung khựng + 30 khung báo đòn = 48 khung, nên theo đặc tả cũ thì một quái bị đánh liên tục không bao giờ ra được đòn. Theo cách mới, chớp hiện ở khung 33, đòn tới ở khung 48; người chơi thấy chớp vẫn kịp hủy đòn để né | Đã chốt (25/12/2026) | [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 8; [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 2 |
+| QĐ-030 | Thủy tặc tinh anh ở S4 chỉ là bản thử: đổi màu và có thanh Thế, chưa thêm chiêu | S4 chỉ cần một kẻ địch có Thế để thử Phá Thế và Đoạt Mệnh; chiêu riêng của tinh anh là nội dung Giai đoạn 3 | Đã chốt (25/12/2026) | [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 4 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -94,6 +97,7 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S2-07 | 6 khối đầm còn lại + 3 vật trang trí, vẽ tay | 13 khối và 4 vật trang trí, vẽ bằng script (QĐ-023) |
 | S3-04 | Track frame sprite trong AnimationPlayer | Track góc các khớp của `HumanModel` (QĐ-019, QĐ-026) |
 | S3-09 | Animation tạm cho kiếm, 3 hướng | Animation 3D một bộ cho mọi hướng (QĐ-019), khóa bằng AnimationPlayer (QĐ-026) |
+| S4-08 | Animation tạm cho 2 quái: báo đòn, đánh, trúng đòn, chết; 3 hướng | Mô hình 3D dựng từ khối (QĐ-019), động tác khóa góc khớp (QĐ-026), một bộ cho mọi hướng |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -112,6 +116,7 @@ Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cộ
 | CQ-07 | Bán thương mại hay làm portfolio, miễn phí | | Cứ giả định **có thể bán**: không dùng asset giấy phép phi thương mại (CC BY-NC) ngay từ đầu, tránh phải thay sau | Trước khi đưa asset ngoài đầu tiên vào dự án (S1–S2) |
 | CQ-08 | Giấy phép của repo | Giữ mọi quyền (mặc định khi không ghi giấy phép), hoặc mở mã nguồn một phần | Giữ mọi quyền khi repo còn private | Khi định công khai repo |
 | CQ-09 | Animation đòn đánh của mô hình 3D làm bằng gì | (a) AnimationPlayer khóa góc các khớp ngay trong Godot; (b) Blender: rig xương, xuất glTF; (c) dáng tính bằng code như dáng chạy | (a): mô hình đã có khớp đặt tên sẵn (`%ShoulderL`, `%ElbowL`…), làm và chỉnh ngay trong editor, AnimationPlayer vẫn khóa hitbox, âm thanh cùng dòng thời gian; sang (b) nếu cần dáng mềm hơn. **Đã chốt (25/12/2026):** (a) (QĐ-026) | Đã chốt |
+| CQ-10 | Đòn cận chiến có xuyên vách không. Hiện nay có, cả của người chơi lẫn của quái: đứng hai bên trụ đá cao 2 m, dày 1 m vẫn chém trúng nhau. Tên, tự nhắm, khóa mục tiêu và Đoạt Mệnh thì bị vách chặn | (a) Vách cao quá ngực chặn đòn, vách thấp 1 m thì không; (b) giữ như hiện nay | (a): nấp sau trụ có tác dụng với mọi loại đòn; dò bằng một tia ngang ngực như mũi tên | S5, trước khi dựng đấu trường Hà Bá |
 
 ## 3. Lịch nghỉ Tết 2027 (CQ-01)
 
@@ -154,6 +159,16 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [chien-dau.md](dac-ta/chien-dau.md), mục 7 (S3) | Né và đòn tụ lực cần đủ Thể Lực | Còn trên 0 là dùng được, Thể Lực xuống tới 0 |
 | [chien-dau.md](dac-ta/chien-dau.md), mục 12 (S3) | Rung màn hình lệch 0,15 m × mức rung | Bình phương của mức rung như bản cũ: đòn thường rung không thấy được |
 | [am-thanh.md](am-thanh.md), mục 13 (S3) | Hiệu ứng âm thanh tạm tổng hợp bằng script | Tải gói CC0 hoặc mua gói có sẵn |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 4 (S4) | Bước tiến nhanh lúc đầu rồi chậm dần, tổng đúng bằng số trong bảng; sửa cho cả bốn đòn của S3 | Tốc độ đều như bản S3: đòn trượt thêm 0,1–0,5 m, cú đâm của Thủy tặc trượt thêm 1,3 m so với bảng |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 8 (S4) | Đứng gần địch choáng thì nút Đánh ra Đoạt Mệnh trước, rồi mới tới Phản kích, đòn thường. Địch nhấp nháy hổ phách là còn Đoạt Mệnh được | Chỉ khi quay mặt về nó; hoặc một nút riêng |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 8, 11 (S4) | Thanh máu, thanh Thế nổi trên đầu địch | Một thanh cố định trên HUD cho mục tiêu đang khóa |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 11 (S4) | Khóa bằng chuột giữa thì lấy con gần con trỏ nhất, bằng R3 thì lấy con gần nhất; lăn chuột đi lần lượt quanh người chơi | Luôn lấy con ở gần giữa màn hình nhất |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 11 (S4) | Mục tiêu chết thì nhả khóa | Tự khóa sang con gần nhất |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1 (S4) | Quái chỉ bắt đầu ra đòn khi đang ở trong khung hình | Cho đánh từ ngoài màn hình, kèm âm báo |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 2 (S4) | Quái được báo tin không báo tiếp; đang quay về chỗ thì chỉ bị đánh mới đuổi lại; áp sát 3 giây không ra được đòn thì nhường vé | Báo dây chuyền cả khu; thấy người chơi là đuổi lại ngay |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 3 (S4) | Mũi tên đẩy lùi 0,3 m, bay về chỗ người chơi đang đứng, không đón đầu | Không đẩy lùi; bắn đón đầu |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 3 (S4) | Lính Chấp Pháp lùi mỗi lần tối đa 1,2 giây; hết chỗ lùi thì tính như hết lượt; đá xong mới được lùi tiếp | Lượt lùi hồi lại theo thời gian |
+| [phong-cach-art.md](phong-cach-art.md), mục 3 (S4) | Dáng và màu của Thủy tặc, bản tinh anh, Lính Chấp Pháp | Chỉnh sau khi xem trong game |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 | Mọi xuất thân bắt đầu với áo tử tù (Phòng ngự 6) | Mỗi xuất thân một bộ giáp |

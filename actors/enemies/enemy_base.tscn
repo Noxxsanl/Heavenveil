@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_base.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://data/balance.tres" id="2_balance"]
+[ext_resource type="PackedScene" path="res://actors/human_model/human_model.tscn" id="3_model"]
+[ext_resource type="Script" path="res://components/health_component.gd" id="4_health"]
+[ext_resource type="Script" path="res://components/poise_component.gd" id="5_poise"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="6_hurtbox"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="7_hitbox"]
+[ext_resource type="Script" path="res://vfx/slash_trail.gd" id="8_trail"]
+[ext_resource type="Shader" path="res://shaders/slash_trail.gdshader" id="9_trail"]
+[ext_resource type="Script" path="res://components/hit_flash.gd" id="10_flash"]
+[ext_resource type="PackedScene" path="res://vfx/hit_impact.tscn" id="11_impact"]
+[ext_resource type="PackedScene" path="res://vfx/telegraph.tscn" id="12_telegraph"]
+[ext_resource type="Script" path="res://actors/human_model/action_player.gd" id="13_action"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/enemy_animations.tres" id="14_anims"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_bun.tres" id="15_step"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_dich_phat_hien.tres" id="16_voice"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_pha_the.wav" id="17_break"]
+[ext_resource type="PackedScene" path="res://ui/hud/enemy_bars.tscn" id="18_bars"]
+[ext_resource type="Script" path="res://tools/damage_numbers.gd" id="19_numbers"]
+[ext_resource type="Script" path="res://components/state_machine.gd" id="20_machine"]
+[ext_resource type="Script" path="res://actors/enemies/states/idle.gd" id="21_idle"]
+[ext_resource type="Script" path="res://actors/enemies/states/patrol.gd" id="22_patrol"]
+[ext_resource type="Script" path="res://actors/enemies/states/chase.gd" id="23_chase"]
+[ext_resource type="Script" path="res://actors/enemies/states/attack.gd" id="24_attack"]
+[ext_resource type="Script" path="res://actors/enemies/states/recover.gd" id="25_recover"]
+[ext_resource type="Script" path="res://actors/enemies/states/hurt.gd" id="26_hurt"]
+[ext_resource type="Script" path="res://actors/enemies/states/stagger.gd" id="27_stagger"]
+[ext_resource type="Script" path="res://actors/enemies/states/return.gd" id="28_return"]
+[ext_resource type="Script" path="res://actors/enemies/states/dead.gd" id="29_dead"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.32
+height = 1.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
+render_priority = 0
+shader = ExtResource("9_trail")
+shader_parameter/core_color = Color(0.93, 0.87, 0.74, 0.95)
+shader_parameter/edge_color = Color(0.72, 0.52, 0.36, 0.6)
+
+[node name="EnemyBase" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+wall_min_slide_angle = 0.0
+floor_max_angle = 0.87266463
+script = ExtResource("1_enemy")
+balance = ExtResource("2_balance")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" parent="." instance=ExtResource("3_model")]
+unique_name_in_owner = true
+
+[node name="Telegraph" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR" instance=ExtResource("12_telegraph")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_health")
+
+[node name="Poise" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_poise")
+balance = ExtResource("2_balance")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hurtbox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="HitboxPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Hitbox" type="Area3D" parent="HitboxPivot" node_paths=PackedStringArray("shape_node", "source")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxPivot/Hitbox"]
+shape = SubResource("BoxShape3D_hit")
+disabled = true
+
+[node name="SlashTrail" type="MeshInstance3D" parent="HitboxPivot"]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("ShaderMaterial_trail")
+cast_shadow = 0
+script = ExtResource("8_trail")
+
+[node name="HitFlash" type="Node" parent="." node_paths=PackedStringArray("root")]
+unique_name_in_owner = true
+script = ExtResource("10_flash")
+root = NodePath("../Model")
+
+[node name="HitImpact" parent="." node_paths=PackedStringArray("hurtbox") instance=ExtResource("11_impact")]
+hurtbox = NodePath("../Hurtbox")
+
+[node name="ActionPlayer" type="AnimationPlayer" parent="." node_paths=PackedStringArray("model")]
+unique_name_in_owner = true
+libraries/ = ExtResource("14_anims")
+script = ExtResource("13_action")
+model = NodePath("../Model")
+
+[node name="ActionSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+max_distance = 25.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("15_step")
+volume_db = -6.0
+max_distance = 15.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="VoiceSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("16_voice")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="BreakSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("17_break")
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="Navigation" type="NavigationAgent3D" parent="."]
+unique_name_in_owner = true
+path_desired_distance = 0.4
+target_desired_distance = 0.25
+path_height_offset = 0.2
+
+[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "poise") instance=ExtResource("18_bars")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+health = NodePath("../Health")
+hurtbox = NodePath("../Hurtbox")
+poise = NodePath("../Poise")
+
+[node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+script = ExtResource("19_numbers")
+health = NodePath("../Health")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("20_machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("21_idle")
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("22_patrol")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("23_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("24_attack")
+
+[node name="Recover" type="Node" parent="StateMachine"]
+script = ExtResource("25_recover")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("26_hurt")
+
+[node name="Stagger" type="Node" parent="StateMachine"]
+script = ExtResource("27_stagger")
+
+[node name="Return" type="Node" parent="StateMachine"]
+script = ExtResource("28_return")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("29_dead")
+
+[editable path="Model"]

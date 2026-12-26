@@ -1,7 +1,7 @@
 class_name Hitbox
 extends Area3D
-## Vùng gây đòn của vũ khí, đòn quái, bẫy (docs/kien-truc.md, mục 8). Nhân vật gọi begin() lúc bắt đầu
-## đòn; animation bật CollisionShape3D trong khung hiệu lực; đòn bị cắt ngang thì gọi end().
+## Vùng gây đòn của vũ khí, đòn quái, bẫy (docs/kien-truc.md, mục 8). Nhân vật gọi begin() lúc bắt
+## đầu đòn; animation bật CollisionShape3D trong khung hiệu lực; đòn bị cắt ngang thì gọi end().
 ## Vùng chém là hình quạt dựng theo hit_range và hit_arc của đòn, hướng về -Z, nên đặt node này dưới
 ## một HitboxPivot xoay theo hướng đánh. Đòn có hit_range bằng 0 thì giữ hình đặt sẵn trong scene.
 ## Layer player_hitbox hoặc enemy_hitbox, mask là layer hurtbox của phe kia.
@@ -25,6 +25,9 @@ const FAN_STEPS := 8
 @export_range(0.5, 5.0, 0.1, "suffix:m") var fan_height := 1.9
 ## Đỉnh quạt lùi ra sau tâm người đánh chừng này, để địch đứng sát người vẫn trúng.
 @export_range(0.0, 2.0, 0.05, "suffix:m") var fan_back := 0.3
+
+## Lần vung này là Phản kích; ghi vào DamageInfo.
+var is_counter := false
 
 var _attack: AttackData
 var _attack_power := 0.0
@@ -76,11 +79,12 @@ func _strike_overlaps() -> void:
 			continue
 		var info := DamageCalculator.compute(_attack, _attack_power, hurtbox.defense, _charge)
 		info.attack_id = _attack_id
+		info.is_counter = is_counter
 		info.source = source
 		var away := hurtbox.global_position - source.global_position
 		info.direction = Vector3(away.x, 0.0, away.z).normalized()
 		info.position = hurtbox.global_position - info.direction * 0.25
-		# Mục tiêu đang bất tử thì chưa tính là trúng: hết bất tử mà còn đứng trong vùng thì vẫn dính
+		# Mục tiêu đang bất tử thì chưa tính là trúng: hết bất tử mà còn trong vùng thì vẫn dính
 		if hurtbox.receive(info):
 			_struck.append(hurtbox)
 			hit.emit(hurtbox, info)

@@ -505,6 +505,11 @@ aim_down={
 3d_physics/layer_7="enemy_hurtbox"
 3d_physics/layer_8="interactable"
 
+[navigation]
+
+3d/default_cell_size=0.125
+3d/default_cell_height=0.125
+
 [physics]
 
 common/physics_interpolation=true

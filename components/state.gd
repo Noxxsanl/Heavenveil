@@ -29,3 +29,8 @@ func physics_update(_delta: float) -> void:
 
 func handle_input(_event: InputEvent) -> void:
 	pass
+
+
+## Đồng hồ cộng dồn delta đã tới mốc này chưa, bỏ qua sai số làm tròn của phép cộng.
+func reached(time: float, mark: float) -> bool:
+	return time > mark - 0.0001

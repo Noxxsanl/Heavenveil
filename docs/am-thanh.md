@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức bus, cách phát âm thanh trong code, quy ước file, danh sách SFX và nhạc cần cho tới hết Giai đoạn 2. Mục 10–12 là sản phẩm của việc S2-09 (moodboard nhạc và danh sách SFX).
 > **Dùng khi:** S2-09; S3 (âm vung, âm trúng đòn tạm); S5 (`AudioManager`, S5-09); S6 (âm UI); S12 (cài đặt âm lượng).
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Hướng âm thanh
 
@@ -163,7 +163,7 @@ Mặc định Godot nghe âm 3D tại camera. Camera đặt xa và cao nên âm 
 | Vung đòn | Track Audio Playback trong AnimationPlayer của đòn, phát qua `AudioStreamPlayer3D` con của nhân vật ([kien-truc.md](kien-truc.md), mục 8) |
 | Bước chân | `HumanModel` báo bằng signal `foot_planted` mỗi lần chân chạm đất (hai lần mỗi chu kỳ sải chân); Player nghe rồi phát âm. S3 dùng tiếng bùn cho mọi mặt đường; chọn theo mặt đường ở S5 |
 | Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"`. Trước S5, `vfx/hit_impact.tscn` trong scene của mục tiêu phát âm này |
-| Địch chết, tên cắm, cầu lửa nổ | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu |
+| Địch chết, tên cắm, cầu lửa nổ | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu. Trước S5 vẫn phát từ chính node đó: xác nằm 2 giây rồi mới xóa, mũi tên dùng lại chứ không xóa, nên kịp kêu hết |
 | Âm báo (mục 9) | `AudioManager.play_alert()` |
 | Nhạc boss | `BossBase` gọi `play_music()` khi vào trận, `stop_music()` khi boss chết hoặc người chơi chết |
 | Âm nền | Level gọi `play_ambient()` trong `_ready()`; từ S11 nghe `EventBus.area_entered` |
@@ -235,18 +235,18 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_nguoi_choi_trung` | Người chơi trúng đòn: va chạm và tiếng kêu | S3 | 3 | Tạm (25/12/2026) |
 | `sfx_hit_thit`, `sfx_hit_kim_loai`, `sfx_hit_go`, `sfx_hit_da`, `sfx_hit_nuoc` | Trúng đòn theo chất liệu | S3 tạm, S5-09 bản tốt | 2–3 mỗi loại | Tạm (25/12/2026) |
 | `sfx_het_the_luc` | Âm báo thiếu Thể Lực (mục 9) | S3 | 1 | Tạm (25/12/2026) |
-| `sfx_ne_chuan`, `sfx_pha_the`, `sfx_phan_kich`, `sfx_bao_do` | Âm báo (mục 9) | S4 | 1 mỗi loại | |
-| `sfx_doat_menh` | Đòn Đoạt Mệnh | S4 | 1 | |
+| `sfx_ne_chuan`, `sfx_pha_the`, `sfx_phan_kich`, `sfx_bao_do` | Âm báo (mục 9) | S4 | 1 mỗi loại | Tạm (26/12/2026) |
+| `sfx_doat_menh` | Đòn Đoạt Mệnh | S4 | 1 | Tạm (26/12/2026) |
 
 **Kẻ địch và boss (S4–S5)**
 
 | ID | Âm | Sprint | Biến thể | Trạng thái |
 |---|---|---|---|---|
-| `sfx_dich_phat_hien` | Địch phát hiện người chơi: tiếng quát | S4 | 2 | |
-| `sfx_dich_vung` | Thủy tặc chém ngang, lao tới đâm | S4 | 2 | |
-| `sfx_ten_ban`, `sfx_ten_cam` | Lính Chấp Pháp bắn tên; tên cắm vào đất, vách | S4 | 2 + 1 | |
-| `sfx_cu_da` | Lính Chấp Pháp tung cú đá | S4 | 1 | |
-| `sfx_dich_chet` | Địch ngã xuống bùn, nước | S4 | 2 | |
+| `sfx_dich_phat_hien` | Địch phát hiện người chơi: tiếng quát | S4 | 2 | Tạm (26/12/2026) |
+| `sfx_dich_vung` | Thủy tặc chém ngang, lao tới đâm | S4 | 2 | Tạm (26/12/2026) |
+| `sfx_ten_ban`, `sfx_ten_cam` | Lính Chấp Pháp bắn tên; tên cắm vào đất, vách | S4 | 2 + 1 | Tạm (26/12/2026) |
+| `sfx_cu_da` | Lính Chấp Pháp tung cú đá | S4 | 1 | Tạm (26/12/2026) |
+| `sfx_dich_chet` | Địch ngã xuống bùn, nước | S4 | 2 | Tạm (26/12/2026) |
 | `sfx_ha_ba_gam` | Hà Bá gầm: mở trận và đổi phase (S5-09) | S5 | 2 | |
 | `sfx_ha_ba_dap` | Vồ, quật xuống nước | S5 | 2 | |
 | `sfx_ha_ba_phun` | Phun nước | S5 | 1 | |
@@ -333,7 +333,7 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 <godot> --headless --path . --script tools/audio/build_sfx.gd -- gom
 ```
 
-  Bước `gom` tạo các file `AudioStreamRandomizer` và `default_bus_layout.tres`. Chạy lại sẽ ghi đè; đã thay âm nào bằng bản thu thật thì xóa dòng của nó trong `_write_all()` trước.
+  Bước `wav` ghi đè mọi file `.wav` có trong `_write_all()`: đã thay âm nào bằng bản thu thật thì xóa dòng của nó ở đó trước. Bước `gom` tạo các file `AudioStreamRandomizer` và `default_bus_layout.tres`, file nào đã đủ thì giữ nguyên; muốn dựng lại một file thì xóa nó trước.
 - Thêm file nào là ghi ngay vào [CREDITS.md](../CREDITS.md): tên file, tác giả, link, giấy phép, ngày thêm.
 - Lưu bản sao giấy phép trong `audio/licenses/` (file `.txt`, Godot không nhập).
 

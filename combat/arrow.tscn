@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/projectile.gd" id="1_projectile"]
+[ext_resource type="PackedScene" path="res://art/weapons/mui_ten.tscn" id="2_model"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="3_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ten_cam.wav" id="4_stick"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arrow"]
+size = Vector3(0.2, 0.3, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_streak"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.97, 0.92, 0.78, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_streak"]
+top_radius = 0.045
+bottom_radius = 0.0
+height = 2.2
+radial_segments = 6
+rings = 1
+
+[node name="Arrow" type="Node3D"]
+script = ExtResource("1_projectile")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.2, 0, 0, 0.5)
+
+[node name="Streak" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 1.55)
+material_override = SubResource("StandardMaterial3D_streak")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_streak")
+
+[node name="Tip" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+
+[node name="Hitbox" type="Area3D" parent="." node_paths=PackedStringArray("shape_node")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("3_hitbox")
+shape_node = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("BoxShape3D_arrow")
+disabled = true
+
+[node name="StickSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_stick")
+max_distance = 25.0
+bus = &"SFX"

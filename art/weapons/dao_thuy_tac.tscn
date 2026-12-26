@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blade"]
+resource_name = "blade"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.66, 0.68, 0.64, 1)
+shader_parameter/band_high = 0.35
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iron"]
+resource_name = "iron"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.31, 0.33, 0.36, 1)
+shader_parameter/band_high = 0.4
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cloth"]
+resource_name = "cloth"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.53, 0.19, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+size = Vector3(0.018, 0.085, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_belly"]
+size = Vector3(0.018, 0.12, 0.24)
+
+[sub_resource type="PrismMesh" id="PrismMesh_tip"]
+left_to_right = 0.12
+size = Vector3(0.12, 0.15, 0.018)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_guard"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_grip"]
+top_radius = 0.02
+bottom_radius = 0.018
+height = 0.24
+radial_segments = 8
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.022
+outer_radius = 0.042
+rings = 10
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_strip"]
+top_radius = 0.018
+bottom_radius = 0.008
+height = 0.17
+radial_segments = 6
+rings = 1
+
+[node name="DaoThuyTac" type="Node3D"]
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.27)
+material_override = SubResource("ShaderMaterial_blade")
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Belly" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0175, -0.52)
+material_override = SubResource("ShaderMaterial_blade")
+mesh = SubResource("BoxMesh_belly")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, 0, 0.0175, -0.715)
+material_override = SubResource("ShaderMaterial_blade")
+mesh = SubResource("PrismMesh_tip")
+
+[node name="Guard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.095)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("CylinderMesh_guard")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.03)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("CylinderMesh_grip")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0.185)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("TorusMesh_ring")
+
+[node name="Strip" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, -0.1169, 0.9397, 0.3214, -0.3214, -0.342, 0.8830, 0, -0.08, 0.22)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("CylinderMesh_strip")

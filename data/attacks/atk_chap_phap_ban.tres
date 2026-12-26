@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+[ext_resource type="PackedScene" path="res://combat/arrow.tscn" id="2_arrow"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_chap_phap_ban"
+owner = &"enm_linh_chap_phap"
+animation = &"linh_chap_phap/shoot"
+startup_f = 48
+recovery_f = 30
+motion_value = 0.9
+knockback = 0.3
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_min = 5.0
+range_max = 14.0
+weight = 3.0
+cooldown = 2.5
+projectile = ExtResource("2_arrow")
+projectile_speed = 18.0
+projectile_range = 18.0

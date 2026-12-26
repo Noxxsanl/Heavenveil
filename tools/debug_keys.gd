@@ -22,6 +22,7 @@ static var _scene_opened := false
 var _overlay: PerformanceOverlay
 var _hitbox_view: HitboxView
 var _player_view: PlayerView
+var _enemy_view: EnemyView
 # Dòng chữ nhắc là đang bật bất tử
 var _invincible_note: CanvasLayer
 
@@ -38,6 +39,8 @@ func _ready() -> void:
 		return
 	# Phím debug chạy cả khi game tạm dừng
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Biến static còn giữ giá trị của cảnh trước, trong khi khung vùng chém của F1 thì không
+	DamageNumbers.enabled = false
 	if is_instance_valid(level_look) and OS.get_cmdline_user_args().has(BENCHMARK_ARGUMENT):
 		var benchmark := Benchmark.new()
 		benchmark.level_look = level_look
@@ -53,6 +56,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_toggle_hitbox_view()
 		KEY_F2:
 			_toggle_player_view()
+		KEY_F3:
+			_toggle_enemy_view()
 		KEY_F4:
 			_toggle_invincible()
 		KEY_F7:
@@ -86,8 +91,7 @@ func _toggle_hitbox_view() -> void:
 	else:
 		_hitbox_view = HitboxView.new()
 		add_child(_hitbox_view)
-	for node: Node in get_tree().get_nodes_in_group(DamageNumbers.GROUP):
-		(node as DamageNumbers).enabled = _hitbox_view != null
+	DamageNumbers.enabled = _hitbox_view != null
 
 
 func _toggle_player_view() -> void:
@@ -100,6 +104,15 @@ func _toggle_player_view() -> void:
 	_player_view = PlayerView.new()
 	_player_view.player = player
 	add_child(_player_view)
+
+
+func _toggle_enemy_view() -> void:
+	if _enemy_view != null:
+		_enemy_view.queue_free()
+		_enemy_view = null
+	else:
+		_enemy_view = EnemyView.new()
+		add_child(_enemy_view)
 
 
 func _toggle_invincible() -> void:

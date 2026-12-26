@@ -3,7 +3,7 @@
 > **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số ở mục 1 đã chốt ngày 25/12/2026.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 26/12/2026
 
 ![Góc đầm ở cổng M0](anh/ra-chat-m0.png)
 
@@ -58,7 +58,7 @@
 - **Viền ngoài** 1 px do hậu kỳ vẽ ở chỗ chênh độ sâu. Vật không muốn viền (lá mỏng, hạt) thì đặt `outline = false` hoặc dùng vật liệu có `ROUGHNESS` dưới 0,5.
 - Mỗi nhân vật khoảng 8–10 màu vật liệu. Vùng đổi màu được (tóc, da, áo) là vật liệu riêng ([dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 2).
 - **Kẻ địch nhận ra bằng dáng trước, màu sau:** hai loại quái cùng Hồi không trùng dáng. Quái đánh xa có điểm nhấn dễ thấy từ xa (mũ, cung).
-- Quái tinh anh: cùng mô hình, đổi màu vật liệu (thiết kế ghi đổi màu bằng shader).
+- Quái tinh anh: cùng mô hình, đổi màu vật liệu (thiết kế ghi đổi màu bằng shader) qua `HumanModel.materials`: tên vật liệu gốc (`robe`, `robe_dark`, `rope`, `skin`, `pants`, `hair`, `straw`) → vật liệu thay cho nó.
 
 **Vô Danh** (nhân vật chính): tử tù mặc Áo Tử Tù ([dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1): áo gai thô trắng ngà, gấu sờn, thắt dây thừng, tóc dài buộc lỏng, dép rơm, đốm sao sáng ở ngực (`shaders/star_glow.gdshader`, nhịp chậm). Dáng trung tính (bạn chọn 24/12/2026). Màu vật liệu đề xuất (24/12/2026), viết theo sRGB:
 
@@ -70,14 +70,30 @@
 | Áo, chỗ tối | (0,50; 0,45; 0,37) | Dây buộc tóc | (0,56; 0,24; 0,20) |
 | Mắt | (0,10; 0,07; 0,07) | Đốm sao | (0,78; 0,90; 1,00), sáng ×2,5 |
 
+**Kẻ địch của S4** (đề xuất 26/12/2026), đều dùng mô hình người chung:
+
+- **Thủy tặc:** khăn đỏ quấn đầu, đuôi khăn thả sau gáy, râu, áo cộc hở tay, đai đỏ, đao bản rộng ở tay phải. Nhìn từ xa thấy khăn và đai đỏ trước.
+- **Thủy tặc tinh anh:** cùng mô hình, to hơn khoảng một phần mười, áo tím sẫm, khăn và đai màu hổ phách.
+- **Lính Chấp Pháp:** mũ sắt chóp nhọn có chòm lông trắng, giáp ngực và giáp vai, ống tên sau lưng, cung ở tay trái. Nhìn từ xa thấy mũ và cây cung trước.
+
+| Vật liệu | Thủy tặc | Thủy tặc tinh anh | Vật liệu | Lính Chấp Pháp |
+|---|---|---|---|---|
+| Áo | (0,45; 0,35; 0,26) | (0,33; 0,23; 0,31) | Áo | (0,17; 0,32; 0,40) |
+| Áo, chỗ tối | (0,29; 0,22; 0,19) | (0,20; 0,15; 0,18) | Áo, chỗ tối | (0,10; 0,20; 0,27) |
+| Khăn, đai | (0,53; 0,19; 0,17) | (0,80; 0,50; 0,22) | Mũ, giáp | (0,50; 0,54; 0,55) |
+| Da | (0,76; 0,54; 0,41) | (0,70; 0,47; 0,35) | Viền giáp, đai | (0,76; 0,58; 0,33) |
+| Quần | (0,24; 0,35; 0,37) | (0,27; 0,27; 0,33) | Quần; giày | (0,20; 0,21; 0,25); (0,20; 0,16; 0,17) |
+
 ## 4. Animation
 
 | Animation | Cách làm | Ghi chú |
 |---|---|---|
 | `idle` | Code trong `HumanModel`: thở, đầu nhìn quanh nhẹ | |
 | `run` (chậm thì thành đi bộ) | Code trong `HumanModel`: bàn chân đi theo đường của một bước, góc đùi và gối tính ngược lại cho chân với tới đất; đổ người, vung tay | Một chu kỳ 2,4 m khi chạy (`stride_length`), 1,3 m khi đi chậm (`walk_stride`). Bàn chân chạm đất đứng yên: đo được trượt 2,0–2,5% quãng đường ở 1–5 m/giây |
-| `attack1`, `attack2`, `attack3`, `charge`, `charge_attack`, `dodge`, `dodge_back`, `hurt`, `dead` | AnimationPlayer khóa góc khớp trong Godot (QĐ-026); thư viện `actors/player/player_animations.tres` | Bản tạm của S3-09, đủ để thử nhịp. Thời lượng theo bảng thông số đòn. `charge` chỉ khóa nửa người trên nên chân vẫn bước |
-| `drink`, `art`, `cast`, `execution` | Như trên | Làm ở S4, S5 |
+| `attack1`, `attack2`, `attack3`, `charge`, `charge_attack`, `counter_attack`, `execution`, `dodge`, `dodge_back`, `hurt`, `dead` | AnimationPlayer khóa góc khớp trong Godot (QĐ-026); thư viện `actors/player/player_animations.tres` | Bản tạm của S3-09 và S4, đủ để thử nhịp. Thời lượng theo bảng thông số đòn. `charge` chỉ khóa nửa người trên nên chân vẫn bước |
+| Kẻ địch: `hurt`, `stagger`, `executed`, `dead` | Như trên; thư viện chung `actors/enemies/enemy_animations.tres` | `executed` khớp từng khung với `execution` của người chơi |
+| Kẻ địch: `slash`, `stab` của Thủy tặc; `shoot`, `kick` của Lính Chấp Pháp | Như trên; mỗi loài một thư viện trong thư mục của nó | Tư thế chuẩn bị giữ tới lúc chớp báo rồi mới ra đòn |
+| `drink`, `art`, `cast` | Như trên | Làm ở S5 |
 
 - Thông số dáng (góc vung, độ nghiêng, độ cứng lò xo…) là biến `@export` của `HumanModel`, chỉnh trong Inspector; không phải số cân bằng. Tóc, đuôi dây thừng, hai vạt áo chạy theo lò xo nên có quán tính khi đổi hướng và dừng.
 - Animation không chia hướng: mô hình xoay về hướng đánh rồi chạy một animation duy nhất. Tên animation theo [quy-uoc.md](quy-uoc.md), mục 1.
@@ -107,7 +123,7 @@
 |---|---|---|---|---|
 | 0 | `dat_01` | Đất cỏ | Nền | |
 | 1 | `bun_01` | Bùn | Nền | |
-| 2 | `nuoc_01` | Nước | Nền | Mặt nước thấp hơn đất 0,35 m, đáy sâu 0,9 m. Chặn người đi bằng khối vô hình cao 1 m trên mặt đất, nên đừng đặt gò sát nước; đạn cũng bị chặn, xem lại khi làm quái bắn xa |
+| 2 | `nuoc_01` | Nước | Nền | Mặt nước thấp hơn đất 0,35 m, đáy sâu 0,9 m. Chặn người đi bằng khối vô hình cao 1 m trên mặt đất, nên đừng đặt gò sát nước. Tên bay ở độ cao 1,2 m nên qua được; đạn nào bay thấp hơn 1 m thì bị chặn |
 | 3 | `mep_nuoc_01` | Bờ thẳng | Nền | Nước ở phía +z. Đứng được trên phần đất, phần nước bị chặn (cả ID 8, 9) |
 | 4 | `lau_01` | Đất phủ lau khô | Nền | |
 | 5 | `van_go_01` | Cầu ván trên nước | Nền | Ván dài theo trục x |
@@ -165,11 +181,13 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 
 ## 8. Hiệu ứng
 
-- Chớp trắng khi trúng đòn 0,08 giây; báo đòn chớp trắng 0,25 giây, chớp đỏ 0,4 giây kèm vòng tròn trên đất cho đòn diện rộng ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 12–13). Trên mô hình 3D, chớp là tham số `flash` riêng từng vật của `toon.gdshader`, đổi qua component `HitFlash`; vật liệu khác không chớp.
+- Chớp trắng khi trúng đòn 0,08 giây; báo đòn (`Telegraph`) là tia sáng bốn cánh ở vũ khí, luôn vẽ đè lên thân địch: trắng 0,25 giây, đỏ 0,4 giây và dài hơn, kèm vòng tròn trên đất cho đòn diện rộng ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 12–13). Trên mô hình 3D, chớp là tham số `flash` riêng từng vật của `toon.gdshader`, đổi qua component `HitFlash`; vật liệu khác không chớp.
 - Vệt chém (`SlashTrail`): dải lưỡi liềm mép cứng, lõi `nuoc_5`, rìa `nuoc_4`, dài rộng đúng bằng vùng chém. Đòn bổ dọc vẫn nghiêng 68°, vì dựng đứng 90° thì nhìn từ sau lưng hoặc từ trước mặt không thấy gì.
 - Chỗ trúng (`HitImpact`): ngôi sao tám tia `den_2`, 0,05 giây; hạt văng màu theo chất liệu.
 - Tụ lực đầy: nhân vật lóe xanh ngọc một lần.
-- Né Chuẩn: vệt sáng quanh người chơi.
+- Né Chuẩn: người lóe xanh lam và một vệt sáng xanh quét quanh chỗ vừa né (`DodgeRing`), cùng kiểu vẽ với vệt chém; tan hết đúng lúc thời gian hết chậm.
+- Địch đang choáng: người nhấp nháy màu hổ phách `den_1` chừng nào còn Đoạt Mệnh được.
+- Vệt chém của quái màu đất, để không lẫn với vệt xanh ngọc của người chơi. Mũi tên có vệt sáng vàng nhạt phía sau và to hơn thật 1,7 lần, vì đúng tỉ lệ thì mỏng hơn 1 pixel.
 - Hạt (tia lửa, bụi, nước, bông lau): quad nhỏ 0,03–0,06 m, thành 1–3 pixel trên ảnh dựng; không làm mờ, màu lấy từ bảng màu. Dùng lại `GPUParticles3D`.
 - Phẩm vũ khí: shader viền sáng theo màu phẩm (Giai đoạn 3).
 

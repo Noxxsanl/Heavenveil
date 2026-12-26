@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/telegraph.gd" id="1_telegraph"]
+[ext_resource type="Shader" path="res://shaders/telegraph_glint.gdshader" id="2_glint"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_bao_do.wav" id="3_red"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glint"]
+render_priority = 2
+shader = ExtResource("2_glint")
+
+[sub_resource type="QuadMesh" id="QuadMesh_glint"]
+material = SubResource("ShaderMaterial_glint")
+size = Vector2(1.7, 1.7)
+
+[node name="Telegraph" type="Node3D"]
+script = ExtResource("1_telegraph")
+
+[node name="Glint" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_glint")
+
+[node name="RedSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_red")
+max_distance = 25.0
+bus = &"SFX"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"atk_chap_phap_da"
+owner = &"enm_linh_chap_phap"
+animation = &"linh_chap_phap/kick"
+startup_f = 24
+active_f = 6
+recovery_f = 30
+motion_value = 0.5
+hit_range = 1.8
+hit_arc = 90.0
+lunge = 0.3
+knockback = 2.0
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 1.8
+weight = 2.0
+cooldown = 2.0
