@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_te8l8"]
+
+[resource]
+script = ExtResource("1_te8l8")
+base_attack = 90.0
+scaling = Dictionary[StringName, StringName]({
+&"cao_nhat": &"D"
+})
+id = &"wpn_doan_kiem"
+name = "Đoạn Kiếm"
+weight = 3.5

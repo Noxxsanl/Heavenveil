@@ -1,7 +1,7 @@
 # Bảng cân bằng
 
 > **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá, từ S6 thêm Thí Luyện và cách chỉnh số theo lời người chơi thử.
-> **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); lập Google Sheets (S7).
+> **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); tra kết quả mong đợi của bảng tính.
 > **Nguồn:** công thức và số gốc ở [du-lieu.md](du-lieu.md), mục 5 và 7; tên thuộc tính ở [thuat-ngu.md](thuat-ngu.md), mục 3; thuộc tính khởi đầu của xuất thân ở [thiet-ke.md](thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring".
 > **Cập nhật:** 26/12/2026
 
@@ -37,7 +37,7 @@ Công thức và hệ số: [du-lieu.md](du-lieu.md), mục 5.3. Qua mỗi mốc
 | Thể Lực (theo Nại Lực) | 100 | 115 | 130 | 137,5 | 145 | 160 | 162,5 | 165 | 170 | 175 | 189,5 |
 | Tải trọng tối đa (theo Nại Lực) | 50 | 60 | 70 | 76 | 82 | 94 | 96 | 98 | 102 | 106 | 117,6 |
 
-Thể Lực ở 99 điểm: công thức cho 189,5 nhưng [du-lieu.md](du-lieu.md), mục 5.3 ghi 189. Chưa chốt Thể Lực có làm tròn hay không; Tải trọng thì đang giữ số lẻ (117,6).
+Các chỉ số giữ số lẻ, chỉ làm tròn khi hiện lên màn hình (QĐ-041).
 
 Chỉ số phụ (tốc độ niệm phép theo Thân Pháp, tỉ lệ rơi đồ theo Cơ Duyên): [du-lieu.md](du-lieu.md), mục 5.3.
 
@@ -161,11 +161,24 @@ Chạy lại một trận: `<godot> --headless --path . --fixed-fps 60 --script 
 - Giữ Khí Huyết 5.000 tới khi có người chơi thật: máy không ngập ngừng, không học chiêu dần, nên chỉ cho biết cỡ của con số.
 - Chơi thử ở S6 mà thấy ngắn thì nâng Khí Huyết lên 6.500. Tính theo tỉ lệ thì ba hàng trên thành khoảng 3,9, 2,6 và 1,7 phút.
 
-## 5. Khi lập Google Sheets (S7)
+## 5. Bảng tính (S7-08)
 
-- Tab, cột và locale của bảng tính: [du-lieu.md](du-lieu.md), mục 1, 4 và 8.
-- Các bảng ở mục 1–3 là kết quả mong đợi: công thức trong bảng tính phải cho ra đúng các số này. Test tự động cũng dùng các số đó ([kiem-thu.md](kiem-thu.md), mục 2).
-- Từ lúc có bảng tính, số trong bảng tính là đúng ([du-lieu.md](du-lieu.md), đoạn đầu). Đổi số trong bảng tính thì tính lại các bảng ở đây.
+- File [bang-can-bang.xlsx](bang-can-bang.xlsx); cách sửa số rồi đưa vào game: [du-lieu.md](du-lieu.md), mục 1. Các tab phụ: mục 8 của file đó.
+- Các bảng ở mục 1–3 là kết quả mong đợi với bộ số hiện tại. `test_stats` giữ các số đó bằng bộ số ghi riêng trong bài, nên đổi `balance.csv` không làm bài hỏng.
+- Đổi số trong `data/csv/` thì tính lại các bảng ở đây; tab `duong_cong`, `cong_vu_khi` cho kết quả mới.
+
+**Tab `kiem_tra_kinh_te` cho thấy (26/12/2026).** Giả định Hồi 2 đến 5 có số quái như Hồi 1, và mỗi Hồi nâng một vũ khí lên hết phẩm của Hồi đó:
+
+| Hồi | Thu | Lên cấp | Lên cấp chiếm | Cường hóa và thăng phẩm một vũ khí | Còn lại |
+|---|---|---|---|---|---|
+| 1 | 20.000 | 12.760 | 64% | 4.500 | 2.740 |
+| 2 | 45.000 | 28.312 | 63% | 8.900 | 7.788 |
+| 3 | 85.000 | 50.776 | 60% | 18.100 | 16.124 |
+| 4 | 105.000 | 64.460 | 61% | 39.900 | **640** |
+| 5 | 115.000 | 68.944 | 60% | 31.600 | 14.456 |
+
+- Lên cấp chiếm 60–64% ở cả năm Hồi, đúng ý thiết kế.
+- Hồi 4 gần như hết tiền: thăng Thiên phẩm 20.000 trùng lúc cường hóa tới +12 tốn 19.900. Chưa cần sửa, xem lại khi làm bảng chi phí ở S10.
 
 ## 6. Thí Luyện (S6-04)
 
@@ -208,16 +221,18 @@ Ngày 26/12/2026, bài `test_waves`, mỗi hàng là trung bình hai lượt. Ô
 
 Mỗi lần chỉnh một số, chỉnh khoảng 10–20%, chạy lại bài thử ghi ở cột cuối, rồi mới chỉnh số kế tiếp.
 
+Từ S7, sửa ở `data/csv/` rồi chạy importer ([du-lieu.md](du-lieu.md), mục 1): `balance.csv`, `attacks.csv`, `enemies.csv`. Sửa thẳng `.tres` thì lần nhập sau mất. Riêng `data/waves/thi_luyen.tres` không có trong bảng tính, sửa trong Inspector.
+
 | Nghe hoặc thấy | Chỉnh | Ở đâu | Đang là | Kiểm lại bằng |
 |---|---|---|---|---|
-| "Chém nhẹ hều, không thấy trúng" | `hitstop`, `shake` của từng đòn | `data/attacks/atk_kiem_*.tres` | Khựng 0,05 giây; nhát 3 là 0,07; tụ lực 0,08 | `test_rules` |
-| "Chém chậm, bấm không ăn" | Khung lấy đà, khung hồi, cửa sổ nối đòn | `data/attacks/atk_kiem_*.tres` | [chien-dau.md](dac-ta/chien-dau.md), mục 4 | `test_rules`, `test_combo`; animation phải khớp số khung |
-| "Né rồi mà vẫn trúng" | `iframes_start` nhỏ hơn, `iframes_end` lớn hơn | `data/balance.tres` | 0,10 và 0,40 giây | `test_dodge`, `test_perfect_dodge` |
-| Không ai ra được Né Chuẩn, hoặc ra mà không biết | `perfect_window`, `perfect_slow_duration` | `data/balance.tres` | 0,15 và 0,5 giây | `test_perfect_dodge` |
-| "Bị đánh hội đồng" | Số vé ra đòn cùng lúc `melee_tickets`, `ranged_tickets`; hồi chiêu của từng đòn | `data/balance.tres`; `data/attacks/` | 2 cận chiến, 1 đánh xa | `test_enemies` |
+| "Chém nhẹ hều, không thấy trúng" | `hitstop`, `shake` của từng đòn | `attacks.csv` | Khựng 0,05 giây; nhát 3 là 0,07; tụ lực 0,08 | `test_rules` |
+| "Chém chậm, bấm không ăn" | Khung lấy đà, khung hồi, cửa sổ nối đòn | `attacks.csv` | [chien-dau.md](dac-ta/chien-dau.md), mục 4 | `test_rules`, `test_combo`; animation phải khớp số khung |
+| "Né rồi mà vẫn trúng" | `iframes_start` nhỏ hơn, `iframes_end` lớn hơn | `balance.csv` | 0,10 và 0,40 giây | `test_dodge`, `test_perfect_dodge` |
+| Không ai ra được Né Chuẩn, hoặc ra mà không biết | `perfect_window`, `perfect_slow_duration` | `balance.csv` | 0,15 và 0,5 giây | `test_perfect_dodge` |
+| "Bị đánh hội đồng" | Số vé ra đòn cùng lúc `melee_tickets`, `ranged_tickets`; hồi chiêu của từng đòn | `balance.csv`; `attacks.csv` | 2 cận chiến, 1 đánh xa | `test_enemies` |
 | "Đứng chờ địch lâu quá" | Như trên, theo chiều ngược lại | Như trên | | `test_enemies` |
 | Thí Luyện quá dễ, quá khó ở một đợt | Số quái của đợt đó, `rest_time` | `data/waves/thi_luyen.tres` | Mục 6.1 | `test_waves` |
-| Hạ Hà Bá trong dưới 3 lần thử, hoặc trận dưới 2,5 phút | Khí Huyết 5.000 lên 6.500 | `data/enemies/boss_ha_ba.tres` | 5.000 | `test_duel`, `test_boss_flow` |
-| Quá 6 lần chưa thắng, chết vì hết máu | Giảm sát thương chiêu làm chết nhiều nhất (sổ ghi có tên chiêu) | `data/attacks/atk_ha_ba_*.tres` | Mục 4.1 | `test_duel`, `test_boss_attacks` |
-| Quá 6 lần chưa thắng, "không kịp thấy đòn" | Thời gian báo đòn dài hơn, đừng giảm sát thương | `data/attacks/atk_ha_ba_*.tres` | Mục 4.1 | `test_boss_attacks`; animation phải khớp số khung |
-| "Boss không cho thở" | Khoảng thở sau chiêu: `boss_rest_min`, `boss_rest_max` | `data/balance.tres` | Mục 4.1 | `test_boss_flow` |
+| Hạ Hà Bá trong dưới 3 lần thử, hoặc trận dưới 2,5 phút | Khí Huyết 5.000 lên 6.500 | `enemies.csv` | 5.000 | `test_duel`, `test_boss_flow` |
+| Quá 6 lần chưa thắng, chết vì hết máu | Giảm sát thương chiêu làm chết nhiều nhất (sổ ghi có tên chiêu) | `attacks.csv` | Mục 4.1 | `test_duel`, `test_boss_attacks` |
+| Quá 6 lần chưa thắng, "không kịp thấy đòn" | Thời gian báo đòn dài hơn, đừng giảm sát thương | `attacks.csv` | Mục 4.1 | `test_boss_attacks`; animation phải khớp số khung |
+| "Boss không cho thở" | Khoảng thở sau chiêu: `boss_rest_min`, `boss_rest_max` | `balance.csv` | Mục 4.1 | `test_boss_flow` |

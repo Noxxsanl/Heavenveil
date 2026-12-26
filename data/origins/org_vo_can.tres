@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OriginData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/origin_data.gd" id="1_645v6"]
+
+[resource]
+script = ExtResource("1_645v6")
+id = &"org_vo_can"
+name = "Vô Căn"
+description = "Thử thách, tự do nhất"
+start_equipment = Dictionary[StringName, StringName]({
+&"body": &"arm_tu_tu_than",
+&"weapon_1": &"wpn_gay_go"
+})

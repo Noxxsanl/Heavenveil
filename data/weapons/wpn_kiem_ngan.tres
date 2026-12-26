@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_ylean"]
+
+[resource]
+script = ExtResource("1_ylean")
+base_attack = 80.0
+requirements = Dictionary[StringName, int]({
+&"than_phap": 9
+})
+scaling = Dictionary[StringName, StringName]({
+&"than_phap": &"D"
+})
+default_art = &"art_phong_bo"
+id = &"wpn_kiem_ngan"
+name = "Đoản Kiếm"
+weight = 2.0

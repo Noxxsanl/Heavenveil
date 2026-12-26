@@ -12,6 +12,9 @@ desktop.ini
 .DS_Store
 *.tmp
 
+# Python: cache của tools/data/sheet.py
+__pycache__/
+
 # Thiết lập cá nhân của công cụ
 .claude/settings.local.json
 .vscode

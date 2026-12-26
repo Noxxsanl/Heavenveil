@@ -9,7 +9,8 @@ static func after_defense(raw: float, defense: float) -> float:
 	return raw * raw / (raw + maxf(defense, 0.0))
 
 
-## Kháng hệ, khắc hệ, độ khó và modifier của công thức thêm vào từ S7, khi có StatsComponent.
+## Hệ tính riêng ở apply_element(). Độ khó và modifier sát thương của công thức thêm vào khi có Thiên Phú
+## (S8), ngọc bội (S9), cài đặt độ khó (S12).
 ## charge: phần tụ lực 0..1, chỉ có tác dụng với đòn tụ lực được.
 static func compute(
 		attack: AttackData, attack_power: float, defense: float, charge := 0.0
@@ -21,3 +22,14 @@ static func compute(
 	info.knockback = attack.knockback
 	info.attack = attack
 	return info
+
+
+## Kháng hệ giảm sát thương, đúng hệ khắc thì tăng cả sát thương và Thế. info.element phải gán trước.
+static func apply_element(
+		info: DamageInfo, weakness: StringName, resists: Dictionary[StringName, float],
+		balance: BalanceConfig
+) -> void:
+	info.amount *= 1.0 - minf(resists.get(info.element, 0.0), balance.resist_cap)
+	if weakness != &"" and info.element == weakness:
+		info.amount *= balance.element_bonus
+		info.poise_damage *= balance.element_bonus

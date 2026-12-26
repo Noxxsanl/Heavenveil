@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_6gg4c"]
+
+[resource]
+script = ExtResource("1_6gg4c")
+base_attack = 100.0
+requirements = Dictionary[StringName, int]({
+&"than_phap": 12
+})
+scaling = Dictionary[StringName, StringName]({
+&"luc_dao": &"E",
+&"than_phap": &"D"
+})
+default_art = &"art_nhat_thiem"
+id = &"wpn_thanh_phong_kiem"
+name = "Thanh Phong Kiếm"
+weight = 4.0

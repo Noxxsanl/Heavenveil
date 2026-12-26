@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_xxic0"]
+
+[resource]
+script = ExtResource("1_xxic0")
+weapon_type = &"song_doan"
+base_attack = 85.0
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 12,
+&"than_phap": 12
+})
+scaling = Dictionary[StringName, StringName]({
+&"co_duyen": &"D",
+&"than_phap": &"E"
+})
+default_art = &"art_huyet_anh"
+id = &"wpn_song_doan_dao"
+name = "Song Đoản Đao"
+weight = 4.5

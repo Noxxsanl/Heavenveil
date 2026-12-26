@@ -25,10 +25,9 @@ res://
 ├─ autoload/         # singleton (mục 4)
 ├─ data/
 │  ├─ classes/       # script các class Resource: item_data.gd, quest_data.gd…
-│  ├─ csv/           # CSV tải từ Google Sheets; có .gdignore để Godot không nhập
-│  ├─ index.tres     # bảng ID → đường dẫn, do importer tạo
+│  ├─ csv/           # bảng số gốc, sửa ở đây (du-lieu.md, mục 1); có .gdignore để Godot không nhập
+│  ├─ index.tres     # danh sách file dữ liệu cho Database, do importer tạo
 │  ├─ balance.tres   # hằng số cân bằng chung
-│  ├─ player_stats.tres # chỉ số tạm của người chơi; bỏ khi có StatsComponent (S7)
 │  ├─ graphics/      # mức đồ họa thap.tres, chuan.tres (GraphicsPreset, mục 16)
 │  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
@@ -45,7 +44,7 @@ res://
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
 ├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, HitFlash, StateMachine,
 │                    # Interactable, Interactor…
-├─ combat/           # DamageInfo, DamageCalculator, Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
+├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
 │                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường); sau này rương, lối tắt,
 │                    # điểm thu thập
@@ -54,7 +53,7 @@ res://
 │                    # DeepWater; WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
 │                    # (EnemyPost: chỗ đứng của quái trong sân thử, tự dựng lại không cần nghỉ; Trial: ghi
 │                    # lại một buổi chơi thử), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
-├─ ui/               # theme/, hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints), menus/
+├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints), menus/
 │                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); sau này inventory/, forge/,
@@ -70,11 +69,10 @@ res://
 ├─ audio/            # music/, sfx/, ambient/
 ├─ art/              # characters/, enemies/, weapons/, environment/, props/ (hồ lô, linh phù), ui/, fonts/,
 │                    # palette/, licenses/
-├─ tools/            # importer CSV, console (DebugConsole), phím debug (DebugKeys) và các bảng của nó, đo
+├─ tools/            # data/ importer CSV và script bảng tính (du-lieu.md, mục 1), console (DebugConsole), phím debug (DebugKeys) và các bảng của nó, đo
 │                    # FPS, BugReport (F8 báo lỗi); art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX và
-│                    # nhạc tạm (am-thanh.md, mục 13): hai thư mục này không vào bản build
-├─ tests/            # scenarios/: bài thử chạy trong test_arena (kiem-thu.md, mục 2); từ S7 thêm test GdUnit4.
-│                    # Không vào bản build
+│                    # nhạc tạm (am-thanh.md, mục 13): ba thư mục này không vào bản build
+├─ tests/            # scenarios/: test công thức và bài thử trong sân (kiem-thu.md, mục 2). Không vào bản build
 └─ docs/             # tài liệu (.gdignore)
 ```
 
@@ -214,15 +212,15 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 
 | Component | Gắn cho | Giữ gì | Signal chính | Từ sprint |
 |---|---|---|---|---|
-| `HealthComponent` | Player, Enemy | Khí Huyết tối đa và hiện tại | `changed`, `damaged(info)`, `healed(amount)`, `died` | S3 |
+| `HealthComponent` | Player, Enemy | Khí Huyết tối đa và hiện tại; `set_maximum()` khi đổi mức tối đa, Stamina và Mana cũng vậy | `changed`, `damaged(info)`, `healed(amount)`, `died` | S3 |
 | `StaminaComponent` | Player | Thể Lực, tốc độ hồi, độ trễ hồi | `changed`, `depleted`, `refused` (muốn tiêu mà thiếu) | S3 |
 | `Hitbox` (Area3D) | Vũ khí, đòn của quái, đạn | `AttackData` đang dùng, `attack_id` | `hit(hurtbox, info)` | S3 |
-| `Hurtbox` (Area3D) | Thân Player, Enemy | Chất liệu (thịt, kim loại…), cờ bất tử, cửa sổ Né Chuẩn, đang bị khóa mục tiêu | `hit_received(info)`, `perfect_dodged(info)`, `locked_changed(on)` | S3–S4 |
+| `Hurtbox` (Area3D) | Thân Player, Enemy | Chất liệu (thịt, kim loại…), hệ khắc và kháng, cờ bất tử, cửa sổ Né Chuẩn, đang bị khóa mục tiêu | `hit_received(info)`, `perfect_dodged(info)`, `locked_changed(on)` | S3–S4 |
 | `HitFlash` | Player, Enemy | Các mesh cần chớp; màu ánh giữ lâu (F2) | — | S3 |
 | `PoiseComponent` | Enemy; quái thường để Thế tối đa bằng 0 | Thế tối đa, hiện tại, giảm dần; đang choáng còn bao lâu | `changed`, `broken`, `recovered` | S4 |
 | `Targeting` (`combat/`) | Player | Hướng tự nhắm mềm; mục tiêu đang khóa. Mục tiêu là `Hurtbox`, nên vật nào đánh được thì nhắm được | `target_changed(target)` | S4 |
 | `ManaComponent` | Player | Linh Lực; chỉ hồi khi đánh trúng và khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
-| `StatsComponent` | Player | 8 thuộc tính, modifier, chỉ số dẫn xuất | `stats_changed` | S7 |
+| `StatsComponent` | Player | 8 thuộc tính, modifier theo nguồn, chỉ số dẫn xuất; `value(tên)` cho giá trị cuối | `stats_changed` | S7 |
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
@@ -318,8 +316,9 @@ Code: `autoload/time_scale.gd`.
 - **`XxxData`** là mẫu gốc: Resource lưu thành `.tres`, chỉ đọc khi chạy.
 - **`ItemInstance`** là một món cụ thể người chơi đang có (`RefCounted`, lưu được): `uid`, `data_id`, `count`, `grade`, `enhance`, `affinity`, `art_id`, cùng hàm `to_dict()` và `from_dict()`.
 - Không sửa Resource dùng chung khi đang chạy, vì mọi nơi dùng chung một bản. Cần sửa thì `duplicate()`.
-- **`Database`** đọc `data/index.tres` (ID → đường dẫn) khi khởi động, `load()` khi cần rồi giữ cache. Gọi: `Database.get_data(&"wpn_thanh_phong_kiem")`.
+- **`Database`** đọc `data/index.tres` khi khởi động, `load()` khi cần rồi giữ cache; ID là tên file không đuôi. Gọi: `Database.get_data(&"wpn_thanh_phong_kiem") as WeaponData`. `Database.ids("org_")` cho mọi ID có tiền tố đó, theo thứ tự trong bảng tính.
 - **Vì sao dùng index thay vì quét thư mục:** trong bản build xuất ra, file `.tres` có thể thành `.tres.remap`, nên quét bằng `DirAccess` sẽ ra tên khác với khi chạy trong editor. Importer tạo sẵn index nên không cần quét.
+- **Class dữ liệu mà importer ghi phải có `@tool`, và không có biến kiểu mảng Packed** (`PackedStringArray`…; dùng `Array[String]`). Thiếu `@tool` thì lúc nhập trong editor và lúc xuất build, Godot chỉ tạo bản giữ chỗ của Resource, và mảng Packed bị mất mà không báo gì: ở S7, `index.tres` chạy từ dự án thì đủ, trong bản xuất ra thì trống. `test_data` kiểm cả hai điều. Đổi class dữ liệu xong thì thử lại trong bản xuất.
 
 | Class | Kế thừa | Thư mục | Tab bảng tính | Từ sprint |
 |---|---|---|---|---|
@@ -341,17 +340,21 @@ Code: `autoload/time_scale.gd`.
 | `VendorData` | Resource | `vendors/` | `vendors` | S10 |
 | `FactionData` | Resource | `factions/` | `factions` | S11 |
 | `QuestData` | Resource | `quests/` | Tạo trong editor | S11 |
-| `PlayerStats` | Resource | `player_stats.tres` | — | S3, chỉ số tạm của Kiếm Khách cấp 8 ([du-lieu.md](du-lieu.md), mục 5.3); bỏ khi có `StatsComponent` (S7) |
-| `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S1-07 tạo tay, chỉ có `move_speed`, thêm key khi sprint cần; nhập từ bảng tính từ S7 |
+| `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S1; nhập từ bảng tính từ S7 |
+| `DataIndex` | Resource | `index.tres` | Importer tạo | S7 |
+| `StatModifier` | Resource | Nằm trong món đồ | Ô dạng modifier | S7 |
 
-Trước S7 chưa có importer: tạo `BalanceConfig` (từ S1-07), `AttackData`, `EnemyData` (S3–S6) bằng tay, **đúng tên trường** ở [du-lieu.md](du-lieu.md), để importer ở S7 ghi đè lên mà không phải sửa code.
+`FactionData`, `QuestData` (kèm `QuestStage`, `QuestObjective`) có class từ S7, dùng ở S11. `StatNames` giữ mọi tên thuộc tính, hệ, ô trang bị, chỉ số hợp lệ; thêm tên mới thì thêm ở đó và ở [du-lieu.md](du-lieu.md), mục 6.
 
 ## 11. Chỉ số và modifier
 
 - Chỉ số cuối = (gốc + tổng cộng phẳng) × (1 + tổng phần trăm), như tài liệu thiết kế.
-- Một modifier gồm: tên chỉ số, loại (cộng phẳng hoặc phần trăm), giá trị, nguồn.
+- Một `StatModifier` gồm: tên chỉ số, loại (cộng phẳng hoặc phần trăm), giá trị. Nguồn đưa lúc đăng ký: `set_modifiers(nguồn, danh_sách)` thay hẳn danh sách cũ của nguồn đó.
 - Trang bị, ngọc bội, Thiên Phú, buff đăng ký modifier kèm nguồn riêng, ví dụ `&"equip:weapon_1"`, `&"talent:tln_bo_phap_nhe"`, `&"buff:con_kim_cuong_dan"`. Gỡ thì gỡ theo nguồn.
 - Có thay đổi → `StatsComponent` tính lại → phát `stats_changed` → Health, Stamina, Mana cập nhật giá trị tối đa; giá trị hiện tại giữ nguyên, chỉ cắt bớt nếu vượt mức tối đa mới.
+- Tám thuộc tính cũng nhận modifier, và chỉ số dẫn xuất tính theo thuộc tính đã cộng. Riêng cấp tính từ điểm gốc (`points()`), vì đồ mặc trên người không làm lên cấp.
+- Công thức nằm ở `StatScaling` (hàm static, không cần scene), số ở `BalanceConfig`. Công của người chơi: `player.attack_power()`; thay đồ: `player.equip(ô, món)`, ô trống thì đưa `null`.
+- Chỉ số `_mult` và `flask_max` đã tính ra giá trị, nhưng tới sprint cần mới nối vào trận: Thiên Phú (S8), kiểu né, pháp khí (S9), đan, hồ lô (S10).
 - Danh sách tên chỉ số dùng được cho modifier: [du-lieu.md](du-lieu.md), mục 6.
 
 ## 12. Physics layer
@@ -417,6 +420,8 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 ## 15. UI
 
 - Một Theme chung `ui/theme/main_theme.tres` với font pixel đủ dấu tiếng Việt, đặt ở Project Settings → GUI → Theme → Custom nên mọi `Control` tự dùng. Chữ thân là cỡ mặc định; tiêu đề đặt `theme_type_variation` là `TitleLabel` hoặc `HeadingLabel` thay vì tự đổi cỡ, vì font pixel chỉ nét ở bội số của 12 ([phong-cach-art.md](phong-cach-art.md), mục 7).
+- **Khung giấy cuộn** (S7-07): menu gắn `ui/theme/scroll_theme.tres` vào node `Panel` của nó; mọi nút, thanh trượt, ô nhập, chữ, chú thích bên trong tự theo. Chữ phụ đặt `theme_type_variation` là `NoteLabel`, chữ cần để ý là `StrongLabel`; đừng đặt màu tay, vì màu hợp nền tối thì chìm trên giấy. HUD, màn hình chính, bảng gợi ý phím giữ `main_theme`. Xem mọi thành phần ở `levels/test/test_ui.tscn`.
+- Chú thích khi rê chuột: đặt `tooltip_text`. Tay cầm không rê được, nên thông tin cần thiết phải hiện sẵn ở chỗ khác.
 - **Dùng được bằng tay cầm:** mỗi màn hình đặt focus ban đầu (`grab_focus()`) và nối focus giữa các nút; không có nút nào chỉ bấm được bằng chuột.
 - Biểu tượng gợi ý nút đổi theo thiết bị người chơi vừa dùng (bàn phím hay tay cầm): `Settings.with_pad` cho biết thiết bị, `EventBus.input_device_changed` báo khi đổi, `InputPrompt.name_of(action)` cho tên phím theo Input Map.
 - Menu mở khi game vẫn chạy (Linh Đài) thì người chơi ở trạng thái `Rest`; menu gọi `player.end_rest()` khi đóng. Menu dừng game (tạm dừng, console) thì đặt `process_mode` là Always.

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_5le32"]
+
+[resource]
+script = ExtResource("1_5le32")
+weapon_type = &"con"
+base_attack = 70.0
+scaling = Dictionary[StringName, StringName]({
+&"luc_dao": &"E",
+&"than_phap": &"E"
+})
+id = &"wpn_gay_go"
+name = "Gậy Gỗ"
+weight = 3.0

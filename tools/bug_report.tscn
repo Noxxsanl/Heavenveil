@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://tools/bug_report.gd" id="1_report"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="BugReport" type="CanvasLayer"]
 process_mode = 3
@@ -26,6 +27,7 @@ grow_vertical = 2
 [node name="Panel" type="PanelContainer" parent="Center"]
 custom_minimum_size = Vector2(860, 0)
 layout_mode = 2
+theme = ExtResource("9_scroll")
 
 [node name="Form" type="VBoxContainer" parent="Center/Panel"]
 unique_name_in_owner = true

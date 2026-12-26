@@ -11,7 +11,7 @@ signal refused
 
 @export var balance: BalanceConfig
 
-## Thể Lực tối đa. Đổi qua setup().
+## Thể Lực tối đa. Đổi qua setup() hoặc set_maximum().
 var max_stamina := 1.0
 var current := 1.0
 
@@ -31,6 +31,13 @@ func setup(maximum: float) -> void:
 	max_stamina = maxf(maximum, 1.0)
 	current = max_stamina
 	_regen_wait = 0.0
+	changed.emit(current, max_stamina)
+
+
+## Đổi Thể Lực tối đa khi thay đồ, lên cấp: phần đang có giữ nguyên, chỉ cắt phần vượt mức mới.
+func set_maximum(maximum: float) -> void:
+	max_stamina = maxf(maximum, 1.0)
+	current = minf(current, max_stamina)
 	changed.emit(current, max_stamina)
 
 

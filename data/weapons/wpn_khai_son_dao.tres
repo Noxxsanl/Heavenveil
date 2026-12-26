@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_7vhbl"]
+
+[resource]
+script = ExtResource("1_7vhbl")
+weapon_type = &"dai_dao"
+base_attack = 130.0
+requirements = Dictionary[StringName, int]({
+&"luc_dao": 16
+})
+scaling = Dictionary[StringName, StringName]({
+&"luc_dao": &"D"
+})
+default_art = &"art_ba_dao_tram"
+id = &"wpn_khai_son_dao"
+name = "Khai Sơn Đao"
+weight = 10.0

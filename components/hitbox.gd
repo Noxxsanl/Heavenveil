@@ -97,6 +97,7 @@ func _strike_overlaps() -> void:
 		info.is_counter = is_counter
 		info.source = source
 		info.element = element
+		DamageCalculator.apply_element(info, hurtbox.weakness, hurtbox.resists, GameState.BALANCE)
 		var away := push_direction
 		if away.is_zero_approx():
 			away = hurtbox.global_position - source.global_position

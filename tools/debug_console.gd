@@ -14,8 +14,19 @@ const HELP: Dictionary[String, String] = {
 	"heal": "hồi đầy Khí Huyết, Thể Lực, Linh Lực, hồ lô",
 	"linh_thach": "cộng hoặc trừ Linh Thạch: linh_thach 500, linh_thach -500",
 	"kill_all": "hạ mọi quái trong khu; boss thì chỉ khi đang đánh",
+	"spawn": "tạo quái trước mặt: spawn enm_thuy_tac",
+	"attr": "xem chỉ số, hoặc đặt một thuộc tính: attr than_phap 30",
+	"equip": "xem đồ đang mặc, mặc món khác, hoặc cởi ra: equip weapon_1 wpn_khai_son_dao, equip body none",
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
+## ID quái → scene của nó. Boss không có ở đây vì cần đấu trường riêng.
+const SPAWNABLE: Dictionary[StringName, String] = {
+	&"enm_thuy_tac": "res://actors/enemies/thuy_tac/thuy_tac.tscn",
+	&"enm_thuy_tac_tinh_anh": "res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn",
+	&"enm_linh_chap_phap": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
+}
+## Quái tạo bằng lệnh spawn đứng cách người chơi chừng này mét.
+const SPAWN_DISTANCE := 3.0
 const KILLING_BLOW := 1000000.0
 const HOLD_ID := &"console"
 
@@ -77,10 +88,10 @@ func execute(command: String) -> String:
 	var words := command.strip_edges().to_lower().split(" ", false)
 	if words.is_empty():
 		return ""
-	return _run(words[0], words[1] if words.size() > 1 else "")
+	return _run(words[0], words[1] if words.size() > 1 else "", words[2] if words.size() > 2 else "")
 
 
-func _run(command: String, argument: String) -> String:
+func _run(command: String, argument: String, second: String) -> String:
 	match command:
 		"help":
 			var lines: Array[String] = []
@@ -97,6 +108,12 @@ func _run(command: String, argument: String) -> String:
 			return _kill_all()
 		"speed":
 			return _set_speed(argument)
+		"spawn":
+			return _spawn(StringName(argument))
+		"attr":
+			return _set_attribute(StringName(argument), second)
+		"equip":
+			return _equip(StringName(argument), StringName(second))
 	return "Không có lệnh \"%s\". Gõ help để xem lệnh." % command
 
 
@@ -139,6 +156,67 @@ func _kill_all() -> String:
 		enemy.machine.transition_to(&"Dead", {"info": blow})
 		count += 1
 	return "Đã hạ %d con" % count
+
+
+func _spawn(id: StringName) -> String:
+	if not SPAWNABLE.has(id):
+		return "Cần ID quái: %s" % ", ".join(PackedStringArray(SPAWNABLE.keys()))
+	if not is_instance_valid(player):
+		return "Cảnh này không có người chơi"
+	var enemy := (load(SPAWNABLE[id]) as PackedScene).instantiate() as EnemyBase
+	var ahead := player.global_position + player.facing * SPAWN_DISTANCE
+	# Trước mặt là vách, là hố thì lấy chỗ đi được gần đó
+	var walkable := NavigationServer3D.map_get_closest_point(player.get_world_3d().navigation_map, ahead)
+	if walkable.distance_to(ahead) < SPAWN_DISTANCE:
+		ahead = walkable
+	var level := player.get_parent() as Node3D
+	enemy.position = level.to_local(ahead)
+	enemy.basis = Basis.looking_at(-player.facing)
+	level.add_child(enemy)
+	return "Đã tạo %s" % enemy.data.name
+
+
+func _set_attribute(attribute: StringName, points: String) -> String:
+	if not is_instance_valid(player):
+		return "Cảnh này không có người chơi"
+	if attribute != &"":
+		if not StatNames.ATTRIBUTES.has(attribute) or not points.is_valid_int():
+			return "Cần tên thuộc tính và số điểm, ví dụ: attr than_phap 30\nThuộc tính: %s" % (
+					", ".join(PackedStringArray(StatNames.ATTRIBUTES)))
+		player.stats.set_attribute(attribute, points.to_int())
+	var lines: PackedStringArray = ["Cấp %d · Công %.1f" % [player.stats.level(), player.attack_power()]]
+	for stat: StringName in StatNames.ATTRIBUTES + StatNames.DERIVED:
+		lines.append("%s: %s" % [stat, player.stats.value(stat)])
+	return "\n".join(lines)
+
+
+func _equip(slot: StringName, id: StringName) -> String:
+	if not is_instance_valid(player):
+		return "Cảnh này không có người chơi"
+	if slot != &"":
+		if not StatNames.EQUIP_SLOTS.has(slot) or id == &"":
+			return "Cần tên ô và ID món đồ, ví dụ: equip weapon_1 wpn_khai_son_dao\nÔ: %s" % (
+					", ".join(PackedStringArray(StatNames.EQUIP_SLOTS)))
+		var item: ItemData = null
+		if id != &"none":
+			item = Database.get_data(id) as ItemData if Database.has_data(id) else null
+			if item == null or not _fits(slot, item):
+				return "%s không phải món mặc được ở ô %s" % [id, slot]
+		player.equip(slot, item)
+	var lines: PackedStringArray = []
+	for worn: StringName in player.equipment:
+		lines.append("%s: %s" % [worn, player.equipment[worn].name])
+	lines.append("Công %.1f · Phòng ngự %.0f · Khí Huyết %.0f" % [
+			player.attack_power(), player.stats.value(&"defense"), player.health.max_health])
+	return "\n".join(lines)
+
+
+## Vũ khí vào ô vũ khí, giáp đúng ô của nó, ngọc bội vào ô ngọc bội.
+func _fits(slot: StringName, item: ItemData) -> bool:
+	if item is ArmorData:
+		return (item as ArmorData).slot == slot
+	return slot.begins_with("weapon_" if item is WeaponData else "talisman_") and (
+			item is WeaponData or item is TalismanData)
 
 
 func _set_speed(argument: String) -> String:

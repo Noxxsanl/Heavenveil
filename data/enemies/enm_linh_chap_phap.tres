@@ -9,6 +9,7 @@
 script = ExtResource("1_enemy")
 id = &"enm_linh_chap_phap"
 name = "Lính Chấp Pháp"
+family = &"quai"
 health = 300.0
 defense = 25.0
 attack_power = 90.0

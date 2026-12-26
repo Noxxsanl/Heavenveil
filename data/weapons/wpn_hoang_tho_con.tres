@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_wiswd"]
+
+[resource]
+script = ExtResource("1_wiswd")
+weapon_type = &"con"
+base_attack = 115.0
+requirements = Dictionary[StringName, int]({
+&"luc_dao": 14
+})
+scaling = Dictionary[StringName, StringName]({
+&"luc_dao": &"D"
+})
+element = &"tho"
+default_art = &"art_kim_cang_quyen"
+id = &"wpn_hoang_tho_con"
+name = "Hoàng Thổ Côn"
+weight = 8.0

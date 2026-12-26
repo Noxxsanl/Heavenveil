@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OriginData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/origin_data.gd" id="1_558q4"]
+
+[resource]
+script = ExtResource("1_558q4")
+id = &"org_tang_nhan"
+name = "Tăng Nhân"
+description = "Côn, hồi máu, buff"
+can_cot = 13
+than_thuc = 13
+nai_luc = 11
+luc_dao = 12
+than_phap = 9
+ngo_tinh = 7
+tin_niem = 15
+co_duyen = 6
+start_equipment = Dictionary[StringName, StringName]({
+&"body": &"arm_tu_tu_than",
+&"catalyst": &"cat_trang_hat",
+&"weapon_1": &"wpn_thien_truong"
+})
+start_spells = Array[StringName]([&"spl_kim_quang_ho_the"])

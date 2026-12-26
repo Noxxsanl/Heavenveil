@@ -8,7 +8,11 @@ script = ExtResource("1_skill")
 id = &"spl_hoa_phu"
 name = "Hỏa Phù"
 kind = &"spell"
-mana_cost = 15.0
-base_power = 90.0
 element = &"hoa"
 attack = ExtResource("2_attack")
+mana_cost = 15.0
+school = &"dao_thuat"
+base_power = 90.0
+requirements = Dictionary[StringName, int]({
+&"ngo_tinh": 12
+})

@@ -30,6 +30,7 @@
 | [kien-truc.md](kien-truc.md) | Thư mục, scene gốc, autoload, EventBus, component, state machine, luồng đòn đánh, `TimeScale`, Resource, modifier, physics layer, Input Map, ngân sách hiệu năng |
 | [du-lieu.md](du-lieu.md) | Bảng tính → CSV → `.tres`; ID và tiền tố; cột của từng tab; công thức; hằng số cân bằng |
 | [can-bang.md](can-bang.md) | Bảng cân bằng: thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi (S1-11), số tính từ công thức của `du-lieu.md`; nhịp chiêu và thời lượng trận Hà Bá đo bằng máy (S5-10); bảng đợt Thí Luyện và bảng "người chơi nói gì thì chỉnh số nào" (S6-04) |
+| [bang-can-bang.xlsx](bang-can-bang.xlsx) | Bảng tính dựng từ `data/csv/`: mọi tab dữ liệu và năm tab tự tính (đường cong, công vũ khí, kinh tế, thời lượng đòn). Cách dùng: [du-lieu.md](du-lieu.md), mục 1 |
 | [kiem-thu.md](kiem-thu.md) | Test tự động, cảnh thử, phím và lệnh debug, smoke test, xuất bản build, báo lỗi, đánh số phiên bản |
 
 **Đặc tả hệ thống** (`dac-ta/`)
@@ -90,8 +91,8 @@ Lệnh `spec` của `context.gd` đọc bảng này, nên ghi đúng số mục 
 | S4 | [chien-dau.md](dac-ta/chien-dau.md), mục 6, 8, 11, 13; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1–4 |
 | S5 | [chien-dau.md](dac-ta/chien-dau.md), mục 7, 9, 10; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 5–7; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 3–4; [am-thanh.md](am-thanh.md), mục 2–4, 9; [kien-truc.md](kien-truc.md), mục 4–6; [can-bang.md](can-bang.md), mục 4 |
 | S6 | [playtest.md](playtest.md); [kiem-thu.md](kiem-thu.md), mục 7–8; [chien-dau.md](dac-ta/chien-dau.md), mục 14–15; [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (đổi phím); [can-bang.md](can-bang.md), mục 4, 6 |
-| S7 | [du-lieu.md](du-lieu.md); [can-bang.md](can-bang.md); [kien-truc.md](kien-truc.md), mục 10–11; [kiem-thu.md](kiem-thu.md), mục 2 |
-| S8 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2, 5–9; [can-bang.md](can-bang.md), mục 1–2 |
+| S7 | [du-lieu.md](du-lieu.md); [can-bang.md](can-bang.md), mục 1–3, 5; [kien-truc.md](kien-truc.md), mục 10–11; [kiem-thu.md](kiem-thu.md), mục 2 |
+| S8 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2, 5–9; [can-bang.md](can-bang.md), mục 1–2; [du-lieu.md](du-lieu.md), mục 1, 6; [kien-truc.md](kien-truc.md), mục 11, 15 |
 | S9 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 1–6, 13 |
 | S10 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 7–14 |
 | S11 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) |

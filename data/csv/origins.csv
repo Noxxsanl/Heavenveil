@@ -1,0 +1,7 @@
+id,name,description,can_cot,than_thuc,nai_luc,luc_dao,than_phap,ngo_tinh,tin_niem,co_duyen,start_equipment,start_items,start_spells
+org_kiem_khach,Kiếm Khách,"Kiếm nhanh, né nhiều",12,10,12,11,16,9,8,9,weapon_1:wpn_thanh_phong_kiem;body:arm_tu_tu_than,,
+org_vo_phu,Võ Phu,"Đòn nặng, lì đòn",15,8,13,16,11,7,8,10,weapon_1:wpn_khai_son_dao;body:arm_tu_tu_than,,
+org_dao_si,Đạo Sĩ,Đạo Thuật tầm xa,9,15,9,8,11,16,7,10,weapon_1:wpn_kiem_ngan;catalyst:cat_phat_tran;body:arm_tu_tu_than,,spl_hoa_phu
+org_tang_nhan,Tăng Nhân,"Côn, hồi máu, buff",13,13,11,12,9,7,15,6,weapon_1:wpn_thien_truong;catalyst:cat_trang_hat;body:arm_tu_tu_than,,spl_kim_quang_ho_the
+org_tho_san_yeu,Thợ Săn Yêu,"Chảy máu, nhặt nhiều đồ",10,10,10,9,13,9,8,15,weapon_1:wpn_song_doan_dao;body:arm_tu_tu_than,,
+org_vo_can,Vô Căn,"Thử thách, tự do nhất",10,10,10,10,10,10,10,10,weapon_1:wpn_gay_go;body:arm_tu_tu_than,,

@@ -1,0 +1,106 @@
+key,value,_ghi_chu
+move_speed,5,Tốc độ chạy (m/giây)
+input_buffer,0.2,Bộ đệm phím
+charge_threshold,0.35,Giữ nút Đánh quá mức này là tụ lực
+charge_max_time,1,Tụ lực đầy
+charge_move_scale,0.4,"Tốc độ đi khi đang tụ lực, so với move_speed"
+swing_lead_f,3,"Bước tiến, và tư thế đứng chờ khi còn giữ nút Đánh, bắt đầu trước khung hiệu lực chừng này khung"
+attack_braking,60,Vừa chạy vừa ra đòn thì tốc độ đang có giảm chừng này mỗi giây (m/giây²)
+dodge_duration,0.5,Thời lượng cú né (tải trọng thường)
+dodge_distance,3.5,Quãng né (m)
+dodge_burst,0.7,"Phần quãng né dồn về đầu: 0 là đi đều, 1 là tới cuối cú né thì dừng hẳn"
+backstep_scale,0.7,"Quãng lùi khi né mà không bấm hướng, so với dodge_distance"
+dodge_stamina,20,Thể Lực mỗi lần né
+iframes_start,0.1,"Bắt đầu bất tử, tính từ lúc bắt đầu né"
+iframes_end,0.4,"Hết bất tử, tính từ lúc bắt đầu né"
+dodge_cancel_from,0.4,Từ lúc này trong cú né được Đánh hoặc Né tiếp
+perfect_window,0.15,Cửa sổ Né Chuẩn tính từ lúc bắt đầu né
+perfect_slow_scale,0.3,Mức chậm thời gian khi Né Chuẩn
+perfect_slow_duration,0.5,Chậm trong chừng này (giây thực)
+counter_window,1,Thời gian để tung phản kích sau Né Chuẩn
+stamina_regen,45,Thể Lực hồi mỗi giây
+stamina_regen_delay,0.6,Chờ sau lần tiêu cuối rồi mới hồi
+flask_start,3,Lượt hồ lô lúc đầu (thiết kế)
+flask_cap,10,Lượt hồ lô nhiều nhất (thiết kế)
+flask_heal,0.35,Phần Khí Huyết mỗi lượt
+flask_heal_time,0.5,Thời gian hồi
+flask_commit_time,0.3,Uống tới mốc này thì trừ lượt và bắt đầu hồi; trước đó né được để hủy
+flask_duration,0.9,Cả động tác uống
+flask_move_scale,0.4,"Tốc độ đi khi đang uống, so với move_speed"
+death_time,1.5,Từ lúc gục tới lúc phát player_died
+death_fade_time,1,Sau đó màn tối dần trong chừng này
+safe_spot_interval,0.5,"Cứ chừng này giây lại ghi chỗ đứng trên mặt đất, để đặt Tàn Niệm"
+hitstop_scale,0.05,Mức chậm khi hitstop
+player_hitstun,0.3,Thời gian choáng nhẹ khi người chơi trúng đòn
+hurt_dodge_from,0.15,Từ lúc này trong khi choáng được Né
+stun_immunity,0.5,"Sau khi hết choáng, đòn kế tiếp không gây choáng lại"
+poise_break_hitstop,0.1,Khựng hình khi Phá Thế
+poise_break_shake,0.5,Mức rung khi Phá Thế (0–1)
+poise_decay_delay,2,Không bị đánh trong khoảng này thì Thế bắt đầu giảm
+poise_decay_rate,0.15,Phần Thế tối đa giảm mỗi giây
+stagger_time_elite,2.5,Quái tinh anh choáng bao lâu khi bị Phá Thế
+stagger_time_boss,3,Boss choáng bao lâu khi bị Phá Thế
+poise_growth,1.15,Thế tối đa của boss nhân thêm sau mỗi lần choáng
+execution_range,2,Tầm Đoạt Mệnh (m)
+execution_gap,1.1,"Đoạt Mệnh bước tới cách địch chừng này (m, giữa hai tâm)"
+soft_lock_angle,70,Tự nhắm khi cận chiến: cả góc của hình nón (độ)
+soft_lock_range,4,Tự nhắm khi cận chiến: tầm (m)
+spell_lock_range,12,Tầm tự nhắm của phép (m)
+lock_on_range,15,Tầm khóa mục tiêu (m)
+lock_break_time,1.5,Mất tầm nhìn quá chừng này thì nhả khóa
+enemy_hitstun,0.3,Quái thường trúng đòn thì khựng chừng này
+enemy_view_angle,120,Góc nhìn của quái (độ)
+enemy_aim_angle,70,Người chơi ở trong hình nón này trước mặt thì quái mới ra đòn (độ)
+enemy_patrol_rest,2.5,Đi tuần tới một điểm thì nghỉ chừng này rồi đi tiếp
+enemy_hear_range,4,Quái nghe tiếng đánh nhau trong chừng này (m)
+enemy_listen_time,3,Nghe tiếng đánh nhau thì quay sang nhìn chừng này
+enemy_alert_range,6,Quái phát hiện người chơi thì báo cho quái khác trong chừng này (m)
+enemy_lose_time,6,Mất dấu người chơi chừng này giây thì quay về
+melee_tickets,2,Số quái cận chiến được ra đòn cùng lúc
+ranged_tickets,1,Số quái đánh xa được ra đòn cùng lúc
+enemy_press_time,3,Quái cận chiến có vé mà áp sát chừng này vẫn chưa ra được đòn thì nhường vé
+enemy_press_rest,1,Nhường vé rồi thì nghỉ chừng này mới xin lại
+circle_min,3,Quái cận chiến chờ lượt đi vòng quanh người chơi: gần nhất (m)
+circle_max,5,Quái cận chiến chờ lượt đi vòng quanh người chơi: xa nhất (m)
+enemy_corpse_time,2,"Quái chết thì chừng này giây sau biến mất; động tác ngã dài như của boss thì nằm thêm 0,8 giây sau khi ngã xong"
+enemy_active_range,30,Quái cách người chơi xa hơn chừng này thì tắt AI (m)
+boss_rest_min,1.2;0.8,"Khoảng thở ngắn nhất của boss sau mỗi chuỗi đòn, lần lượt cho phase 1; 2"
+boss_rest_max,2;1.5,"Khoảng thở dài nhất của boss sau mỗi chuỗi đòn, lần lượt cho phase 1; 2"
+boss_pressure_max,4,Một chuỗi đòn của boss không gây đòn liên tục quá chừng này; bài thử tự động kiểm
+boss_max_repeat,2,Boss không dùng một chiêu quá chừng này lần liền
+boss_circle_chance,0.5,"Trong khoảng thở, chừng này phần số lần boss đi vòng quanh người chơi, còn lại đứng nhìn"
+boss_circle_min,3.5,Boss đi vòng quanh người chơi: gần nhất (m)
+boss_circle_max,6,Boss đi vòng quanh người chơi: xa nhất (m)
+boss_stand_reach,8,Đang đứng nhìn mà người chơi ra xa hơn chừng này thì đi tới gần (m)
+boss_preferred_range,3.5,Không có chiêu nào hợp khoảng cách thì tới chỗ cách người chơi chừng này (m)
+boss_phase_time,2,"Boss gầm mở trận, gầm đổi phase: không nhận đòn trong chừng này"
+boss_roar_range,8,Đứng trong chừng này khi boss gầm thì bị đẩy lùi (m); 8 là đề xuất (S5)
+boss_roar_push,2,Boss gầm thì đẩy lùi chừng này (m)
+deep_water_run,0.7,Lội nước sâu: tốc độ chạy còn chừng này phần
+deep_water_dodge,0.8,Lội nước sâu: quãng né còn chừng này phần
+level_base,79,Cấp = tổng tám thuộc tính trừ số này (thiết kế)
+level_cost,2;30;270,Giá lên từ cấp L = a × L² + b × L + c; ghi a;b;c (thiết kế)
+attribute_max,99,Thuộc tính cao nhất
+can_cot_soft_caps,25;45,Hai mốc giảm hiệu quả của Căn Cốt (thiết kế)
+attr_soft_caps,20;40,"Hai mốc giảm hiệu quả của bảy thuộc tính còn lại, và của đường cong ăn theo (thiết kế)"
+health_growth,150;30;20;5,Khí Huyết theo Căn Cốt: gốc; mỗi điểm tới mốc 1; giữa hai mốc; sau mốc 2
+mana_growth,50;5;3;1,"Linh Lực theo Thần Thức, ghi như trên"
+stamina_growth,70;3;1.5;0.5,"Thể Lực theo Nại Lực, ghi như trên"
+equip_load_growth,30;2;1.2;0.4,"Tải trọng theo Nại Lực, ghi như trên"
+base_defense,20,"Phòng ngự gốc, chưa tính cấp và giáp"
+cast_speed_growth,0.01,Tốc độ niệm cộng chừng này phần cho mỗi điểm Thân Pháp trên attribute_neutral
+cast_speed_growth_cap,0.4,Tốc độ niệm cộng nhiều nhất chừng này phần
+item_drop_growth,0.01,Tỉ lệ rơi đồ cộng chừng này phần cho mỗi điểm Cơ Duyên trên attribute_neutral
+attribute_neutral,10,Điểm thuộc tính chưa cộng gì vào tốc độ niệm và tỉ lệ rơi đồ
+scaling_letters,E:0.25;D:0.5;C:0.75;B:0.95;A:1.2;S:1.5,Hệ số của từng bậc ăn theo
+scaling_curve,0.5;0.85;1,Đường cong ăn theo: giá trị ở mốc 1; ở mốc 2; ở attribute_max điểm
+grade_mult,1;1.3;1.7;2.2;2.9;3.8,"Hệ số công theo phẩm, Phàm tới Tiên (thiết kế)"
+max_enhance,5;7;9;12;15;15,"Cường hóa tối đa theo phẩm, Phàm tới Tiên (thiết kế)"
+enhance_bonus,0.08,Mỗi cấp cường hóa thêm chừng này phần công gốc (thiết kế)
+unmet_power_mult,0.6,Thiếu yêu cầu thuộc tính: công còn chừng này phần
+unmet_speed_mult,0.85,Thiếu yêu cầu thuộc tính: tốc độ đánh còn chừng này phần
+element_bonus,1.25,Đánh đúng hệ khắc thì sát thương và Thế nhân chừng này (thiết kế)
+resist_cap,0.8,Kháng hệ nhiều nhất chừng này phần
+sell_ratio,0.25,Bán lại được chừng này phần giá mua
+linh_thach_by_act,40;40;90;170;210;230,"Linh Thạch mỗi con quái thường, Mở đầu tới Hồi 5 (thiết kế, v0)"
+role_mult,thuong:1;tinh_anh:5;thu_vuong:15;boss:40,Vai của kẻ địch nhân Linh Thạch chừng này lần (thiết kế)

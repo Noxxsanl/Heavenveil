@@ -89,7 +89,7 @@ func _check_art_through() -> void:
 	await tap(&"art", 1, "pad")
 	await wait_state(["Art"], 10)
 	await wait_state(["Idle"])
-	var amount := DamageCalculator.after_defense(player.stats.attack_power * 1.5, one.data.defense)
+	var amount := DamageCalculator.after_defense(player.attack_power() * 1.5, one.data.defense)
 	check(hits.size() == 2 and near(hits[0].amount, amount, 0.01) and hits[0].poise_damage == 30.0,
 			"trúng %d nhát, mỗi nhát %.1f máu" % [hits.size(), amount])
 	check(player.global_position.z > -0.6, "ra phía sau cả hai (z %.2f)" % player.global_position.z)

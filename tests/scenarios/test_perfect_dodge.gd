@@ -81,7 +81,7 @@ func _window() -> void:
 	check(wrong.is_empty(), "0–0,15 giây Né Chuẩn, 0,15–0,40 giây không mất máu, sau đó mất máu; nhịp sai: %s" % [wrong])
 	var before := player.health.current
 	await _dodge_and_hit(4, _attack())
-	check(is_equal_approx(player.health.current, before) or player.health.current == 510.0, "Né Chuẩn không mất máu")
+	check(is_equal_approx(player.health.current, before) or player.health.current == player.health.max_health, "Né Chuẩn không mất máu")
 	check(player.hurtbox.iframes, "Né Chuẩn xong bất tử ngay trong nhịp đó")
 	player.hurtbox.receive(_attack())
 	check(_perfects == 1 and _hits == 0, "đòn thứ hai trong cùng cú né: bất tử che, không tính Né Chuẩn lần nữa")
@@ -130,7 +130,8 @@ func _counter() -> void:
 	check(player.counter_left == 0.0, "mỗi lần Né Chuẩn một Phản kích")
 	while landed.is_empty() and state() == "Attack":
 		await physics_frame
-	check(landed.size() == 1 and landed[0].is_counter and near(landed[0].amount, 194.34, 0.05),
+	var expected := DamageCalculator.compute(attack_state._attack, player.attack_power(), _dummy.data.defense).amount
+	check(landed.size() == 1 and landed[0].is_counter and near(landed[0].amount, expected, 0.05),
 			"trúng: %s sát thương, có cờ is_counter" % ("%.1f" % landed[0].amount if not landed.is_empty() else "không"))
 	await tap(&"attack", 1)
 	for i: int in 60:

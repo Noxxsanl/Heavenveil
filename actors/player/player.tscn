@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_ax26v"]
 [ext_resource type="Resource" path="res://data/balance.tres" id="2_lsqbn"]
 [ext_resource type="PackedScene" path="res://actors/human_model/human_model.tscn" id="3_hmdl"]
-[ext_resource type="Resource" path="res://data/player_stats.tres" id="4_stats"]
+[ext_resource type="Resource" path="res://data/origins/org_kiem_khach.tres" id="4_origin"]
+[ext_resource type="Script" path="res://components/stats_component.gd" id="54_stats"]
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="5_attack"]
 [ext_resource type="Resource" path="res://data/attacks/atk_kiem_1.tres" id="6_kiem1"]
 [ext_resource type="Resource" path="res://data/attacks/atk_kiem_2.tres" id="7_kiem2"]
@@ -77,7 +78,7 @@ floor_max_angle = 0.87266463
 platform_floor_layers = 1
 script = ExtResource("1_ax26v")
 balance = ExtResource("2_lsqbn")
-stats = ExtResource("4_stats")
+origin = ExtResource("4_origin")
 combo = Array[ExtResource("5_attack")]([ExtResource("6_kiem1"), ExtResource("7_kiem2"), ExtResource("8_kiem3")])
 charged_attack = ExtResource("9_tuluc")
 counter_attack = ExtResource("34_counter")
@@ -101,6 +102,11 @@ visible = false
 [node name="LinhPhu" parent="Model/Hips/Spine/ShoulderL/ElbowL" instance=ExtResource("47_talisman")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, -0.02)
 visible = false
+
+[node name="Stats" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("54_stats")
+balance = ExtResource("2_lsqbn")
 
 [node name="Health" type="Node" parent="."]
 unique_name_in_owner = true

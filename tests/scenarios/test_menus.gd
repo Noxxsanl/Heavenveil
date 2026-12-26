@@ -18,7 +18,46 @@ func run() -> void:
 	await _test_settings()
 	await _test_rebind()
 	await _test_rest()
+	_test_scroll_theme()
 	await _test_main_menu()
+
+
+## Khung giấy cuộn (S7-07): mọi menu dùng chung một Theme, và chữ đủ tương phản với nền của nó. 4,5 là mức
+## tối thiểu WCAG AA cho chữ thường.
+func _test_scroll_theme() -> void:
+	print("Theme giấy cuộn")
+	var scroll := load("res://ui/theme/scroll_theme.tres") as Theme
+	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "tools/bug_report"]:
+		var menu := (load("res://%s.tscn" % path) as PackedScene).instantiate()
+		check((menu.find_child("Panel") as PanelContainer).theme == scroll, "%s dùng khung giấy cuộn" % path)
+		menu.free()
+	var paper := _middle_of(scroll.get_stylebox(&"panel", &"PanelContainer"))
+	var rows: Dictionary[String, Array] = {
+		"chữ thường": [scroll.get_color(&"font_color", &"Label"), paper],
+		"đề mục": [scroll.get_color(&"font_color", &"HeadingLabel"), paper],
+		"ghi chú": [scroll.get_color(&"font_color", &"NoteLabel"), paper],
+		"dòng cần để ý": [scroll.get_color(&"font_color", &"StrongLabel"), paper],
+		"chú thích": [scroll.get_color(&"font_color", &"TooltipLabel"), _middle_of(scroll.get_stylebox(&"panel", &"TooltipPanel"))],
+	}
+	for style: String in ["normal", "hover", "focus", "pressed", "disabled"]:
+		var font := &"font_color" if style == "normal" else StringName("font_%s_color" % style)
+		rows["nút " + style] = [scroll.get_color(font, &"Button"), _middle_of(scroll.get_stylebox(style, &"Button"))]
+	for row: String in rows:
+		var ratio := _contrast(rows[row][0], rows[row][1])
+		check(ratio >= 4.5, "%s: tương phản %.1f" % [row, ratio])
+
+
+## Màu ở giữa ảnh của khung.
+func _middle_of(box: StyleBox) -> Color:
+	var path := (box as StyleBoxTexture).texture.resource_path
+	var image := Image.load_from_file(ProjectSettings.globalize_path(path))
+	return image.get_pixelv(Vector2i(image.get_size() * 0.5))
+
+
+func _contrast(a: Color, b: Color) -> float:
+	var bright := maxf(a.srgb_to_linear().get_luminance(), b.srgb_to_linear().get_luminance())
+	var dark := minf(a.srgb_to_linear().get_luminance(), b.srgb_to_linear().get_luminance())
+	return (bright + 0.05) / (dark + 0.05)
 
 
 func _test_pause() -> void:

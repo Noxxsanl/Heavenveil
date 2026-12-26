@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/menus/settings_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://ui/menus/key_bind_menu.tscn" id="2_keys"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="SettingsMenu" type="CanvasLayer"]
 process_mode = 3
@@ -26,6 +27,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
 layout_mode = 2
+theme = ExtResource("9_scroll")
 
 [node name="Box" type="VBoxContainer" parent="Center/Panel"]
 layout_mode = 2
@@ -51,7 +53,7 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.796, 0.655, 0.467, 1)
+theme_type_variation = &"NoteLabel"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

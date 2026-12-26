@@ -1,30 +1,39 @@
+@tool
 class_name EnemyData
 extends Resource
-## Chỉ số một loại kẻ địch: docs/du-lieu.md, mục 4.12. Tới S6 tạo tay; từ S7 importer CSV ghi đè,
-## nên giữ đúng tên cột. Cột nào chưa có ở đây thì thêm khi sprint đầu tiên cần tới nó.
+## Chỉ số một loại kẻ địch: docs/du-lieu.md, mục 4.12. Importer ghi file .tres từ bảng tính, nên giữ đúng
+## tên cột.
 
 @export var id: StringName
 ## Tên hiển thị.
 @export var name: String
+## Dòng kẻ địch: quái, yêu thú, ma thú, dị thú.
+@export_custom(PROPERTY_HINT_ENUM_SUGGESTION, "quai,yeu_thu,ma_thu,di_thu") var family: StringName
 ## Vai, quyết định Linh Thạch rơi: thường, tinh anh, thú vương, boss.
 @export_custom(PROPERTY_HINT_ENUM, "thuong,tinh_anh,thu_vuong,boss") var role: StringName = &"thuong"
 ## Hồi; 0 là Mở đầu.
 @export_range(0, 5, 1) var act := 1
 ## Linh Thạch rơi; 0 là tự tính theo Hồi và vai.
-@export var linh_thach := 0
-## Hệ khắc nó, dùng từ S7.
+@export_range(0, 1000000, 1) var linh_thach := 0
+## Hệ khắc nó: đòn hệ này gây thêm sát thương và Thế.
 @export var weakness: StringName = &""
 ## Boss: Khí Huyết còn dưới tỉ lệ này thì sang phase kế. Phần tử đầu là ngưỡng sang phase 2.
 @export var phase_thresholds: Array[float] = []
+## ID bảng rơi đồ, dùng từ S10.
+@export var loot_table: StringName
+## Lời trong Vạn Thú Lục, dùng từ S10.
+@export_multiline var bestiary_text: String
 
 @export_group("Chỉ số")
 ## Khí Huyết tối đa.
-@export var health := 1.0
-@export var defense := 0.0
+@export_range(1.0, 1000000.0, 1.0) var health := 1.0
+@export_range(0.0, 10000.0, 1.0) var defense := 0.0
 ## Sức công: sát thương thô = sức công × hệ số đòn.
-@export var attack_power := 0.0
+@export_range(0.0, 10000.0, 1.0) var attack_power := 0.0
 ## Thế tối đa; 0 là không có thanh Thế (quái thường).
-@export var poise := 0.0
+@export_range(0.0, 10000.0, 1.0) var poise := 0.0
+## Hệ → phần sát thương giảm đi; 0,2 là 20%.
+@export var resists: Dictionary[StringName, float] = {}
 
 @export_group("Di chuyển")
 @export_range(0.0, 20.0, 0.1, "suffix:m/s") var walk_speed := 0.0

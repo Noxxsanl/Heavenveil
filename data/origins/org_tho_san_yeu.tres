@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OriginData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/origin_data.gd" id="1_l6nuo"]
+
+[resource]
+script = ExtResource("1_l6nuo")
+id = &"org_tho_san_yeu"
+name = "Thợ Săn Yêu"
+description = "Chảy máu, nhặt nhiều đồ"
+luc_dao = 9
+than_phap = 13
+ngo_tinh = 9
+tin_niem = 8
+co_duyen = 15
+start_equipment = Dictionary[StringName, StringName]({
+&"body": &"arm_tu_tu_than",
+&"weapon_1": &"wpn_song_doan_dao"
+})

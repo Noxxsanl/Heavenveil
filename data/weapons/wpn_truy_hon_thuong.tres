@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_fhdt4"]
+
+[resource]
+script = ExtResource("1_fhdt4")
+weapon_type = &"thuong"
+base_attack = 105.0
+requirements = Dictionary[StringName, int]({
+&"luc_dao": 11,
+&"than_phap": 11
+})
+scaling = Dictionary[StringName, StringName]({
+&"luc_dao": &"E",
+&"than_phap": &"E"
+})
+default_art = &"art_phong_bo"
+id = &"wpn_truy_hon_thuong"
+name = "Truy Hồn Thương"
+weight = 6.0

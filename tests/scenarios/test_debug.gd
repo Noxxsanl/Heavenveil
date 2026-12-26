@@ -18,6 +18,8 @@ func run() -> void:
 	await _check_gift()
 	await _check_open_close()
 	_check_commands()
+	_check_gear_commands()
+	await _check_spawn()
 	await _check_boss()
 	await _check_player_view()
 
@@ -94,6 +96,48 @@ func _check_commands() -> void:
 	check(is_equal_approx(Engine.time_scale, 1.0), "speed 1 về như cũ")
 
 
+func _check_gear_commands() -> void:
+	print("attr, equip: đổi chỉ số, đổi đồ")
+	var console := _console()
+	var power := player.attack_power()
+	check(console.execute("attr").contains("Cấp 8") and console.execute("attr").contains("than_phap: 16"), "attr: xem chỉ số")
+	check(console.execute("attr than_phap 30").contains("Cấp 22") and player.attack_power() > power,
+			"attr than_phap 30: công %.1f → %.1f" % [power, player.attack_power()])
+	console.execute("attr than_phap 16")
+	check(player.attack_power() == power, "đặt lại 16 thì về như cũ")
+	check(console.execute("attr than_phap").begins_with("Cần") and console.execute("attr mau 3").begins_with("Cần"), "thiếu số, sai tên thì báo")
+	check(console.execute("equip weapon_1 wpn_khai_son_dao").contains("Khai Sơn Đao") and player.weapon().id == &"wpn_khai_son_dao",
+			"equip weapon_1: đổi vũ khí")
+	check(console.execute("equip body wpn_kiem_ngan").contains("không phải món mặc được")
+			and console.execute("equip head arm_tu_tu_than").contains("không phải món mặc được")
+			and console.execute("equip talisman_1 org_vo_can").contains("không phải món mặc được")
+			and console.execute("equip body arm_khong_co").contains("không phải món mặc được"), "sai ô, sai loại, sai ID thì báo")
+	var defense := player.hurtbox.defense
+	check(not console.execute("equip body none").contains("body:") and player.hurtbox.defense < defense, "none: cởi ra")
+	console.execute("equip body arm_tu_tu_than")
+	console.execute("equip weapon_1 wpn_thanh_phong_kiem")
+	check(player.attack_power() == power and player.hurtbox.defense == defense, "mặc lại thì về như cũ")
+
+
+func _check_spawn() -> void:
+	print("spawn: tạo quái trước mặt")
+	var console := _console()
+	check(console.execute("spawn").begins_with("Cần ID quái") and console.execute("spawn boss_ha_ba").begins_with("Cần ID quái"), "thiếu ID, ID không tạo được thì báo")
+	for id: StringName in DebugConsole.SPAWNABLE:
+		var known := get_tree().get_nodes_in_group(EnemyBase.GROUP)
+		console.execute("spawn " + id)
+		await ticks(2)
+		var enemy: EnemyBase = null
+		for node: Node in get_tree().get_nodes_in_group(EnemyBase.GROUP):
+			if not known.has(node):
+				enemy = node as EnemyBase
+		check(enemy != null and enemy.data.id == id, "%s: đúng con" % id)
+		var gap := enemy.global_position.distance_to(player.global_position)
+		check(gap > 1.0 and gap < 5.0, "cách người chơi %.1f m" % gap)
+		enemy.queue_free()
+		await ticks(2)
+
+
 func _check_boss() -> void:
 	print("kill_all: hạ quái trong khu, chừa boss chưa đánh")
 	var arena_node := arena.get_node("ArenaHaBa") as BossArena
@@ -118,6 +162,10 @@ func _check_player_view() -> void:
 		if node is PlayerView:
 			label = node.get_child(0) as Label
 	check(label != null and label.text.contains("Linh Lực 100"), "bảng F2 ghi Linh Lực")
+	var expected := "Cấp %d · Công %.1f · Phòng ngự %d" % [
+		player.stats.level(), player.attack_power(), roundi(player.stats.value(&"defense")),
+	]
+	check(label.text.contains(expected), "và %s" % expected)
 	press_key(KEY_F2)
 	await process_frame
 

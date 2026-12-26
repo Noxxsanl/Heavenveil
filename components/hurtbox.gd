@@ -21,6 +21,10 @@ const GROUP := &"hurtboxes"
 
 ## Phòng ngự của nhân vật, nhân vật gán khi vào cảnh.
 var defense := 0.0
+## Hệ khắc nhân vật này; trống là không có.
+var weakness: StringName = &""
+## Hệ → phần sát thương giảm đi; 0,05 là 5%.
+var resists: Dictionary[StringName, float] = {}
 ## Khung bất tử của cú né, do trạng thái Dodge bật tắt. Boss bật lúc gầm, lúc lặn: vẫn khóa mục tiêu
 ## được, khác với invulnerable.
 var iframes := false

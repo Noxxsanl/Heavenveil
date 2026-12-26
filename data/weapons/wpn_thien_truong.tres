@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_utvwr"]
+
+[resource]
+script = ExtResource("1_utvwr")
+weapon_type = &"con"
+base_attack = 110.0
+requirements = Dictionary[StringName, int]({
+&"luc_dao": 12,
+&"tin_niem": 10
+})
+scaling = Dictionary[StringName, StringName]({
+&"luc_dao": &"E",
+&"tin_niem": &"D"
+})
+default_art = &"art_kim_cang_quyen"
+id = &"wpn_thien_truong"
+name = "Thiền Trượng"
+weight = 7.0

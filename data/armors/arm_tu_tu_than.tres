@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_7wixf"]
+
+[resource]
+script = ExtResource("1_7wixf")
+defense = 6.0
+id = &"arm_tu_tu_than"
+name = "Áo Tử Tù"
+weight = 4.0

@@ -226,7 +226,7 @@ func _check_poise() -> void:
 	await tap(&"attack")
 	check(state() == "Execution", "cách %.2f m vẫn Đoạt Mệnh được vì thân to (%s)" % [gap, state()])
 	await wait_state(["Idle"])
-	var expected := DamageCalculator.after_defense(player.stats.attack_power * EXECUTION.motion_value, 60.0)
+	var expected := DamageCalculator.after_defense(player.attack_power() * EXECUTION.motion_value, 60.0)
 	check(near(full - _boss.health.current, expected, 0.5), "mất %.0f máu" % (full - _boss.health.current))
 	check(_highest_foot() < 0.3, "không ai văng lên")
 	await wait_until(func() -> bool: return _boss_state() == &"Chase")

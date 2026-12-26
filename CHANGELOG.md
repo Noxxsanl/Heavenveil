@@ -4,6 +4,19 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- 26/12/2026: lớp dữ liệu (S7-01 đến S7-03, S7-08): vũ khí, giáp, ngọc bội, xuất thân, nhiệm vụ, phe là Resource; số liệu gốc nằm ở `data/csv/`, importer trong `tools/data/` ghi ra `.tres` và báo đúng ô sai. Bảng tính `docs/bang-can-bang.xlsx` có sẵn công thức công vũ khí, đường cong chỉ số, kinh tế, thời lượng đòn. Autoload `Database` tra dữ liệu theo ID.
+- 26/12/2026: sáu xuất thân, mười vũ khí, Áo Tử Tù, Huyết Ngọc Bội dưới dạng dữ liệu; chưa có màn chọn (S8) và túi đồ (S9).
+- 26/12/2026: `StatsComponent`, `StatScaling`: tám thuộc tính, chỉ số dẫn xuất, vũ khí ăn theo thuộc tính, modifier cộng và gỡ theo nguồn (S7-04, S7-05).
+- 26/12/2026: khắc hệ và kháng hệ trong trận: đánh đúng hệ khắc thì sát thương và Thế nhân 1,25. Hà Bá sợ hệ Thổ.
+- 26/12/2026: hai bài thử `test_stats`, `test_data` (S7-06); lệnh console `spawn`, `attr`, `equip`.
+
+### Đổi
+
+- 26/12/2026: các menu dùng khung giấy cuộn, nút giấy và chú thích mới (S7-07).
+- 26/12/2026: chỉ số người chơi tính từ xuất thân và đồ đang mặc, thay cho `data/player_stats.tres`; con số lúc bắt đầu không đổi.
+
 ## [0.1.0] — 26/12/2026
 
 Bản cho người chơi thử của cổng M1, gồm việc của S3 đến S6.

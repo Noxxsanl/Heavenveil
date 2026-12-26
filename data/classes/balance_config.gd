@@ -1,9 +1,9 @@
+@tool
 class_name BalanceConfig
 extends Resource
-## Hằng số cân bằng dùng chung (bản v0): docs/du-lieu.md, mục 7. Giá trị nằm trong
-## data/balance.tres, không viết trong code; từ S7 importer CSV ghi đè file đó.
-## Mỗi key thêm vào đây khi sprint đầu tiên cần tới nó, đúng tên trong du-lieu.md. Thời gian là giây
-## của thời gian game. Cách dùng từng số: docs/dac-ta/chien-dau.md.
+## Hằng số cân bằng dùng chung (bản v0): docs/du-lieu.md, mục 7. Giá trị nằm ở dòng cùng tên trong
+## data/csv/balance.csv, importer ghi ra data/balance.tres; không viết trong code, nên các biến ở đây không
+## có giá trị mặc định. Thời gian là giây của thời gian game. Cách dùng từng số: docs/dac-ta/chien-dau.md.
 
 ## Tốc độ chạy, m/giây.
 @export var move_speed: float
@@ -16,7 +16,7 @@ extends Resource
 ## Giữ tới mức này là tụ lực đầy.
 @export var charge_max_time: float
 ## Tốc độ đi khi đang tụ lực, so với move_speed.
-@export var charge_move_scale: float
+@export_range(0.0, 1.0, 0.01) var charge_move_scale: float
 
 @export_group("Ra đòn")
 ## Bước tiến, và tư thế đứng chờ khi còn giữ nút Đánh, bắt đầu trước khung hiệu lực chừng này khung.
@@ -29,9 +29,9 @@ extends Resource
 ## Quãng né có hướng, mét.
 @export var dodge_distance: float
 ## Phần quãng né dồn về đầu: 0 là đi đều, 1 là tới cuối cú né thì dừng hẳn.
-@export var dodge_burst: float
+@export_range(0.0, 1.0, 0.01) var dodge_burst: float
 ## Quãng lùi khi né không bấm hướng, so với dodge_distance.
-@export var backstep_scale: float
+@export_range(0.0, 1.0, 0.01) var backstep_scale: float
 @export var dodge_stamina: float
 ## Khung bất tử, tính từ lúc bắt đầu né.
 @export var iframes_start: float
@@ -43,7 +43,7 @@ extends Resource
 ## Bị đánh trúng trong khoảng này, tính từ lúc bắt đầu né, là Né Chuẩn.
 @export var perfect_window: float
 ## Tốc độ thời gian khi Né Chuẩn, và chậm trong bao lâu (giây thực).
-@export var perfect_slow_scale: float
+@export_range(0.0, 1.0, 0.01) var perfect_slow_scale: float
 @export var perfect_slow_duration: float
 ## Né Chuẩn xong, đòn Đánh trong khoảng này thành Phản kích.
 @export var counter_window: float
@@ -59,13 +59,13 @@ extends Resource
 @export var flask_start: int
 @export var flask_cap: int
 ## Mỗi lượt hồi chừng này phần Khí Huyết tối đa, trong chừng này giây.
-@export var flask_heal: float
+@export_range(0.0, 1.0, 0.01) var flask_heal: float
 @export var flask_heal_time: float
 ## Nâng hồ lô tới mốc này thì trừ lượt và bắt đầu hồi; trước đó né được để hủy.
 @export var flask_commit_time: float
 ## Cả động tác uống, và tốc độ đi trong lúc uống so với move_speed.
 @export var flask_duration: float
-@export var flask_move_scale: float
+@export_range(0.0, 1.0, 0.01) var flask_move_scale: float
 
 @export_group("Linh Đài và chết")
 ## Từ lúc gục tới lúc phát player_died, rồi màn tối dần trong chừng này giây.
@@ -76,7 +76,7 @@ extends Resource
 
 @export_group("Trúng đòn")
 ## Tốc độ thời gian khi khựng hình.
-@export var hitstop_scale: float
+@export_range(0.0, 1.0, 0.01) var hitstop_scale: float
 ## Người chơi trúng đòn thì choáng nhẹ trong khoảng này.
 @export var player_hitstun: float
 ## Đang choáng nhẹ, từ mốc này được né.
@@ -87,11 +87,11 @@ extends Resource
 @export_group("Thế và Đoạt Mệnh")
 ## Phá Thế thì khựng hình và rung chừng này, thay cho số của đòn đánh.
 @export var poise_break_hitstop: float
-@export var poise_break_shake: float
+@export_range(0.0, 1.0, 0.01) var poise_break_shake: float
 ## Không bị đánh trong khoảng này thì Thế bắt đầu giảm.
 @export var poise_decay_delay: float
 ## Phần Thế tối đa giảm mỗi giây.
-@export var poise_decay_rate: float
+@export_range(0.0, 1.0, 0.01) var poise_decay_rate: float
 ## Quái tinh anh, boss choáng bao lâu khi bị Phá Thế.
 @export var stagger_time_elite: float
 @export var stagger_time_boss: float
@@ -154,7 +154,7 @@ extends Resource
 @export var boss_max_repeat: int
 ## Trong khoảng thở: chừng này phần số lần đi vòng quanh người chơi ở khoảng circle_min tới circle_max
 ## mét, còn lại đứng nhìn. Đang đứng nhìn mà người chơi ra xa hơn stand_reach mét thì đi tới gần.
-@export var boss_circle_chance: float
+@export_range(0.0, 1.0, 0.01) var boss_circle_chance: float
 @export var boss_circle_min: float
 @export var boss_circle_max: float
 @export var boss_stand_reach: float
@@ -167,10 +167,57 @@ extends Resource
 @export var boss_roar_range: float
 @export var boss_roar_push: float
 ## Lội nước sâu: tốc độ chạy và quãng né còn chừng này phần.
-@export var deep_water_run: float
-@export var deep_water_dodge: float
+@export_range(0.0, 1.0, 0.01) var deep_water_run: float
+@export_range(0.0, 1.0, 0.01) var deep_water_dodge: float
+
+@export_group("Thuộc tính và cấp")
+## Cấp = tổng tám thuộc tính trừ số này.
+@export var level_base: int
+## Giá lên từ cấp L = a × L² + b × L + c: lần lượt a, b, c.
+@export var level_cost: Array[int]
+## Thuộc tính cao nhất tính tới điểm này.
+@export var attribute_max: int
+## Hai mốc giảm hiệu quả, của Căn Cốt và của bảy thuộc tính còn lại.
+@export var can_cot_soft_caps: Array[int]
+@export var attr_soft_caps: Array[int]
+## Chỉ số dẫn xuất: giá trị ở 0 điểm, rồi mỗi điểm cộng bao nhiêu tới mốc 1, giữa hai mốc, sau mốc 2.
+@export var health_growth: Array[float]
+@export var mana_growth: Array[float]
+@export var stamina_growth: Array[float]
+@export var equip_load_growth: Array[float]
+## Phòng ngự gốc, chưa tính cấp và giáp.
+@export var base_defense: float
+## Tốc độ niệm phép: mỗi điểm Thân Pháp trên attribute_neutral cộng chừng này phần, nhiều nhất chừng này.
+@export var cast_speed_growth: float
+@export var cast_speed_growth_cap: float
+## Tỉ lệ rơi đồ: mỗi điểm Cơ Duyên trên attribute_neutral cộng chừng này phần.
+@export var item_drop_growth: float
+## Điểm thuộc tính chưa cộng cũng chưa trừ gì vào hai chỉ số trên.
+@export var attribute_neutral: int
+
+@export_group("Vũ khí")
+## Hệ số của từng bậc ăn theo.
+@export var scaling_letters: Dictionary[StringName, float]
+## Đường cong ăn theo: giá trị ở mốc 1, ở mốc 2 (attr_soft_caps) và ở attribute_max điểm.
+@export var scaling_curve: Array[float]
+## Hệ số công và cấp cường hóa tối đa của từng phẩm, từ Phàm tới Tiên.
+@export var grade_mult: Array[float]
+@export var max_enhance: Array[int]
+## Mỗi cấp cường hóa thêm chừng này phần công gốc.
+@export var enhance_bonus: float
+## Thiếu yêu cầu thuộc tính: công và tốc độ đánh còn chừng này phần.
+@export_range(0.0, 1.0, 0.01) var unmet_power_mult: float
+@export_range(0.0, 1.0, 0.01) var unmet_speed_mult: float
+
+@export_group("Hệ")
+## Đánh đúng hệ khắc thì sát thương và Thế nhân chừng này.
+@export var element_bonus: float
+## Kháng hệ nhiều nhất chừng này phần.
+@export_range(0.0, 1.0, 0.01) var resist_cap: float
 
 @export_group("Kinh tế")
+## Bán lại được chừng này phần giá mua.
+@export_range(0.0, 1.0, 0.01) var sell_ratio: float
 ## Linh Thạch của một con quái thường theo Hồi, bắt đầu từ Mở đầu (0).
 @export var linh_thach_by_act: Array[int]
 ## Vai của kẻ địch → nhân thêm chừng này lần.

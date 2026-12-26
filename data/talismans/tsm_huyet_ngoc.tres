@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_g41n1"]
+[ext_resource type="Script" path="res://data/classes/talisman_data.gd" id="2_ti3rx"]
+
+[sub_resource type="Resource" id="Resource_1ye6c"]
+script = ExtResource("1_g41n1")
+stat = &"max_health"
+kind = 1
+value = 0.05
+
+[resource]
+script = ExtResource("2_ti3rx")
+modifiers = Array[ExtResource("1_g41n1")]([SubResource("Resource_1ye6c")])
+id = &"tsm_huyet_ngoc"
+name = "Huyết Ngọc Bội"
+weight = 0.5

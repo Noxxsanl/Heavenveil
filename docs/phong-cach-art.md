@@ -201,6 +201,9 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - Thiết kế cho 1080p; thử đọc trên màn laptop thật.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓.
 - Nút đang được chọn bằng tay cầm có viền sáng rõ.
+- **Khung giấy cuộn** (S7-07, đề xuất): bức trướng treo, trục gỗ trên dưới bịt đầu sơn đỏ, nẹp lụa chàm, mặt giấy ngà có đường viền mực; chữ mực tàu, đề mục và dòng cần để ý màu son. Nút là miếng giấy sẫm: đang chọn thì nền son viền cam, đang nhấn thì nền mực, tắt thì nhạt. Chú thích nền mực, chữ sáng.
+  - Chín ảnh 9-slice trong `art/ui/` (`khung_cuon`, `khung_chu_thich`, `nut_giay*`, `con_truot*`), vẽ bằng script theo bảng màu chính; dựng lại: `<godot> --headless --path . --script tools/art/build_ui.gd`. Sửa thẳng PNG cũng được, nhưng chạy lại script là mất.
+  - Mọi cặp chữ và nền có độ tương phản từ 4,5 trở lên (`test_menus` đo).
 - **HUD** (S5, đề xuất): ba thanh ở góc trái trên; ô hồ lô và phép ở góc trái dưới, Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 
 ## 8. Hiệu ứng

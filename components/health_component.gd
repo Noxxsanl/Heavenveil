@@ -10,7 +10,7 @@ signal died
 ## Khí Huyết hiện tại hoặc tối đa đổi, vì bất cứ lý do gì. Dành cho thanh máu.
 signal changed(current: float, maximum: float)
 
-## Khí Huyết tối đa. Đổi qua setup().
+## Khí Huyết tối đa. Đổi qua setup() hoặc set_maximum().
 var max_health := 1.0
 var current := 1.0
 
@@ -19,6 +19,13 @@ var current := 1.0
 func setup(maximum: float) -> void:
 	max_health = maxf(maximum, 1.0)
 	current = max_health
+	changed.emit(current, max_health)
+
+
+## Đổi Khí Huyết tối đa khi thay đồ, lên cấp: máu đang có giữ nguyên, chỉ cắt phần vượt mức mới.
+func set_maximum(maximum: float) -> void:
+	max_health = maxf(maximum, 1.0)
+	current = minf(current, max_health)
 	changed.emit(current, max_health)
 
 

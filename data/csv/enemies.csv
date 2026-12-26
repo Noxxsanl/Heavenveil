@@ -1,0 +1,6 @@
+id,name,family,role,act,health,defense,attack_power,poise,walk_speed,run_speed,detect_range,leash_range,keep_min,keep_max,retreat_range,retreat_speed,retreat_time,retreat_limit,weakness,phase_thresholds,resists,attacks,loot_table,linh_thach,bestiary_text
+enm_thuy_tac,Thủy tặc,quai,thuong,1,450,40,100,0,2.5,4.2,8,20,,,,,,,,,,atk_thuy_tac_chem;atk_thuy_tac_dam,,,
+enm_thuy_tac_tinh_anh,Thủy tặc tinh anh,quai,tinh_anh,1,1125,40,130,80,2.5,4.2,8,20,,,,,,,,,,atk_thuy_tac_chem;atk_thuy_tac_dam,,,
+enm_linh_chap_phap,Lính Chấp Pháp,quai,thuong,1,300,25,90,0,2.5,4,12,20,7,10,4,3,1.2,2,,,,atk_chap_phap_ban;atk_chap_phap_da,,,
+boss_ha_ba,Hà Bá,,boss,1,5000,60,160,300,2.5,4.5,40,100,,,,,,,tho,0.5,,atk_ha_ba_quat_duoi;atk_ha_ba_vo;atk_ha_ba_phun;atk_ha_ba_lan;atk_ha_ba_song;atk_ha_ba_combo;atk_ha_ba_xoay,,,
+enm_bu_nhin,Bù nhìn,,thuong,1,450,40,100,0,,,,,,,,,,,,,,,,,

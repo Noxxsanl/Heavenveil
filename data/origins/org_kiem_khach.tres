@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="OriginData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/origin_data.gd" id="1_wtx2r"]
+
+[resource]
+script = ExtResource("1_wtx2r")
+id = &"org_kiem_khach"
+name = "Kiếm Khách"
+description = "Kiếm nhanh, né nhiều"
+can_cot = 12
+nai_luc = 12
+luc_dao = 11
+than_phap = 16
+ngo_tinh = 9
+tin_niem = 8
+co_duyen = 9
+start_equipment = Dictionary[StringName, StringName]({
+&"body": &"arm_tu_tu_than",
+&"weapon_1": &"wpn_thanh_phong_kiem"
+})

@@ -1,21 +1,35 @@
 # Dữ liệu và cân bằng
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
-> **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; viết importer (S7-03).
-> **Cập nhật:** 26/12/2026
+> **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; sửa importer.
+> **Cập nhật:** 27/12/2026
 
-**Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Khi đã có bảng tính, giá trị trong bảng tính là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
+**Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Từ S7, giá trị trong `data/csv/` là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
 ## 1. Quy trình
 
 ```text
-Google Sheets (1 file, mỗi loại dữ liệu một tab)
-  → File → Download → Comma-separated values (từng tab đã sửa)
-  → lưu vào data/csv/<tên tab>.csv
-  → chạy tools/import_csv.gd (Script Editor → File → Run)
+data/csv/<tên tab>.csv                    bản đúng, nằm trong git (QĐ-038)
+  → chạy importer
   → data/<loại>/<id>.tres, data/index.tres, data/balance.tres
   → autoload Database đọc khi chạy game
 ```
+
+**Không sửa thẳng `.tres` trong các thư mục có tab:** lần nhập sau sẽ ghi đè.
+
+**Sửa số, chọn một trong hai cách:**
+
+- Sửa thẳng file CSV bằng trình soạn chữ. Nhanh nhất khi đổi vài số.
+- Sửa trong bảng tính [bang-can-bang.xlsx](bang-can-bang.xlsx), mở bằng Excel hoặc tải lên Google Sheets (File → Import). Bảng có sẵn các tab phụ tự tính lại (mục 8). Lưu file, rồi tách ra CSV: `py -3.12 tools/data/sheet.py csv <file>`. Với Google Sheets thì tải về bằng File → Download → Microsoft Excel trước. Tab không đổi thì CSV giữ nguyên từng byte, nên `git diff` chỉ hiện ô vừa sửa.
+
+`sheet.py csv` in từng ô sẽ đổi. Bảng tính thiếu dòng hoặc cột mà CSV đang có (thường vì nó cũ hơn CSV) thì lệnh dừng và không ghi gì; đúng là muốn xóa thì thêm `--cho-xoa` vào cuối lệnh. Đổi ID cũng tính là xóa dòng cũ.
+
+Sửa thẳng CSV rồi muốn bảng tính theo kịp: `py -3.12 tools/data/sheet.py build`. Lệnh này dựng lại cả file, đừng để số chưa tách trong đó. Script cần Python và thư viện `openpyxl`; không có thì tải từng tab dạng CSV rồi lưu đè vào `data/csv/`.
+
+**Chạy importer, chọn một trong hai cách:**
+
+- Trong editor: mở `tools/data/import_csv.gd` ở Script Editor, chọn File → Run (Ctrl+Shift+X). Kết quả ở khung Output.
+- Dòng lệnh: `<godot> --headless --path . --script tools/data/run_import.gd`. Thêm `-- --check` thì chỉ so CSV với `.tres`, không ghi gì. Mã thoát 1 là có lỗi, hoặc `--check` thấy khác.
 
 **Quy tắc cho bảng tính**
 
@@ -24,7 +38,7 @@ Google Sheets (1 file, mỗi loại dữ liệu một tab)
 - Cột đầu tiên là `id` (riêng `loot` và `vendors`: cột đầu là ID của bảng hoặc người bán).
 - Cột có tên bắt đầu bằng `_` là ghi chú, importer bỏ qua (ví dụ `_ghi_chu`).
 - Không gộp ô; dòng có `id` trống thì bỏ qua. Được dùng công thức trong bảng tính — CSV chỉ chứa giá trị.
-- CSV của Google Sheets là UTF-8, giữ nguyên chữ tiếng Việt có dấu.
+- CSV là UTF-8, giữ nguyên chữ tiếng Việt có dấu, ngăn cột bằng dấu phẩy. Đừng dùng "Save as CSV" của Excel: nó chọn dấu ngăn và bảng mã theo máy, có khi ra `;`. Lưu `.xlsx` rồi dùng `sheet.py`. Gặp file ngăn bằng `;`, importer báo lỗi và không nhập tab đó.
 - Thư mục `data/csv/` có file `.gdignore`, để Godot không tự nhập CSV thành bản dịch (Translation).
 
 ## 2. Định dạng giá trị trong ô
@@ -40,7 +54,7 @@ Google Sheets (1 file, mỗi loại dữ liệu một tab)
 | Từ điển | `khóa:giá trị`, ngăn bằng `;` | `than_phap:D;luc_dao:E` |
 | Modifier | `chỉ_số:+giá trị` (cộng phẳng) hoặc `chỉ_số:+giá trị%` (phần trăm) | `max_health:+5%;flask_max:+1` |
 | Đường dẫn | Tính từ `res://` | `art/icons/wpn_thanh_phong_kiem.png` |
-| Ô trống | Giữ giá trị mặc định của biến | |
+| Ô trống | Về giá trị mặc định của biến trong class | |
 
 Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `assign()` thay vì gán thẳng, vì Godot không cho gán mảng không kiểu vào biến mảng có kiểu.
 
@@ -82,29 +96,30 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 
 ## 4. Các tab và cột
 
-Mỗi tab ứng với một class Resource ([kien-truc.md](kien-truc.md), mục 10). Cột chung của các tab vật phẩm: `id`, `name` (tên hiển thị), `description`, `icon`, `price`.
+Mỗi tab ứng với một class Resource ([kien-truc.md](kien-truc.md), mục 10). Cột chung của các tab vật phẩm: `id`, `name` (tên hiển thị), `description`, `icon`, `price`, `grade` (phẩm 0–5), `weight` (trọng lượng). Tab nào không cần thì bỏ cột.
 
 ### 4.1 `balance` → `data/balance.tres` (từ S1-07, nhập tự động từ S7)
 
-Hai cột `key`, `value` (thêm `_ghi_chu` tùy ý). Mỗi `key` là một biến của `BalanceConfig`; danh sách ở mục 7. Trước S7, `data/balance.tres` được tạo bằng tay: S1-07 chỉ có `move_speed`, key khác thêm vào khi sprint đầu tiên cần tới nó.
+Hai cột `key`, `value` (thêm `_ghi_chu` tùy ý). Mỗi `key` là một biến của `BalanceConfig`; danh sách ở mục 7. Thêm key thì thêm cả biến trong `data/classes/balance_config.gd` lẫn dòng trong CSV: thiếu một bên là importer báo lỗi.
 
 ### 4.2 `origins` → OriginData (S7)
 
 | Cột | Ý nghĩa |
 |---|---|
+| `name`, `description` | Tên và một dòng tả lối chơi, hiện ở màn chọn xuất thân |
 | `can_cot` … `co_duyen` | 8 cột thuộc tính khởi đầu, theo thứ tự chuẩn |
 | `start_equipment` | Ô → ID, ví dụ `weapon_1:wpn_thanh_phong_kiem;body:arm_tu_tu_than` |
 | `start_items` | ID → số lượng, ví dụ `con_hoi_xuan_dan:2` |
 | `start_spells` | Danh sách ID phép |
 
-Không có cột cấp: importer tính cấp = tổng thuộc tính − 79 và in cảnh báo nếu lệch bảng xuất thân của tài liệu thiết kế.
+Không có cột cấp: importer tính cấp = tổng thuộc tính − 79, in ra để so, và báo lỗi nếu nhỏ hơn 1. `test_data` giữ cấp đúng của từng xuất thân.
 
 ### 4.3 `weapons` → WeaponData (S7)
 
 | Cột | Ý nghĩa |
 |---|---|
 | `weapon_type` | `kiem`, `dai_dao`, `con`, `thuong`, `song_doan` |
-| `moveset` | Bộ chiêu. Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem` (thay cho `&"sword"` trong ví dụ S7) |
+| `moveset` | Bộ chiêu. Tới hết Giai đoạn 2 mọi vũ khí dùng chung bộ chiêu `kiem` (thay cho `&"sword"` trong ví dụ S7); riêng đánh tay không có bộ `tay` từ S9 (QĐ-042) |
 | `grade` | Phẩm 0–5 |
 | `base_attack` | Công gốc |
 | `weight` | Trọng lượng |
@@ -130,7 +145,7 @@ Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
 
 | Cột | Ý nghĩa |
 |---|---|
-| `modifiers` | Ví dụ `max_health:+5%` |
+| `modifiers` | Ví dụ `max_health:+5%`. Kháng và `flask_max` có gốc bằng 0 nên chỉ cộng phẳng được |
 | `hook` | ID hiệu ứng viết trong code, khi modifier không đủ diễn tả; trống nếu không cần |
 
 ### 4.6 `catalysts` → CatalystData (S9)
@@ -159,7 +174,7 @@ Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
 | `dao_tam_min`, `dao_tam_max` | Ngưỡng Đạo Tâm (thiết kế: Phật Ấn bậc cao ≥ +30, Ma Công bậc cao ≤ −30); trống là không giới hạn |
 | `effect` | ID hiệu ứng viết trong code (buff, hồi máu, tàng hình…) |
 
-Từ S5, `SkillData` mới có các cột `kind`, `mana_cost`, `base_power`, `element`, `attack`; cột khác thêm khi cần tới. Hai file: `data/skills/art_nhat_thiem.tres`, `data/skills/spl_hoa_phu.tres`.
+Từ S7 có đủ các cột. Game mới dùng `kind`, `mana_cost`, `base_power`, `element`, `attack`; các cột còn lại đợi túi đồ (S9), Đạo Tâm (S11) và phép mới. Hai dòng: `art_nhat_thiem`, `spl_hoa_phu`.
 
 ### 4.8 `tools` → ToolData (S9)
 
@@ -242,13 +257,19 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 
 ### 4.14 Importer làm gì (S7-03)
 
-1. Với mỗi file CSV: tìm class theo tên tab. Đọc bằng `FileAccess.open()` và `get_csv_line()`; thư mục có `.gdignore` Godot không nhập, nhưng `FileAccess` vẫn đọc được khi chạy trong editor.
-2. Với mỗi dòng: mở file `.tres` đã có (để giữ UID, các tham chiếu không vỡ) hoặc tạo mới → gán từng cột vào biến cùng tên, đổi kiểu theo kiểu của biến → `ResourceSaver.save()`.
+Code nằm trong `tools/data/`: `csv_importer.gd` (danh sách tab ở hằng `TABS`), `csv_table.gd` (đọc file), `cell_parser.gd` (đổi ô thành giá trị).
+
+1. Với mỗi file CSV: tìm class theo tên tab. Tab nào thiếu file thì giữ nguyên các `.tres` đang có và cảnh báo; file có tên không phải tên tab cũng bị cảnh báo.
+2. Với mỗi dòng: mở file `.tres` đã có (giữ UID, các tham chiếu không vỡ) hoặc tạo mới → gán từng cột vào biến cùng tên, đổi kiểu theo kiểu của biến → ghi file, chỉ khi có gì đổi.
 3. Không tự xóa `.tres` khi dòng bị xóa khỏi bảng tính; in danh sách "mồ côi" để xóa tay.
-4. Kiểm tra và **báo lỗi nhưng không dừng giữa chừng**: cột không có biến tương ứng, ID trùng, ID tham chiếu không tồn tại (`default_art`, `loot_table`, `attacks`…), giá trị ngoài khoảng (phẩm 0–5, tỉ lệ 0–1), ô bắt buộc bị trống.
-5. Ghi `data/index.tres` (ID → đường dẫn), gồm cả nhiệm vụ tạo tay trong `data/quests/`.
-6. In tóm tắt: số file tạo mới, cập nhật, số lỗi.
-7. Chạy lại bao nhiêu lần cũng ra cùng kết quả, không tạo bản trùng.
+4. Kiểm tra và **báo lỗi nhưng không dừng giữa chừng**; ô lỗi thì giữ giá trị cũ. Các lỗi bắt được: cột không có biến tương ứng, ID trùng hoặc sai tiền tố, giá trị ngoài khoảng hoặc ngoài danh sách lựa chọn đã khai báo ở biến, sai kiểu, tên chỉ số lạ trong modifier, ô bắt buộc bị trống, file hay scene không có, ID khác loại (chiêu trỏ tới vũ khí, giáp thân đặt vào ô mũ), công thức hỏng (`#REF!`).
+   - Dòng có số ô khác dòng tên cột thì bỏ cả dòng, giữ file cũ: thừa hay thiếu một dấu phẩy là mọi ô phía sau lệch cột.
+   - Không ghi được file thì báo lỗi, và lần nhập sau vẫn thấy là còn khác.
+5. ID vật phẩm, phép tham chiếu tới thứ chưa có dữ liệu (`default_art`, `start_spells`…) chỉ là **cảnh báo**, vì bảng tính được viết trước cho sprint sau. Riêng `attacks`, `attack`, `chain_next` là lỗi: game cần đòn đó ngay.
+6. Ghi `data/index.tres`, gồm cả nhiệm vụ tạo tay trong `data/quests/`.
+7. In tóm tắt: số file tạo mới, cập nhật, giữ nguyên, số lỗi. Chạy lại bao nhiêu lần cũng ra cùng kết quả, không tạo bản trùng.
+
+**Thêm một tab mới:** viết class trong `data/classes/` (có `@tool`, không dùng mảng Packed: [kien-truc.md](kien-truc.md), mục 10), thêm một dòng vào `TABS`, thêm tên tab vào `TABS` của `tools/data/sheet.py`, tạo file CSV.
 
 ## 5. Công thức
 
@@ -286,8 +307,10 @@ Mốc giảm hiệu quả theo thiết kế: Căn Cốt sau 25 và 45; thuộc t
 |---|---|---|---|---|---|---|---|
 | Khí Huyết | 450 | 750 | 1.000 | 1.200 | 1.325 | 1.375 | 1.570 |
 | Linh Lực | 100 | 150 | 180 | 210 | 220 | 230 | 269 |
-| Thể Lực | 100 | 130 | 145 | 160 | 165 | 170 | 189 |
+| Thể Lực | 100 | 130 | 145 | 160 | 165 | 170 | 189,5 |
 | Tải trọng | 50 | 70 | 82 | 94 | 98 | 102 | 117,6 |
+
+Các chỉ số giữ số lẻ, chỉ làm tròn khi hiện lên màn hình (QĐ-041).
 
 | Xuất thân | Cấp | Khí Huyết | Linh Lực | Thể Lực | Tải trọng |
 |---|---|---|---|---|---|
@@ -339,7 +362,7 @@ cuối      = sau phòng × (1 − kháng hệ) × khắc hệ × hệ số đ�
 ```
 
 - Phòng ngự bằng sát thương thô thì còn một nửa; gấp đôi thì còn một phần ba; không bao giờ về 0.
-- Khắc hệ: ×1,25 (thiết kế). Kháng hệ tối đa 0,8.
+- Khắc hệ: ×1,25 (thiết kế), gồm cả Thế. Kháng hệ tối đa 0,8. Đã làm ở S7: `DamageCalculator.apply_element()`, hệ của đòn lấy từ vũ khí hoặc phép.
 
 | Thô | Phòng ngự | Sau phòng |
 |---|---|---|
@@ -427,7 +450,7 @@ Giá bán lại = 1/4 giá mua, làm tròn xuống.
 
 ## 6. Tên chỉ số dùng cho modifier
 
-Chỉ số có đuôi `_mult` có giá trị gốc 1,0 và thường nhận modifier phần trăm: `damage_mult:+10%` cho ra 1,1.
+Chỉ số có đuôi `_mult` có giá trị gốc 1,0 nên trong bảng tính phải viết phần trăm: `damage_mult:+10%` cho ra 1,1. Quên dấu `%` thì importer báo lỗi, vì `+10` sẽ thành gấp 11 lần.
 
 | Chỉ số | Nghĩa |
 |---|---|
@@ -522,6 +545,20 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `boss_phase_time` | 2.0 | Boss gầm mở trận, gầm đổi phase: không nhận đòn trong chừng này |
 | `boss_roar_range`, `boss_roar_push` | 8.0, 2.0 | Đứng trong chừng này mét khi boss gầm thì bị đẩy lùi chừng này mét; 8,0 là đề xuất (S5) |
 | `deep_water_run`, `deep_water_dodge` | 0.7, 0.8 | Lội nước sâu: tốc độ chạy, quãng né còn chừng này phần |
+| `level_base` | 79 | Cấp = tổng tám thuộc tính trừ số này (thiết kế) |
+| `level_cost` | 2;30;270 | Ba hệ số a;b;c của giá lên cấp C(L) = aL² + bL + c (thiết kế) |
+| `attribute_max` | 99 | Thuộc tính cao nhất |
+| `health_growth` | 150;30;20;5 | Khí Huyết theo Căn Cốt: gốc; mỗi điểm tới mốc 1; giữa hai mốc; sau mốc 2 |
+| `mana_growth` | 50;5;3;1 | Linh Lực theo Thần Thức, ghi như trên |
+| `stamina_growth` | 70;3;1.5;0.5 | Thể Lực theo Nại Lực |
+| `equip_load_growth` | 30;2;1.2;0.4 | Tải trọng theo Nại Lực |
+| `attribute_neutral` | 10 | Điểm Thân Pháp, Cơ Duyên chưa cộng gì vào tốc độ niệm và tỉ lệ rơi đồ |
+| `cast_speed_growth`, `cast_speed_growth_cap` | 0.01, 0.4 | Tốc độ niệm cộng mỗi điểm Thân Pháp; cộng nhiều nhất |
+| `item_drop_growth` | 0.01 | Tỉ lệ rơi đồ cộng mỗi điểm Cơ Duyên |
+| `scaling_letters` | E:0.25;D:0.5;C:0.75;B:0.95;A:1.2;S:1.5 | Hệ số của từng bậc ăn theo (thiết kế) |
+| `scaling_curve` | 0.5;0.85;1 | Đường cong ăn theo: giá trị ở mốc 1; ở mốc 2; ở `attribute_max` điểm (thiết kế) |
+| `unmet_power_mult`, `unmet_speed_mult` | 0.6, 0.85 | Thiếu yêu cầu thuộc tính: công, tốc độ đánh còn chừng này phần. Tốc độ đánh nối vào ở S9 |
+| `resist_cap` | 0.8 | Kháng hệ nhiều nhất |
 | `base_defense` | 20 | Phòng ngự gốc |
 | `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |
 | `enhance_bonus` | 0.08 | Mỗi cấp cường hóa (thiết kế) |
@@ -535,6 +572,12 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 
 ## 8. Tab phụ trong bảng tính (không nhập vào game)
 
-- `kiem_tra_kinh_te`: thu và chi Linh Thạch theo Hồi (mục 5.9), tự tính lại khi đổi số.
-- `duong_cong`: biểu đồ chỉ số dẫn xuất và đường cong ăn theo.
-- `thoi_gian_don`: thời lượng các đòn, để so nhịp đòn của người chơi và quái.
+Nằm trong [bang-can-bang.xlsx](bang-can-bang.xlsx), do `tools/data/sheet.py` dựng. Công thức trỏ sang các tab dữ liệu nên đổi số là tính lại; ô vàng là giả định, sửa thử được mà không ảnh hưởng game.
+
+- `thong_so`: tách các ô dạng danh sách của `balance` ra từng số, cho các tab dưới dùng.
+- `duong_cong`: chỉ số dẫn xuất và đường cong ăn theo từ 0 tới 99 điểm, kèm biểu đồ.
+- `cong_vu_khi`: công của mọi vũ khí với sáu xuất thân, chọn được mức cường hóa và số phẩm đã thăng; ô đỏ là thiếu yêu cầu thuộc tính.
+- `kiem_tra_kinh_te`: thu và chi Linh Thạch của Hồi 1 đến 5 (mục 5.9).
+- `thoi_gian_don`: thời lượng, sát thương, số nhát để hạ của từng đòn, cho cả người chơi và kẻ địch.
+
+Ngày 26/12/2026, `cong_vu_khi` tính bằng Excel khớp `StatScaling.weapon_power()` ở cả 360 phép so: 10 vũ khí, 6 xuất thân, 6 mức nâng cấp.

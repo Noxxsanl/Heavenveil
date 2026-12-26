@@ -2,7 +2,7 @@
 
 > **Phạm vi:** S12 (SaveManager, cài đặt, menu chính và tạm dừng, GitHub Actions). Phần đổi phím bắt đầu từ S6.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "UI / UX" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S6 và S12; [kien-truc.md](../kien-truc.md), mục 4 và 14.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 26/12/2026
 
 ## 1. Ô lưu và thời điểm lưu
 
@@ -288,7 +288,7 @@ jobs:
 - `--import` có từ Godot 4.3. Phiên bản Godot trong workflow phải đúng bản dùng trên máy.
 - Mỗi lần chạy, workflow tải file LFS về, tính vào hạn mức băng thông LFS của GitHub: chỉ chạy khi gắn tag hoặc bấm tay, không chạy mỗi lần push.
 - Đổi icon file `.exe` khi xuất từ Linux cần công cụ rcedit; để Giai đoạn 3. Bản macOS cũng để Giai đoạn 3.
-- Chạy test GdUnit4 trong CI là tùy chọn: dùng script hoặc action đi kèm addon, theo README của GdUnit4.
+- Chạy test trong CI là tùy chọn: mỗi bài là một lệnh Godot `--headless`, mã thoát 0 là đạt ([kiem-thu.md](../kiem-thu.md), mục 2).
 
 ## 10. Chỉ tiêu chấp nhận
 

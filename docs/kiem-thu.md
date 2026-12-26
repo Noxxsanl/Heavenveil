@@ -8,21 +8,22 @@
 
 | Tầng | Kiểm cái gì | Công cụ | Khi nào |
 |---|---|---|---|
-| Test tự động | Công thức và logic không cần scene: cấp, giá, sát thương, rơi đồ, lưu và tải | GdUnit4 (từ S7) | Sau mỗi lần sửa công thức; trước khi gộp |
+| Test tự động | Công thức và logic không cần scene: cấp, giá, sát thương, rơi đồ, lưu và tải; dữ liệu khớp bảng tính | `tests/scenarios/` (mục 2) | Sau mỗi lần sửa công thức hay số liệu; trước khi gộp |
 | Bài thử trong sân | Chiến đấu chạy thật trong cảnh thử: bộ đệm phím, combo, tụ lực, né, Né Chuẩn, nhắm mục tiêu, AI của quái, Thế, hitstop, rung | `tests/scenarios/` (mục 2) | Sau mỗi lần sửa người chơi, kẻ địch, đòn đánh, camera; trước khi gộp |
 | Cảnh thử | Cảm giác đánh và cơ chế: đòn, né, AI, boss | Scene trong `levels/test/` cùng phím debug | Hằng ngày |
 | Smoke test | Vòng chơi cơ bản vẫn chạy | Mục 5 | Trước mỗi lần gộp vào `main` |
 | Hồi quy | Hệ thống đã xong không bị hỏng | Mục 6 | Cuối sprint; trước khi xuất bản build |
 | Playtest | Người khác chơi | [playtest.md](playtest.md) | Cổng M1, M2 |
 
-## 2. Test tự động (GdUnit4, từ S7)
+## 2. Test tự động
 
-- Cài addon GdUnit4 ([SETUP.md](SETUP.md), mục 12). Test đặt trong `tests/`, tên `test_<hệ thống>.gd`; file mẫu cho save trong `tests/fixtures/`.
+- Không dùng addon (QĐ-039): test công thức và bài thử trong sân cùng viết theo `tests/scenarios/kit.gd`, chạy cùng một cách. File mẫu cho save đặt trong `tests/fixtures/`.
+- Test công thức dùng bộ số ghi ngay trong bài, không đọc `data/balance.tres`: chỉnh cân bằng thì test vẫn xanh, sửa sai công thức thì đỏ.
 - Viết phần tính toán thành hàm không cần scene (`StatScaling`, `DamageCalculator`, hàm giá lên cấp…) để test gọi thẳng được.
 - Hàm có ngẫu nhiên nhận một `RandomNumberGenerator` từ ngoài vào, để test đặt `seed` cố định.
 - So số thực bằng `is_equal_approx` hoặc sai số 0,01, không so bằng `==`.
 
-**Các ca test tối thiểu** (số lấy từ [du-lieu.md](du-lieu.md) và các đặc tả):
+**Các ca test tối thiểu** (số lấy từ [du-lieu.md](du-lieu.md) và các đặc tả). Từ S7, `test_stats` có các ca từ cấp tới phạt thiếu yêu cầu, modifier, Linh Thạch rơi; `test_rules` có sát thương, `InputBuffer`, `TimeScale`. Các ca còn lại viết ở sprint làm hệ thống đó:
 
 | Hàm | Đầu vào | Kết quả mong đợi |
 |---|---|---|
@@ -47,7 +48,7 @@
 | Lưu và tải | `GameState` mẫu → JSON → `GameState` | Giống hệt bản đầu |
 | Chuyển đổi save | Mọi file `tests/fixtures/save_v<N>.json` | Tải được, đúng `SAVE_VERSION` mới nhất |
 
-**Bài thử trong sân** (từ S3, không cần addon)
+**Bài thử trong sân** (từ S3)
 
 Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `test_arena`), tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Lỗi script trong lúc chạy cũng tính là một điểm hỏng, vì Godot chỉ in ra rồi bỏ dở hàm đang chạy. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
 
@@ -59,6 +60,8 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | Bài | Kiểm gì |
 |---|---|
 | `test_rules` | `InputBuffer`, `TimeScale`, công thức sát thương, thông số đòn khớp đặc tả; tên bus âm thanh trong mọi scene |
+| `test_stats` (nhanh) | Công thức của `StatScaling`, modifier cộng và gỡ, khắc hệ, kháng; thay đồ, khắc hệ trên người chơi thật trong trận |
+| `test_data` (nhanh) | CSV khớp `.tres`, `Database` có đủ, sáu xuất thân đúng cấp; nhập hai lần không đổi gì; sửa CSV rồi nhập thì số trong game đổi; ô, dòng, file sai thì báo đúng chỗ. Danh sách `WAITING` trong bài là ID còn chờ sprint sau: có dữ liệu thì bỏ khỏi đó |
 | `test_combo` | Khung hitbox, nối đòn, sát thương lên bù nhìn, một nhát trúng hai, né hủy đòn, hướng chém |
 | `test_charge` | Phân biệt nhấn với giữ, hệ số tụ lực, thiếu Thể Lực, nút đòn nặng riêng |
 | `test_dodge` | Quãng né, khung bất tử, Thể Lực, trúng đòn, choáng, gục và sống lại |
@@ -101,6 +104,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `levels/test/test_marsh.tscn` | Góc đầm 40×40 ô dựng bằng GridMap với 21 khối (S1-06, S2-08): hồ có cầu ván và thuyền, ao sen, đường đá lát, gò cao 1 m có bậc đá và dốc đất, hàng rào cọc gỗ, viền đá quanh cảnh: cao 2 m ở cạnh bắc và cạnh tây, 1 m ở cạnh đông và cạnh nam để không che nhân vật khi camera nhìn từ góc đông nam. Nước chặn người chơi; đi ra nước chỉ qua cầu. Có 146 bụi lau, 3 đèn lồng, 1 cây liễu, sương trên mặt nước, bóng mây, bông lau bay. Đã nướng navmesh nhưng chưa đặt quái (S4-07). Nhân vật 3D đánh và né được, HUD tạm, CameraRig, LevelLook, đủ phím F1 đến F4, F7, F10, F11, F12. Ảnh nền của màn hình chính chụp ở đây | S1 |
 | `levels/test/test_input.tscn` | Bấm phím, nút chuột hay nút tay cầm thì hiện tên hành động; hiện cả hành động đang giữ, vector `move` và `aim`, tên tay cầm đang cắm (S1-03) | S1 |
 | `levels/test/test_font.tscn` | Theme chung và font: chuỗi thử của S2-05, mọi chữ có dấu, ký hiệu, một đoạn văn, nút bấm đi được bằng bàn phím và tay cầm. Dòng dưới cùng báo glyph còn thiếu (S2-05) | S2 |
+| `levels/test/test_ui.tscn` | Khung giấy cuộn: tiêu đề, các kiểu chữ, nút ở mọi trạng thái, thanh trượt, ô nhập, chú thích khi rê chuột; chỉ số sáu xuất thân đọc từ `Database` (S7-07) | S7 |
 | `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Từ S4 có quái, chỗ đứng là `EnemyPost`: chết 3 giây và người chơi đi xa hơn 9 m thì dựng lại. Nhìn trên màn hình: hai Thủy tặc ở góc dưới (một con đi tuần), một Thủy tặc với một lính Chấp Pháp ở góc trái, Thủy tặc tinh anh ở góc phải. Vách đá chữ L cao 1 m và trụ đá 2 m để thử vòng tránh, che tầm bắn. Có HUD tạm, đủ phím F1 đến F4, F7, F10, F11, F12. Đấu trường 10 phút của cổng M1 là cảnh riêng, `test_thi_luyen` | S3 |
 | `levels/test/test_dodge.tscn` | Một vùng đòn quanh bù nhìn, 2 giây một lượt: lượt chớp trắng xen lượt chớp đỏ có âm trầm. Để tập Né Chuẩn và Phản kích mà không vướng quái. Chỉ tiêu né: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
 | `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Hạ được boss thì 6 giây sau hiện bảng kết quả (S6). Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
@@ -114,7 +118,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | Phím | Việc | Từ sprint |
 |---|---|---|
 | F1 | Hiện hitbox (đỏ, chỉ trong khung hiệu lực), hurtbox (xanh lam, đang bất tử thì mờ đi) và số sát thương nổi trên đầu địch. `HitboxView` tạo các khối này khi bật, trong nhóm `debug_shape`, và xóa khi tắt. Bù nhìn luôn hiện số | S3 |
-| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa; từ S5 thêm Linh Lực | S3 |
+| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa; từ S5 thêm Linh Lực; từ S7 thêm cấp, công, phòng ngự | S3 |
 | F3 | AI (`EnemyView`): trên đầu mỗi quái là trạng thái, khung của đòn, vé tấn công, Thế, chiêu định ra và hồi chiêu; trên đất là vùng phát hiện (xanh lam), tầm của chiêu định ra (cam), đường nối tới chỗ nó tin là có người chơi (trắng) ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
 | F4 | Bất tử cho người chơi; đang bật thì góc trái dưới ghi "Bất tử (F4)" | S3 |
 | F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
@@ -141,7 +145,8 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `kill_all` | | Hạ mọi quái trong khu (có phát `enemy_killed`); boss chưa vào trận thì chừa lại | S5 |
 | `speed <x>` | `speed 0.5` | Tốc độ thời gian 0,1–2, qua `TimeScale` | S5 |
 | `spawn <enemy_id>` | `spawn enm_thuy_tac` | Tạo quái trước mặt | S7 |
-| `attr <thuộc tính> <n>` | `attr than_phap 30` | Đặt thuộc tính, bỏ qua giá và trần | S8 |
+| `attr [<thuộc tính> <n>]` | `attr than_phap 30` | Đặt thuộc tính, bỏ qua giá và trần; không kèm gì thì liệt kê | S7 |
+| `equip [<ô> <id>]` | `equip weapon_1 wpn_khai_son_dao` | Mặc đồ vào ô, `none` thì tháo; không kèm gì thì liệt kê | S7 |
 | `breakthrough` | | Đột phá cảnh giới kế tiếp, bỏ qua điều kiện | S8 |
 | `talent <id>` | `talent tln_bo_phap_nhe` | Thêm Thiên Phú | S8 |
 | `respec` | | Mở màn tẩy tủy | S8 |
@@ -204,7 +209,8 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
 - [ ] Hoặc xuất bằng dòng lệnh từ thư mục dự án, không cần mở editor: `<godot> --headless --path . --export-debug "Windows Desktop" build/windows/Heavenveil.exe` (`--export-release` cho bản người chơi thử). `<godot>` là file `Godot_v4.8-stable_win64_console.exe` đã cài; tạo thư mục `build/windows/` trước nếu chưa có. Preset `Windows Desktop` nằm trong `export_presets.cfg` (đã bật Embed PCK); máy cần export templates đúng phiên bản Godot ([SETUP.md](SETUP.md), mục 5).
 - [ ] Tab Resources của preset, ô lọc file kèm thêm: `art/licenses/*` (đã đặt ở S2), để giấy phép font đi cùng bản build như [CREDITS.md](../CREDITS.md) yêu cầu; Godot không tự xuất file `.txt`. Có `audio/licenses/` thì thêm vào đây.
-- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tests/*` (script dựng ảnh khối, âm tạm và bài thử, đã đặt), từ S7 thêm `addons/gdUnit4/*`, để công cụ và test không nằm trong bản build.
+- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tools/data/*, tests/*` (đã đặt), để công cụ và test không nằm trong bản build.
+- [ ] Dữ liệu vào đủ bản build: đổi class trong `data/classes/` thì mở bản vừa xuất, đánh thử một trận. Lỗi đã gặp: [kien-truc.md](kien-truc.md), mục 10.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
 - [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
 - [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`, kèm [huong-dan-choi-thu.txt](huong-dan-choi-thu.txt) và văn bản giấy phép của Godot (`Engine.get_license_text()`) tới khi có màn Ghi công (S12). Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).

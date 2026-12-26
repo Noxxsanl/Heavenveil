@@ -7,7 +7,7 @@ signal changed(current: float, maximum: float)
 ## Muốn tiêu mà không đủ. Thanh Linh Lực nháy và có âm báo.
 signal refused
 
-## Linh Lực tối đa. Đổi qua setup().
+## Linh Lực tối đa. Đổi qua setup() hoặc set_maximum().
 var max_mana := 1.0
 var current := 1.0
 
@@ -16,6 +16,13 @@ var current := 1.0
 func setup(maximum: float) -> void:
 	max_mana = maxf(maximum, 1.0)
 	current = max_mana
+	changed.emit(current, max_mana)
+
+
+## Đổi Linh Lực tối đa khi thay đồ, lên cấp: phần đang có giữ nguyên, chỉ cắt phần vượt mức mới.
+func set_maximum(maximum: float) -> void:
+	max_mana = maxf(maximum, 1.0)
+	current = minf(current, max_mana)
 	changed.emit(current, max_mana)
 
 

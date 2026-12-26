@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="OriginData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/origin_data.gd" id="1_lnd80"]
+
+[resource]
+script = ExtResource("1_lnd80")
+id = &"org_dao_si"
+name = "Đạo Sĩ"
+description = "Đạo Thuật tầm xa"
+can_cot = 9
+than_thuc = 15
+nai_luc = 9
+luc_dao = 8
+than_phap = 11
+ngo_tinh = 16
+tin_niem = 7
+start_equipment = Dictionary[StringName, StringName]({
+&"body": &"arm_tu_tu_than",
+&"catalyst": &"cat_phat_tran",
+&"weapon_1": &"wpn_kiem_ngan"
+})
+start_spells = Array[StringName]([&"spl_hoa_phu"])

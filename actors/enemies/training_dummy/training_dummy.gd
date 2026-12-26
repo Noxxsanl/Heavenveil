@@ -42,6 +42,8 @@ func _ready() -> void:
 	(%Hat as Node3D).visible = not armored
 	_hurtbox.surface = &"kim_loai" if armored else &"go"
 	_hurtbox.defense = data.defense
+	_hurtbox.weakness = data.weakness
+	_hurtbox.resists = data.resists
 	_health.setup(data.health)
 	_health.died.connect(_fall)
 	_hurtbox.hit_received.connect(_on_hit_received)

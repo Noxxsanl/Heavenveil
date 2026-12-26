@@ -45,8 +45,8 @@ const ENEMY_MASK := 1 << (ENEMY_LAYER - 1)
 
 ## Hằng số cân bằng: data/balance.tres.
 @export var balance: BalanceConfig
-## Chỉ số tạm, tới khi có StatsComponent (S7).
-@export var stats: PlayerStats
+## Xuất thân: tám thuộc tính và đồ khởi đầu. Trước khi có màn tạo nhân vật (S8) thì luôn là Kiếm Khách.
+@export var origin: OriginData
 
 @export_group("Bộ chiêu")
 ## Chuỗi đòn thường, theo thứ tự nối.
@@ -79,6 +79,8 @@ var invincible := false
 ## Mặt đất dưới chân làm chạy chậm, né ngắn đi chừng này lần; nước sâu gán (DeepWater).
 var ground_run_scale := 1.0
 var ground_dodge_scale := 1.0
+## Món đang mặc: ô (StatNames.EQUIP_SLOTS) → món đồ. Đổi qua equip(). Từ S9 đọc từ GameState.
+var equipment: Dictionary[StringName, ItemData] = {}
 ## Đang bị hút đi với vận tốc này; kẻ hút gán mỗi nhịp, hút xong thì trả về 0.
 var pull := Vector3.ZERO
 ## Chỗ đứng trên mặt đất ghi được gần đây nhất, để đặt Tàn Niệm.
@@ -108,6 +110,7 @@ var _projectiles: Array[Projectile] = []
 @onready var model: HumanModel = %Model
 @onready var action: ActionPlayer = %ActionPlayer
 @onready var machine: StateMachine = %StateMachine
+@onready var stats: StatsComponent = %Stats
 @onready var health: HealthComponent = %Health
 @onready var stamina: StaminaComponent = %Stamina
 @onready var mana: ManaComponent = %Mana
@@ -133,16 +136,20 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	process_physics_priority = PHYSICS_PRIORITY
 	if (
-			balance == null or stats == null or combo.is_empty() or charged_attack == null
+			balance == null or origin == null or combo.is_empty() or charged_attack == null
 			or counter_attack == null or execution_attack == null or art == null or spell == null
 	):
-		push_error("Player: chưa gán đủ balance, stats và bộ chiêu")
+		push_error("Player: chưa gán đủ balance, origin và bộ chiêu")
 		process_mode = Node.PROCESS_MODE_DISABLED
 		return
-	health.setup(stats.max_health)
-	stamina.setup(stats.max_stamina)
-	mana.setup(stats.max_mana)
-	hurtbox.defense = stats.defense
+	stats.setup(origin.attributes())
+	for slot: StringName in origin.start_equipment:
+		# Vài món khởi đầu tới S9 mới có dữ liệu; importer đã cảnh báo
+		if Database.has_data(origin.start_equipment[slot]):
+			equip(slot, Database.get_data(origin.start_equipment[slot]) as ItemData)
+	stats.stats_changed.connect(_apply_stats)
+	_apply_stats()
+	_refill()
 	EventBus.linh_dai_rested.connect(_on_linh_dai_rested)
 	EventBus.settings_changed.connect(_on_settings_changed)
 	separate_heavy_button = Settings.is_on("gameplay", "heavy_attack_button")
@@ -282,9 +289,30 @@ func brake(delta: float) -> void:
 	move(flat.move_toward(Vector3.ZERO, balance.attack_braking * delta), delta)
 
 
+## Mặc món này vào ô, thay món cũ; null là cởi ra. Chỉ số đổi ngay.
+func equip(slot: StringName, item: ItemData) -> void:
+	if item == null:
+		equipment.erase(slot)
+	else:
+		equipment[slot] = item
+	var none: Array[StatModifier] = []
+	stats.set_modifiers(StringName("equip:" + slot), none if item == null else item.equip_modifiers())
+
+
+## Vũ khí đang cầm; null là tay không.
+func weapon() -> WeaponData:
+	return equipment.get(&"weapon_1") as WeaponData
+
+
+## Sức công lúc này. Tính lại mỗi lần hỏi, vì cả thuộc tính lẫn vũ khí đều đổi được giữa trận.
+func attack_power() -> float:
+	return stats.weapon_power(weapon()) if weapon() != null else 0.0
+
+
 ## Bắt đầu một đòn theo hướng facing. charge: phần tụ lực 0..1.
 func start_attack(attack: AttackData, charge: float) -> void:
-	_hitbox.begin(attack, stats.attack_power, charge)
+	_hitbox.element = weapon().element if weapon() != null else &"vat_ly"
+	_hitbox.begin(attack, attack_power(), charge)
 	_hitbox.is_counter = attack == counter_attack
 	if _hitbox.is_counter:
 		# Mỗi lần Né Chuẩn được một Phản kích
@@ -339,7 +367,7 @@ func feel_tremor(amount: float) -> void:
 func drink_flask() -> void:
 	if not GameState.use_flask():
 		return
-	_heal_left = stats.max_health * balance.flask_heal
+	_heal_left = health.max_health * balance.flask_heal
 	_heal_rate = _heal_left / balance.flask_heal_time
 	hit_flash.flash(HEAL_COLOR)
 
@@ -367,9 +395,7 @@ func end_rest() -> void:
 
 ## Hồi đầy Khí Huyết, Thể Lực, Linh Lực, nhận đòn lại như thường.
 func revive() -> void:
-	health.setup(stats.max_health)
-	stamina.setup(stats.max_stamina)
-	mana.setup(stats.max_mana)
+	_refill()
 	_heal_left = 0.0
 	hurtbox.invulnerable = invincible
 
@@ -392,6 +418,22 @@ func respawn(at: Vector3, direction: Vector3) -> void:
 func set_invincible(on: bool) -> void:
 	invincible = on
 	hurtbox.invulnerable = on or health.is_dead()
+
+
+## Chỉ số vừa đổi: đổi mức tối đa, phần đang có giữ nguyên.
+func _apply_stats() -> void:
+	health.set_maximum(stats.value(&"max_health"))
+	stamina.set_maximum(stats.value(&"max_stamina"))
+	mana.set_maximum(stats.value(&"max_mana"))
+	hurtbox.defense = stats.value(&"defense")
+	for resist: StringName in StatNames.RESISTS:
+		hurtbox.resists[StringName(resist.trim_prefix("resist_"))] = stats.value(resist)
+
+
+func _refill() -> void:
+	health.setup(stats.value(&"max_health"))
+	stamina.setup(stats.value(&"max_stamina"))
+	mana.setup(stats.value(&"max_mana"))
 
 
 func _on_hit_landed(_target: Hurtbox, info: DamageInfo) -> void:

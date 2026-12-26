@@ -18,7 +18,8 @@ func run() -> void:
 	check(DirAccess.dir_exists_absolute(folder), "có thư mục %s" % folder.get_file())
 	check(FileAccess.get_file_as_string(folder + "/note.txt") == "Bị kẹt ở góc tường", "ghi chú đúng chữ, đủ dấu")
 	var details := FileAccess.get_file_as_string(folder + "/info.txt")
-	for part: String in ["Phiên bản:", "GPU:", "test_arena.tscn", "Idle", "Khí Huyết 510/510"]:
+	var health := "Khí Huyết %d/%d" % [player.health.max_health, player.health.max_health]
+	for part: String in ["Phiên bản:", "GPU:", "test_arena.tscn", "Idle", health]:
 		check(details.contains(part), "info.txt có \"%s\"" % part)
 	for file_name: String in DirAccess.get_files_at(folder):
 		var text := FileAccess.get_file_as_string(folder.path_join(file_name))

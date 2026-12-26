@@ -49,6 +49,16 @@
 
 Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file lưu): `can_cot, than_thuc, nai_luc, luc_dao, than_phap, ngo_tinh, tin_niem, co_duyen`.
 
+| Trong game | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Ăn theo thuộc tính | Vũ khí mạnh lên theo điểm thuộc tính của người cầm | Scaling | `StatScaling`; cột `scaling` |
+| Đường cong ăn theo | Phần của hệ số bậc mà số điểm đang có cho được | Scaling curve | `scaling_curve`, `StatScaling.curve()` |
+| Mốc giảm hiệu quả | Quá mốc này thì mỗi điểm cộng thêm được ít hơn | Soft cap | `attr_soft_caps`, `can_cot_soft_caps` |
+| Chỉ số dẫn xuất | Khí Huyết, Linh Lực, Thể Lực, Tải trọng, Phòng ngự tính từ thuộc tính và cấp | Derived stat | `StatScaling.base_stats()`, `StatsComponent.value()` |
+| Modifier | Một thay đổi lên một chỉ số, do trang bị, Thiên Phú, buff | Modifier | `StatModifier` |
+| Nguồn của modifier | Thứ đã thêm modifier, để gỡ cho đúng | Source | `equip:<ô>`, `talent:<id>`, `buff:<id>` |
+| Yêu cầu thuộc tính | Điểm tối thiểu để dùng tốt món đồ | Requirement | cột `requirements`, `StatScaling.unmet()` |
+
 ## 4. Hành động và chiến đấu
 
 | Trong game | Nghĩa | Tiếng Anh | Trong code |
@@ -87,6 +97,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Hệ số đòn | Nhân sát thương riêng cho từng đòn | Motion value | `motion_value` |
 | Vùng gây đòn, vùng nhận đòn | | Hitbox, Hurtbox | `Hitbox`, `Hurtbox` |
 | Bộ chiêu | Bộ animation đòn đánh của một loại vũ khí | Moveset | `moveset` |
+| Đánh tay không | Đòn đánh khi ô vũ khí đang cầm để trống; có bộ chiêu riêng, không phải một món đồ (QĐ-042) | Unarmed | `moveset` là `tay` |
 | Nối đòn | Nhấn Đánh trong cửa sổ nối đòn để ra đòn kế của combo | Combo window | `combo`; cột `combo_from_f` |
 | Bộ đệm phím | Phím bấm sớm được nhớ một lúc rồi mới làm | Input buffer | `InputBuffer`, `input_buffer` |
 | Bước tiến | Quãng người tự lao tới khi ra đòn | Lunge | `lunge` |
@@ -151,7 +162,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Phẩm | Phàm, Linh, Huyền, Địa, Thiên, Tiên | Grade | `grade` = 0…5 |
 | Cường hóa | +0 đến +15 | Enhance | `enhance` |
 | Thăng phẩm | Lên phẩm cao hơn, giữ cấp cường hóa | Grade up | `grade_up` |
-| Bậc ăn theo | E, D, C, B, A, S | Scaling | `scaling` |
+| Bậc ăn theo | E, D, C, B, A, S: ăn theo ít hay nhiều | Scaling | cột `scaling`; hệ số `scaling_letters` |
 | Yêu cầu thuộc tính | Điểm tối thiểu để dùng tốt | Requirements | `requirements` |
 | Phú Linh | Đổi cách vũ khí ăn theo chỉ số | Affinity | `affinity` |
 | Hồn Thạch | Nguyên liệu để phú linh | Soul Stone | `mat_hon_thach_<hệ>` |

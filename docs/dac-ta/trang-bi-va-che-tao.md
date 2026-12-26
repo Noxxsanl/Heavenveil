@@ -3,7 +3,7 @@
 > **Phạm vi:** S9 (túi đồ, ô trang bị, tải trọng, yêu cầu thuộc tính, Bí Kỹ, Phú Linh, vòng chọn 8 ô), S10 (Lò Rèn, Đan Phòng, cửa hàng, rơi đồ, điểm thu thập, Vạn Thú Lục).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Vật phẩm & trang bị", "Luyện đan, luyện khí & Thương Minh", "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S9–S10.
 > **Số liệu:** công thức ở [du-lieu.md](../du-lieu.md), mục 5; mục 13 dưới đây là dữ liệu thử v0 cho việc S9-08 và S10-08. Tên vật phẩm là tên tạm.
-> **Cập nhật:** 17/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Túi Càn Khôn (S9-01)
 
@@ -29,6 +29,10 @@
 - Mặc đồ → đăng ký modifier với nguồn `equip:<ô>` → `StatsComponent` tính lại. Tháo hoặc thay → gỡ modifier theo nguồn.
 - Màn chọn đồ có bảng so sánh: chỉ số tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓; hiện yêu cầu và bậc ăn theo.
 - **Đổi vũ khí:** nhấn `swap_weapon` là đổi sang vũ khí còn lại; động tác 0,4 giây, né hủy được; không đổi được khi đang ra đòn.
+- **Đánh tay không** (QĐ-042): ô vũ khí đang cầm để trống thì mọi đòn đánh thành tay không. Nút Đánh, tụ lực, Phản kích, Đoạt Mệnh vẫn dùng được, bằng bộ đòn `tay` riêng: chuỗi ba đòn, tầm ngắn hơn kiếm. Phép vẫn niệm được, vì phép đi theo pháp khí. Số v0, đề xuất:
+  - Công gốc 50, ăn theo `luc_dao:E;than_phap:E`, hệ `vat_ly`, không yêu cầu thuộc tính, không tính tải trọng, không cường hóa. Thấp hơn vũ khí yếu nhất là Gậy Gỗ (công gốc 70).
+  - Bí Kỹ gắn với vũ khí, nên tay không thì nút Bí Kỹ báo không dùng được và không trừ Linh Lực.
+  - Tay không không phải một món đồ: không nằm trong túi, bảng trang bị ghi "Tay không" ở ô trống.
 - Không bán được đồ đang mặc.
 
 ## 3. Tải trọng và kiểu né (S9-03)

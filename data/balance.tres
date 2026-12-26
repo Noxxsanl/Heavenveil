@@ -83,6 +83,37 @@ boss_roar_range = 8.0
 boss_roar_push = 2.0
 deep_water_run = 0.7
 deep_water_dodge = 0.8
+level_base = 79
+level_cost = Array[int]([2, 30, 270])
+attribute_max = 99
+can_cot_soft_caps = Array[int]([25, 45])
+attr_soft_caps = Array[int]([20, 40])
+health_growth = Array[float]([150.0, 30.0, 20.0, 5.0])
+mana_growth = Array[float]([50.0, 5.0, 3.0, 1.0])
+stamina_growth = Array[float]([70.0, 3.0, 1.5, 0.5])
+equip_load_growth = Array[float]([30.0, 2.0, 1.2, 0.4])
+base_defense = 20.0
+cast_speed_growth = 0.01
+cast_speed_growth_cap = 0.4
+item_drop_growth = 0.01
+attribute_neutral = 10
+scaling_letters = Dictionary[StringName, float]({
+&"A": 1.2,
+&"B": 0.95,
+&"C": 0.75,
+&"D": 0.5,
+&"E": 0.25,
+&"S": 1.5
+})
+scaling_curve = Array[float]([0.5, 0.85, 1.0])
+grade_mult = Array[float]([1.0, 1.3, 1.7, 2.2, 2.9, 3.8])
+max_enhance = Array[int]([5, 7, 9, 12, 15, 15])
+enhance_bonus = 0.08
+unmet_power_mult = 0.6
+unmet_speed_mult = 0.85
+element_bonus = 1.25
+resist_cap = 0.8
+sell_ratio = 0.25
 linh_thach_by_act = Array[int]([40, 40, 90, 170, 210, 230])
 role_mult = Dictionary[StringName, int]({
 &"boss": 40,

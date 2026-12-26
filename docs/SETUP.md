@@ -2,7 +2,7 @@
 
 > **Dành cho:** người làm dự án trên Windows 10/11, khi dựng máy lần đầu hoặc clone repo về máy mới.
 > **Phạm vi:** công cụ cần cho Giai đoạn 0–2 và phần dựng dự án của sprint S1 (việc S1-01 → S1-04).
-> **Cập nhật:** 25/12/2026.
+> **Cập nhật:** 26/12/2026.
 
 ## Mục lục
 
@@ -211,7 +211,7 @@ foreach ($d in $dirs) {
     New-Item -ItemType Directory -Force $d | Out-Null
     if (-not (Test-Path "$d/.gitkeep")) { New-Item -ItemType File "$d/.gitkeep" | Out-Null }
 }
-# data/csv chứa CSV tải từ Google Sheets: .gdignore để Godot không nhập thành bản dịch
+# data/csv chứa bảng số dạng CSV: .gdignore để Godot không nhập thành bản dịch
 if (-not (Test-Path 'data/csv/.gdignore')) { New-Item -ItemType File 'data/csv/.gdignore' | Out-Null }
 ```
 
@@ -350,9 +350,9 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 
 | Công cụ | Dùng cho | Cần từ |
 |---|---|---|
-| Google Sheets | Bảng tính dữ liệu và cân bằng, xuất CSV ([du-lieu.md](du-lieu.md), mục 1). Trước đó tra số ở [can-bang.md](can-bang.md) ([quyet-dinh.md](quyet-dinh.md), QĐ-018) | S7 |
+| Excel hoặc Google Sheets | Mở bảng tính cân bằng `docs/bang-can-bang.xlsx` ([du-lieu.md](du-lieu.md), mục 1); không bắt buộc, sửa thẳng CSV cũng được | S7 |
+| Python 3 và thư viện `openpyxl` | Chạy `tools/data/sheet.py`: tách bảng tính ra CSV, dựng lại bảng tính. Cài thư viện: `py -m pip install openpyxl` | S7, khi dùng bảng tính |
 | Addon Aseprite Wizard | Xuất ảnh từ Aseprite vào dự án; không bắt buộc | Khi có ảnh vẽ tay đầu tiên (icon, UI), nếu dùng Aseprite |
-| Addon GdUnit4 | Test tự động | S7 |
 | Addon Dialogue Manager | Hội thoại | S11 |
 | LimboAI (tùy chọn) | Behavior tree cho boss phức tạp | Giai đoạn 3 trở đi |
 | Tài khoản Steamworks | Trang Steam | Giai đoạn 3, trước Demo |
@@ -399,7 +399,7 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 | Aseprite / Pixelorama | | |
 | godot-tools (VS Code) | | |
 | Aseprite Wizard (addon) | | |
-| GdUnit4 (addon, từ S7) | | |
+| Python, openpyxl | 3.12, 3.1.5 | 26/12/2026 |
 | Dialogue Manager (addon, từ S11) | | |
 
 Addon mới: ghi cả vào [CREDITS.md](../CREDITS.md), mục 2.

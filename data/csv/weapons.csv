@@ -1,0 +1,11 @@
+id,name,description,icon,price,grade,weight,weapon_type,moveset,base_attack,requirements,scaling,element,default_art,fixed_art
+wpn_thanh_phong_kiem,Thanh Phong Kiếm,,,,0,4,kiem,kiem,100,than_phap:12,than_phap:D;luc_dao:E,vat_ly,art_nhat_thiem,
+wpn_khai_son_dao,Khai Sơn Đao,,,,0,10,dai_dao,kiem,130,luc_dao:16,luc_dao:D,vat_ly,art_ba_dao_tram,
+wpn_kiem_ngan,Đoản Kiếm,,,,0,2,kiem,kiem,80,than_phap:9,than_phap:D,vat_ly,art_phong_bo,
+wpn_thien_truong,Thiền Trượng,,,,0,7,con,kiem,110,luc_dao:12;tin_niem:10,luc_dao:E;tin_niem:D,vat_ly,art_kim_cang_quyen,
+wpn_song_doan_dao,Song Đoản Đao,,,,0,4.5,song_doan,kiem,85,than_phap:12;co_duyen:12,than_phap:E;co_duyen:D,vat_ly,art_huyet_anh,
+wpn_gay_go,Gậy Gỗ,,,,0,3,con,kiem,70,,luc_dao:E;than_phap:E,vat_ly,,
+wpn_doan_kiem,Đoạn Kiếm,,,,0,3.5,kiem,kiem,90,,cao_nhat:D,vat_ly,,
+wpn_lam_thuy_kiem,Lam Thủy Kiếm,,,,1,4,kiem,kiem,100,than_phap:14,than_phap:D;ngo_tinh:E,thuy,art_luu_van_kiem_y,
+wpn_hoang_tho_con,Hoàng Thổ Côn,,,,0,8,con,kiem,115,luc_dao:14,luc_dao:D,tho,art_kim_cang_quyen,
+wpn_truy_hon_thuong,Truy Hồn Thương,,,,0,6,thuong,kiem,105,luc_dao:11;than_phap:11,luc_dao:E;than_phap:E,vat_ly,art_phong_bo,

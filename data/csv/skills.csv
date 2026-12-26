@@ -1,0 +1,3 @@
+id,name,description,icon,kind,school,weapon_types,slots,mana_cost,health_cost,base_power,attack,element,requirements,dao_tam_min,dao_tam_max,effect
+art_nhat_thiem,Nhất Thiểm,,,art,,kiem;song_doan,,20,,,atk_nhat_thiem,vat_ly,,,,
+spl_hoa_phu,Hỏa Phù,,,spell,dao_thuat,,1,15,,90,atk_hoa_phu,hoa,ngo_tinh:12,,,

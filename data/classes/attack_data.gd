@@ -1,8 +1,9 @@
+@tool
 class_name AttackData
 extends Resource
 ## Thông số một đòn của người chơi hoặc kẻ địch: docs/du-lieu.md, mục 4.11. Cột có đuôi _f tính bằng
 ## khung hình ở 60 FPS, đếm từ khung đầu tiên của đòn. Bảng số của bộ chiêu kiếm:
-## docs/dac-ta/chien-dau.md, mục 4. Tới S6 tạo tay; từ S7 importer CSV ghi đè, nên giữ đúng tên cột.
+## docs/dac-ta/chien-dau.md, mục 4. Importer ghi file .tres từ bảng tính, nên giữ đúng tên cột.
 
 const FRAMES_PER_SECOND := 60.0
 
@@ -25,17 +26,17 @@ const FRAMES_PER_SECOND := 60.0
 
 @export_group("Sát thương")
 ## Hệ số đòn.
-@export var motion_value := 1.0
+@export_range(0.0, 20.0, 0.01) var motion_value := 1.0
 ## Lượng Thế gây ra (PoiseComponent).
-@export var poise_damage := 0.0
+@export_range(0.0, 1000.0, 0.5) var poise_damage := 0.0
 ## Hệ số đòn và Thế khi tụ lực đầy; 0 là đòn không tụ lực được.
-@export var motion_value_max := 0.0
-@export var poise_damage_max := 0.0
+@export_range(0.0, 20.0, 0.01) var motion_value_max := 0.0
+@export_range(0.0, 1000.0, 0.5) var poise_damage_max := 0.0
 
 @export_group("Tiêu hao và hồi")
-@export var stamina_cost := 0.0
+@export_range(0.0, 1000.0, 0.5) var stamina_cost := 0.0
 ## Linh Lực hồi khi trúng (ManaComponent).
-@export var mana_gain := 0.0
+@export_range(0.0, 1000.0, 0.5) var mana_gain := 0.0
 
 @export_group("Vùng chém và di chuyển")
 ## Bán kính vùng chém, tính từ tâm người đánh; 0 là dùng hình đặt sẵn trong scene.

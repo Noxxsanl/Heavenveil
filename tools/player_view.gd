@@ -49,5 +49,7 @@ func _process(_delta: float) -> void:
 		"Khí Huyết %d · Thể Lực %d · Linh Lực %d" % [
 				ceili(player.health.current), floori(player.stamina.current),
 				floori(player.mana.current)],
+		"Cấp %d · Công %.1f · Phòng ngự %d" % [
+				player.stats.level(), player.attack_power(), roundi(player.stats.value(&"defense"))],
 		"Tốc độ thời gian: %.2f" % Engine.time_scale,
 	])

@@ -98,6 +98,8 @@ func _ready() -> void:
 	model.snap_facing(facing)
 	restore()
 	hurtbox.defense = data.defense
+	hurtbox.weakness = data.weakness
+	hurtbox.resists = data.resists
 	hurtbox.hit_received.connect(_on_hit_received)
 	poise.broken.connect(_on_poise_broken)
 	model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))

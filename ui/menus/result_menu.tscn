@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/menus/result_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="ResultMenu" type="CanvasLayer"]
 process_mode = 3
@@ -25,6 +26,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
 layout_mode = 2
+theme = ExtResource("9_scroll")
 
 [node name="Box" type="VBoxContainer" parent="Center/Panel"]
 layout_mode = 2

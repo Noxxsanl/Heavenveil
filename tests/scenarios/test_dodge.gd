@@ -141,7 +141,7 @@ func run() -> void:
 	await tap(&"dodge", 2)
 	check(state() == "Dead", "đã chết thì không nhận phím")
 	await game_time(2.6)
-	check(state() == "Idle" and player.health.current == 510.0, "sống lại sau 2,5 giây với %d Khí Huyết" % player.health.current)
+	check(state() == "Idle" and player.health.current == player.health.max_health, "sống lại sau 2,5 giây với %d Khí Huyết" % player.health.current)
 	check(player.hurtbox.receive(info(1.0)), "sống lại thì nhận đòn như thường")
 	print("F4 bất tử")
 	await reset_player(Vector3(0.5, 0, 0.5))

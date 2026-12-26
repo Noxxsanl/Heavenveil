@@ -353,7 +353,7 @@ func _attack(key: String) -> AttackData:
 
 
 func _damage(attack: AttackData) -> float:
-	return DamageCalculator.after_defense(_boss.data.attack_power * attack.motion_value, player.stats.defense)
+	return DamageCalculator.after_defense(_boss.data.attack_power * attack.motion_value, player.stats.value(&"defense"))
 
 
 func _blow(amount: float) -> DamageInfo:

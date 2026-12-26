@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test/test_ui.gd" id="1_test"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="2_scroll"]
+[ext_resource type="Texture2D" path="res://art/ui/nen_man_hinh_chinh.png" id="3_back"]
+
+[node name="TestUi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_test")
+
+[node name="Back" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_back")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Columns" type="HBoxContainer" parent="Center"]
+layout_mode = 2
+theme = ExtResource("2_scroll")
+theme_override_constants/separation = 48
+
+[node name="Left" type="PanelContainer" parent="Center/Columns"]
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="Center/Columns/Left"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Columns/Left/Box"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Khung giấy cuộn"
+horizontal_alignment = 1
+
+[node name="First" type="Button" parent="Center/Columns/Left/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+tooltip_text = "Để chuột yên trên nút thì chú thích hiện ra."
+text = "Nút thường"
+
+[node name="Second" type="Button" parent="Center/Columns/Left/Box"]
+layout_mode = 2
+tooltip_text = "Chú thích dài thì tự xuống dòng
+ở chỗ người viết ngắt."
+text = "Nút thứ hai"
+
+[node name="Off" type="Button" parent="Center/Columns/Left/Box"]
+layout_mode = 2
+disabled = true
+text = "Nút đang tắt"
+
+[node name="Slider" type="HSlider" parent="Center/Columns/Left/Box"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 60.0
+
+[node name="Note" type="Label" parent="Center/Columns/Left/Box"]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "NoteLabel: ghi chú, gợi ý"
+horizontal_alignment = 1
+
+[node name="Strong" type="Label" parent="Center/Columns/Left/Box"]
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+text = "StrongLabel: dòng cần để ý"
+horizontal_alignment = 1
+
+[node name="Right" type="PanelContainer" parent="Center/Columns"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="Center/Columns/Right"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Columns/Right/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+horizontal_alignment = 1
+
+[node name="Stats" type="GridContainer" parent="Center/Columns/Right/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Origins" type="GridContainer" parent="Center/Columns/Right/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_wu7mv"]
+
+[resource]
+script = ExtResource("1_wu7mv")
+base_attack = 100.0
+requirements = Dictionary[StringName, int]({
+&"than_phap": 14
+})
+scaling = Dictionary[StringName, StringName]({
+&"ngo_tinh": &"E",
+&"than_phap": &"D"
+})
+element = &"thuy"
+default_art = &"art_luu_van_kiem_y"
+id = &"wpn_lam_thuy_kiem"
+name = "Lam Thủy Kiếm"
+grade = 1
+weight = 4.0

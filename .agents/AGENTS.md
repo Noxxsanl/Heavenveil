@@ -45,6 +45,7 @@ Mở phiên làm sprint thì đọc hai thứ: bối cảnh và kế hoạch c�
 `<godot>` là `E:/Tools/Godot/4.8-stable/Godot_v4.8-stable_win64_console.exe`. Chạy từ thư mục gốc dự án.
 
 - Kiểm tra cả dự án: `<godot> --headless --path . --script .agents/skills/check-project/scripts/check_project.gd`
+- Nhập dữ liệu sau khi sửa `data/csv/`: `<godot> --headless --path . --script tools/data/run_import.gd` (`-- --check` thì chỉ so)
 - Mở một scene để chơi thử: `<godot> --path . res://levels/test/test_marsh.tscn`
 
 ## Tra ở đâu
@@ -69,7 +70,7 @@ Mở phiên làm sprint thì đọc hai thứ: bối cảnh và kế hoạch c�
 ## Luật code hay bị phá
 
 - Ghi kiểu cho mọi biến, tham số, giá trị trả về. Thụt lề bằng tab. Chú thích bằng tiếng Việt có dấu.
-- Số cân bằng nằm trong Resource (`BalanceConfig`, `AttackData`…), không viết trong code.
+- Số cân bằng nằm trong Resource (`BalanceConfig`, `AttackData`…), không viết trong code. Sửa số ở `data/csv/` rồi nhập, đừng sửa thẳng `.tres`: lần nhập sau sẽ ghi đè.
 - Chỉ autoload `TimeScale` được gán `Engine.time_scale`. Thời gian gameplay cộng bằng `delta`.
 - Node cha gọi hàm của node con, node con báo lên bằng signal, hệ thống ở xa nhau nói qua `EventBus`.
 - Dữ liệu cần lưu chỉ đổi qua hàm của `GameState`. Resource dùng chung thì `duplicate()` trước khi sửa lúc chạy.
