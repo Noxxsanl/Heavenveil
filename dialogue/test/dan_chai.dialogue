@@ -1,0 +1,41 @@
+# Dân Chài, ở bến phía nam Gò Hoang. Giao phụ tuyến "Tiếng Sáo Trong Lau".
+~ start
+if QuestManager.is_completed("qst_phu_h1_tieng_sao")
+	if GameState.get_flag("f_h1_ke_tieng_sao")
+		=> ve_sau
+	=> ke_lai
+elif not QuestManager.is_active("qst_phu_h1_tieng_sao")
+	=> nho_viec
+elif QuestManager.is_at("qst_phu_h1_tieng_sao", "s1")
+	Dân Chài: Bãi lau ở phía tây, men theo mép nước là tới. Tiếng sáo từ giữa bãi mà ra.
+	=> END
+else
+	Dân Chài: Mặt các hạ tái đi rồi. Trong lau… có gì vậy?
+	=> END
+
+~ nho_viec
+Dân Chài: Đêm nào cũng thế. Cứ canh ba, trong bãi lau phía tây lại có tiếng sáo.
+Dân Chài: Nhà ta ba đời đi đầm, chưa từng nghe tiếng sáo nào làm nước lạnh đi như vậy.
+- Để ta vào bãi lau xem thử.
+	$> QuestManager.start("qst_phu_h1_tieng_sao")
+	Dân Chài: Các hạ gan thật. Coi chừng dưới chân, thủy quỷ hay nấp chỗ nước nông.
+- Chuyện ma quỷ, ta không xen vào.
+	Dân Chài: Ừ… Vậy đêm nay ta lại thắp đèn ngồi tới sáng.
+=> END
+
+~ ke_lai
+if GameState.has_choice("tieng_sao_giai_thoat")
+	Dân Chài: Ra là cô gái trong chuyến đò đêm năm ngoái. Các hạ để cô ấy đi rồi ư?
+	Dân Chài: Đêm nay ta thả một ngọn đèn xuống nước. Chút Linh Thạch này, các hạ cầm lấy.
+else
+	Dân Chài: Hết tiếng sáo rồi? Tốt quá. Mà… sao bóng các hạ dưới nước lại đỏ thế kia?
+	Dân Chài: Thôi, ta không hỏi nữa. Linh Thạch đây, các hạ cầm lấy rồi đi cho.
+$> GameState.set_flag("f_h1_ke_tieng_sao", true)
+=> END
+
+~ ve_sau
+if GameState.has_choice("tieng_sao_giai_thoat")
+	Dân Chài: Ngọn đèn hôm ấy trôi mãi mới tắt. Từ đó, đêm nào ta cũng ngủ được.
+else
+	Dân Chài: Các hạ… đứng xa nhà ta ra một chút.
+=> END

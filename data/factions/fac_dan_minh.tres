@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_nbcpi"]
+
+[resource]
+script = ExtResource("1_nbcpi")
+id = &"fac_dan_minh"
+name = "Đan Minh"
+description = "Hội luyện đan: giữ đan phương, mở khảo hạch Đan Sư. Phục vụ mọi phe."
+kind = &"hoi"
+rank_names = Array[String](["Học Đồ", "Đan Sư", "Đại Đan Sư", "Đan Tông"])

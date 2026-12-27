@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi một chỗ mọi quyết định kỹ thuật và thiết kế đã chốt hoặc đang đề xuất, kèm lý do; danh sách câu hỏi cần chốt và hạn chốt.
 > **Dùng khi:** trước khi đổi một cách làm đã có; khi đặc tả có chỗ ghi "(đề xuất)"; đầu mỗi sprint, xem câu hỏi nào sắp tới hạn.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 **Trạng thái**
 
@@ -249,6 +249,21 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | `data/csv/` (S10) | Một hoặc hai câu mô tả cho mỗi nguyên liệu, đan, dược dẫn, pháp bảo, vật phẩm nâng cấp; lời Vạn Thú Lục cho bốn loài. Vũ khí, giáp, pháp khí vẫn để trống mô tả | Bạn viết lại, hoặc nhờ `narrative-designer` viết nháp |
 | [phong-cach-art.md](phong-cach-art.md) (S10) | 17 icon mới: nguyên liệu, đan, bốn loài quái; mô hình Lò Rèn, Đan Phòng, sạp hàng, bốn loại điểm hái dựng bằng khối | Vẽ riêng ở Giai đoạn 3 |
 | [am-thanh.md](am-thanh.md) (S10) | Bảy file âm mới tổng hợp bằng script: rèn (2), cường hóa, luyện đan, nhặt đồ, hái, mua bán | Tìm âm có giấy phép |
+| [kien-truc.md](kien-truc.md), mục 3 (S11) | "Tạo nhân vật" vào `main.tscn`, khu Gò Hoang. Đánh Hà Bá và Thí Luyện ở màn hình chính vẫn mở riêng như cũ, để người chơi thử của cổng M1 không bị đổi bài | Gộp hết vào `main.tscn` |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 1 (S11) | Chủ tuyến "Gò Hoang" tự nhận khi vào khu; hai nhiệm vụ kia nhận qua lời thoại | Mọi nhiệm vụ đều phải nói chuyện mới nhận |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 5, 13 (S11) | Theo dõi một nhiệm vụ, hiện dưới số Linh Thạch; nhận nhiệm vụ đầu tiên thì tự theo dõi. Chưa bỏ được nhiệm vụ nào | Theo dõi nhiều nhiệm vụ; bỏ được phụ tuyến |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 6 (S11) | Đang nói chuyện thì thế giới vẫn chạy, nhưng người chơi không nhận đòn. HUD ẩn đi; thông báo nhiệm vụ chờ nói xong mới hiện | Dừng hẳn game; hoặc bị đánh thì cắt lời |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 6 (S11) | Chữ hiện dần khoảng 50 chữ mỗi giây; bấm để hiện hết câu, bấm nữa để sang câu. Câu trả lời khóa 0,3 giây đầu, để người đang bấm nhanh không chọn nhầm | Hiện cả câu ngay; thanh chỉnh tốc độ chữ trong Cài đặt (S12) |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 7, 11 (S11) | Người đổi chỗ theo truyện (Thiết Tý dọn lên gò) chỉ biến mất hay hiện ra khi người chơi ở xa hơn 15 m; riêng hồn cô gái hiện và tan ngay trước mắt | Mọi người đều đổi chỗ ngay |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 8 (S11) | Bậc 0 của mọi phe ghi "Người lạ"; tên bốn bậc trên chép theo tài liệu thiết kế, sáu phe dùng chung một bộ, ba hội mỗi hội một bộ | Mỗi phe một bộ tên bậc |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 9 (S11) | Biển chỉ đường đi bộ sang khu bên cạnh: giữ nguyên Khí Huyết, hồ lô, không tính là nghỉ. Truyền tống thì tính là nghỉ | Chỉ đi bằng truyền tống |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 9 (S11) | Chết ở khu khác khu có Linh Đài đã nghỉ thì về Linh Đài đó; Tàn Niệm nằm lại khu cũ, quay lại mới nhặt được | Hồi sinh ở Linh Đài gần chỗ chết |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 11 (S11) | Lính Chấp Pháp đã hạ trước khi nhận việc thì đứng dậy lại lúc Lão Ngư giao việc; dựng cờ rồi thì không trở lại nữa | Tính cả số đã hạ từ trước |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 11 (S11) | Lời thoại, tên hiện ra, lời nhật ký của ba nhiệm vụ viết mới theo tài liệu thiết kế. Phần thưởng: 1.000 và 300 Linh Thạch, 2 Cường Hóa Thạch hạ phẩm, danh vọng Tán Tu +1 | Bạn viết lại, hoặc nhờ `narrative-designer` viết nháp |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 11 (S11) | Thủy quỷ tạm: bộ dạng và đòn của Thủy tặc, đổi màu, Khí Huyết 1.125, công 130, Thế 120 | Làm quái riêng ngay (kế hoạch để ở Giai đoạn 3) |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 3; [chien-dau.md](dac-ta/chien-dau.md), mục 10 (S11) | Mũi tên và Hỏa Phù nhắm kẻ đứng cao hoặc thấp hơn trên 0,2 m thì bay chếch tới đó. Bay ngang như cũ thì lính trên gò bắn qua đầu người đứng dưới | Đứng thấp là nấp được tên |
+| [phong-cach-art.md](phong-cach-art.md), mục 7 (S11) | Chân dung 48×48 phóng 4 lần; bốn chân dung và bốn icon vẽ bằng script, là bản tạm | Ảnh to hơn, vẽ tay (Giai đoạn 3) |
+| [am-thanh.md](am-thanh.md) (S11) | Bảy âm mới tổng hợp bằng script: nhiệm vụ mới, xong, chữ thoại, truyền tống, mở rương, mở cửa, kéo cờ | Tìm âm có giấy phép |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 | Mọi xuất thân bắt đầu với áo tử tù (Phòng ngự 6) | Mỗi xuất thân một bộ giáp |

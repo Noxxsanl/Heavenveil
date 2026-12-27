@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/portraits/chan_dung_hon_co_gai.png" id="1_iw1i0"]
+[ext_resource type="Script" path="res://data/classes/npc_data.gd" id="2_pudu3"]
+
+[resource]
+script = ExtResource("2_pudu3")
+id = &"npc_hon_co_gai"
+name = "Hồn Cô Gái"
+description = "Người chết đuối trong chuyến đò đêm, bị thủy quỷ giữ hồn để gọi thêm người xuống nước."
+icon = ExtResource("1_iw1i0")

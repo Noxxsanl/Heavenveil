@@ -3,8 +3,8 @@ extends CanvasLayer
 ## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên, dưới đó là kiểu né, cảnh báo thiếu yêu cầu, hiệu ứng
 ## đang có; hồ lô và món đang chọn ở góc trái dưới; vũ khí, Bí Kỹ ở góc phải dưới; Linh Thạch ở góc phải
 ## trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/chien-dau.md, mục 7, 9, 10 và 12;
-## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá, Vạn Thú Lục. Đồ vừa nhặt là
-## PickupList, thanh của boss là BossBar.
+## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá, Vạn Thú Lục, nhiệm vụ, Đạo
+## Tâm, danh vọng. Đồ vừa nhặt là PickupList, nhiệm vụ đang theo dõi là QuestTracker, thanh của boss là BossBar.
 
 ## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
@@ -15,12 +15,14 @@ const VIGNETTE_TIME := 0.5
 const STONE_COUNT_TIME := 0.5
 const STONE_GAIN_HOLD := 1.2
 const STONE_GAIN_FADE := 0.6
-## Dòng báo lên cấp, đột phá đứng yên rồi tan trong chừng này giây.
-const NOTICE_HOLD := 2.2
+## Dòng báo lên cấp, đột phá, nhiệm vụ đứng yên rồi tan trong chừng này giây.
+const NOTICE_HOLD := 2.4
 const NOTICE_FADE := 0.6
 ## Câu báo việc vừa bấm không làm được.
 const REFUSAL_HOLD := 1.2
 const REFUSAL_FADE := 0.4
+const QUEST_STARTED_SOUND := preload("res://audio/sfx/ui_nhiem_vu_moi.wav")
+const QUEST_COMPLETED_SOUND := preload("res://audio/sfx/ui_nhiem_vu_xong.wav")
 
 @export var player: Player
 
@@ -36,6 +38,7 @@ var _stone_tween: Tween
 var _notices: Dictionary[StringName, String] = {}
 var _notice_tween: Tween
 var _refusal_tween: Tween
+var _dao_tam := 0
 # Món đang chọn cho nút Pháp; null là ô trống
 var _item: ItemData
 
@@ -54,6 +57,7 @@ var _item: ItemData
 @onready var _warning: Label = %Warning
 @onready var _buffs: BuffRow = %Buffs
 @onready var _refusal: Label = %Refusal
+@onready var _pickups: PickupList = %Pickups
 @onready var _radial_menu: RadialMenu = %RadialMenu
 @onready var _prompt: Label = %Prompt
 @onready var _stone_count: Label = %StoneCount
@@ -87,6 +91,8 @@ func _ready() -> void:
 	player.interactor.target_changed.connect(_on_target_changed)
 	player.rest_started.connect(_on_rest_started)
 	player.rest_ended.connect(_on_rest_ended)
+	player.talk_started.connect(_on_talk_started)
+	player.talk_ended.connect(_on_talk_ended)
 	EventBus.flask_changed.connect(_on_flask_changed)
 	EventBus.linh_thach_changed.connect(_on_linh_thach_changed)
 	EventBus.level_up.connect(_on_level_up)
@@ -97,7 +103,11 @@ func _ready() -> void:
 	EventBus.radial_changed.connect(_show_selected_item)
 	EventBus.item_collected.connect(func(_id: StringName, _count: int) -> void: _show_selected_item())
 	EventBus.item_removed.connect(func(_id: StringName, _count: int) -> void: _show_selected_item())
-	EventBus.dao_tam_changed.connect(func(_value: int) -> void: _show_selected_item())
+	EventBus.dao_tam_changed.connect(_on_dao_tam_changed)
+	EventBus.quest_started.connect(_on_quest_started)
+	EventBus.quest_completed.connect(_on_quest_completed)
+	EventBus.reputation_changed.connect(_on_reputation_changed)
+	EventBus.linh_dai_discovered.connect(_on_linh_dai_discovered)
 	player.stats.stats_changed.connect(_show_loadout)
 	_buffs.setup(player.effects)
 	_radial_menu.setup(player)
@@ -106,6 +116,7 @@ func _ready() -> void:
 	_on_stamina_changed(player.stamina.current, player.stamina.max_stamina)
 	_on_mana_changed(player.mana.current, player.mana.max_mana)
 	_on_flask_changed(GameState.flask_charges, GameState.flask_max)
+	_dao_tam = GameState.dao_tam
 	_stones = GameState.linh_thach
 	_show_stones(_stones)
 
@@ -251,6 +262,44 @@ func _on_rest_ended() -> void:
 	_show_next_notice()
 
 
+## Khung thoại chiếm nửa dưới màn hình. Đồ được cho và các dòng báo trong lúc đó đợi nói xong mới hiện.
+func _on_talk_started(_npc: Npc) -> void:
+	_status.hide()
+	_pickups.wait(true)
+
+
+func _on_talk_ended() -> void:
+	_status.show()
+	_pickups.wait(false)
+	_show_next_notice()
+
+
+func _on_quest_started(id: StringName) -> void:
+	AudioManager.play_ui(QUEST_STARTED_SOUND)
+	_add_notice(StringName("quest:" + id), tr("Nhiệm vụ mới: %s") % tr(QuestManager.quest(id).title))
+
+
+func _on_quest_completed(id: StringName) -> void:
+	AudioManager.play_ui(QUEST_COMPLETED_SOUND)
+	_add_notice(StringName("quest:" + id), tr("Hoàn thành: %s") % tr(QuestManager.quest(id).title))
+
+
+func _on_dao_tam_changed(value: int) -> void:
+	_show_selected_item()
+	if value != _dao_tam:
+		_add_notice(&"dao_tam", tr("Đạo Tâm %s") % ("+%d" if value > _dao_tam else "−%d") % absi(value - _dao_tam))
+	_dao_tam = value
+
+
+func _on_reputation_changed(faction_id: StringName, _rank: int) -> void:
+	_add_notice(StringName("reputation:" + faction_id), tr("%s: %s") % [
+			tr((Database.get_data(faction_id) as FactionData).name), GameState.reputation_name(faction_id)])
+
+
+func _on_linh_dai_discovered(id: StringName) -> void:
+	_add_notice(&"linh_dai", tr("Đã thắp %s") % tr(GameState.discovered_linh_dai[id]["name"]))
+
+
 func _on_level_up(new_level: int) -> void:
 	_level_up_sound.play()
 	_add_notice(&"level", tr("Cấp %d") % new_level)
@@ -272,7 +321,7 @@ func _add_notice(kind: StringName, text: String) -> void:
 		_show_next_notice()
 
 
-## Đang nghỉ ở Linh Đài thì menu che mất, nên đợi đứng dậy mới hiện.
+## Đang nghỉ ở Linh Đài hay đang nói chuyện thì đợi xong mới hiện.
 func _show_next_notice() -> void:
 	if _notices.is_empty() or not _status.visible:
 		return

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://ui/inventory/equipment_menu.tscn" id="3_equipment"]
 [ext_resource type="PackedScene" path="res://ui/inventory/inventory_menu.tscn" id="4_inventory"]
 [ext_resource type="PackedScene" path="res://ui/menus/bestiary_menu.tscn" id="5_bestiary"]
+[ext_resource type="PackedScene" path="res://ui/quest/quest_log.tscn" id="6_quests"]
 [ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="PauseMenu" type="CanvasLayer"]
@@ -61,6 +62,12 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 text = "Túi Càn Khôn"
 
+[node name="Quests" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "Nhiệm vụ"
+
 [node name="Bestiary" type="Button" parent="Center/Panel/Box"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
@@ -98,6 +105,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="InventoryMenu" parent="." instance=ExtResource("4_inventory")]
+unique_name_in_owner = true
+
+[node name="QuestLog" parent="." instance=ExtResource("6_quests")]
 unique_name_in_owner = true
 
 [node name="BestiaryMenu" parent="." instance=ExtResource("5_bestiary")]

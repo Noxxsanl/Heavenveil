@@ -42,10 +42,14 @@ func _ready() -> void:
 	_spawn_boss()
 
 
-## Rời khu giữa trận (về màn hình chính): không để nhạc boss kêu tiếp ở chỗ khác.
+## Rời khu giữa trận (chết rồi về Linh Đài ở khu khác, về màn hình chính): coi như trận chưa có. Không để nhạc,
+## thanh boss và camera của trận theo sang chỗ khác.
 func _exit_tree() -> void:
-	if in_fight:
-		AudioManager.stop_music()
+	if not in_fight:
+		return
+	in_fight = false
+	AudioManager.stop_music()
+	_end_fight()
 
 
 ## Kéo một điểm vào trong đấu trường, cách mép ít nhất margin mét.

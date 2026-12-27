@@ -3,7 +3,7 @@
 > **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số ở mục 1 đã chốt ngày 25/12/2026.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 ![Góc đầm ở cổng M0](anh/ra-chat-m0.png)
 
@@ -222,6 +222,8 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
   - Hình của tám icon: khúc xương (Căn Cốt), mắt mở (Thần Thức), ngọn núi (Nại Lực), nắm đấm (Lực Đạo), lông vũ (Thân Pháp), sách mở (Ngộ Tính), hoa sen (Tín Niệm), đồng tiền (Cơ Duyên).
 - **Icon món đồ** (S9, đề xuất): 36 icon 16×16 vẽ bằng `tools/art/build_items.gd`, màu lấy từ bảng màu. Phép, Bí Kỹ, pháp bảo, đan mỗi món một hình; vũ khí theo loại, giáp theo ô, ngọc bội và pháp khí dùng chung một hình. Vẽ riêng từng món ở Giai đoạn 3.
   - S10 thêm 17 icon: nguyên liệu, các đan mới, dược dẫn, vật phẩm nâng cấp hồ lô, bốn loài quái cho Vạn Thú Lục; nguyên liệu cùng loại khác phẩm dùng chung một hình.
+  - S11 thêm 4 icon: ba loại nhiệm vụ (chủ tuyến, huynh đệ, phụ tuyến) và thủy quỷ.
+- **Chân dung** (S11-09, đề xuất): bốn ảnh 48×48 trong `art/portraits/`, vẽ bằng `tools/art/build_portraits.gd`, màu lấy từ bảng màu; khung thoại phóng 4 lần. Bản tạm, chỉ để phân biệt người nói.
 - **Vũ khí trên tay** (S9, đề xuất): năm mô hình theo loại (kiếm, đại đao, côn, thương, song đoản đao) trong `art/weapons/`; tay không thì không cầm gì. Bản tạm bằng khối đơn giản.
 - **HUD** (S5, S9, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 

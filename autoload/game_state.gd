@@ -17,6 +17,9 @@ const LINH_QUA_TU := &"key_linh_qua_tu"
 const DEFAULT_SPELL := &"spl_phi_tieu_phu"
 const RADIAL_SIZE := 8
 const DAO_TAM_MAX := 100
+const DI_HOA_MAX := 100
+## Bậc danh vọng cao nhất của mỗi phe, hội.
+const REPUTATION_MAX := 4
 const WEAPON_SLOTS: Array[StringName] = [&"weapon_1", &"weapon_2"]
 ## Số ô dược dẫn của hồ lô.
 const ADDITIVE_SLOTS := 2
@@ -31,8 +34,10 @@ var attributes: Dictionary[StringName, int] = {}
 var realm_id := START_REALM
 ## Thiên Phú đã chọn.
 var talents: Array[StringName] = []
-## Đạo Tâm, −100 tới +100. Lựa chọn làm nó đổi thì có từ S11; ở đây để xét ngưỡng của phép.
+## Đạo Tâm, −100 (Ma) tới +100 (Chính): lựa chọn trong thoại làm nó đổi.
 var dao_tam := 0
+## Dị Hóa, 0 tới 100, chỉ tăng. Giai đoạn 2 chưa có gì làm nó tăng.
+var di_hoa := 0
 ## Túi Càn Khôn.
 var inventory := Inventory.new()
 ## Đang mặc: ô (StatNames.EQUIP_SLOTS) → uid của món. Ô trống thì không có trong bảng.
@@ -70,9 +75,14 @@ var gathered_temp: Array[StringName] = []
 var vendor_stock: Dictionary[StringName, Dictionary] = {}
 ## Vạn Thú Lục: loài → số con đã hạ.
 var bestiary: Dictionary[StringName, int] = {}
+## Cờ thế giới: boss đã hạ, rương đã mở, việc đã làm trong truyện. Giá trị là bool hoặc int; chưa đặt thì
+## chưa có ở đây, nên đọc bằng has_flag(), get_flag().
+var flags: Dictionary[StringName, Variant] = {}
+## Các lựa chọn đã chọn trong thoại, theo thứ tự.
+var choices: Array[StringName] = []
+## Danh vọng: phe hoặc hội → bậc, 0 tới 4. Bậc 0 thì chưa có ở đây.
+var reputation: Dictionary[StringName, int] = {}
 
-# Cờ: boss đã hạ, rương đã mở…
-var _flags: Dictionary[StringName, bool] = {}
 # Lượt hồ lô do Thiên Phú, ngọc bội cộng thêm; Player tính rồi báo vào
 var _flask_bonus := 0
 
@@ -107,6 +117,7 @@ func start_new(new_origin: StringName, new_keepsake: StringName, palette: String
 	_flask_bonus = 0
 	linh_thach = 0
 	dao_tam = 0
+	di_hoa = 0
 	_clear_tan_niem()
 	_pack_start_items(data)
 	restart()
@@ -115,20 +126,23 @@ func start_new(new_origin: StringName, new_keepsake: StringName, palette: String
 	EventBus.radial_changed.emit()
 
 
-## Chơi lại khu từ đầu với nhân vật đang có: chưa nghỉ ở đâu, boss chưa hạ, chưa hái, chưa mua gì. Đồ đạc và
-## Linh Thạch giữ nguyên, kể cả phần còn nằm trong Tàn Niệm chưa nhặt.
+## Chơi lại khu từ đầu với nhân vật đang có: chưa nghỉ ở đâu, boss chưa hạ, chưa hái, chưa mua gì, chưa nhận
+## nhiệm vụ nào. Đồ đạc, Đạo Tâm và Linh Thạch giữ nguyên, kể cả phần còn nằm trong Tàn Niệm chưa nhặt.
 func restart() -> void:
 	linh_thach += tan_niem_amount
 	_clear_tan_niem()
 	last_linh_dai = &""
 	discovered_linh_dai.clear()
-	_flags.clear()
+	flags.clear()
+	choices.clear()
+	reputation.clear()
 	gathered_temp.clear()
 	vendor_stock.clear()
 	additives_ready = true
 	EventBus.linh_thach_changed.emit(linh_thach)
 	_update_flask_max()
 	refill_flask()
+	EventBus.world_reset.emit()
 
 
 # --- Nhân vật ---
@@ -271,6 +285,11 @@ func change_dao_tam(amount: int) -> void:
 	EventBus.dao_tam_changed.emit(dao_tam)
 
 
+## Dị Hóa chỉ tăng: số âm thì bỏ qua.
+func change_di_hoa(amount: int) -> void:
+	di_hoa = clampi(di_hoa + maxi(amount, 0), 0, DI_HOA_MAX)
+
+
 # --- Túi đồ ---
 
 
@@ -318,6 +337,16 @@ func remove_item(which: Variant, count := 1) -> bool:
 
 func count_of(id: StringName) -> int:
 	return inventory.count_of(id)
+
+
+## Số món đang nằm trong túi, không kể món đang mặc: đem giao được chừng này.
+func spare_count_of(id: StringName) -> int:
+	var worn := 0
+	for uid: int in equipment.values():
+		var instance := inventory.find(uid)
+		if instance != null and instance.data_id == id:
+			worn += 1
+	return count_of(id) - worn
 
 
 func has_item(id: StringName, count := 1) -> bool:
@@ -830,15 +859,66 @@ func recover_tan_niem() -> int:
 	return amount
 
 
-# --- Cờ ---
+# --- Cờ, lựa chọn, danh vọng ---
 
 
-func set_flag(id: StringName, value := true) -> void:
-	_flags[id] = value
+## Đặt một cờ thế giới; value là bool hoặc int.
+func set_flag(id: StringName, value: Variant = true) -> void:
+	var old: Variant = get_flag(id)
+	flags[id] = value
+	# So kiểu trước: bool và int không so thẳng với nhau được
+	if typeof(old) != typeof(value) or old != value:
+		EventBus.flag_changed.emit(id, value)
 
 
+func get_flag(id: StringName, default: Variant = false) -> Variant:
+	return flags.get(id, default)
+
+
+## Cờ này đang bật: true, hoặc số khác 0.
 func has_flag(id: StringName) -> bool:
-	return _flags.get(id, false)
+	return bool(get_flag(id))
+
+
+## Ghi lại một lựa chọn trong thoại; file thoại gọi. Mỗi lựa chọn chỉ ghi một lần.
+func record_choice(id: StringName) -> void:
+	if has_choice(id):
+		return
+	choices.append(id)
+	EventBus.dialogue_choice.emit(id)
+
+
+func has_choice(id: StringName) -> bool:
+	return choices.has(id)
+
+
+## Quên các lựa chọn có tên bắt đầu như vậy; lệnh console quest reset dùng.
+func forget_choices(prefix: String) -> void:
+	choices = choices.filter(func(id: StringName) -> bool: return not id.begins_with(prefix))
+
+
+## Danh vọng với phe, hội này thêm chừng này bậc, không quá 4 và không dưới 0.
+func change_reputation(faction_id: StringName, amount: int) -> void:
+	if not Database.has_data(faction_id):
+		push_error("Không có phe %s" % faction_id)
+		return
+	var before := reputation_rank(faction_id)
+	var rank := clampi(before + amount, 0, REPUTATION_MAX)
+	if rank == before:
+		return
+	reputation[faction_id] = rank
+	EventBus.reputation_changed.emit(faction_id, rank)
+
+
+func reputation_rank(faction_id: StringName) -> int:
+	return reputation.get(faction_id, 0)
+
+
+## Tên bậc danh vọng đang có, ví dụ "Quen Mặt".
+func reputation_name(faction_id: StringName) -> String:
+	var rank := reputation_rank(faction_id)
+	return tr("Người lạ") if rank == 0 else tr(
+			(Database.get_data(faction_id) as FactionData).rank_names[rank - 1])
 
 
 ## Phép, Bí Kỹ học một lần là đủ: đã có thì không nhận thêm, và không nhận hai bản một lúc.

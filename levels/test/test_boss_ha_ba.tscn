@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" path="res://objects/gather_point/huyet_sam.tscn" id="huyet_sam"]
 [ext_resource type="PackedScene" path="res://objects/gather_point/tay_tuy_thao.tscn" id="tay_tuy"]
 [ext_resource type="PackedScene" path="res://ui/crafting/crafting_menus.tscn" id="crafting"]
+[ext_resource type="PackedScene" path="res://objects/signpost/signpost.tscn" id="signpost"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.52, 0.66, 0.85, 1)
@@ -70,12 +71,14 @@ adjustment_enabled = true
 adjustment_contrast = 1.06
 adjustment_saturation = 1.12
 
-[node name="TestBossHaBa" type="Node3D" node_paths=PackedStringArray("player", "camera_rig", "fader")]
+[node name="TestBossHaBa" type="Node3D" node_paths=PackedStringArray("player", "camera_rig", "fader", "look", "start")]
 script = ExtResource("level")
 area_id = &"test_boss_ha_ba"
 player = NodePath("Player")
 camera_rig = NodePath("CameraRig")
 fader = NodePath("Fader")
+look = NodePath("LevelLook")
+start = NodePath("Start")
 ambient = ExtResource("ambient")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -671,19 +674,28 @@ uid = &"gather_ben_lau_08"
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0, 16.4)
 uid = &"gather_ben_lau_09"
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Start" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34)
 
-[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera")]
+[node name="BienGoHoang" parent="." instance=ExtResource("signpost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, 35.6)
+level_path = "res://levels/test/test_systems.tscn"
+place_name = "Gò Hoang"
+spawn_id = &"TuBenLau"
+
+[node name="Player" parent="." instance=ExtResource("player") groups=["solo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("camera") groups=["solo"]]
 target = NodePath("../Player")
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hud")]
+[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hud") groups=["solo"]]
 player = NodePath("../Player")
 
-[node name="RestMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("rest_menu")]
+[node name="RestMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("rest_menu") groups=["solo"]]
 player = NodePath("../Player")
 
-[node name="Fader" parent="." instance=ExtResource("fader")]
+[node name="Fader" parent="." instance=ExtResource("fader") groups=["solo"]]
 
 [node name="LevelLook" type="Node" parent="." node_paths=PackedStringArray("world_environment", "camera_rig")]
 script = ExtResource("look")
@@ -692,24 +704,24 @@ camera_rig = NodePath("../CameraRig")
 water_material = ExtResource("water")
 cloud_shadow = 0.35
 
-[node name="DebugKeys" type="Node" parent="." node_paths=PackedStringArray("camera_rig", "level_look", "player")]
+[node name="DebugKeys" type="Node" parent="." node_paths=PackedStringArray("camera_rig", "level_look", "player") groups=["solo"]]
 script = ExtResource("debug")
 camera_rig = NodePath("../CameraRig")
 level_look = NodePath("../LevelLook")
 player = NodePath("../Player")
 
-[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("pause_menu")]
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("pause_menu") groups=["solo"]]
 player = NodePath("../Player")
 
-[node name="CraftingMenus" parent="." node_paths=PackedStringArray("player") instance=ExtResource("crafting")]
+[node name="CraftingMenus" parent="." node_paths=PackedStringArray("player") instance=ExtResource("crafting") groups=["solo"]]
 player = NodePath("../Player")
 
-[node name="ControlHints" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hints")]
+[node name="ControlHints" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hints") groups=["solo"]]
 player = NodePath("../Player")
 
-[node name="ResultMenu" parent="." instance=ExtResource("result_menu")]
+[node name="ResultMenu" parent="." instance=ExtResource("result_menu") groups=["solo"]]
 
-[node name="Trial" type="Node" parent="." node_paths=PackedStringArray("player", "result_menu")]
+[node name="Trial" type="Node" parent="." node_paths=PackedStringArray("player", "result_menu") groups=["solo"]]
 script = ExtResource("trial")
 player = NodePath("../Player")
 result_menu = NodePath("../ResultMenu")

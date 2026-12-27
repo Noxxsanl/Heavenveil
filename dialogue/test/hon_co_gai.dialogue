@@ -1,0 +1,17 @@
+# Hồn Cô Gái, giữa bãi lau: hiện ra khi thủy quỷ đã chết, chọn xong thì tan đi.
+~ start
+Hồn Cô Gái: Kẻ giữ tiểu nữ dưới nước… chết rồi ư? Vậy là không phải thổi sáo nữa.
+Hồn Cô Gái: Đêm ấy đò lật. Nó bắt tiểu nữ thổi sáo, gọi thêm người xuống cho đỡ lạnh.
+Hồn Cô Gái: Chút hồn này nay nằm trong tay các hạ. Xin các hạ định đoạt.
+- Cô nương đi đi. Dưới ấy lạnh lâu rồi.
+	$> GameState.record_choice("tieng_sao_giai_thoat")
+	$> GameState.change_dao_tam(10)
+	$> GameState.give_item("mat_hon_thach_thuy", 1)
+	Hồn Cô Gái: Đa tạ… Viên đá này kết từ nước mắt của tiểu nữ, các hạ giữ lấy.
+- Chút hồn này, để ta dùng.
+	$> GameState.record_choice("tieng_sao_hap_thu")
+	$> GameState.change_dao_tam(-10)
+	$> GameState.add_linh_thach(1500)
+	$> GameState.give_item("spl_phe_huyet_trao", 1)
+	Hồn Cô Gái: Ra là… người cũng như nó…
+=> END

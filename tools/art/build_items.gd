@@ -1,7 +1,7 @@
 extends SceneTree
-## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép, kiểu né (S9-06, S9-07), nguyên liệu và mặt kẻ địch (S10-07)
-## thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd. Muốn sửa tay thì
-## sửa thẳng file PNG và đừng chạy lại script này. Từ thư mục gốc dự án:
+## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép, kiểu né (S9-06, S9-07), nguyên liệu và mặt kẻ địch (S10-07),
+## loại nhiệm vụ (S11-02) thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
+## Muốn sửa tay thì sửa thẳng file PNG và đừng chạy lại script này. Từ thư mục gốc dự án:
 ##   <godot> --headless --path . --script tools/art/build_items.gd
 
 const ArtPalette := preload("res://tools/art/art_palette.gd")
@@ -239,6 +239,10 @@ const ICONS: Dictionary[StringName, Array] = {
 		"......Y", "...YYYY", "..YYYYY", ".YYYYYY", ".yyyyyy", ".FFFFFF", ".FkkkFF",
 		".rFkWFF", ".FrFFFh", ".fkFFFh", "..kkrrr", "..kkkkk", "..ppkkk", ".ppPPPP",
 	],
+	&"thuy_quy": [
+		".......", "....uuu", "..uuvvv", ".uuvvvv", ".uvvvvv", "uuvGGGv", "uvGGGGG",
+		"uvGkkGG", "uvGkBGG", "uuGGGGG", ".uvGGkk", ".uv.GGG", "u.v..ng", "..u.n.n",
+	],
 	&"linh_chap_phap": [
 		"......R", ".....RR", "....SSS", "..sSSSS", ".sSSSSS", ".sSSSyy", ".ddddyy",
 		".dFFFFF", ".dFkkFF", ".dFFWFF", ".dfFFFh", "..dfFFr", "...ssss", ".SSWWWW",
@@ -246,6 +250,21 @@ const ICONS: Dictionary[StringName, Array] = {
 	&"ha_ba": [
 		"S......", "SS...nn", ".SSnnnn", "..nnbbb", ".nnbbbb", ".nbYYbb", ".nbYRbb",
 		"nnbbbbb", "nnbbbbn", ".nbrrrr", ".nbrWrW", "..nbrrr", "...nnbb", "....nnn",
+	],
+	# --- Loại nhiệm vụ
+	&"nhiem_vu_chinh": [
+		".......", "..rrrrr", ".rRRRRR", ".rRYYYY", ".rRYYrr", ".rRYrYY", ".rRYrrr",
+		".rRYrYY", ".rRYrrr", ".rRYYrY", ".rRYYrY", ".rRYYYY", ".rRRRRR", "..rrrrr",
+	],
+	&"nhiem_vu_phu": [
+		"..............", ".OooooooooooO.", ".OwwwwwwwwwwO.", "..WWWWWWWWWW..", "..WuuuuuuuWW..",
+		"..WWWWWWWWWW..", "..WuuuuuWWWW..", "..WWWWWWWWWW..", "..WuuuuuuWWW..", "..WWWWWWWRRW..",
+		"..WWWWWWWRRW..", ".OwwwwwwwwwwO.", ".OooooooooooO.", "..............",
+	],
+	&"nhiem_vu_huynh_de": [
+		"..............", "..kkk....kkk..", ".kkkkk..kkkkk.", ".kFFFk..kFFFk.", ".FFFFF..FFFFF.",
+		".fFFFf..fFFFf.", "..fff....fff..", ".rRRRr..nbbbn.", "rRRRRRFFbbbbbn", "rRRRRFFFFbbbbn",
+		"rRRRRRFFbbbbbn", "rRyyyRrnbyyybn", "rRRRRRrnbbbbbn", ".rRRRr..nbbbn.",
 	],
 	# --- Kiểu né theo tải trọng
 	&"ne_nhanh": [

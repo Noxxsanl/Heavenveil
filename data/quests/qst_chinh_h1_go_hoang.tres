@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/quest_data.gd" id="1_d4h6f"]
+[ext_resource type="Script" path="res://data/classes/quest_stage.gd" id="2_uads8"]
+[ext_resource type="Script" path="res://data/classes/quest_objective.gd" id="3_vkka7"]
+
+[sub_resource type="Resource" id="Resource_at4km"]
+script = ExtResource("3_vkka7")
+target = &"npc_lao_ngu"
+hint = "Nói chuyện với Lão Ngư"
+
+[sub_resource type="Resource" id="Resource_bsn8o"]
+script = ExtResource("2_uads8")
+id = &"s1"
+journal_text = "Bến nước có người chèo đò già. Hỏi ông ta xem đây là đâu."
+objectives = Array[ExtResource("3_vkka7")]([SubResource("Resource_at4km")])
+next_stage = &"s2"
+
+[sub_resource type="Resource" id="Resource_p5oj4"]
+script = ExtResource("3_vkka7")
+type = &"reach"
+target = &"area_test_go_hoang"
+hint = "Tới gò hoang"
+
+[sub_resource type="Resource" id="Resource_jj2px"]
+script = ExtResource("2_uads8")
+id = &"s2"
+journal_text = "Lão Ngư chỉ về phía bắc: qua cầu ván, lên dốc là tới gò hoang."
+objectives = Array[ExtResource("3_vkka7")]([SubResource("Resource_p5oj4")])
+next_stage = &"s3"
+
+[sub_resource type="Resource" id="Resource_dj8rr"]
+script = ExtResource("3_vkka7")
+type = &"kill"
+target = &"enm_linh_chap_phap"
+count = 3
+hint = "Hạ lính Chấp Pháp"
+
+[sub_resource type="Resource" id="Resource_h4piw"]
+script = ExtResource("2_uads8")
+id = &"s3"
+journal_text = "Ba cung thủ Chấp Pháp canh trên gò. Áp sát thì chúng chỉ còn biết đá."
+objectives = Array[ExtResource("3_vkka7")]([SubResource("Resource_dj8rr")])
+next_stage = &"s4"
+
+[sub_resource type="Resource" id="Resource_kb428"]
+script = ExtResource("3_vkka7")
+type = &"flag"
+target = &"f_h1_trai_da_chiem"
+hint = "Dựng cờ Tụ Nghĩa"
+
+[sub_resource type="Resource" id="Resource_iu1vu"]
+script = ExtResource("2_uads8")
+id = &"s4"
+journal_text = "Gò đã trống. Kéo lá cờ Tụ Nghĩa lên, cho người trốn trong lau biết đường mà về."
+objectives = Array[ExtResource("3_vkka7")]([SubResource("Resource_kb428")])
+next_stage = &"s5"
+
+[sub_resource type="Resource" id="Resource_pxcbm"]
+script = ExtResource("3_vkka7")
+target = &"npc_lao_ngu"
+hint = "Báo tin cho Lão Ngư"
+
+[sub_resource type="Resource" id="Resource_dk5wo"]
+script = ExtResource("2_uads8")
+id = &"s5"
+journal_text = "Cờ đã bay trên gò. Về bến báo cho Lão Ngư một tiếng."
+objectives = Array[ExtResource("3_vkka7")]([SubResource("Resource_pxcbm")])
+
+[resource]
+script = ExtResource("1_d4h6f")
+id = &"qst_chinh_h1_go_hoang"
+title = "Gò Hoang"
+summary = "Chấp Pháp Đường chiếm gò đất phía bắc đầm, nơi dân chài mất thuyền từng nương thân."
+kind = &"chinh"
+faction = &"fac_tan_tu"
+giver = &"npc_lao_ngu"
+start_area = &"test_systems"
+stages = Array[ExtResource("2_uads8")]([SubResource("Resource_bsn8o"), SubResource("Resource_jj2px"), SubResource("Resource_h4piw"), SubResource("Resource_iu1vu"), SubResource("Resource_dk5wo")])
+reward_linh_thach = 1000
+reward_reputation = Dictionary[StringName, int]({
+&"fac_tan_tu": 1
+})

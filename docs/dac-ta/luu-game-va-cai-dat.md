@@ -2,7 +2,7 @@
 
 > **Phạm vi:** S12 (SaveManager, cài đặt, menu chính và tạm dừng, GitHub Actions). Phần đổi phím bắt đầu từ S6.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "UI / UX" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S6 và S12; [kien-truc.md](../kien-truc.md), mục 4 và 14.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Ô lưu và thời điểm lưu
 
@@ -60,8 +60,8 @@
 	],
 	"next_item_uid": 8,
 	"world": {
-		"last_linh_dai": "ld_test_01",
-		"discovered_linh_dai": {"ld_test_01": {"name": "Linh Đài Bến Lau", "level": "res://levels/test/test_systems.tscn"}},
+		"last_linh_dai": "ld_test_02",
+		"discovered_linh_dai": {"ld_test_02": {"name": "Linh Đài Bến Nước", "level": "res://levels/test/test_systems.tscn"}},
 		"tan_niem": {"level": "res://levels/test/test_systems.tscn", "position": [12.5, 0.0, -4.25], "amount": 1800},
 		"flags": {"chest_test_01": true, "f_h1_trai_da_chiem": true, "boss_ha_ba": true},
 		"gathered_temp": ["gather_test_02"],

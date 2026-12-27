@@ -1,3 +1,4 @@
+@tool
 class_name QuestObjective
 extends Resource
 ## Một mục tiêu của một bước nhiệm vụ: docs/dac-ta/nhiem-vu-va-hoi-thoai.md, mục 1 và 2.

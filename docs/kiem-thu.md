@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
 > **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Các tầng kiểm thử
 
@@ -70,6 +70,11 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_arts` (nhanh) | Từng Bí Kỹ, phép, pháp bảo, đan: sát thương, tầm, tiêu hao, hồi chiêu, buff, hủy bằng né, hết đồ, thiếu yêu cầu, ngưỡng Đạo Tâm |
 | `test_crafting` (nhanh) | Rèn, thăng phẩm, luyện đan, mua bán, hồ lô, rơi đồ, thu thập, Vạn Thú Lục trong `GameState` và trong trận: đúng giá, đúng chỉ số, thiếu gì thì không mất gì; bảng rơi thử 10.000 lần; dược dẫn khi uống thật; hạ 30 con thì +5% |
 | `test_crafting_menus` (nhanh) | Các màn Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục bấm bằng tay cầm và chuột; đi bộ tới được từng trạm, từng điểm hái. Dùng cảnh `test_boss_ha_ba` |
+| `test_quests` (nhanh) | `QuestManager`, cờ, lựa chọn, danh vọng trong `GameState`, không cần đi lại: bảy loại mục tiêu, rẽ nhánh, thưởng, tự nhận khi vào khu, giao đồ, ghi ra rồi đọc lại |
+| `test_dialogue` (nhanh) | Bắt chuyện, chữ hiện dần, chọn câu trả lời bằng phím, tay cầm, chuột; bị đánh lúc đang nói; mọi file thoại: câu vừa khung, font đủ ký tự, tên người nói có trong bảng `npcs`, lối nào cũng tới được chỗ hết lời |
+| `test_world` (nhanh) | Khu Gò Hoang trong `main.tscn`: rương, lối tắt, cột cờ giữ nguyên sau khi nghỉ và sau khi đổi khu; truyền tống hai chiều; biển chỉ đường; chết ở khu khác, cả giữa trận boss; quái lên xuống gò, tên bay chếch |
+| `test_quest_log` (nhanh) | Nhật ký nhiệm vụ, màn truyền tống bấm bằng tay cầm và chuột; bố cục ở 1600×1080 và 1920×1080, cả khung thoại dài nhất |
+| `test_sample_quests` (nhanh) | Ba nhiệm vụ mẫu chơi trọn như người chơi: đi bộ bằng phím, nói chuyện, chọn, hái mỏ, dựng cờ; làm theo thứ tự khác cũng xong. Quái thì hạ bằng một đòn cho sẵn |
 | `test_radial` (nhanh) | Vòng chọn bằng tay cầm và chuột: chạm, giữ, chế độ nhấn, thời gian chậm, trúng đòn, né, bấm Đánh, đang khóa mục tiêu; ô Pháp trên HUD |
 | `test_gear_menus` (nhanh) | Trang bị, Túi Càn Khôn, Tâm Khiếu, Bí Kỹ, Đột phá, Tẩy tủy bấm bằng tay cầm; vài thao tác bằng chuột; nút Y dùng đúng Bí Kỹ vừa lắp. Dùng cảnh `test_boss_ha_ba` |
 | `test_gear_layout` (nhanh) | Túi có đủ mọi món, đi qua từng món ở từng màn, ở 1600×1080 và 1920×1080: không gì ra ngoài khung, không chữ nào bị cắt. Thêm món tên dài thì chạy bài này |
@@ -106,6 +111,8 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 - Điều hướng menu của Godot chỉ nhận phím tới ngoài nhịp vật lý: `await process_frame` trước khi gửi phím cho menu.
 - Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
 - Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), nhấn phím và nút tay cầm cho menu (`press_key()`, `press_pad()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
+- Từ S11 `kit.gd` có thêm `walk_to()` (đi bộ bằng phím theo navmesh, né người chắn đường), `hold_move()`, `kill()`. Bài chạy trong `main.tscn` thì sửa `scene_path()`, xem `test_world.gd`.
+- Sửa file `.dialogue` thì nhập lại asset (`<godot> --headless --path . --import`) trước khi chạy bài thử.
 - Từ S9, `kit.gd` giữ người chơi ở mức né thường (`load_part()` trả về 0,5), để số đo của các bài cũ còn so được. Bài cần tải trọng thật thì viết lại hàm đó, trả về −1. Mặc đồ, dạy phép trong bài thử: `wear(ô, id)`, `teach(id)`.
 - Thử chuột trên menu thì đặt `root.size = Vector2i(1920, 1080)` trước: cửa sổ lúc `--headless` nhỏ xíu, chuột không chạm tới nút nào mà bài thử vẫn đạt suông. Kiểm thêm `is_hovered()`.
 
@@ -122,7 +129,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `levels/test/test_dodge.tscn` | Một vùng đòn quanh bù nhìn, 2 giây một lượt: lượt chớp trắng xen lượt chớp đỏ có âm trầm. Để tập Né Chuẩn và Phản kích mà không vướng quái. Chỉ tiêu né: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
 | `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Từ S10, bên phải chỗ vào có sạp hàng, Lò Rèn, Đan Phòng; dọc lối đi có chín điểm hái và mỏ (`GatherPoints`). Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Hạ được boss thì 6 giây sau hiện bảng kết quả (S6); chọn "Ở lại" để nhặt đồ và chế tạo tiếp (S10). Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
 | `levels/test/test_thi_luyen.tscn` | **Thí Luyện**, đấu trường 10 phút của cổng M1 (S6-02): sân 22×22 m, quái ra theo đợt từ 8 chỗ quanh sân, 12 đợt rồi quay vòng từ đợt 7; bảng đợt ở `data/waves/thi_luyen.tres`. Có Linh Đài "Sân Luyện": nghỉ hoặc chết giữa đợt thì đánh lại đợt đó. Hết giờ thì đánh nốt đợt đang dở rồi hiện bảng kết quả. Bản debug vào thẳng một đợt bằng `--wave=12` sau dấu `--`. Vào từ màn hình chính | S6 |
-| `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
+| `levels/test/test_systems.tscn` | Khu **Gò Hoang**, bản đồ thử của S12-05, dựng từ S11. Hai Linh Đài (Bến Nước, Gò Hoang), sạp hàng, Lò Rèn, Đan Phòng, tám điểm hái, bốn người nói chuyện được, ba nhiệm vụ mẫu, bảy chỗ quái (ba lính Chấp Pháp trên gò, hai Thủy tặc, một tinh anh, thủy quỷ theo nhiệm vụ), rương, lối tắt, cột cờ, biển chỉ đường sang Bến Lau. Bấm F6 trên cảnh này thì nó tự chuyển vào `main.tscn` | S11 |
 
 ## 4. Công cụ debug
 
@@ -166,11 +173,12 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `give <id> [n]` | `give con_hoi_xuan_dan 5` | Thêm vật phẩm vào túi; `give all` là mỗi thứ một ít, nguyên liệu mỗi loại 20 | S9 |
 | `kills <enemy_id> <n>` | `kills enm_thuy_tac 29` | Cộng số con đã hạ trong Vạn Thú Lục | S10 |
 | `affinity <id>` | `affinity aff_cuong` | Phú linh vũ khí đang cầm; `none` thì gỡ | S9 |
-| `flag <id> [true/false]` | `flag f_hd_thiet_ty true` | Đặt cờ; ví dụ này mở công thức rèn Cường Hóa Thạch | S10 |
-| `quest <id> start/complete/reset` | `quest qst_hd_thiet_ty start` | Điều khiển nhiệm vụ | S11 |
+| `flag <id> [true/false]` | `flag f_h1_trai_da_chiem true` | Bật tắt cờ; ví dụ này là gò đã dựng cờ. Không kèm gì thì liệt kê | S10 |
+| `quest [<id> start/complete/reset]` | `quest qst_hd_thiet_ty start` | Nhận, làm xong hoặc làm lại nhiệm vụ; không kèm gì thì liệt kê | S11 |
 | `dao_tam <n>` | `dao_tam 30` | Đặt Đạo Tâm, −100 tới 100 | S9 |
-| `rep <faction_id> <bậc>` | `rep fac_tan_tu 2` | Đặt danh vọng | S11 |
-| `tp <linh_dai_id>` | `tp ld_test_02` | Truyền tống | S11 |
+| `di_hoa <n>` | `di_hoa 10` | Tăng Dị Hóa | S11 |
+| `rep [<faction_id> <bậc>]` | `rep fac_tan_tu 2` | Đặt danh vọng 0–4; không kèm gì thì liệt kê đủ chín phe, hội | S11 |
+| `tp [<linh_dai_id>]` | `tp ld_test_03` | Truyền tống tới Linh Đài đã thắp; không kèm gì thì liệt kê | S11 |
 | `save`, `load` | | Như F5, F9 | S12 |
 
 **Báo lỗi bằng F8**
@@ -223,7 +231,7 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Project → Export → preset Windows Desktop. Bản cho người chơi thử: bỏ chọn "Export With Debug" (chỉ còn F8). Bản tự thử: chọn "Export With Debug" để có đủ phím debug.
 - [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
 - [ ] Hoặc xuất bằng dòng lệnh từ thư mục dự án, không cần mở editor: `<godot> --headless --path . --export-debug "Windows Desktop" build/windows/Heavenveil.exe` (`--export-release` cho bản người chơi thử). `<godot>` là file `Godot_v4.8-stable_win64_console.exe` đã cài; tạo thư mục `build/windows/` trước nếu chưa có. Preset `Windows Desktop` nằm trong `export_presets.cfg` (đã bật Embed PCK); máy cần export templates đúng phiên bản Godot ([SETUP.md](SETUP.md), mục 5).
-- [ ] Tab Resources của preset, ô lọc file kèm thêm: `art/licenses/*` (đã đặt ở S2), để giấy phép font đi cùng bản build như [CREDITS.md](../CREDITS.md) yêu cầu; Godot không tự xuất file `.txt`. Có `audio/licenses/` thì thêm vào đây.
+- [ ] Tab Resources của preset, ô lọc file kèm thêm: `art/licenses/*, addons/*/LICENSE` (đã đặt), để giấy phép của font và addon đi cùng bản build như [CREDITS.md](../CREDITS.md) yêu cầu; Godot không tự xuất file `.txt`. Có `audio/licenses/` thì thêm vào đây.
 - [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tools/data/*, tests/*` (đã đặt), để công cụ và test không nằm trong bản build.
 - [ ] Dữ liệu vào đủ bản build: đổi class trong `data/classes/` thì mở bản vừa xuất, đánh thử một trận. Lỗi đã gặp: [kien-truc.md](kien-truc.md), mục 10.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.

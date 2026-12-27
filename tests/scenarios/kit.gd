@@ -6,7 +6,7 @@ extends Node
 ## Nhóm của quái do bài thử tự dựng.
 const SPAWNED := &"thu"
 
-var arena: Node3D
+var arena: Node
 var player: Player
 var passed := 0
 var failed := 0
@@ -219,6 +219,66 @@ func teach(id: StringName) -> SkillData:
 func park_player(at: Vector3) -> void:
 	player.velocity = Vector3.ZERO
 	player.global_position = at
+	await ticks(2)
+
+
+## Cho người chơi chạy bằng phím di chuyển, theo navmesh của cảnh, tới cách chỗ này stop mét. Trả về false nếu
+## kẹt, không có đường, hoặc quá limit nhịp.
+func walk_to(at: Vector3, stop := 0.4, limit := 1500) -> bool:
+	var map := player.get_world_3d().navigation_map
+	var from := player.global_position
+	var path := NavigationServer3D.map_get_path(map, from, at, true)
+	var next := 0
+	var arrived := false
+	# NPC không có trong navmesh: đứng yên một chỗ nghĩa là đang húc vào ai đó, thì bước ngang ra
+	var last := from
+	var stuck := 0
+	var sidestep := 0
+	for i: int in limit:
+		var here := player.global_position
+		stuck = stuck + 1 if here.distance_to(last) < 0.02 else 0
+		last = here
+		if stuck > 10:
+			stuck = 0
+			sidestep = 25
+		if Vector2(here.x - at.x, here.z - at.z).length() <= stop:
+			arrived = true
+			break
+		while next < path.size() - 1 and Vector2(here.x - path[next].x, here.z - path[next].z).length() < 0.3:
+			next += 1
+		if path.is_empty():
+			break
+		var toward := player._view_basis().inverse() * (path[next] - here)
+		if sidestep > 0:
+			sidestep -= 1
+			toward = toward.rotated(Vector3.UP, PI * 0.5)
+		hold_move(Vector2(toward.x, toward.z).normalized())
+		await physics_frame
+	hold_move(Vector2.ZERO)
+	await ticks(8)
+	if not arrived:
+		print("  (đi từ %.1v tới %.1v thì dừng ở %.1v, trạng thái %s)" % [from, at, player.global_position, state()])
+	return arrived
+
+
+## Giữ phím di chuyển về hướng này trên màn hình; bằng 0 là thả hết.
+func hold_move(direction: Vector2) -> void:
+	var strengths: Dictionary[StringName, float] = {
+		&"move_left": -direction.x, &"move_right": direction.x, &"move_up": -direction.y, &"move_down": direction.y,
+	}
+	for action: StringName in strengths:
+		if strengths[action] > 0.0:
+			Input.action_press(action, strengths[action])
+		else:
+			Input.action_release(action)
+
+
+## Hạ con quái này bằng một đòn đủ mạnh, không cần đánh thật.
+func kill(enemy: EnemyBase) -> void:
+	var blow := DamageInfo.new()
+	blow.amount = 1000000.0
+	enemy.health.apply_damage(blow)
+	enemy.machine.transition_to(&"Dead", {"info": blow})
 	await ticks(2)
 
 

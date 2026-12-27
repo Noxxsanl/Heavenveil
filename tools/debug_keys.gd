@@ -45,6 +45,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	# Biến static còn giữ giá trị của cảnh trước, trong khi khung vùng chém của F1 thì không
 	DamageNumbers.enabled = false
+	# Trong main.tscn, khu được gắn sau node này nên level_look tới muộn hơn
+	_start_benchmark.call_deferred()
+
+
+func _start_benchmark() -> void:
 	if is_instance_valid(level_look) and OS.get_cmdline_user_args().has(BENCHMARK_ARGUMENT):
 		var benchmark := Benchmark.new()
 		benchmark.level_look = level_look

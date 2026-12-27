@@ -54,4 +54,16 @@ func _process(_delta: float) -> void:
 		"Tải %.1f/%.0f · %s" % [player.loadout.weight, player.stats.value(&"max_equip_load"),
 				player.loadout.load_kind()],
 		"Tốc độ thời gian: %.2f" % Engine.time_scale,
+		"Đạo Tâm %d · Dị Hóa %d" % [GameState.dao_tam, GameState.di_hoa],
+		_reputation(),
 	])
+
+
+## Danh vọng khác 0, mỗi phe một dòng.
+func _reputation() -> String:
+	var lines: PackedStringArray = []
+	for id: StringName in GameState.reputation:
+		if GameState.reputation_rank(id) > 0:
+			lines.append("%s: %d (%s)" % [(Database.get_data(id) as FactionData).name,
+					GameState.reputation_rank(id), GameState.reputation_name(id)])
+	return "Danh vọng: —" if lines.is_empty() else "\n".join(lines)

@@ -9,6 +9,10 @@ const FADE_TIME := 0.5
 const ICON_SIZE := 32.0
 const OUTLINE := Color(0.122, 0.094, 0.114)
 
+# Đang nói chuyện: đồ nhận được gom lại, nói xong mới hiện. ID → số lượng
+var _is_waiting := false
+var _waiting: Dictionary[StringName, int] = {}
+
 
 ## Một dòng đang hiện.
 class Line:
@@ -23,9 +27,24 @@ func _ready() -> void:
 	EventBus.item_collected.connect(_on_item_collected)
 
 
-func _on_item_collected(id: StringName, count: int) -> void:
-	if get_tree().paused or not is_visible_in_tree():
+## Gom đồ lại chưa hiện; HUD gọi khi bắt đầu và khi thôi nói chuyện.
+func wait(on: bool) -> void:
+	_is_waiting = on
+	if on:
 		return
+	for id: StringName in _waiting:
+		_show_item(id, _waiting[id])
+	_waiting.clear()
+
+
+func _on_item_collected(id: StringName, count: int) -> void:
+	if _is_waiting:
+		_waiting[id] = _waiting.get(id, 0) + count
+	elif not get_tree().paused and is_visible_in_tree():
+		_show_item(id, count)
+
+
+func _show_item(id: StringName, count: int) -> void:
 	var line := _line_of(id)
 	if line == null:
 		if get_child_count() >= MAX_LINES:

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dcjx4kxeak6jq"
+path="res://.godot/imported/dan_chai.dialogue-4631a2556eb16c1aa1f0b156f8467663.tres"
+
+[deps]
+
+source_file="res://dialogue/test/dan_chai.dialogue"
+dest_files=["res://.godot/imported/dan_chai.dialogue-4631a2556eb16c1aa1f0b156f8467663.tres"]
+
+[params]
+
+defaults=true

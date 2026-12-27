@@ -28,7 +28,7 @@ func _ready() -> void:
 	# Đứng ở chỗ đánh xuống, không đi theo người niệm
 	top_level = true
 	_hitbox.hit.connect(struck.emit)
-	_stop()
+	stop()
 
 
 func _physics_process(delta: float) -> void:
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	var width := maxf(1.0 - _time / BOLT_TIME, 0.05)
 	_bolt.scale = Vector3(width, 1.0, width)
 	if _time >= LIFE_TIME:
-		_stop()
+		stop()
 
 
 ## Đánh xuống mặt đất ở điểm này.
@@ -68,7 +68,8 @@ func is_idle() -> bool:
 	return not is_physics_processing()
 
 
-func _stop() -> void:
+## Tắt ngay, dù đang đánh dở.
+func stop() -> void:
 	_hitbox.end()
 	visible = false
 	set_physics_process(false)

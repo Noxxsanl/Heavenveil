@@ -2,7 +2,7 @@
 
 > **Dành cho:** người làm dự án trên Windows 10/11, khi dựng máy lần đầu hoặc clone repo về máy mới.
 > **Phạm vi:** công cụ cần cho Giai đoạn 0–2 và phần dựng dự án của sprint S1 (việc S1-01 → S1-04).
-> **Cập nhật:** 26/12/2026.
+> **Cập nhật:** 28/12/2026.
 
 ## Mục lục
 
@@ -400,6 +400,6 @@ Mở Godot **đúng phiên bản đã chốt** → Project Manager → **Import*
 | godot-tools (VS Code) | | |
 | Aseprite Wizard (addon) | | |
 | Python, openpyxl | 3.12, 3.1.5 | 26/12/2026 |
-| Dialogue Manager (addon, từ S11) | | |
+| Dialogue Manager (addon, từ S11) | 4.3.0 | 28/12/2026 |
 
 Addon mới: ghi cả vào [CREDITS.md](../CREDITS.md), mục 2.

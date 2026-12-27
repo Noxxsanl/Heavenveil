@@ -85,6 +85,10 @@ const TABS := {
 		"script": preload("res://data/classes/faction_data.gd"), "prefixes": ["fac_"],
 		"required": ["name", "kind", "rank_names"],
 	},
+	"npcs": {
+		"script": preload("res://data/classes/npc_data.gd"), "prefixes": ["npc_"],
+		"required": ["name"],
+	},
 }
 ## Tab mà nhiều dòng cùng ID gộp thành một Resource: mỗi dòng là một phần tử của entries.
 const GROUPED := {

@@ -6,6 +6,8 @@ extends Node3D
 
 const PICK_UP := preload("res://audio/sfx/sfx_nhat_do.wav")
 const BALANCE := preload("res://data/balance.tres")
+## Nhóm của những đốm sáng có vật phẩm truyện.
+const STORY_GROUP := &"story_loot"
 ## Nhặt được khi lệch cao thấp nhiều nhất chừng này mét.
 const PICK_HEIGHT := 1.6
 ## Vật phẩm truyện bay tới ngực người chơi, mỗi giây nhanh thêm chừng này mét.
@@ -42,9 +44,18 @@ static func spill(scene: PackedScene, dropped: Dictionary[StringName, int], from
 	place.add_child.call_deferred(drop)
 
 
+## Sắp bỏ khu mà còn vật phẩm truyện chưa nhặt: vào thẳng túi. Quay lại thì đốm sáng không còn, boss đã hạ
+## cũng không hiện lại để rơi lần nữa.
+static func claim_story(tree: SceneTree) -> void:
+	for node: Node in tree.get_nodes_in_group(STORY_GROUP):
+		(node as LootDrop)._pick_up()
+
+
 func _ready() -> void:
 	for id: StringName in items:
 		_is_story = _is_story or id.begins_with("key_")
+	if _is_story:
+		add_to_group(STORY_GROUP)
 	_story.visible = _is_story
 	_wisp.scale = Vector3.ONE * 0.2
 	create_tween().tween_property(_wisp, ^"scale", Vector3.ONE, BALANCE.loot_pick_delay).set_trans(Tween.TRANS_BACK)
@@ -69,6 +80,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _pick_up() -> void:
+	if is_queued_for_deletion():
+		return
 	set_physics_process(false)
 	for id: StringName in items:
 		GameState.give_item(id, items[id])

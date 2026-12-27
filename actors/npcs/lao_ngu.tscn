@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/npcs/npc.tscn" id="base"]
+[ext_resource type="Resource" path="res://dialogue/test/lao_ngu.dialogue" id="dialogue"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hat"]
+resource_name = "hat"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.78, 0.68, 0.4, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hat_dark"]
+resource_name = "hat_dark"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.58, 0.49, 0.27, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beard"]
+resource_name = "beard"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.8, 0.8, 0.76, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat"]
+top_radius = 0.02
+bottom_radius = 0.34
+height = 0.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat_rim"]
+top_radius = 0.34
+bottom_radius = 0.345
+height = 0.02
+radial_segments = 12
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_beard"]
+size = Vector3(0.13, 0.2, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_moustache"]
+size = Vector3(0.12, 0.022, 0.03)
+
+[node name="LaoNgu" instance=ExtResource("base")]
+npc_id = &"npc_lao_ngu"
+dialogue = ExtResource("dialogue")
+colors = Dictionary[StringName, Color]({
+&"robe": Color(0.44, 0.33, 0.25, 1),
+&"robe_dark": Color(0.31, 0.23, 0.19, 1),
+&"pants": Color(0.36, 0.34, 0.31, 1),
+&"rope": Color(0.63, 0.54, 0.28, 1),
+&"hair": Color(0.76, 0.77, 0.73, 1),
+&"tie": Color(0.45, 0.38, 0.3, 1),
+&"skin": Color(0.74, 0.52, 0.39, 1),
+&"straw": Color(0.55, 0.46, 0.29, 1)
+})
+
+[node name="HatTop" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.01)
+material_override = SubResource("ShaderMaterial_hat")
+mesh = SubResource("CylinderMesh_hat")
+
+[node name="HatRim" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0.01)
+material_override = SubResource("ShaderMaterial_hat_dark")
+mesh = SubResource("CylinderMesh_hat_rim")
+
+[node name="Beard" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(-1, 0, 0, 0, -0.990268, -0.139173, 0, -0.139173, 0.990268, 0, -0.02, -0.1)
+material_override = SubResource("ShaderMaterial_beard")
+mesh = SubResource("PrismMesh_beard")
+
+[node name="Moustache" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, -0.118)
+material_override = SubResource("ShaderMaterial_beard")
+mesh = SubResource("BoxMesh_moustache")
+
+[editable path="Model"]

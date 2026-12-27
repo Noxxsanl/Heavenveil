@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_shq7c"]
+
+[resource]
+script = ExtResource("1_shq7c")
+id = &"fac_long_toc"
+name = "Long Tộc"
+description = "Hậu duệ rồng thượng cổ ẩn ở Long Uyên. Muốn nối lại long mạch đã bị chém."
+rank_names = Array[String](["Quen Mặt", "Tin Cậy", "Thân Tín", "Tâm Phúc"])

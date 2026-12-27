@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_thap_sao.wav" id="11_level_up"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_dot_pha.wav" id="12_realm"]
 [ext_resource type="Script" path="res://ui/hud/pickup_list.gd" id="13_pickups"]
+[ext_resource type="Script" path="res://ui/quest/quest_tracker.gd" id="14_tracker"]
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
 offsets = PackedFloat32Array(0.45, 0.72, 1)
@@ -291,16 +292,46 @@ theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Pickups" type="VBoxContainer" parent="Status"]
+[node name="Side" type="VBoxContainer" parent="Status"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -432.0
+offset_left = -472.0
 offset_top = 88.0
 offset_right = -32.0
-offset_bottom = 200.0
+offset_bottom = 288.0
 grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="QuestTracker" type="VBoxContainer" parent="Status/Side"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+script = ExtResource("14_tracker")
+
+[node name="QuestTitle" type="Label" parent="Status/Side/QuestTracker"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.878, 0.627, 1)
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="QuestGoal" type="Label" parent="Status/Side/QuestTracker"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="Pickups" type="VBoxContainer" parent="Status/Side"]
+unique_name_in_owner = true
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 script = ExtResource("13_pickups")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/portraits/chan_dung_lao_ngu.png" id="1_tjsh7"]
+[ext_resource type="Script" path="res://data/classes/npc_data.gd" id="2_08alx"]
+
+[resource]
+script = ExtResource("2_08alx")
+id = &"npc_lao_ngu"
+name = "Lão Ngư"
+description = "Ông lão chèo đò ở bến Lạc Thủy. Biết mặt từng kẻ trốn trong lau, và chưa từng khai với ai."
+icon = ExtResource("1_tjsh7")

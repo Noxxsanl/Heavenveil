@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_8841w"]
+
+[resource]
+script = ExtResource("1_8841w")
+id = &"fac_thien_dao"
+name = "Thiên Đạo"
+description = "Kẻ cai trị ở Thiên Khuyết trên mây và các tông môn chư hầu. Giữ Phong Thiên Trận bằng mọi giá."
+rank_names = Array[String](["Quen Mặt", "Tin Cậy", "Thân Tín", "Tâm Phúc"])

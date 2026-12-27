@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_1o4ku"]
+
+[resource]
+script = ExtResource("1_1o4ku")
+id = &"fac_tan_tu"
+name = "Tán Tu"
+description = "Tu sĩ không môn phái, sống ở chợ tán tu và hắc thị. Sống sót trước, cơ duyên tính sau."
+rank_names = Array[String](["Quen Mặt", "Tin Cậy", "Thân Tín", "Tâm Phúc"])

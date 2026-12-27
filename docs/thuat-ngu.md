@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -220,8 +220,12 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Cửa sương | Cửa vào đấu trường: mở thì đi xuyên qua được, vào trận thì đóng | Fog gate | `FogGate` |
 | Nước sâu | Chỗ ngập ở phase 2 của Hà Bá: chạy chậm, né ngắn | Deep water | `DeepWater`, `deep_water_run` |
 | Chỗ đứng an toàn | Vị trí trên mặt đất ghi mỗi 0,5 giây, để đặt Tàn Niệm | Safe spot | `Player.safe_spot` |
-| Truyền tống | Đi nhanh giữa các Linh Đài | Fast travel | `fast_travel` |
-| Lối tắt | Cửa mở một chiều về Linh Đài | Shortcut | `shortcut` |
+| Truyền tống | Đi nhanh giữa các Linh Đài đã thắp | Fast travel | `SceneManager.travel_to()`, `TravelMenu` |
+| Biển chỉ đường | Đi bộ sang khu bên cạnh | Signpost | `Signpost` |
+| Lối tắt | Cửa cài then, mở từ một phía, mở rồi thì thông mãi | Shortcut | `ShortcutGate`; `shortcut_<khu>_<số>` |
+| Rương | Mở một lần, đồ vào thẳng túi | Chest | `Chest`; `chest_<khu>_<số>` |
+| Vật thể bền vững | Rương, lối tắt…: đổi một lần rồi giữ mãi | Persistent object | `PersistentObject`, `uid` |
+| Vùng | Chỗ có tên trong khu, bước vào thì nhiệm vụ biết | Area | `AreaTrigger`; `area_<khu>_<chỗ>` |
 | Tụ Nghĩa Trại | Sơn trại của người chơi | Camp | `camp` |
 | Huynh đệ | 12 đồng đội ở trại | Sworn Brothers | `huynh_de` |
 | Tiền Trang | Gửi Linh Thạch để không mất khi chết | Bank | `bank` |
@@ -232,9 +236,17 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Tinh Phách | 108 mảnh sưu tầm | Star Shard | `tinh_phach` |
 | Đạo Tâm | Thanh chính – ma, từ −100 đến +100 | Dao Heart | `dao_tam` |
 | Dị Hóa | Mức nhiễm Ngoại Vực, 0 đến 100 | Aberration | `di_hoa` |
-| Danh vọng | Bậc 0–4 với mỗi phe và hội | Reputation | `reputation` |
+| Danh vọng | Bậc 0–4 với mỗi phe và hội; bậc 0 hiện "Người lạ" | Reputation | `reputation`, `change_reputation()` |
 | Đạo lộ | Chuỗi nhiệm vụ của một phe | Path | `dao_lo` |
-| Nhiệm vụ | | Quest | `quest`, `QuestData` |
+| Nhiệm vụ | | Quest | `quest`, `QuestData`, `QuestManager` |
+| Bước, mục tiêu | Một nhiệm vụ đi qua nhiều bước, mỗi bước có một hay nhiều mục tiêu | Stage, Objective | `QuestStage`, `QuestObjective` |
+| Nhật ký nhiệm vụ | Màn xem việc đang làm, đã xong | Quest log | `QuestLog` |
+| Theo dõi | Nhiệm vụ hiện trên HUD | Track | `QuestManager.track()`, `QuestTracker` |
+| Nói chuyện, khung thoại | | Talk, Dialogue box | trạng thái `Talk`; `DialogueBox`, file `.dialogue` |
+| Câu trả lời, lựa chọn | Lựa chọn được ghi lại và chỉ chọn một lần | Reply, Choice | `response`; `record_choice()`, `choices` |
+| Người nói chuyện được | | NPC | `Npc`, `NpcData`; ID `npc_` |
+| Chân dung | Hình người nói trong khung thoại | Portrait | `art/portraits/` |
+| Điều kiện có mặt | Khi nào một người, một vật có mặt trong khu | World condition | `WorldCondition`; `appears` |
 | Cờ thế giới | Đánh dấu việc đã xảy ra | World flag | `flag` |
 | Hồi | Màn truyện; Mở đầu là Hồi 0 | Act | `act`; `h0`…`h5` |
 | Luân Hồi | Chơi lại sau khi phá đảo | New Game+ | `new_game_plus` |

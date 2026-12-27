@@ -3,7 +3,7 @@
 > **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
 > **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Nguyên tắc
 
@@ -187,7 +187,7 @@ Dòng thời gian một cú né thường:
 - **Bí Kỹ:** dùng Bí Kỹ đang lắp trên vũ khí đang cầm. Nhất Thiểm lướt tới 4 m trong khung hiệu lực, chém xuyên qua; hướng lướt là hướng của mục tiêu tự nhắm, trong 5,9 m (quãng lướt cộng tầm chém), nếu không có thì theo hướng ngắm. Lướt xuyên qua thân địch mà không đẩy nó đi; hết đà khi còn ở trong thân một con to thì được trườn ra ngoài. Vách thì chặn lại. Không bất tử khi lướt.
 - **Hướng ngắm** (QĐ-032): bấm bằng chuột hoặc bàn phím thì theo con trỏ, bấm bằng tay cầm thì theo hướng cần; đang khóa mục tiêu thì luôn về phía nó.
 - **Pháp:** chạm rồi thả trước 0,25 giây là dùng món đang chọn trong vòng chọn; món có tác dụng lúc thả nút.
-- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`). Hồi 0,3 giây, né được từ 0,4 giây. Sức mạnh gốc 90 ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13), hệ số đòn 1,3 và Thế 15 (đề xuất), nhân thêm bậc ăn theo của pháp khí ([du-lieu.md](../du-lieu.md), mục 5.5). Chạm gì cũng nổ, mỗi lá bùa chỉ trúng một địch; đứng sát vách mà niệm thì nổ ngay trên vách. Trúng thì khựng hình và rung như đòn kiếm. Niệm xong thì nhắm lại một lần, nên mục tiêu dời chỗ trong lúc niệm vẫn trúng.
+- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`); kẻ bị nhắm đứng cao thấp hơn quá 0,2 m thì phù bay chếch (đề xuất (S11)). Hồi 0,3 giây, né được từ 0,4 giây. Sức mạnh gốc 90 ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13), hệ số đòn 1,3 và Thế 15 (đề xuất), nhân thêm bậc ăn theo của pháp khí ([du-lieu.md](../du-lieu.md), mục 5.5). Chạm gì cũng nổ, mỗi lá bùa chỉ trúng một địch; đứng sát vách mà niệm thì nổ ngay trên vách. Trúng thì khựng hình và rung như đòn kiếm. Niệm xong thì nhắm lại một lần, nên mục tiêu dời chỗ trong lúc niệm vẫn trúng.
 - Bị đánh cắt ngang khi đang niệm thì không mất Linh Lực. Bí Kỹ đã trừ lúc bấm nên bị cắt ngang vẫn mất.
 - Giữ Pháp quá 0,25 giây mở vòng chọn (S9): [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6.
 

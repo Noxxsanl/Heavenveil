@@ -3,7 +3,7 @@
 > **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu" và "Quái, yêu thú & ma thú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S4–S5.
 > **Số liệu:** v0 đề xuất. Cột dữ liệu: `EnemyData` và `AttackData` ở [du-lieu.md](../du-lieu.md), mục 4.11–4.12.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Nguyên tắc công bằng
 
@@ -85,7 +85,7 @@ Trong `AttackData`, thời gian ghi bằng khung hình: nhân số giây với 6
 | `atk_chap_phap_ban` | Đạn, không có vùng chém | — | 0 | 0,3 m (đề xuất 26/12/2026) |
 | `atk_chap_phap_da` | 1,8 m | 90° | 0,3 m | 2,0 m |
 
-Tên của `atk_chap_phap_ban` bay ngang ở độ cao 1,2 m nên qua được mặt nước (khối chặn nước cao 1 m), chạm vách thì cắm lại 1,2 giây, bay hết 18 m (`projectile_range`) thì mất. Tên bay về chỗ người chơi đang đứng lúc ngừng xoay, không đón đầu; trúng người thì mất, bị né thì bay tiếp.
+Tên của `atk_chap_phap_ban` bay ngang ở độ cao 1,2 m nên qua được mặt nước (khối chặn nước cao 1 m), chạm vách thì cắm lại 1,2 giây, bay hết 18 m (`projectile_range`) thì mất. Tên bay về chỗ người chơi đang đứng lúc ngừng xoay, không đón đầu. Đứng cao thấp hơn nhau quá 0,2 m (lính trên gò, người dưới dốc) thì tên bay chếch tới ngực người chơi (đề xuất (S11)); trúng người thì mất, bị né thì bay tiếp.
 
 **Hành vi riêng**
 

@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức bus, cách phát âm thanh trong code, quy ước file, danh sách SFX và nhạc cần cho tới hết Giai đoạn 2. Mục 10–12 là sản phẩm của việc S2-09 (moodboard nhạc và danh sách SFX).
 > **Dùng khi:** S2-09; S3 (âm vung, âm trúng đòn tạm); S5 (`AudioManager`, S5-09); S6 (âm UI); S12 (cài đặt âm lượng).
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Hướng âm thanh
 
@@ -174,6 +174,8 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_ren`, `sfx_cuong_hoa` | Búa rèn; cường hóa thành công | S10 | 2 + 1 | Tạm (27/12/2026) |
 | `sfx_luyen_dan` | Luyện đan | S10 | 1 | Tạm (27/12/2026) |
 | `sfx_nhat_do`, `sfx_thu_thap` | Nhặt vật phẩm; hái ở điểm thu thập | S10 | 1 mỗi loại | Tạm (27/12/2026) |
+| `sfx_truyen_tong` | Truyền tống giữa hai Linh Đài | S11 | 1 | Tạm (28/12/2026) |
+| `sfx_mo_ruong`, `sfx_mo_cua`, `sfx_keo_co` | Mở rương; mở cửa lối tắt; dựng cờ | S11 | 1 mỗi loại | Tạm (28/12/2026) |
 | `sfx_truyen_tong` | Truyền tống | S11 | 1 | |
 
 **Giao diện (S6–S12)**
@@ -184,8 +186,8 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `ui_mo_menu`, `ui_dong_menu` | Mở, đóng menu | S6 | Tạm (26/12/2026) |
 | `ui_trang_bi`, `ui_vong_chon` | Đổi trang bị; mở vòng chọn (trỏ sang ô khác dùng `ui_di_chuyen`) | S9 | Tạm (27/12/2026) |
 | `ui_mua_ban` | Mua, bán | S10 | Tạm (27/12/2026) |
-| `ui_nhiem_vu_moi`, `ui_nhiem_vu_xong` | Nhiệm vụ mới, cập nhật; hoàn thành | S11 | |
-| `ui_chu_thoai` | Chữ hội thoại hiện ra (tùy chọn) | S11 | |
+| `ui_nhiem_vu_moi`, `ui_nhiem_vu_xong` | Nhiệm vụ mới, cập nhật; hoàn thành | S11 | Tạm (28/12/2026) |
+| `ui_chu_thoai` | Chữ hội thoại hiện ra, cứ vài chữ một tiếng | S11 | Tạm (28/12/2026) |
 
 ## 11. Âm nền và nhạc tới hết Giai đoạn 2
 

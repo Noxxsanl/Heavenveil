@@ -1,14 +1,16 @@
 class_name Projectile
 extends Node3D
-## Đạn bay thẳng, ngang mặt đất, không đổi hướng: tên của lính Chấp Pháp, phép của người chơi. Tên
-## chạm vách thì cắm lại một lúc, trúng người thì mất; phép (bursts) chạm gì cũng nổ. Bay hết
-## projectile_range thì mất; bị né thì bay tiếp. Người bắn giữ đạn lại để dùng lần sau. Scene con đặt
-## Hitbox và hình của đạn, mũi quay về -Z.
+## Đạn bay thẳng, không đổi hướng: tên của lính Chấp Pháp, phép của người chơi. Bay ngang mặt đất, trừ khi kẻ
+## bị nhắm đứng cao hơn hay thấp hơn. Tên chạm vách thì cắm lại một lúc, trúng người thì mất; phép (bursts)
+## chạm gì cũng nổ. Bay hết projectile_range thì mất; bị né thì bay tiếp. Người bắn giữ đạn lại để dùng lần
+## sau. Scene con đặt Hitbox và hình của đạn, mũi quay về -Z.
 
 ## Trúng một kẻ rồi nổ hoặc mất.
 signal struck(hurtbox: Hurtbox, info: DamageInfo)
 
 const WORLD_MASK := 1
+## Người bắn và kẻ bị nhắm đứng chênh nhau quá chừng này mét thì đạn bay chếch.
+const LEVEL_GAP := 0.2
 ## Cắm trên vách chừng này giây rồi mất.
 const STICK_TIME := 1.2
 ## Nổ xong thì chờ hạt tan chừng này giây.
@@ -38,7 +40,7 @@ func _ready() -> void:
 	# Bay độc lập với người bắn
 	top_level = true
 	_hitbox.hit.connect(_on_hit)
-	_stop()
+	stop()
 
 
 ## Trong nhịp vật lý, sau Hitbox: chỗ đạn vừa bay tới được xét ở nhịp sau.
@@ -46,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	if _linger_left > 0.0:
 		_linger_left -= delta
 		if _linger_left <= 0.0:
-			_stop()
+			stop()
 		return
 	var step := minf(_attack.projectile_speed * delta, _distance_left)
 	var tip := _tip.global_position
@@ -58,19 +60,21 @@ func _physics_process(delta: float) -> void:
 		if bursts:
 			_explode()
 		else:
-			_stop()
+			stop()
 
 
 ## Bắn từ điểm này theo hướng nằm ngang này. source: người bắn, để tính hướng đẩy lùi và để Phản
-## kích biết quay về đâu. bonus: xem Hitbox. Đứng sát vách tới mức mũi đạn đã ở bên kia thì chạm vách luôn.
+## kích biết quay về đâu. bonus: xem Hitbox. aim: kẻ bị nhắm; đứng khác độ cao thì đạn bay chếch cho vừa tầm.
+## Đứng sát vách tới mức mũi đạn đã ở bên kia thì chạm vách luôn.
 func launch(
 		attack: AttackData, attack_power: float, source: Node3D, from: Vector3,
-		direction: Vector3, element: StringName = &"vat_ly", bonus: StrikeBonus = null) -> void:
+		direction: Vector3, element: StringName = &"vat_ly", bonus: StrikeBonus = null,
+		aim: Node3D = null) -> void:
 	_attack = attack
-	_direction = direction
+	_direction = direction if aim == null else _tilted(direction, from, source, aim)
 	_distance_left = attack.projectile_range
 	_linger_left = 0.0
-	global_transform = Transform3D(Basis.looking_at(direction), from)
+	global_transform = Transform3D(Basis.looking_at(_direction), from)
 	reset_physics_interpolation()
 	_hitbox.source = source
 	_hitbox.element = element
@@ -90,6 +94,15 @@ func is_flying() -> bool:
 ## Không còn bay, không còn cắm hay nổ: bắn lại được.
 func is_idle() -> bool:
 	return not is_physics_processing()
+
+
+## Hướng này, ngửa lên hay chúc xuống theo độ cao của kẻ bị nhắm.
+func _tilted(direction: Vector3, from: Vector3, source: Node3D, aim: Node3D) -> Vector3:
+	var rise := aim.global_position.y - source.global_position.y
+	var distance := Vector2(aim.global_position.x - from.x, aim.global_position.z - from.z).length()
+	if absf(rise) < LEVEL_GAP or distance < absf(rise):
+		return direction
+	return (direction + Vector3.UP * rise / distance).normalized()
 
 
 ## Có vách trên quãng này thì dừng mũi đạn ở đó, nổ hoặc cắm lại.
@@ -123,7 +136,8 @@ func _explode() -> void:
 		AudioManager.play_sfx_3d(burst_sound, global_position)
 
 
-func _stop() -> void:
+## Tắt ngay, dù đang bay, đang cắm hay đang nổ.
+func stop() -> void:
 	_hitbox.end()
 	visible = false
 	set_physics_process(false)
@@ -134,4 +148,4 @@ func _on_hit(hurtbox: Hurtbox, info: DamageInfo) -> void:
 	if bursts:
 		_explode()
 	else:
-		_stop()
+		stop()

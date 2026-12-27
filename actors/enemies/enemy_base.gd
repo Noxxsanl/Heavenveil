@@ -296,7 +296,7 @@ func fire(attack: AttackData) -> void:
 		_projectile = attack.projectile.instantiate() as Projectile
 		add_child(_projectile)
 	var from := global_position + Vector3.UP * MUZZLE_HEIGHT + facing * MUZZLE_AHEAD
-	_projectile.launch(attack, data.attack_power, self, from, facing)
+	_projectile.launch(attack, data.attack_power, self, from, facing, &"vat_ly", null, target)
 
 
 ## Hết khung hiệu lực, hoặc đòn bị cắt ngang.

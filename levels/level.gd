@@ -1,17 +1,26 @@
 class_name Level
 extends Node3D
-## Gốc của một khu có thật: âm nền, và việc sau khi người chơi chết — đặt Tàn Niệm, màn tối, hồi sinh ở
-## Linh Đài nghỉ gần nhất (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 4). Cảnh thử nhỏ không cần tới thì
-## để gốc là Node3D thường: chết ở đó sẽ sống lại tại chỗ.
+## Gốc của một khu có thật: âm nền, chỗ đứng khi vào khu, và việc sau khi người chơi chết — đặt Tàn Niệm,
+## màn tối, hồi sinh ở Linh Đài nghỉ gần nhất (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 4). Cảnh thử nhỏ
+## không cần tới thì để gốc là Node3D thường: chết ở đó sẽ sống lại tại chỗ.
+## Khu nằm trong main.tscn thì người chơi, camera, màn đen là của main.tscn (docs/kien-truc.md, mục 3). Khu mở
+## riêng mà không có người chơi thì tự nhờ SceneManager mở main.tscn.
 
 const TAN_NIEM := preload("res://objects/tan_niem/tan_niem.tscn")
 const DEATH_STING := preload("res://audio/music/mus_sting_chet.ogg")
+## Nhóm của các node chỉ dùng khi khu chạy một mình: người chơi, camera, HUD, menu. Chúng là con trực tiếp của
+## gốc; vào main.tscn thì bỏ.
+const SOLO := &"solo"
 
 @export var area_id: StringName
 @export var player: Player
 @export var camera_rig: CameraRig
 @export var fader: Fader
 @export var ambient: AudioStream
+## Không khí của khu; F11 đổi mức đồ họa của nó.
+@export var look: LevelLook
+## Chỗ đứng khi vào khu mà không chỉ rõ chỗ nào; bỏ trống thì là chỗ người chơi đang đứng.
+@export var start: Marker3D
 
 ## Khu đang chơi; null khi cảnh không dùng Level.
 static var active: Level
@@ -28,10 +37,13 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	if player == null and get_tree().current_scene == self:
+		SceneManager.load_level.call_deferred(scene_file_path)
+		return
 	if player == null or camera_rig == null or fader == null:
 		push_error("%s: chưa gán player, camera_rig, fader" % get_path())
 		return
-	_start_position = player.global_position
+	_start_position = player.global_position if start == null else start.global_position
 	EventBus.player_died.connect(_on_player_died)
 	if ambient != null:
 		AudioManager.play_ambient(ambient)
@@ -43,12 +55,56 @@ func _exit_tree() -> void:
 		active = null
 
 
+## main.tscn gọi trước khi đưa khu vào cây: bỏ các node chỉ dùng khi chạy một mình, dùng người chơi, camera và
+## màn đen của nó.
+func adopt(new_player: Player, rig: CameraRig, new_fader: Fader) -> void:
+	for node: Node in get_children():
+		if node.is_in_group(SOLO):
+			node.free()
+	player = new_player
+	camera_rig = rig
+	fader = new_fader
+	if look != null:
+		look.camera_rig = rig
+
+
+## Đặt người chơi ở spawn_id: một Linh Đài hoặc một Marker3D của khu. Rỗng thì ở đầu khu.
+func place_player(spawn_id: StringName) -> void:
+	var linh_dai := _find_linh_dai(spawn_id)
+	var marker := find_child(spawn_id, true, false) as Marker3D if spawn_id != &"" else start
+	if linh_dai != null:
+		player.place(linh_dai.spawn_point(), linh_dai.spawn_direction())
+	elif marker != null:
+		player.place(marker.global_position, -marker.global_basis.z)
+	else:
+		if spawn_id != &"":
+			push_error("%s: không có chỗ đứng %s" % [area_id, spawn_id])
+		player.place(_start_position, player.facing)
+	camera_rig.snap_to_target()
+
+
+## Đưa người chơi tới Linh Đài này và nghỉ ở đó: hồi đầy, quái đứng dậy. Vừa chết thì sống lại ở đó.
+func rest_player_at(linh_dai_id: StringName) -> void:
+	var linh_dai := _find_linh_dai(linh_dai_id)
+	if linh_dai == null:
+		push_error("%s: không có Linh Đài %s" % [area_id, linh_dai_id])
+		return
+	if player.health.is_dead():
+		player.respawn(linh_dai.spawn_point(), linh_dai.spawn_direction())
+	else:
+		player.place(linh_dai.spawn_point(), linh_dai.spawn_direction())
+	GameState.rest_at(linh_dai_id)
+	camera_rig.snap_to_target()
+
+
 func _on_player_died() -> void:
 	var at := tan_niem_marker.global_position if tan_niem_marker != null else player.safe_spot
 	GameState.drop_tan_niem(scene_file_path, at)
 	AudioManager.play_sting(DEATH_STING)
 	var fade := player.balance.death_fade_time
 	await fader.cover(fade)
+	if SceneManager.revive_elsewhere(GameState.last_linh_dai):
+		return
 	_respawn()
 	await fader.reveal(fade)
 

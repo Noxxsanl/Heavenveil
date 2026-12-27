@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/portraits/chan_dung_dan_chai.png" id="1_6mxic"]
+[ext_resource type="Script" path="res://data/classes/npc_data.gd" id="2_nlohk"]
+
+[resource]
+script = ExtResource("2_nlohk")
+id = &"npc_dan_chai"
+name = "Dân Chài"
+description = "Ba đời thả lưới trên đầm. Không sợ sóng, chỉ sợ tiếng sáo nửa đêm."
+icon = ExtResource("1_6mxic")

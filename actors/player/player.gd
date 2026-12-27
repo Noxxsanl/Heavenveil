@@ -16,6 +16,10 @@ signal refused(text: String)
 signal rest_started(place_name: String)
 @warning_ignore("unused_signal")
 signal rest_ended
+## Bắt chuyện với NPC này: khung thoại mở. Nói xong thì phát talk_ended.
+signal talk_started(npc: Npc)
+@warning_ignore("unused_signal")
+signal talk_ended
 ## Tới Lò Rèn, Đan Phòng hoặc người bán: CraftingMenus mở màn của nó.
 signal station_opened(station: Station)
 
@@ -483,6 +487,17 @@ func end_rest() -> void:
 		machine.transition_to(&"Idle")
 
 
+## Nói chuyện với NPC này: đứng yên, không nhận đòn, tới khi end_talk().
+func start_talk(npc: Npc) -> void:
+	machine.transition_to(&"Talk", {"at": npc.global_position})
+	talk_started.emit(npc)
+
+
+func end_talk() -> void:
+	if machine.current.name == &"Talk":
+		machine.transition_to(&"Idle")
+
+
 ## Hồi đầy Khí Huyết, Thể Lực, Linh Lực, nhận đòn lại như thường.
 func revive() -> void:
 	_refill()
@@ -492,19 +507,25 @@ func revive() -> void:
 
 ## Hồi sinh ở chỗ này, mặt nhìn về direction.
 func respawn(at: Vector3, direction: Vector3) -> void:
+	effects.clear()
+	skills.clear_cooldowns()
+	place(at, direction)
+	revive()
+
+
+## Dời tới chỗ này, mặt nhìn về direction, đứng yên; Khí Huyết và hiệu ứng giữ nguyên.
+func place(at: Vector3, direction: Vector3) -> void:
 	global_position = at
 	velocity = Vector3.ZERO
 	pull = Vector3.ZERO
 	_shove_left = 0.0
-	effects.clear()
-	skills.clear_cooldowns()
 	facing = direction
 	model.snap_facing(direction)
 	reset_physics_interpolation()
 	safe_spot = at
 	_safe_spot_wait = 0.0
-	revive()
-	machine.transition_to(&"Idle")
+	if machine.current != null:
+		machine.transition_to(&"Idle")
 
 
 func set_invincible(on: bool) -> void:

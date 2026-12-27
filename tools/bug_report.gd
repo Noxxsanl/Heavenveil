@@ -138,6 +138,10 @@ func _describe() -> String:
 		"Cảnh: %s" % (scene.scene_file_path if scene != null else "?"),
 		"Đang tạm dừng: %s" % ("có" if get_tree().paused else "không"),
 	]
+	if Level.active != null:
+		lines.append("Khu: %s" % Level.active.scene_file_path)
+	for id: StringName in QuestManager.list(QuestManager.ACTIVE):
+		lines.append("Nhiệm vụ: %s · %s" % [id, QuestManager.stage_of(id).id])
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player != null and player.machine.current != null:
 		lines.append("Người chơi: %s · %s · Khí Huyết %d/%d · Thể Lực %d · Linh Lực %d" % [

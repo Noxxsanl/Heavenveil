@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/npcs/npc.tscn" id="base"]
+[ext_resource type="Resource" path="res://dialogue/test/hon_co_gai.dialogue" id="dialogue"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_lotus"]
+radius = 0.04
+height = 0.05
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lotus"]
+resource_name = "lotus"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.92, 0.62, 0.7, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[node name="HonCoGai" instance=ExtResource("base")]
+npc_id = &"npc_hon_co_gai"
+dialogue = ExtResource("dialogue")
+appears_suddenly = true
+colors = Dictionary[StringName, Color]({
+&"robe": Color(0.74, 0.87, 0.83, 1),
+&"robe_dark": Color(0.46, 0.67, 0.65, 1),
+&"pants": Color(0.6, 0.77, 0.74, 1),
+&"rope": Color(0.4, 0.6, 0.6, 1),
+&"hair": Color(0.09, 0.1, 0.13, 1),
+&"tie": Color(0.78, 0.45, 0.55, 1),
+&"skin": Color(0.72, 0.87, 0.82, 1),
+&"straw": Color(0.6, 0.77, 0.74, 1)
+})
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+light_color = Color(0.55, 0.95, 0.88, 1)
+light_energy = 1.2
+omni_range = 3.2
+
+[node name="Lotus" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.2, -0.04)
+material_override = SubResource("ShaderMaterial_lotus")
+mesh = SubResource("SphereMesh_lotus")
+
+[editable path="Model"]

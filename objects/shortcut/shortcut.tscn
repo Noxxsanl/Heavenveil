@@ -1,0 +1,216 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/shortcut/shortcut.gd" id="script"]
+[ext_resource type="Script" path="res://components/persistent_object.gd" id="persistent"]
+[ext_resource type="Script" path="res://components/interactable.gd" id="interact"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_mo_cua.wav" id="sound"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2, 2.2, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_post"]
+size = Vector3(0.24, 2.2, 0.24)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 1.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.42, 0.3, 0.21, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood_dark"]
+resource_name = "wood_dark"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.27, 0.19, 0.16, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iron"]
+resource_name = "iron"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.31, 0.33, 0.36, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_post"]
+top_radius = 0.11
+bottom_radius = 0.13
+height = 2.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam"]
+size = Vector3(2.7, 0.18, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof"]
+size = Vector3(2.9, 0.08, 0.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_roof"]
+resource_name = "roof"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.24, 0.27, 0.31, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_planks"]
+size = Vector3(0.97, 2, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_brace"]
+size = Vector3(0.97, 0.12, 0.12)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.05
+outer_radius = 0.08
+rings = 10
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+size = Vector3(1.8, 0.15, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hook"]
+size = Vector3(0.08, 0.26, 0.14)
+
+[node name="Shortcut" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Persistent" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("persistent")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="DoorShape" type="CollisionShape3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="PostShapeL" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.1, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="PostShapeR" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.1, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="Inner" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.95)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("interact")
+prompt = "Rút then, mở cổng"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inner"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Outer" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.95)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("interact")
+prompt = "Mở cổng"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outer"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.25, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("CylinderMesh_post")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.25, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("CylinderMesh_post")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_beam")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+material_override = SubResource("ShaderMaterial_roof")
+mesh = SubResource("BoxMesh_roof")
+
+[node name="LeftLeaf" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Planks" type="MeshInstance3D" parent="LeftLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 1.08, 0)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("BoxMesh_planks")
+
+[node name="Brace1" type="MeshInstance3D" parent="LeftLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.5, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_brace")
+
+[node name="Brace2" type="MeshInstance3D" parent="LeftLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 1.75, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_brace")
+
+[node name="Ring" type="MeshInstance3D" parent="LeftLeaf"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.85, 1.15, -0.07)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("TorusMesh_ring")
+
+[node name="RightLeaf" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Planks" type="MeshInstance3D" parent="RightLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.08, 0)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("BoxMesh_planks")
+
+[node name="Brace1" type="MeshInstance3D" parent="RightLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.5, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_brace")
+
+[node name="Brace2" type="MeshInstance3D" parent="RightLeaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.75, 0)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_brace")
+
+[node name="Ring" type="MeshInstance3D" parent="RightLeaf"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.85, 1.15, -0.07)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("TorusMesh_ring")
+
+[node name="Bar" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.13)
+
+[node name="Beam" type="MeshInstance3D" parent="Bar"]
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_bar")
+
+[node name="HookL" type="MeshInstance3D" parent="Bar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("BoxMesh_hook")
+
+[node name="HookR" type="MeshInstance3D" parent="Bar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("BoxMesh_hook")
+
+[node name="OpenSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("sound")
+max_distance = 25.0
+bus = &"SFX"

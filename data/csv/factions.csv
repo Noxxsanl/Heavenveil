@@ -1,0 +1,10 @@
+id,name,description,kind,rank_names
+fac_thien_dao,Thiên Đạo,Kẻ cai trị ở Thiên Khuyết trên mây và các tông môn chư hầu. Giữ Phong Thiên Trận bằng mọi giá.,phe,Quen Mặt;Tin Cậy;Thân Tín;Tâm Phúc
+fac_long_toc,Long Tộc,Hậu duệ rồng thượng cổ ẩn ở Long Uyên. Muốn nối lại long mạch đã bị chém.,phe,Quen Mặt;Tin Cậy;Thân Tín;Tâm Phúc
+fac_the_gia,Thế Gia,"Bốn họ lâu đời: Tạ, Ôn, Lục, Khương. Giữ đặc quyền, và tranh ngôi ngay trong nhà.",phe,Quen Mặt;Tin Cậy;Thân Tín;Tâm Phúc
+fac_tan_tu,Tán Tu,"Tu sĩ không môn phái, sống ở chợ tán tu và hắc thị. Sống sót trước, cơ duyên tính sau.",phe,Quen Mặt;Tin Cậy;Thân Tín;Tâm Phúc
+fac_ma_vuc,Ma Vực,Những kẻ bị dồn xuống Tinh Lạc Uyên cùng yêu ma. Muốn mở phong ấn bằng máu.,phe,Quen Mặt;Tin Cậy;Thân Tín;Tâm Phúc
+fac_ngoai_vuc,Ngoại Vực,Những thứ bên ngoài Thiên Mạc. Chỉ lộ ra qua vết nứt trời và kẻ đã nhiễm.,phe,Quen Mặt;Tin Cậy;Thân Tín;Tâm Phúc
+fac_dan_minh,Đan Minh,"Hội luyện đan: giữ đan phương, mở khảo hạch Đan Sư. Phục vụ mọi phe.",hoi,Học Đồ;Đan Sư;Đại Đan Sư;Đan Tông
+fac_khi_minh,Khí Minh,"Hội luyện khí: rèn, cường hóa, thăng phẩm. Từng trục xuất thợ rèn Thiết Tý.",hoi,Học Đồ;Khí Sư;Đại Khí Sư;Khí Tông
+fac_thuong_minh,Thương Minh,"Hội buôn: Tiền Trang, Đấu Giá Hội, thương lộ. Buôn với cả Ma Vực.",hoi,Đồng Bài;Bạc Bài;Kim Bài;Ngọc Bài

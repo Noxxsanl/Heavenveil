@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b6h3e4lrfym3c"
+path="res://.godot/imported/lao_ngu.dialogue-5d60c6e1d74310cdd564e90cccc934ad.tres"
+
+[deps]
+
+source_file="res://dialogue/test/lao_ngu.dialogue"
+dest_files=["res://.godot/imported/lao_ngu.dialogue-5d60c6e1d74310cdd564e90cccc934ad.tres"]
+
+[params]
+
+defaults=true

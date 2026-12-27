@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/quest_data.gd" id="1_fjgg0"]
+[ext_resource type="Script" path="res://data/classes/quest_stage.gd" id="2_nakd0"]
+[ext_resource type="Script" path="res://data/classes/quest_objective.gd" id="3_qcwcg"]
+
+[sub_resource type="Resource" id="Resource_3y3pj"]
+script = ExtResource("3_qcwcg")
+target = &"npc_thiet_ty"
+hint = "Nói chuyện với Thiết Tý"
+
+[sub_resource type="Resource" id="Resource_rrs88"]
+script = ExtResource("2_nakd0")
+id = &"s1"
+journal_text = "Người thợ rèn tay sắt ngồi ở góc chợ."
+objectives = Array[ExtResource("3_qcwcg")]([SubResource("Resource_3y3pj")])
+next_stage = &"s2"
+
+[sub_resource type="Resource" id="Resource_26lof"]
+script = ExtResource("3_qcwcg")
+type = &"collect"
+target = &"mat_hac_thiet"
+count = 3
+hint = "Kiếm Hắc Thiết"
+
+[sub_resource type="Resource" id="Resource_5m1ca"]
+script = ExtResource("2_nakd0")
+id = &"s2"
+journal_text = "Thiết Tý cần ba khối Hắc Thiết để đúc lại khớp tay. Đào ở mỏ sắt, hoặc lấy của bọn cướp trên đầm."
+objectives = Array[ExtResource("3_qcwcg")]([SubResource("Resource_26lof")])
+next_stage = &"s3"
+
+[sub_resource type="Resource" id="Resource_maw0f"]
+script = ExtResource("3_qcwcg")
+type = &"deliver"
+target = &"mat_hac_thiet"
+count = 3
+hint = "Đưa Hắc Thiết cho Thiết Tý"
+
+[sub_resource type="Resource" id="Resource_xm24s"]
+script = ExtResource("2_nakd0")
+id = &"s3"
+journal_text = "Đã đủ sắt. Đem tới cho Thiết Tý."
+objectives = Array[ExtResource("3_qcwcg")]([SubResource("Resource_maw0f")])
+next_stage = &"s4"
+
+[sub_resource type="Resource" id="Resource_8qjyx"]
+script = ExtResource("3_qcwcg")
+type = &"choice"
+target = &"thiet_ty_moi_"
+hint = "Mời Thiết Tý về trại"
+
+[sub_resource type="Resource" id="Resource_um24w"]
+script = ExtResource("2_nakd0")
+id = &"s4"
+journal_text = "Tay sắt đã sửa xong. Tụ Nghĩa Trại đang cần một thợ rèn, nhưng trước hết phải có trại."
+objectives = Array[ExtResource("3_qcwcg")]([SubResource("Resource_8qjyx")])
+
+[resource]
+script = ExtResource("1_fjgg0")
+id = &"qst_hd_thiet_ty"
+title = "Bàn Tay Sắt"
+summary = "Thiết Tý, thợ rèn bị Khí Minh trục xuất, đang ngồi chợ vá nồi. Tay sắt của y đã mòn khớp."
+kind = &"huynh_de"
+giver = &"npc_thiet_ty"
+stages = Array[ExtResource("2_nakd0")]([SubResource("Resource_rrs88"), SubResource("Resource_5m1ca"), SubResource("Resource_xm24s"), SubResource("Resource_um24w")])
+reward_items = Dictionary[StringName, int]({
+&"mat_cuong_hoa_thach_ha": 2
+})
+flags_on_complete = Array[StringName]([&"f_hd_thiet_ty"])

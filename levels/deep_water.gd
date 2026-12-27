@@ -26,9 +26,14 @@ func _physics_process(_delta: float) -> void:
 	var wading := _is_deep(player.global_position)
 	if wading == _wading:
 		return
-	_wading = wading
-	player.ground_run_scale = balance.deep_water_run if wading else 1.0
-	player.ground_dodge_scale = balance.deep_water_dodge if wading else 1.0
+	_slow_down(player, wading)
+
+
+## Đổi khu lúc còn lội nước: người chơi sang khu mới với chân khô.
+func _exit_tree() -> void:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if _wading and player != null:
+		_slow_down(player, false)
 
 
 func rise(seconds: float) -> void:
@@ -37,6 +42,12 @@ func rise(seconds: float) -> void:
 
 func recede(seconds: float) -> void:
 	_go_to(shallow_level, seconds)
+
+
+func _slow_down(player: Player, wading: bool) -> void:
+	_wading = wading
+	player.ground_run_scale = balance.deep_water_run if wading else 1.0
+	player.ground_dodge_scale = balance.deep_water_dodge if wading else 1.0
 
 
 func _go_to(level: float, seconds: float) -> void:

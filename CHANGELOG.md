@@ -6,6 +6,14 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Thêm
 
+- 28/12/2026: khu Gò Hoang (`levels/test/test_systems.tscn`) và `main.tscn`: "Tạo nhân vật" giờ vào thẳng khu này; biển chỉ đường đi bộ sang trận Hà Bá và về.
+- 28/12/2026: nhiệm vụ (S11-01, S11-08): `QuestManager`, bảy loại mục tiêu, rẽ nhánh theo lựa chọn; ba nhiệm vụ mẫu "Gò Hoang", "Tiếng Sáo Trong Lau", "Bàn Tay Sắt".
+- 28/12/2026: nhật ký nhiệm vụ trong menu Tạm dừng, nhiệm vụ đang theo dõi hiện dưới số Linh Thạch (S11-02).
+- 28/12/2026: hội thoại bằng addon Dialogue Manager 4.3.0 (S11-03, S11-07, S11-09): khung thoại có chân dung, câu trả lời đổi Đạo Tâm; bốn người nói chuyện được.
+- 28/12/2026: cờ thế giới, rương, lối tắt, cột cờ giữ nguyên sau khi nghỉ và khi đổi khu (S11-04).
+- 28/12/2026: danh vọng 0–4 với sáu phe, ba hội (S11-05); xem và đặt bằng lệnh `rep`.
+- 28/12/2026: truyền tống giữa các Linh Đài đã thắp (S11-06), kể cả khác khu.
+- 28/12/2026: bốn chân dung, bốn icon, bảy âm tạm; năm bài thử mới; lệnh console `quest`, `rep`, `tp`, `di_hoa`.
 - 27/12/2026: Lò Rèn (S10-01): cường hóa mỗi cấp +8% công, thăng phẩm giữ cấp và nâng mọi bậc ăn theo một nấc; xem trước công, bậc và nguyên liệu còn thiếu.
 - 27/12/2026: Đan Phòng (S10-02): sáu loại đan, năm loại có ba mức chất lượng, hai dược dẫn. Màn Hồ lô ở Linh Đài: thêm lượt, tăng độ hồi, pha dược dẫn cho ngụm đầu sau mỗi lần nghỉ.
 - 27/12/2026: cửa hàng mua bán bằng Linh Thạch (S10-03): hàng có số lượng, bổ sung khi nghỉ; bán đồ đã cường hóa hoặc trên Phàm phẩm thì hỏi lại.
@@ -33,6 +41,8 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 28/12/2026: chết ở khu không có Linh Đài đã nghỉ thì về khu có Linh Đài đó; Tàn Niệm nằm lại chỗ chết.
+- 28/12/2026: mũi tên và Hỏa Phù bay chếch khi người bắn và kẻ bị nhắm đứng cao thấp khác nhau.
 - 27/12/2026: Kiếm Khách mặc định né nhanh vì đồ nhẹ, và mang Phi Tiêu Phù thay Hỏa Phù vì chưa đủ Ngộ Tính.
 - 27/12/2026: nút Pháp có tác dụng lúc thả nút, để phân biệt với giữ.
 - 27/12/2026: hết trận mà chơi lại thì giữ nhân vật, cấp và Linh Thạch; Kiếm Khách mặc định của Thí Luyện và trận Hà Bá thì về cấp 8.
@@ -42,6 +52,7 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Sửa
 
+- 28/12/2026: lính đứng trên gò bắn qua đầu người đứng dưới.
 - 27/12/2026: vật tương tác biến mất khi đang đứng cạnh thì chữ nhắc phím không còn kẹt lại trên màn hình.
 
 ## [0.1.0] — 26/12/2026

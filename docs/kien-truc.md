@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
 > **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
-> **Cập nhật:** 27/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+> **Cập nhật:** 28/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
 
 ## 1. Nguyên tắc
 
@@ -32,7 +32,7 @@ res://
 │  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
 │     skills/ affinities/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
-│     factions/ quests/
+│     factions/ npcs/ quests/
 ├─ dialogue/         # file .dialogue theo khu vực
 ├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
 │  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019)
@@ -40,19 +40,20 @@ res://
 │  │                 # RadialSelector (vòng chọn), states/, movesets/ (bộ đòn kiếm, tay không)
 │  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
 │  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1
-│  └─ npcs/
+│  └─ npcs/          # Npc: người nói chuyện được; mỗi người một scene kế thừa npc.tscn
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
 ├─ components/       # Health, Stamina, Mana, Poise, Stats, Talents, Effects, Hitbox, Hurtbox, HitFlash,
-│                    # StateMachine, Interactable, Interactor…
+│                    # StateMachine, Interactable, Interactor, PersistentObject…
 ├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
 │                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường), loot_drop/ (đồ rơi),
 │                    # gather_point/ (điểm hái, mỗi loại cây và mỏ một scene), station/ (Lò Rèn, Đan Phòng, sạp hàng);
-│                    # sau này rương, lối tắt
+│                    # chest/ (rương), shortcut/ (cửa lối tắt), banner/ (cột cờ), signpost/ (biển sang khu khác)
 ├─ levels/           # Level: gốc của một khu (âm nền, chết, hồi sinh); LevelLook: không khí và mức đồ họa;
 │                    # GroundBody, GroundSound: mặt đất dưới chân và tiếng bước; BossArena, ArenaFloor,
-│                    # DeepWater; WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
+│                    # DeepWater; AreaTrigger (vùng có tên), WorldCondition (có mặt theo truyện);
+│                    # WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
 │                    # (EnemyPost: chỗ đứng của quái trong sân thử, tự dựng lại không cần nghỉ; Trial: ghi
 │                    # lại một buổi chơi thử), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
 ├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints), menus/
@@ -60,7 +61,7 @@ res://
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); star_chart/ (Tinh Đồ),
 │                    # inventory/ (Túi Càn Khôn, Trang bị, Tâm Khiếu, Bí Kỹ, RadialRing); crafting/ (Lò Rèn, Đan Phòng,
-│                    # cửa hàng, hồ lô); sau này dialogue/
+│                    # cửa hàng, hồ lô); dialogue/ (khung thoại); quest/ (nhật ký, dòng nhắc trên HUD)
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
 │                    # HitImpact (sao, hạt, tiếng khi trúng đòn), SlashTrail (vệt chém),
 │                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss),
@@ -90,20 +91,24 @@ Main (Node)                   main.gd
 ├─ LevelRoot (Node3D)         level đang chơi được gắn vào đây
 ├─ Player                     instance actors/player/player.tscn
 ├─ CameraRig                  bám theo Player
-├─ HUD (CanvasLayer)
-├─ Menus (CanvasLayer)        tạm dừng, túi đồ, Tinh Đồ, Lò Rèn…
-└─ Fader (CanvasLayer)        màn đen khi chuyển khu
+├─ HUD, ControlHints          thanh máu, nhiệm vụ đang theo dõi; bảng gợi ý phím
+├─ DialogueBox                khung thoại
+├─ RestMenu, CraftingMenus,
+│  PauseMenu                  mỗi menu là một CanvasLayer riêng, nghe signal của Player
+├─ Fader (CanvasLayer)        màn đen khi chuyển khu
+└─ DebugKeys                  chỉ có trong bản debug
 ```
 
-- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Chơi mới hoặc Tiếp tục → mở `main.tscn` → `SceneManager` gắn level. Tới khi có `main.tscn` (S11), menu chính mở thẳng các cảnh thử: Thí Luyện và trận Hà Bá.
+- Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Tạo nhân vật xong → `SceneManager.load_level()` → mở `main.tscn` → gắn level. Thí Luyện và "Đánh Hà Bá" ở menu chính vẫn mở thẳng cảnh thử, không qua `main.tscn`.
 - Đổi khu vực chỉ thay con của `LevelRoot`; Player, camera, HUD giữ nguyên nên không mất trạng thái.
-- `SceneManager.load_level(level_path, spawn_id)`: làm tối → giải phóng level cũ → tạo level mới → đặt Player tại `spawn_id` (một Linh Đài hoặc `Marker3D`) → phát `EventBus.area_entered` → làm sáng.
-- Trước S11 (chưa có `SceneManager`), các bản thử chỉ có một level, đặt thẳng trong `main.tscn`.
+- `SceneManager.load_level(level_path, spawn_id)`: làm tối → bỏ level cũ → tạo level mới → phát `EventBus.area_entered` → đặt Player tại `spawn_id` (một Linh Đài hoặc `Marker3D`; bỏ trống là `Level.start`) → làm sáng. Player đứng yên và không nhận đòn trong lúc đó; `SceneManager.is_busy` cho menu biết để khoan mở.
+- `SceneManager.travel_to(linh_dai_id)` là truyền tống: tới nơi thì nghỉ ở Linh Đài đó; đích ở ngay khu đang chơi thì không nạp lại.
+- **Một cảnh, hai cách mở.** Cảnh Hà Bá vẫn mở riêng được: người chơi, camera, HUD, menu của nó thuộc nhóm `solo` và là con trực tiếp của gốc. Vào `main.tscn` thì `Level.adopt()` bỏ các node đó, dùng bộ của `Main`. Khu mới (`test_systems.tscn`) không có bộ riêng: bấm F6 thì `Level` tự nhờ `SceneManager` mở `main.tscn`.
 
 **Cấu trúc một level**
 
 ```text
-TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, fader, âm nền
+TestSystems (Node3D)          level.gd — export: area_id, start, look, âm nền; player, camera_rig, fader do Main gán
 ├─ WorldEnvironment
 ├─ DirectionalLight3D
 ├─ LevelLook                  mức đồ họa, bóng mây (mục 16)
@@ -112,7 +117,9 @@ TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, 
 ├─ Props (Node3D)             vật trang trí
 ├─ EnemyDirector              vé tấn công, chuyền tin giữa quái trong khu; khu có quái mới cần
 ├─ LinhDai (Node3D)           các Linh Đài, mỗi cái một linh_dai_id
-├─ Spawns (Node3D)            EnemySpawner: tạo quái, hồi sinh khi nghỉ
+├─ Spawns (Node3D)            EnemySpawner: tạo quái, hồi sinh khi nghỉ, có mặt theo nhiệm vụ
+├─ Npcs (Node3D)              người nói chuyện được
+├─ Areas (Node3D)             AreaTrigger: vùng có tên, cho mục tiêu "tới nơi"
 ├─ BossArena (nếu có boss)    một scene trong levels/arenas/, đặt gốc ở tâm đấu trường
 ├─ Persistent (Node3D)        rương, lối tắt, Tinh Phách — mỗi cái một uid
 └─ Markers (Node3D)           Marker3D để đặt người chơi khi vào khu
@@ -123,7 +130,7 @@ TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, 
 - `Level.active` là khu đang chơi. Người chơi chết: Player phát `player_died` → `Level` gọi `GameState.drop_tan_niem()`, cho màn tối, đưa người chơi về Linh Đài nghỉ gần nhất (`Player.respawn()`), gọi `GameState.rest_at()` rồi phát `player_respawned`.
 - Cảnh thử nhỏ không cần Linh Đài thì để gốc là `Node3D` thường: `Level.active` là `null`, người chơi sống lại tại chỗ.
 - `Level` giữ `tan_niem_marker` và `camera_rig` để `BossArena` mượn trong lúc đánh boss: Tàn Niệm đặt trước cửa sương, khung hình lệch về phía boss (`CameraRig.partner`, QĐ-033).
-- Khi có `main.tscn`, Player, `CameraRig`, `Fader` nằm ngoài level: scene gốc gán ba biến đó lúc gắn level, như với `LevelLook`.
+- Trong `main.tscn`, Player, `CameraRig`, `Fader` nằm ngoài level: `Level.adopt()` nhận ba thứ đó, và đưa camera cho `LevelLook`. Linh Đài đã nghỉ nằm ở khu khác thì `SceneManager.revive_elsewhere()` đưa người chơi về đó.
 
 **Đấu trường boss** (`BossArena`, S5)
 
@@ -139,7 +146,9 @@ TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, 
 - Đổi bố cục thì nướng lại: chọn `NavigationRegion3D`, bấm Bake NavigationMesh, lưu cảnh, rồi xem `git status` đã thấy file `_nav.tres` đổi. Quên thì quái đâm vào vách mới hoặc tránh chỗ đã trống; `test_navigation` ([kiem-thu.md](kiem-thu.md), mục 2) bắt được ở hai cảnh thử.
 - Ô lưới 0,125 m, khai ở cả `NavigationMesh` lẫn Project Settings → Navigation → 3D: hai nơi lệch nhau là Godot cảnh báo. Đường đi chừa vách 0,5 m, rộng hơn thân quái (0,3 m) nên không cọ góc tường.
 - Navmesh không biết tới người chơi và quái khác. Trạng thái cần đi tới đâu thì gọi `EnemyState.way_to()` hoặc `run_to()`, đừng gọi thẳng `EnemyBase.path_direction()`: hai hàm đó bước lệch sang bên khi bị người đứng chắn, và coi như đã tới khi có người đứng đúng chỗ cần tới. `wall_min_slide_angle` của quái bằng 0 để chạm lệch một chút là trượt qua.
-- Mới nướng tầng mặt đất (`filter_baking_aabb` cắt ở 0,75 m): quái chưa lên được gò cao 1 m của `test_marsh`. Khu nào cần quái đánh trên cao thì nới khung này và thử lại chỗ dốc.
+- `test_systems` là cảnh đầu tiên nướng cả gò cao 1 m: `filter_baking_aabb` cao tới 1,75 m, `agent_max_slope` 48° để qua được bậc đá và dốc 45°. Ba cảnh cũ (`test_arena`, `test_marsh`, `test_boss_ha_ba`) chỉ nướng tầng mặt đất (cắt ở 0,75 m), nên quái ở `test_marsh` chưa lên gò. `test_world` cho quái và người đi lên xuống cả hai lối.
+- NPC không nằm trong navmesh, nên đừng đặt NPC ở lối đi hẹp hay chỗ có quái.
+- **Đánh khác độ cao:** đạn bay ngang; kẻ bị nhắm đứng cao hay thấp hơn quá 0,2 m thì đạn bay chếch cho vừa tầm (`Projectile`).
 
 ## 4. Autoload
 
@@ -157,6 +166,7 @@ TestMarsh (Node3D)            level.gd — export: area_id, player, camera_rig, 
 | 8 | `AudioManager` | `autoload/audio_manager.gd` | Nhạc, âm nền, SFX, bus | S5 |
 | 9 | `SceneManager` | `autoload/scene_manager.gd` | Chuyển khu vực, truyền tống | S11 |
 | 10 | `BugReport` | `tools/bug_report.tscn` | F8: chụp màn hình, ghi chú, lưu ra `user://bug_reports/`; có trong mọi bản build | S6 |
+| 11 | `DialogueManager` | `addons/dialogue_manager/dialogue_manager.gd` | Addon: chạy file `.dialogue`. Tự tắt addon trong editor thì dòng này mất theo, bật lại là có | S11 |
 
 **Quy tắc**
 
@@ -174,7 +184,7 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `player_died()` | Player (trạng thái Dead, khi ngã xong) | `Level` (tạo Tàn Niệm qua `GameState`, màn tối, hồi sinh) | S5 |
 | `player_respawned(linh_dai_id)`; rỗng là chưa nghỉ ở đâu, hồi sinh ở chỗ vào khu | `Level` | `BossArena` (trận đang đánh dở về như cũ) | S5 |
 | `linh_dai_rested(linh_dai_id)`; rỗng như trên | GameState (`rest_at()`; LinhDai và lúc hồi sinh gọi) | Player (hồi đầy), EnemySpawner (hồi sinh quái), SaveManager (tự lưu) | S5 |
-| `linh_dai_discovered(linh_dai_id)` | GameState (`discover_linh_dai()`; LinhDai gọi) | QuestManager, HUD (thông báo, S11) | S5 |
+| `linh_dai_discovered(linh_dai_id)` | GameState (`discover_linh_dai()`; LinhDai gọi) | HUD (thông báo, từ S11) | S5 |
 | `enemy_killed(enemy_id, role)` | EnemyBase (Linh Thạch cộng thẳng qua `GameState.add_linh_thach()`, vì số tính từ `EnemyData` của nó) | GameState (đếm cho Vạn Thú Lục), QuestManager | S5 |
 | `bestiary_advanced(enemy_id, rank)`: một loài vừa tới mốc 1, 2 hoặc 3 trong Vạn Thú Lục | GameState (`add_kills()`) | HUD (thông báo) | S10 |
 | `enemy_staggered(enemy_id)` | EnemyBase (nghe `broken` của `PoiseComponent`, vì component không biết ID) | `TalentsComponent` | S8 |
@@ -190,13 +200,15 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `radial_changed()`: phép trong Tâm Khiếu, món trong tám ô, hoặc ô đang chọn | GameState | HUD | S9 |
 | `level_up(new_level)` | GameState (`raise_attributes()`), sau `character_changed` | HUD (thông báo, tiếng thắp sao) | S8 |
 | `realm_advanced(realm_id)` | GameState (`advance_realm()`), sau `character_changed` | HUD (thông báo, tiếng đột phá), QuestManager | S8 |
-| `npc_talked(npc_id)` | NPC | QuestManager | S11 |
-| `dialogue_choice(choice_id)` | File thoại (lệnh `do`) | QuestManager | S11 |
-| `area_entered(area_id)` | SceneManager, vùng kích hoạt | QuestManager, AudioManager | S11 |
-| `flag_changed(flag_id, value)` | GameState | Vật thể bền vững, QuestManager | S11 |
-| `quest_started(quest_id)`, `quest_updated(quest_id)`, `quest_completed(quest_id)` | QuestManager | HUD, nhật ký nhiệm vụ | S11 |
-| `reputation_changed(faction_id, rank)` | GameState | Màn danh vọng | S11 |
-| `dao_tam_changed(value)` | GameState (`change_dao_tam()`) | HUD (phép có ngưỡng Đạo Tâm); NPC từ S11 | S9 |
+| `npc_talked(npc_id)`, ngay trước khi khung thoại mở | `Npc` | QuestManager | S11 |
+| `dialogue_choice(choice_id)`; mỗi lựa chọn chỉ một lần | GameState (`record_choice()`; file thoại gọi) | QuestManager | S11 |
+| `area_entered(area_id)` | SceneManager (vào khu), `AreaTrigger` (bước vào vùng) | QuestManager | S11 |
+| `flag_changed(flag_id, value)`; `value` là bool hoặc int | GameState (`set_flag()`) | `PersistentObject`, `Npc`, QuestManager | S11 |
+| `world_reset()`: chơi lại từ đầu, cờ và nhiệm vụ xóa hết | GameState (`restart()`, `start_new()`) | QuestManager | S11 |
+| `quest_started(quest_id)`, `quest_updated(quest_id)`, `quest_completed(quest_id)`; `updated` là có thêm tiến độ hoặc sang bước mới | QuestManager | HUD (thông báo, `QuestTracker`), `WorldCondition` (chỗ đặt NPC, quái, cột cờ), `AreaTrigger` | S11 |
+| `quest_tracked(quest_id)`; rỗng là không theo dõi gì | QuestManager (`track()`) | `QuestTracker` | S11 |
+| `reputation_changed(faction_id, rank)` | GameState (`change_reputation()`) | Màn danh vọng (Giai đoạn 4a) | S11 |
+| `dao_tam_changed(value)` | GameState (`change_dao_tam()`) | HUD (phép có ngưỡng Đạo Tâm) | S9 |
 | `game_saved(slot)`, `game_loaded(slot)` | SaveManager | HUD (biểu tượng đang lưu) | S12 |
 | `settings_changed(section, key)`; `section` là `input` thì `key` là tên hành động, rỗng khi khôi phục cả bộ | Settings | Player, CameraRig, LevelLook, AudioManager, HUD | S6 |
 | `input_device_changed(with_pad)` | Settings | HUD, bảng gợi ý phím: đổi tên phím | S6 |
@@ -234,7 +246,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `RadialSelector` (`actors/player/`) | Player | Nút Pháp: chạm hay giữ; vòng chọn đang mở, ô đang trỏ | `opened`, `closed`, `hovered_changed` | S9 |
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết. Vật bị xóa lúc đang đứng cạnh cũng báo `target_changed(null)` | `target_changed(target)` | S5 |
-| `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
+| `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`, cũng là tên cờ trong `GameState`; `is_done()`, `mark_done()`. Hai vật trùng `uid` thì báo lỗi | `changed(done)` | S11 |
 | `StatusEffectComponent` | Player, Enemy | Thanh tích hiệu ứng ngũ hành | `status_triggered(id)` | Giai đoạn 3 |
 
 **Quy tắc**
@@ -263,7 +275,7 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 
 | Nhân vật | Trạng thái |
 |---|---|
-| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Dead |
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Talk, Dead |
 | Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Bound, Return, Dead |
 | Quái tinh anh | Như quái thường, thêm Stagger |
 | Boss | Idle, Roar, Chase, Attack, Recover, Bound, Stagger, Dead |
@@ -448,9 +460,10 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Menu mới kế thừa `GameMenu` (`ui/menus/game_menu.gd`): lo mở, đóng, đặt focus đầu tiên, nút quay lại, trả focus về chỗ cũ khi menu con đóng, và âm của nút. Menu con là node con của menu gọi nó, mở bằng `open_child()`.
 - Giao diện vẽ cho cửa sổ 1920×1080. `Settings` đặt `content_scale_factor` theo cửa sổ: từ 1080p trở lên thì phóng theo nấc 0,5 để font pixel còn nét, nhỏ hơn thì thu vừa khít.
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
-- **Màn dạng danh sách** (S10): Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục kế thừa `ListMenu` (`ui/menus/list_menu.gd`): danh sách bên trái, món đang xem ở giữa, việc làm với nó ở bên phải. Chọn một dòng thì con trỏ sang cột phải và danh sách khóa lại, nút quay lại lùi từng bước. Màn mới chỉ viết các hàm `_list_entries()`, `_paint_row()`, `_show_entry()`, `_act()`, `_why_nothing()`.
+- **Màn dạng danh sách** (S10): Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục kế thừa `ListMenu` (`ui/menus/list_menu.gd`): danh sách bên trái, món đang xem ở giữa, việc làm với nó ở bên phải. Chọn một dòng thì con trỏ sang cột phải và danh sách khóa lại, nút quay lại lùi từng bước. Nhật ký nhiệm vụ (S11) cũng vậy. Màn mới chỉ viết các hàm `_list_entries()`, `_paint_row()`, `_show_entry()`, `_act()`, `_why_nothing()`.
 - **Trạm** (`objects/station/`): tương tác thì `Station` gọi `player.open_station()`, người chơi phát `station_opened(station)`; node `CraftingMenus` trong level nghe, mở đúng màn và dừng game. Trạm không biết màn nào, nên level nào cũng đặt được. Màn hồ lô là menu con của menu Linh Đài, Vạn Thú Lục là menu con của menu tạm dừng.
 - **Món đồ trên màn hình** (`ui/inventory/`): `ItemSlot` là ô vuông có hình, số lượng, dấu đang mặc; `ItemRow` là một dòng trong danh sách; `ItemDetails` là phần xem kỹ. Chữ của món đồ (loại, phẩm, yêu cầu, bậc ăn theo) lấy từ `ItemText`, của chỉ số từ `StatText`; màn mới dùng lại chứ không tự viết.
+- **Khung thoại** (S11, `ui/dialogue/dialogue_box.tscn`): nghe `player.talk_started`, chạy file thoại bằng `DialogueManager.get_next_dialogue_line()`, hết lời thì gọi `player.end_talk()`. Không dùng khung mẫu của addon. Game không dừng; HUD ẩn phần góc và để dành thông báo tới khi nói xong.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 
 ## 16. Ngân sách hiệu năng

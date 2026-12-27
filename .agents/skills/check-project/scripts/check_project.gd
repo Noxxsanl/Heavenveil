@@ -87,7 +87,9 @@ func _run() -> void:
 		_print_result("chưa kiểm tra gì")
 		quit(1)
 		return
-	_run_child("nhập asset", ["--import"])
+	# Bước này chạy cả editor. Khung tìm kiếm của addon Dialogue Manager không tự dọn lúc editor thoát, nên bỏ
+	# qua các dòng còn sót của riêng bước này; scene chạy thử thì vẫn báo
+	_run_child("nhập asset", ["--import"], true)
 	var summary: String = _run_checks_in_child()
 	for arg: String in args:
 		if arg.begins_with("--scene="):
@@ -138,8 +140,9 @@ func _check_scene(scene_path: String) -> void:
 	])
 
 
-## Chạy một tiến trình Godot con và nhặt các dòng lỗi, cảnh báo nó in ra.
-func _run_child(label: String, extra: Array[String]) -> void:
+## Chạy một tiến trình Godot con và nhặt các dòng lỗi, cảnh báo nó in ra. skips_leftovers: không báo những thứ
+## còn sót lúc thoát.
+func _run_child(label: String, extra: Array[String], skips_leftovers := false) -> void:
 	var output: Array = []
 	var arguments: Array[String] = _base_arguments()
 	arguments.append_array(extra)
@@ -150,6 +153,8 @@ func _run_child(label: String, extra: Array[String]) -> void:
 	for i: int in lines.size():
 		var line: String = lines[i].strip_edges()
 		if only_sounds and _is_leftover_summary(line):
+			continue
+		if skips_leftovers and (_is_leftover_summary(line) or _is_leftover_rid(line)):
 			continue
 		# Do --verbose gây ra lúc kể tên node còn sót; dòng tổng kết ObjectDB vẫn được báo
 		if has_node_left and line.contains("Cannot get path of node as it is not in a scene tree"):
@@ -169,6 +174,11 @@ func _run_child(label: String, extra: Array[String]) -> void:
 ## không tính ở đây nên vẫn bị báo.
 func _is_leftover_summary(line: String) -> bool:
 	return line.contains("ObjectDB instance") or line.contains("still in use at exit")
+
+
+## Dòng báo còn sót RID lúc thoát.
+func _is_leftover_rid(line: String) -> bool:
+	return line.contains("RID") and line.contains("leaked")
 
 
 ## Thoát đúng lúc một tiếng đang phát thì Godot báo còn sót luồng âm thanh, dù game không sai gì.

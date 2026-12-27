@@ -1,11 +1,11 @@
 class_name MainMenu
 extends Control
-## Màn hình chính, cảnh đầu tiên khi mở game. Tới khi có main.tscn (S11) thì mở thẳng hai cảnh chơi
-## thử, Thí Luyện và trận Hà Bá, với nhân vật mặc định; hoặc tạo nhân vật rồi vào cảnh Hà Bá, nơi có
-## Linh Đài để lên cấp.
+## Màn hình chính, cảnh đầu tiên khi mở game. Hai cảnh chơi thử, Thí Luyện và trận Hà Bá, mở thẳng với nhân
+## vật mặc định; tạo nhân vật thì vào main.tscn, bắt đầu ở Gò Hoang.
 
 const ARENA_SCENE := "res://levels/test/test_thi_luyen.tscn"
 const BOSS_SCENE := "res://levels/test/test_boss_ha_ba.tscn"
+const WORLD_SCENE := "res://levels/test/test_systems.tscn"
 const AMBIENT := preload("res://audio/ambient/amb_dam_sang.ogg")
 
 @onready var _arena: Button = %Arena
@@ -25,7 +25,7 @@ func _ready() -> void:
 	_arena.pressed.connect(_start_default.bind(ARENA_SCENE))
 	_boss.pressed.connect(_start_default.bind(BOSS_SCENE))
 	_create.pressed.connect(_open_child.bind(_character_menu, _create))
-	_character_menu.created.connect(_start.bind(BOSS_SCENE))
+	_character_menu.created.connect(_start.bind(WORLD_SCENE))
 	_settings.pressed.connect(_open_child.bind(_settings_menu, _settings))
 	_quit.pressed.connect(func() -> void: get_tree().quit())
 	AudioManager.stop_music()
@@ -41,7 +41,10 @@ static func enter(tree: SceneTree, scene_path: String) -> void:
 		GameState.reset()
 	else:
 		GameState.restart()
-	tree.change_scene_to_file(scene_path)
+	if scene_path == WORLD_SCENE:
+		SceneManager.load_level(scene_path)
+	else:
+		tree.change_scene_to_file(scene_path)
 
 
 func _start_default(scene_path: String) -> void:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_fh8h7"]
+
+[resource]
+script = ExtResource("1_fh8h7")
+id = &"fac_khi_minh"
+name = "Khí Minh"
+description = "Hội luyện khí: rèn, cường hóa, thăng phẩm. Từng trục xuất thợ rèn Thiết Tý."
+kind = &"hoi"
+rank_names = Array[String](["Học Đồ", "Khí Sư", "Đại Khí Sư", "Khí Tông"])

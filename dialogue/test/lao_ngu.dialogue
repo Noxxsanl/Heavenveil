@@ -1,0 +1,41 @@
+# Lão Ngư, ở bến phía nam Gò Hoang. Chủ tuyến "Gò Hoang" tự nhận khi vào khu, gặp ông là xong bước đầu.
+~ start
+if QuestManager.is_completed("qst_chinh_h1_go_hoang")
+	if GameState.get_flag("f_h1_bao_tin")
+		=> ve_sau
+	=> bao_tin
+elif not GameState.get_flag("f_h1_gap_lao_ngu")
+	=> gap_lan_dau
+elif QuestManager.is_at("qst_chinh_h1_go_hoang", "s4")
+	Lão Ngư: Lính chạy rồi thì kéo cờ lên đi. Không có cờ, ai biết gò đã đổi chủ?
+	=> END
+else
+	Lão Ngư: Gò hoang ở phía bắc, qua cầu ván rồi lên dốc. Cung thủ sợ nhất kẻ áp sát.
+	=> END
+
+~ gap_lan_dau
+Lão Ngư: Người lạ à? Kẻ lạ tới bến này chỉ có hai hạng: trốn nợ, hoặc trốn trời.
+Lão Ngư: Lão phu không hỏi ngươi hạng nào. Chỉ hỏi ngươi có biết cầm đao không.
+- Ta biết đánh. Có việc gì?
+	Lão Ngư: Nói gọn. Lão phu thích.
+- Lão nhân gia cần ta giúp gì?
+	Lão Ngư: Trốn trời mà vẫn còn lễ phép. Được.
+Lão Ngư: Phía bắc có gò hoang, trước là chỗ nương thân của dân chài mất thuyền.
+Lão Ngư: Quan gọi họ là thủy tặc. Nay Chấp Pháp Đường chiếm gò, cắt ba cung thủ canh đường.
+Lão Ngư: Đuổi chúng đi, rồi kéo lá cờ Tụ Nghĩa lên. Thấy cờ, người trốn trong lau mới dám về.
+$> GameState.set_flag("f_h1_gap_lao_ngu", true)
+=> END
+
+~ bao_tin
+Lão Ngư: Lá cờ ấy, lão phu thấy từ lúc còn chống sào giữa đầm. Mắt già mà vẫn cay.
+Lão Ngư: Cầm lấy ít Linh Thạch này. Mấy nhà góp lại, đừng chê ít.
+Lão Ngư: Từ nay tán tu quanh đầm sẽ nhớ mặt ngươi.
+$> GameState.set_flag("f_h1_bao_tin", true)
+=> END
+
+~ ve_sau
+if GameState.get_flag("f_hd_thiet_ty")
+	Lão Ngư: Trên gò có tiếng búa rồi. Đêm nằm trong khoang thuyền, nghe mà yên bụng.
+else
+	Lão Ngư: Từ hôm có cờ, tối nào lão phu cũng đếm thêm được một ngọn đèn trên gò.
+=> END

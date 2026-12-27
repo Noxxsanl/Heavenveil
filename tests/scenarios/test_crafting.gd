@@ -294,7 +294,7 @@ func _check_story_drop() -> void:
 func _check_pickup_list() -> void:
 	print("HUD báo đồ vừa nhặt")
 	_start()
-	var list := arena.get_node("HUD/Status/Pickups") as PickupList
+	var list := arena.get_node("HUD/Status/Side/Pickups") as PickupList
 	await game_time(3.5)
 	check(list.get_child_count() == 0, "lúc đầu không có dòng nào")
 	GameState.give_item(&"mat_linh_chi", 2)

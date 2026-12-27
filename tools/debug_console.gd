@@ -23,7 +23,11 @@ const HELP: Dictionary[String, String] = {
 	"equip": "xem đồ đang mặc, mặc món khác, hoặc cởi ra: equip weapon_1 wpn_khai_son_dao, equip body none",
 	"affinity": "phú linh vũ khí đang cầm, hoặc gỡ ra: affinity aff_cuong, affinity none",
 	"dao_tam": "đặt Đạo Tâm, từ -100 tới 100: dao_tam -50",
-	"flag": "bật tắt một cờ: flag f_hd_thiet_ty mở công thức rèn đá",
+	"di_hoa": "tăng Dị Hóa: di_hoa 10",
+	"flag": "bật tắt một cờ, hoặc đặt hẳn: flag f_hd_thiet_ty, flag f_h1_trai_da_chiem true",
+	"quest": "xem nhiệm vụ, hoặc nhận, làm xong, làm lại: quest qst_hd_thiet_ty start (complete, reset)",
+	"rep": "xem danh vọng, hoặc đặt bậc 0 tới 4: rep fac_tan_tu 2",
+	"tp": "xem các Linh Đài đã thắp, hoặc tới một nơi: tp ld_test_01",
 	"kills": "xem Vạn Thú Lục, hoặc cộng số con đã hạ: kills enm_thuy_tac 10",
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
@@ -32,6 +36,7 @@ const SPAWNABLE: Dictionary[StringName, String] = {
 	&"enm_thuy_tac": "res://actors/enemies/thuy_tac/thuy_tac.tscn",
 	&"enm_thuy_tac_tinh_anh": "res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn",
 	&"enm_linh_chap_phap": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
+	&"enm_thuy_quy": "res://actors/enemies/thuy_quy/thuy_quy.tscn",
 }
 ## Quái tạo bằng lệnh spawn đứng cách người chơi chừng này mét.
 const SPAWN_DISTANCE := 3.0
@@ -147,8 +152,17 @@ func _run(command: String, argument: String, second: String) -> String:
 			return _set_affinity(StringName(argument))
 		"dao_tam":
 			return _set_dao_tam(argument)
+		"di_hoa":
+			GameState.change_di_hoa(argument.to_int())
+			return "Dị Hóa: %d" % GameState.di_hoa
 		"flag":
-			return _toggle_flag(StringName(argument))
+			return _set_flag(StringName(argument), second)
+		"quest":
+			return _change_quest(StringName(argument), second)
+		"rep":
+			return _set_reputation(StringName(argument), second)
+		"tp":
+			return _travel(StringName(argument))
 		"kills":
 			return _add_kills(StringName(argument), second)
 	return "Không có lệnh \"%s\". Gõ help để xem lệnh." % command
@@ -206,7 +220,8 @@ func _spawn(id: StringName) -> String:
 	var walkable := NavigationServer3D.map_get_closest_point(player.get_world_3d().navigation_map, ahead)
 	if walkable.distance_to(ahead) < SPAWN_DISTANCE:
 		ahead = walkable
-	var level := player.get_parent() as Node3D
+	# Trong main.tscn, người chơi không nằm trong khu
+	var level: Node3D = Level.active if Level.active != null else player.get_parent()
 	enemy.position = level.to_local(ahead)
 	enemy.basis = Basis.looking_at(-player.facing)
 	level.add_child(enemy)
@@ -338,11 +353,60 @@ func _set_dao_tam(argument: String) -> String:
 	return "Đạo Tâm: %d" % GameState.dao_tam
 
 
-func _toggle_flag(id: StringName) -> String:
-	if id == &"":
-		return "Cần tên cờ, ví dụ: flag f_hd_thiet_ty"
-	GameState.set_flag(id, not GameState.has_flag(id))
+func _set_flag(id: StringName, value: String) -> String:
+	if id == &"" or value not in ["", "true", "false"]:
+		return "Cần tên cờ, có thể kèm true hoặc false, ví dụ: flag f_hd_thiet_ty true\nĐang bật: %s" % (
+				", ".join(PackedStringArray(GameState.flags.keys().filter(GameState.has_flag))))
+	GameState.set_flag(id, not GameState.has_flag(id) if value == "" else value == "true")
 	return "%s: %s" % [id, "bật" if GameState.has_flag(id) else "tắt"]
+
+
+func _change_quest(id: StringName, action: String) -> String:
+	if id != &"":
+		if not Database.ids(QuestManager.PREFIX).has(id):
+			return "Không có nhiệm vụ %s" % id
+		match action:
+			"start":
+				if not QuestManager.start(id):
+					return "%s: chưa đủ điều kiện, hoặc đã nhận rồi (%s)" % [id, QuestManager.state_of(id)]
+			"complete":
+				QuestManager.force_complete(id)
+			"reset":
+				QuestManager.forget(id)
+			_:
+				return "Cần start, complete hoặc reset, ví dụ: quest %s start" % id
+	var lines: PackedStringArray = []
+	for known: StringName in Database.ids(QuestManager.PREFIX):
+		var stage := QuestManager.stage_of(known)
+		lines.append("%s: %s%s" % [known, QuestManager.state_of(known), " · " + stage.id if stage != null else ""])
+	return "\n".join(lines)
+
+
+func _set_reputation(id: StringName, rank: String) -> String:
+	if id != &"":
+		if not Database.ids("fac_").has(id) or not rank.is_valid_int():
+			return "Cần ID phe và bậc, ví dụ: rep fac_tan_tu 2"
+		GameState.change_reputation(id, rank.to_int() - GameState.reputation_rank(id))
+	var lines: PackedStringArray = []
+	for known: StringName in Database.ids("fac_"):
+		lines.append("%s — %s: %d (%s)" % [known, (Database.get_data(known) as FactionData).name,
+				GameState.reputation_rank(known), GameState.reputation_name(known)])
+	return "\n".join(lines)
+
+
+## Đang nghỉ thì menu Linh Đài đóng lại trước.
+func _travel(id: StringName) -> String:
+	if id != &"" and GameState.discovered_linh_dai.has(id):
+		if not SceneManager.in_main():
+			return "Cảnh thử đứng riêng không truyền tống được, phải chơi trong main.tscn"
+		close()
+		player.end_rest()
+		SceneManager.travel_to(id)
+		return "Đang tới %s" % id
+	var lines: PackedStringArray = ["Linh Đài đã thắp:"]
+	for known: StringName in GameState.discovered_linh_dai:
+		lines.append("%s — %s" % [known, GameState.discovered_linh_dai[known]["name"]])
+	return "\n".join(lines)
 
 
 func _add_kills(id: StringName, amount: String) -> String:

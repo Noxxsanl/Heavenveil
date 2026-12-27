@@ -2,7 +2,7 @@
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
 > **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; sửa importer.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 28/12/2026
 
 **Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Từ S7, giá trị trong `data/csv/` là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
@@ -89,13 +89,15 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 | `vnd_` | Người bán | `vnd_cho_trai` |
 | `fac_` | Phe, hội | `fac_tan_tu` |
 | `qst_` | Nhiệm vụ | `qst_phu_h1_tieng_sao` |
+| `npc_` | Người nói chuyện được | `npc_lao_ngu` |
 | `ld_` | Linh Đài | `ld_test_01` |
 
 **Không nằm trong bảng tính:**
 
 - Bộ màu nhân vật (`PaletteData`, `data/palettes/`) và nhiệm vụ: tạo trong editor, vì màu phải nhìn mới chọn được. Importer vẫn đưa chúng vào `data/index.tres`, nên thêm bộ màu xong thì chạy importer một lần.
 - Vật thể bền vững đặt trong level: `<loại>_<khu>_<số>`, ví dụ `chest_test_01`, `shortcut_test_01`, `gather_test_01`, `tinh_phach_h1_01`. Đây cũng là tên cờ của chúng trong `GameState`.
-- Cờ truyện: `f_<hồi>_<sự_việc>`, ví dụ `f_h1_trai_da_chiem`.
+- Cờ truyện: `f_<hồi>_<sự_việc>`, ví dụ `f_h1_trai_da_chiem`. Cờ của một huynh đệ: `f_hd_<tên>`.
+- Lựa chọn trong thoại: `<việc>_<lựa chọn>`, ví dụ `tieng_sao_giai_thoat`. Vùng có tên trong khu: `area_<khu>_<chỗ>`.
 
 ## 4. Các tab và cột
 
@@ -273,6 +275,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `loot` | LootTableData, gồm các `LootEntry` | `table_id`, `item`, `chance` (0–1), `min_count`, `max_count`, `group` — nhiều dòng cùng `table_id` thành một bảng; dòng không có `group` tung riêng, các dòng cùng `group` rơi tối đa 1 món ([dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 10) | S10 |
 | `vendors` | VendorData, gồm các `VendorEntry` | `vendor_id`, `item`, `price` (trống là giá của vật phẩm), `stock` (−1 là không giới hạn), `restock` (`never`, `rest`) | S10 |
 | `factions` | FactionData | `kind` (`phe`, `hoi`), `rank_names` (tên bậc 1–4, ví dụ `Học Đồ;Đan Sư;Đại Đan Sư;Đan Tông`) | S11 |
+| `npcs` | NpcData | `icon` (chân dung 48×48 trong khung thoại). `name` phải trùng tên người nói trong file thoại, vì chân dung tra theo tên | S11 |
 
 **Nhiệm vụ không dùng CSV:** mỗi nhiệm vụ có nhiều bước lồng nhau, nên tạo `QuestData` trực tiếp trong editor ([dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md)).
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_drmg1"]
+
+[resource]
+script = ExtResource("1_drmg1")
+id = &"fac_ma_vuc"
+name = "Ma Vực"
+description = "Những kẻ bị dồn xuống Tinh Lạc Uyên cùng yêu ma. Muốn mở phong ấn bằng máu."
+rank_names = Array[String](["Quen Mặt", "Tin Cậy", "Thân Tín", "Tâm Phúc"])

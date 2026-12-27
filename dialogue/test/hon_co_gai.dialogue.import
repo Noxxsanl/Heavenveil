@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://crm1sjbw7cgk4"
+path="res://.godot/imported/hon_co_gai.dialogue-736c9f878166c7a93174dec9d67c617a.tres"
+
+[deps]
+
+source_file="res://dialogue/test/hon_co_gai.dialogue"
+dest_files=["res://.godot/imported/hon_co_gai.dialogue-736c9f878166c7a93174dec9d67c617a.tres"]
+
+[params]
+
+defaults=true

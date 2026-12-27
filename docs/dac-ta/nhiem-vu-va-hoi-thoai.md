@@ -3,7 +3,7 @@
 > **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Nhiệm vụ ngoài & đạo lộ sức mạnh" và "Đạo Tâm, Dị Hóa & các lựa chọn lớn"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S11.
 > **Số liệu:** tên NPC, lời thoại và phần thưởng trong tài liệu này là tạm, chỉ để thử cơ chế; nội dung thật viết ở Giai đoạn 3.
-> **Cập nhật:** 24/12/2026
+> **Cập nhật:** 28/12/2026. Chỗ ghi "đề xuất (S11)" là mình tự chọn lúc làm, chờ bạn duyệt; danh sách gom ở [quyet-dinh.md](../quyet-dinh.md), mục 4.
 
 ## 1. Mô hình nhiệm vụ
 
@@ -28,6 +28,7 @@ extends Resource
 @export var requires_quests: Array[StringName] = []
 @export var dao_tam_min := -100
 @export var dao_tam_max := 100
+@export var start_area: StringName              # vào khu này thì tự nhận; dành cho chủ tuyến
 
 @export_group("Nội dung")
 @export var stages: Array[QuestStage] = []
@@ -64,6 +65,7 @@ extends Resource
 ```
 
 - **Khóa đạo lộ** (thiết kế: "các đạo lộ bị khóa khi xong"): nhiệm vụ đặt một cờ trong `flags_on_complete`, nhiệm vụ của đạo lộ kia có cờ đó trong `blocked_by_flags`.
+- **Tự nhận** (đề xuất (S11)): nhiệm vụ có `start_area` thì nhận ngay khi vào khu đó, không cần ai giao. "Gò Hoang" dùng cách này: mới vào khu đã có việc hiện trên HUD.
 - Importer (S7) quét thêm `data/quests/` để đưa nhiệm vụ vào `data/index.tres`. Thêm nhiệm vụ mới thì chạy lại importer.
 
 ## 2. Mục tiêu
@@ -76,19 +78,22 @@ Sáu loại của S11-01, thêm loại `flag` cho các tương tác như dựng 
 | `collect` | Trong túi có ít nhất `count` món `target`; tính cả đồ đã có trước khi nhận | `item_collected`, `item_removed` |
 | `talk` | Bắt đầu hội thoại với NPC `target` | `npc_talked` |
 | `reach` | Vào vùng `target` | `area_entered` |
-| `deliver` | Lệnh `do QuestManager.deliver("<quest_id>")` trong thoại: kiểm tra đủ đồ, lấy đồ khỏi túi, đánh dấu xong | — |
+| `deliver` | Lệnh `$> QuestManager.deliver("<quest_id>")` trong thoại: kiểm tra đủ đồ, lấy đồ khỏi túi, đánh dấu xong | — |
 | `choice` | Có `choice_id` bắt đầu bằng `target`; bước kế tiếp lấy theo `branches[choice_id]` | `dialogue_choice` |
 | `flag` | Cờ `target` thành `true` (hoặc đã `true` khi bước bắt đầu) | `flag_changed` |
 
 - Mọi mục tiêu không `optional` xong → bước xong → sang `next_stage` (hoặc nhánh) → hết bước thì nhiệm vụ xong.
-- Mục tiêu `collect` và `flag` được kiểm tra ngay khi bước bắt đầu, vì có thể đã thỏa từ trước.
+- Mục tiêu `collect`, `flag` và `choice` được kiểm tra ngay khi bước bắt đầu, vì có thể đã thỏa từ trước.
+- `collect` tụt lại khi đồ trong túi bớt đi, tới lúc bước đó xong mới thôi. Đã sang bước giao đồ mà tiêu mất đồ thì vẫn ở bước giao, HUD ghi số đang có ("Đưa Hắc Thiết cho Thiết Tý 2/3").
+- Nhận nhiệm vụ lúc đang nói chuyện với người giao thì mục tiêu `talk` với chính người đó xong luôn.
+- `reach` tính cả khi người chơi đang đứng sẵn trong vùng lúc bước bắt đầu (`AreaTrigger` báo lại).
 
 ## 3. Trạng thái và phần thưởng
 
 - Trạng thái: `inactive` → `active` → `completed`. Có sẵn `failed` cho Giai đoạn 3; Giai đoạn 2 không dùng.
-- **Nhận nhiệm vụ:** thoại gọi `do QuestManager.start("<quest_id>")`. Không thỏa điều kiện mở thì trả `false`, không làm gì.
+- **Nhận nhiệm vụ:** thoại gọi `$> QuestManager.start("<quest_id>")`. Không thỏa điều kiện mở thì trả `false`, không làm gì.
 - **Khi xong:** cộng Linh Thạch, trao vật phẩm, cộng danh vọng, đặt cờ trong `flags_on_complete`, phát `quest_completed`.
-- Phần thưởng khác nhau theo lựa chọn thì viết trong file thoại (lệnh `do` ở từng nhánh), không ghi trong `QuestData`.
+- Phần thưởng khác nhau theo lựa chọn thì viết trong file thoại (lệnh `$>` ở từng nhánh), không ghi trong `QuestData`.
 
 ## 4. QuestManager (S11-01)
 
@@ -98,7 +103,9 @@ Autoload thứ 6 ([kien-truc.md](../kien-truc.md), mục 4). Chỉ nhiệm vụ 
 |---|---|
 | `start(quest_id) -> bool` | Kiểm tra điều kiện, chuyển sang `active`, vào bước đầu, phát `quest_started` |
 | `state_of(quest_id) -> StringName` | `inactive`, `active`, `completed`, `failed` |
-| `is_active(quest_id)`, `is_completed(quest_id)` | Dùng trong điều kiện của thoại |
+| `is_active(quest_id)`, `is_completed(quest_id)`, `is_at(quest_id, stage_id)` | Dùng trong điều kiện của thoại, của `WorldCondition` (mục 10) |
+| `goals(quest_id)` | Mục tiêu của bước đang làm kèm tiến độ, cho nhật ký và HUD |
+| `can_deliver(quest_id) -> bool` | Đủ đồ để giao chưa |
 | `deliver(quest_id) -> bool` | Xử lý mục tiêu `deliver` của bước hiện tại |
 | `track(quest_id)` | Chọn nhiệm vụ hiện trên HUD |
 | `to_dict()`, `from_dict(data)` | Cho SaveManager |
@@ -107,23 +114,30 @@ Tiến độ lưu theo dạng: `{"qst_x": {"state": "active", "stage": "s2", "pr
 
 ## 5. Nhật ký và HUD (S11-02)
 
-- **Nhật ký:** hai tab "Đang làm" và "Đã xong". Nhiệm vụ đang theo dõi đứng đầu, rồi chủ tuyến, rồi các loại khác. Khung chi tiết: tên, người giao, tóm tắt, lời của bước hiện tại, mục tiêu kèm tiến độ ("Hạ lính Chấp Pháp 1/3", mục tiêu xong có dấu ✓).
+- **Nhật ký:** hai tab "Đang làm" và "Đã xong". Nhiệm vụ đang theo dõi đứng đầu, rồi chủ tuyến, rồi các loại khác. Khung chi tiết: tên, người giao, tóm tắt, lời của bước hiện tại, mục tiêu kèm tiến độ ("Hạ lính Chấp Pháp 1/3", mục tiêu xong có dấu √ vì font không có ✓). Mở từ menu Tạm dừng.
 - **HUD:** dưới số Linh Thạch, hiện tên nhiệm vụ đang theo dõi và mục tiêu đầu tiên chưa xong. Không theo dõi nhiệm vụ nào thì ẩn.
 - Nhận nhiệm vụ mới khi chưa theo dõi nhiệm vụ nào thì tự theo dõi nhiệm vụ đó.
-- Thông báo giữa phía trên màn hình: "Nhiệm vụ mới", "Hoàn thành", mỗi thông báo 3 giây.
+- Thông báo giữa phía trên màn hình, mỗi thông báo 3 giây kể cả lúc mờ dần: "Nhiệm vụ mới", "Hoàn thành", thêm Đạo Tâm vừa đổi, bậc danh vọng mới, Linh Đài vừa thắp (đề xuất (S11)). Đang nói chuyện thì đợi nói xong mới hiện, đồ vừa nhận cũng vậy.
 
 ## 6. Hội thoại với Dialogue Manager (S11-03)
 
 **Cài đặt**
 
-- Addon Dialogue Manager, bản hỗ trợ đúng phiên bản Godot của dự án; ghi phiên bản vào [SETUP.md](../SETUP.md), mục 15. Cú pháp và cách gọi khung thoại xem README của đúng bản đã cài (ghi chú S11).
-- File thoại: `dialogue/<khu>/<npc>.dialogue`, ví dụ `dialogue/test/lao_ngu.dialogue`. Mỗi file có tiêu đề `~ start`.
-- Khung thoại: chép khung mẫu của addon vào `ui/dialogue/` rồi sửa theo Theme chung (font pixel, viền giấy cuộn), thêm chân dung bên trái (S11-09).
+- Addon Dialogue Manager 4.3.0 ([SETUP.md](../SETUP.md), mục 15). Từ bản 4, lệnh viết `$> Hàm()` thay cho `do Hàm()`; ví dụ trong kế hoạch sprint còn viết kiểu cũ.
+- File thoại: `dialogue/<khu>/<npc>.dialogue`, ví dụ `dialogue/test/lao_ngu.dialogue`. Mỗi file có đoạn mở đầu `~ start`; NPC đổi được đoạn này bằng `start_cue` (mục 10). Tên người nói phải trùng cột `name` của tab `npcs`: chân dung tra theo tên.
+- Khung thoại: `ui/dialogue/dialogue_box.tscn`, khung giấy cuộn ở nửa dưới màn hình, chân dung 48×48 phóng bốn lần bên trái (S11-09), câu trả lời ở khung riêng phía trên.
+
+**Cách bấm** (đề xuất (S11))
+
+- Nút tương tác, nút chọn của menu, chuột trái ở bất cứ đâu: bấm lần đầu hiện hết câu, lần sau sang câu.
+- Câu trả lời vừa hiện thì 0,3 giây đầu chưa nhận phím, để đang bấm nhanh qua lời không chọn nhầm. Bấm chuột ra ngoài thì không chọn gì.
+- Thế giới không dừng khi nói chuyện; người chơi đứng yên và không nhận đòn (trạng thái `Talk`). Menu Tạm dừng không mở được trong lúc đó.
 
 **Quy tắc viết**
 
-- Đổi trạng thái chỉ qua hàm của `GameState` và `QuestManager`, để signal được phát ([kien-truc.md](../kien-truc.md), mục 4): viết `do GameState.change_dao_tam(10)`, **không** viết `do GameState.dao_tam += 10` như ví dụ trong ghi chú S11.
-- Ghi lại lựa chọn bằng `do GameState.record_choice("<choice_id>")`: hàm này lưu lựa chọn (thiết kế: lưu "các lựa chọn") và phát `dialogue_choice`. ID lựa chọn dạng `<việc>_<lựa chọn>`, ví dụ `tieng_sao_giai_thoat`.
+- Đổi trạng thái chỉ qua hàm của `GameState` và `QuestManager`, để signal được phát ([kien-truc.md](../kien-truc.md), mục 4): viết `$> GameState.change_dao_tam(10)`, **không** viết `$> GameState.dao_tam += 10` như ví dụ trong ghi chú S11.
+- Lệnh đổi trạng thái đặt **trước** câu đáp, để người chơi rời cuộc nói chuyện giữa chừng thì việc vừa chọn vẫn tính.
+- Ghi lại lựa chọn bằng `$> GameState.record_choice("<choice_id>")`: hàm này lưu lựa chọn (thiết kế: lưu "các lựa chọn") và phát `dialogue_choice`. ID lựa chọn dạng `<việc>_<lựa chọn>`, ví dụ `tieng_sao_giai_thoat`.
 - ID trong file thoại viết bằng chuỗi thường (`"f_h1_trai_da_chiem"`); hàm của `GameState` nhận `StringName`, Godot tự chuyển.
 - Lời thoại theo [thuat-ngu.md](../thuat-ngu.md), mục 11: tối đa 2 dòng mỗi khung, đúng cách xưng hô.
 - Khi khung thoại đang mở, Player đứng yên và bỏ qua mọi input chiến đấu. NPC chỉ đặt ở nơi không có quái.
@@ -141,8 +155,8 @@ if QuestManager.is_active("qst_phu_h1_tieng_sao")
 Dân Chài: Đêm nào trong đám lau cũng có tiếng sáo.
 Dân Chài: Người ta bảo thủy quỷ gọi hồn. Đại hiệp giúp chúng tôi được không?
 - Để ta xem thử.
-	do QuestManager.start("qst_phu_h1_tieng_sao")
-	Dân Chài: Đa tạ! Tiếng sáo vọng ra từ bãi lau phía đông.
+	$> QuestManager.start("qst_phu_h1_tieng_sao")
+	Dân Chài: Đa tạ! Tiếng sáo vọng ra từ bãi lau phía tây.
 - Ta còn việc khác.
 	Dân Chài: Vâng... đổi ý thì đại hiệp cứ quay lại.
 => END
@@ -153,6 +167,7 @@ Dân Chài: Người ta bảo thủy quỷ gọi hồn. Đại hiệp giúp chú
 - `GameState.flags`: từ điển `StringName → bool` hoặc số nguyên. `set_flag(id, value = true)` phát `flag_changed`; `get_flag(id, default = false)` để đọc.
 - Đặt tên cờ: [du-lieu.md](../du-lieu.md), mục 3. Boss đã hạ dùng chính ID boss làm cờ (`boss_ha_ba`).
 - **Vật thể bền vững** (rương, lối tắt, Tinh Phách) có component `PersistentObject` với `uid`; khi vào khu thì đọc cờ để hiện đúng trạng thái (rương đã mở, cửa đã thông). Scene không tự lưu ([kien-truc.md](../kien-truc.md), mục 14).
+- `PersistentObject` dùng luôn `uid` làm tên cờ. Đã có: rương (`Chest`: đồ vào thẳng túi), lối tắt (`ShortcutGate`: cửa cài then, chỉ gỡ được từ một phía), cột cờ (`Banner`: bật một cờ khi điều kiện của nó đúng).
 - Cờ không tự xóa, trừ điểm thu thập thường ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 11).
 
 ## 8. Đạo Tâm, Dị Hóa và danh vọng (S11-05)
@@ -173,18 +188,21 @@ Dân Chài: Người ta bảo thủy quỷ gọi hồn. Đại hiệp giúp chú
 
 - Chỉ dùng được từ menu của Linh Đài, khi đã thắp ít nhất 2 Linh Đài.
 - Lúc thắp một Linh Đài, `GameState.discovered_linh_dai[linh_dai_id]` lưu tên hiển thị và đường dẫn level, nên không phải tải scene để biết Linh Đài nằm đâu.
-- Chọn đích → `SceneManager.load_level(level_path, linh_dai_id)` ([kien-truc.md](../kien-truc.md), mục 3).
+- Chọn đích → `SceneManager.travel_to(linh_dai_id)` ([kien-truc.md](../kien-truc.md), mục 3). Đích ở ngay khu đang chơi thì không nạp lại khu. Cảnh thử chạy riêng, ngoài `main.tscn`, thì không có nút này.
+- Giữa hai khu còn có biển chỉ đường (`Signpost`): đi bộ sang, giữ nguyên máu và hồ lô, không tính là nghỉ (đề xuất (S11)).
+- Chết ở khu khác với Linh Đài nghỉ gần nhất thì hồi sinh ở Linh Đài đó, Tàn Niệm nằm lại khu cũ.
 - Tới nơi tính như **nghỉ** ở Linh Đài đích: hồi đầy, nạp hồ lô, quái hồi sinh, tự lưu ([nhan-vat-va-tien-trien.md](nhan-vat-va-tien-trien.md), mục 3).
 
 ## 10. NPC (S11-07)
 
-- Scene `actors/npcs/npc.tscn`: mô hình 3D (bản thể `HumanModel` hoặc mô hình riêng, QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)), `Interactable` (chữ nhắc "Nói chuyện"), các biến export `npc_id`, `dialogue` (file `.dialogue`), `start_title` (mặc định `start`).
+- Scene `actors/npcs/npc.tscn`: mô hình 3D (bản thể `HumanModel` hoặc mô hình riêng, QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)), `Interactable` (chữ nhắc "Nói chuyện"), các biến export `npc_id`, `dialogue` (file `.dialogue`), `start_cue` (mặc định `start`), `colors` (màu áo, tóc, da). Tên và chân dung ở tab `npcs` ([du-lieu.md](../du-lieu.md), mục 4).
 - Khi nói chuyện: NPC xoay mặt về phía người chơi (xoay mô hình như Player), phát `npc_talked(npc_id)`, mở khung thoại. Xong thì quay về hướng cũ.
-- Hiện hay ẩn theo cờ: biến export `visible_if_flag` và `hidden_if_flag`. Dùng để chuyển NPC sang chỗ khác theo truyện: đặt hai bản NPC ở hai nơi, mỗi bản điều kiện một cờ.
+- Có mặt hay không theo truyện: biến export `appears`, kiểu `WorldCondition` (`flag`, `no_flag`, `quest`, `stage`; ghi điều nào thì điều đó phải đúng). Quái theo nhiệm vụ (`EnemySpawner`) và cột cờ cũng dùng nó. Muốn chuyển NPC sang chỗ khác thì đặt hai bản ở hai nơi, mỗi bản một điều kiện.
+- Người chơi còn trong 15 m thì NPC chưa biến mất hay hiện ra; `appears_suddenly` thì đổi ngay trước mắt, như hồn ma. Đang nói dở thì ở lại tới hết lời (đề xuất (S11)).
 
 ## 11. Ba nhiệm vụ mẫu (S11-08)
 
-Đặt trên bản đồ thử của S12-05. Các vùng `area_test_*` là `Area3D` phát `area_entered` khi người chơi bước vào.
+Đặt ở `levels/test/test_systems.tscn`, khu "Gò Hoang", cũng là bản đồ thử của S12-05: bến và chợ ở phía nam sông, bãi lau phía tây, gò cao 1 m phía bắc, qua lại bằng cầu ván; cầu phía đông có cửa cài then làm lối tắt. Các vùng `area_test_*` là `Area3D` phát `area_entered` khi người chơi bước vào.
 
 **`qst_chinh_h1_go_hoang` — Gò Hoang** (chủ tuyến, bản thử)
 
@@ -196,7 +214,9 @@ Dân Chài: Người ta bảo thủy quỷ gọi hồn. Đại hiệp giúp chú
 | `s4` | Dựng lá cờ Tụ Nghĩa trên gò | `flag` `f_h1_trai_da_chiem` (cột cờ là vật tương tác, đặt cờ này) |
 | `s5` | Báo tin cho Lão Ngư | `talk` |
 
-Phần thưởng: 1.000 Linh Thạch, danh vọng `fac_tan_tu` +1.
+Phần thưởng: 1.000 Linh Thạch, danh vọng `fac_tan_tu` +1. Tự nhận khi vào khu (mục 1).
+
+Lính đã bị hạ từ trước thì đứng dậy lại lúc Lão Ngư giao việc, và lúc người chơi lên tới gò (hạ từ dưới chân gò thì chưa tính), không bắt đi nghỉ. Dựng cờ rồi thì lính không trở lại nữa, vì Thiết Tý sẽ dọn lên gò (đề xuất (S11)).
 
 **`qst_phu_h1_tieng_sao` — Tiếng Sáo Trong Lau** (phụ tuyến, bản thô theo tài liệu thiết kế)
 
@@ -214,7 +234,7 @@ Phần thưởng: 1.000 Linh Thạch, danh vọng `fac_tan_tu` +1.
 
 Phần thưởng chung khi xong: 300 Linh Thạch.
 
-Thủy quỷ thật làm ở Giai đoạn 3. Bản tạm `enm_thuy_quy` dùng lại scene và đòn của Thủy tặc, đổi màu, vai tinh anh theo [ke-dich-va-boss.md](ke-dich-va-boss.md), mục 4: Khí Huyết 1.125, sức công 130, Thế 120, phòng ngự 40, bảng rơi `loot_thuy_quy`. Thêm dòng này vào tab `enemies`.
+Thủy quỷ thật làm ở Giai đoạn 3. Bản tạm `enm_thuy_quy` dùng lại scene và đòn của Thủy tặc, đổi màu, vai tinh anh theo [ke-dich-va-boss.md](ke-dich-va-boss.md), mục 4: Khí Huyết 1.125, sức công 130, Thế 120, phòng ngự 40, bảng rơi `loot_thuy_quy`. Nó chỉ có mặt ở bước `s2`, hạ rồi thì không trở lại; hồn cô gái hiện lên ở bước `s3`.
 
 **`qst_hd_thiet_ty` — Bàn Tay Sắt** (chiêu mộ huynh đệ Thiết Tý)
 
@@ -234,7 +254,7 @@ Bước `s4` cần chủ tuyến đi trước, nên thử được quan hệ gi�
 if GameState.get_flag("f_h1_trai_da_chiem")
 	Thiết Tý: Tay sắt mới nặng tay thật. Ngươi định đưa ta đi đâu?
 	- Về Tụ Nghĩa Trại. Huynh đệ ở đó cần một thợ rèn.
-		do GameState.record_choice("thiet_ty_moi_ve_trai")
+		$> GameState.record_choice("thiet_ty_moi_ve_trai")
 		Thiết Tý: Được. Lò rèn của ta, ta tự dựng.
 	- Để sau.
 		Thiết Tý: Tùy ngươi.
@@ -247,19 +267,19 @@ Ba nhiệm vụ dùng đủ 7 loại mục tiêu, có lựa chọn đổi Đạo
 
 ## 12. Chỉ tiêu chấp nhận
 
-Ngoài checklist cuối S11 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
+Ngoài checklist cuối S11 trong [kế hoạch sprint](../sprint-gd0-gd2.md). Bài thử nào kiểm thì ghi trong ngoặc ([kiem-thu.md](../kiem-thu.md), mục 2).
 
-- [ ] Hạ lính Chấp Pháp trước khi nhận "Gò Hoang" không được tính vào bước `s3`.
-- [ ] Đã có 3 Hắc Thiết trong túi khi nhận "Bàn Tay Sắt": bước `s2` xong ngay.
-- [ ] Chưa dựng cờ ở gò hoang thì không mời được Thiết Tý; dựng xong thì mời được.
-- [ ] Mỗi lựa chọn của "Tiếng sáo trong lau" đổi Đạo Tâm đúng ±10 và chỉ chọn được một lần.
-- [ ] Danh vọng không vượt quá 4 và không xuống dưới 0.
-- [ ] Truyền tống đi và về giữa 2 Linh Đài; tới nơi thì quái hồi sinh và hồ lô đầy.
+- [x] Hạ lính Chấp Pháp trước khi nhận "Gò Hoang" không được tính vào bước `s3` (`test_quests`, `test_sample_quests`).
+- [x] Đã có 3 Hắc Thiết trong túi khi nhận "Bàn Tay Sắt": bước `s2` xong ngay (`test_quests`, `test_sample_quests`).
+- [x] Chưa dựng cờ ở gò hoang thì không mời được Thiết Tý; dựng xong thì mời được (`test_sample_quests`).
+- [x] Mỗi lựa chọn của "Tiếng sáo trong lau" đổi Đạo Tâm đúng ±10 và chỉ chọn được một lần (`test_dialogue`).
+- [x] Danh vọng không vượt quá 4 và không xuống dưới 0 (`test_quests`).
+- [x] Truyền tống đi và về giữa 2 Linh Đài; tới nơi thì quái hồi sinh và hồ lô đầy (`test_world`).
 - [ ] Từ S12: lưu giữa chừng một nhiệm vụ rồi tải lại, tiến độ giữ nguyên.
 
 ## 13. Câu hỏi mở
 
-- Có cho bỏ nhiệm vụ không? Đề xuất: không bỏ được chủ tuyến; nhiệm vụ khác xem lại ở Giai đoạn 3.
-- Theo dõi một nhiệm vụ (đề xuất) hay nhiều nhiệm vụ cùng lúc trên HUD?
+- Có cho bỏ nhiệm vụ không? S11 chưa có nút bỏ. Đề xuất: không bỏ được chủ tuyến; nhiệm vụ khác xem lại ở Giai đoạn 3.
+- Theo dõi một nhiệm vụ hay nhiều nhiệm vụ cùng lúc trên HUD? Đang làm: một.
 - Có thêm cài đặt tốc độ chữ trong khung thoại không (trợ năng)?
 - Ngoại Vực có danh vọng như các phe khác, hay chỉ dùng Dị Hóa?

@@ -1,0 +1,54 @@
+# Thiết Tý. Ở chợ mở từ start, về trại rồi thì mở từ o_trai.
+~ start
+if QuestManager.is_at("qst_hd_thiet_ty", "s2")
+	Thiết Tý: Ba khối Hắc Thiết. Mỏ quanh đây có, bọn cướp trên đầm cũng hay mang theo.
+	=> END
+elif QuestManager.is_at("qst_hd_thiet_ty", "s3")
+	=> giao_sat
+elif QuestManager.is_at("qst_hd_thiet_ty", "s4")
+	=> moi_ve_trai
+elif QuestManager.is_completed("qst_hd_thiet_ty")
+	Thiết Tý: Ta gói ghém đồ nghề rồi lên gò. Ngươi cứ đi trước.
+	=> END
+
+Thiết Tý: Nhìn gì? Tay sắt đấy. Khí Minh đuổi được ta, chứ không lấy được nghề của ta.
+Thiết Tý: Chỉ là khớp mòn cả rồi. Cầm búa chừng một canh giờ là trật.
+- Ngươi cần gì để sửa nó?
+	$> QuestManager.start("qst_hd_thiet_ty")
+	if QuestManager.is_at("qst_hd_thiet_ty", "s3")
+		Thiết Tý: Ba khối Hắc Thiết. Khoan… cái túi kia kêu tiếng sắt. Ngươi có sẵn rồi à?
+		=> giao_sat
+	Thiết Tý: Ba khối Hắc Thiết. Mỏ quanh đây có, bọn cướp trên đầm cũng hay mang theo.
+- Vậy thì bảo trọng.
+	Thiết Tý: Hừ.
+=> END
+
+~ giao_sat
+if not QuestManager.can_deliver("qst_hd_thiet_ty")
+	Thiết Tý: Ba khối, thiếu một cũng không xong. Kiếm đủ rồi hẵng tới.
+	=> END
+Thiết Tý: Đủ ba khối thì đưa đây.
+- Đưa ba khối Hắc Thiết.
+	$> QuestManager.deliver("qst_hd_thiet_ty")
+	Thiết Tý: Sắt tốt. Đứng lui ra một chút.
+	Thiết Tý: Xong. Nghe tiếng này mà xem, khớp nào ra khớp nấy.
+	=> moi_ve_trai
+- Để sau.
+	Thiết Tý: Tùy ngươi.
+=> END
+
+~ moi_ve_trai
+if GameState.get_flag("f_h1_trai_da_chiem")
+	Thiết Tý: Tay sắt mới nặng tay thật. Ngươi định đưa ta đi đâu?
+	- Về Tụ Nghĩa Trại. Huynh đệ ở đó cần một thợ rèn.
+		$> GameState.record_choice("thiet_ty_moi_ve_trai")
+		Thiết Tý: Được. Lò rèn của ta, ta tự dựng.
+	- Để sau.
+		Thiết Tý: Tùy ngươi.
+else
+	Thiết Tý: Ngươi đã có chỗ nào cho ta dựng lò chưa? Chưa thì thôi.
+=> END
+
+~ o_trai
+Thiết Tý: Gò này hút gió, lò cháy đượm. Có Hắc Thiết thì đem tới, ta chỉ cách luyện đá cường hóa.
+=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bmgipx2xglb3d"
+path="res://.godot/imported/thiet_ty.dialogue-6f1b74e3d9ac879382e20209d3351d32.tres"
+
+[deps]
+
+source_file="res://dialogue/test/thiet_ty.dialogue"
+dest_files=["res://.godot/imported/thiet_ty.dialogue-6f1b74e3d9ac879382e20209d3351d32.tres"]
+
+[params]
+
+defaults=true

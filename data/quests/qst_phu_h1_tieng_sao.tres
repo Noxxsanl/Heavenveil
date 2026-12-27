@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/quest_data.gd" id="1_7mwtl"]
+[ext_resource type="Script" path="res://data/classes/quest_stage.gd" id="2_mb6kv"]
+[ext_resource type="Script" path="res://data/classes/quest_objective.gd" id="3_xu6a4"]
+
+[sub_resource type="Resource" id="Resource_pvvrx"]
+script = ExtResource("3_xu6a4")
+type = &"reach"
+target = &"area_test_bai_lau"
+hint = "Vào bãi lau phía tây"
+
+[sub_resource type="Resource" id="Resource_3vgn6"]
+script = ExtResource("2_mb6kv")
+id = &"s1"
+journal_text = "Men theo mép nước về phía tây, tìm nơi phát ra tiếng sáo."
+objectives = Array[ExtResource("3_xu6a4")]([SubResource("Resource_pvvrx")])
+next_stage = &"s2"
+
+[sub_resource type="Resource" id="Resource_2hdpq"]
+script = ExtResource("3_xu6a4")
+type = &"kill"
+target = &"enm_thuy_quy"
+hint = "Hạ thủy quỷ"
+
+[sub_resource type="Resource" id="Resource_kev0k"]
+script = ExtResource("2_mb6kv")
+id = &"s2"
+journal_text = "Tiếng sáo tắt, nước dâng lên một bóng người. Thủy quỷ đang tới."
+objectives = Array[ExtResource("3_xu6a4")]([SubResource("Resource_2hdpq")])
+next_stage = &"s3"
+
+[sub_resource type="Resource" id="Resource_32boj"]
+script = ExtResource("3_xu6a4")
+type = &"choice"
+target = &"tieng_sao_"
+hint = "Định đoạt hồn cô gái"
+
+[sub_resource type="Resource" id="Resource_oe3tq"]
+script = ExtResource("2_mb6kv")
+id = &"s3"
+journal_text = "Thủy quỷ chết rồi, hồn một cô gái hiện lên giữa bãi. Tha hay giữ, tùy ngươi."
+objectives = Array[ExtResource("3_xu6a4")]([SubResource("Resource_32boj")])
+branches = Dictionary[StringName, StringName]({
+&"tieng_sao_giai_thoat": &"s4",
+&"tieng_sao_hap_thu": &"s4"
+})
+
+[sub_resource type="Resource" id="Resource_hhdj2"]
+script = ExtResource("3_xu6a4")
+target = &"npc_dan_chai"
+hint = "Kể lại với Dân Chài"
+
+[sub_resource type="Resource" id="Resource_ktqp2"]
+script = ExtResource("2_mb6kv")
+id = &"s4"
+journal_text = "Bãi lau đã lặng. Về kể lại cho người dân chài."
+objectives = Array[ExtResource("3_xu6a4")]([SubResource("Resource_hhdj2")])
+
+[resource]
+script = ExtResource("1_7mwtl")
+id = &"qst_phu_h1_tieng_sao"
+title = "Tiếng Sáo Trong Lau"
+summary = "Đêm nào trong bãi lau phía tây cũng có tiếng sáo. Dân chài sợ là thủy quỷ."
+giver = &"npc_dan_chai"
+stages = Array[ExtResource("2_mb6kv")]([SubResource("Resource_3vgn6"), SubResource("Resource_kev0k"), SubResource("Resource_oe3tq"), SubResource("Resource_ktqp2")])
+reward_linh_thach = 300

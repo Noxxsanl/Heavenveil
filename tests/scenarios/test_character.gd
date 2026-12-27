@@ -225,7 +225,7 @@ func _check_from_main_menu() -> void:
 	await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_A)
-	check(await _wait_scene(MainMenu.BOSS_SCENE), "vào cảnh có Linh Đài")
+	check(await _wait_scene(SceneManager.MAIN_SCENE) and Level.active.scene_file_path == MainMenu.WORLD_SCENE, "vào Gò Hoang, trong main.tscn")
 	await ticks(10)
 	var someone := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	check(someone.stats.level() == 9 and someone.loadout.weapon.id == &"wpn_khai_son_dao" and GameState.flask_max == 4, "là Võ Phu cấp %d vừa tạo, hồ lô %d lượt" % [someone.stats.level(), GameState.flask_max])

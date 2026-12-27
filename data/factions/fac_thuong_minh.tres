@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/faction_data.gd" id="1_iov74"]
+
+[resource]
+script = ExtResource("1_iov74")
+id = &"fac_thuong_minh"
+name = "Thương Minh"
+description = "Hội buôn: Tiền Trang, Đấu Giá Hội, thương lộ. Buôn với cả Ma Vực."
+kind = &"hoi"
+rank_names = Array[String](["Đồng Bài", "Bạc Bài", "Kim Bài", "Ngọc Bài"])

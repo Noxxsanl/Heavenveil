@@ -56,6 +56,33 @@ signal equipment_changed()
 signal radial_changed()
 @warning_ignore("unused_signal")
 signal dao_tam_changed(value: int)
+## Vừa bắt chuyện với NPC này; khung thoại mở ngay sau đó.
+@warning_ignore("unused_signal")
+signal npc_talked(npc_id: StringName)
+## Người chơi vừa chọn điều này trong thoại, lần đầu và cũng là lần duy nhất.
+@warning_ignore("unused_signal")
+signal dialogue_choice(choice_id: StringName)
+## Vào một khu, hoặc bước vào một vùng có tên trong khu.
+@warning_ignore("unused_signal")
+signal area_entered(area_id: StringName)
+## Cờ thế giới vừa đổi; value là bool hoặc int.
+@warning_ignore("unused_signal")
+signal flag_changed(flag_id: StringName, value: Variant)
+## Chơi lại từ đầu: cờ, Linh Đài, lựa chọn, danh vọng đã xóa hết.
+@warning_ignore("unused_signal")
+signal world_reset()
+@warning_ignore("unused_signal")
+signal quest_started(quest_id: StringName)
+## Có thêm tiến độ, hoặc sang bước mới.
+@warning_ignore("unused_signal")
+signal quest_updated(quest_id: StringName)
+@warning_ignore("unused_signal")
+signal quest_completed(quest_id: StringName)
+## Đổi nhiệm vụ hiện trên HUD; rỗng là không theo dõi gì.
+@warning_ignore("unused_signal")
+signal quest_tracked(quest_id: StringName)
+@warning_ignore("unused_signal")
+signal reputation_changed(faction_id: StringName, rank: int)
 ## Người chơi vừa đổi một cài đặt. section là "input" thì key là tên hành động, hoặc rỗng khi khôi phục cả bộ.
 @warning_ignore("unused_signal")
 signal settings_changed(section: String, key: String)

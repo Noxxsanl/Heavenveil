@@ -131,10 +131,13 @@ func _bind_target(tool_item: ToolData) -> EnemyBase:
 ## Bắn hết số đạn của đòn, xòe đều quanh hướng đang nhìn.
 func _fire(attack: AttackData, power: float, element: StringName, bonus: StrikeBonus) -> void:
 	var from := _player.global_position + Vector3.UP * MUZZLE_HEIGHT + _player.facing * MUZZLE_AHEAD
+	var hurtbox := _player.targeting.best_target(_player.facing, attack.projectile_range)
+	var aim := hurtbox.owner as Node3D if hurtbox != null else null
 	for i: int in attack.projectile_count:
 		var part := 0.0 if attack.projectile_count == 1 else float(i) / (attack.projectile_count - 1) - 0.5
 		var direction := _player.facing.rotated(Vector3.UP, deg_to_rad(attack.projectile_spread) * part)
-		_free_projectile(attack.projectile).launch(attack, power, _player, from, direction, element, bonus)
+		_free_projectile(attack.projectile).launch(
+				attack, power, _player, from, direction, element, bonus, aim)
 
 
 ## Đánh xuống chỗ mục tiêu đang nhắm; không có ai thì đánh trước mặt.
@@ -157,6 +160,14 @@ func _blast(attack: AttackData, power: float, element: StringName, bonus: Strike
 func _ray(from: Vector3, to: Vector3) -> Dictionary:
 	return _player.get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(from, to, WORLD_MASK))
+
+
+## Đổi khu: phép đang bay, đang nổ dở không theo sang khu mới.
+func stop_shots() -> void:
+	for projectile: Projectile in _projectiles:
+		projectile.stop()
+	for blast: SkillBlast in _blasts:
+		blast.stop()
 
 
 ## Viên đạn không còn bay của scene này; viên nào cũng đang bay thì tạo thêm.

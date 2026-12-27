@@ -109,6 +109,14 @@ func _write_all() -> void:
 	_report(_pick_up().save(FOLDER + "sfx_nhat_do.wav", 0.4), "sfx_nhat_do")
 	_report(_gather().save(FOLDER + "sfx_thu_thap.wav", 0.5), "sfx_thu_thap")
 	_report(_coins().save(FOLDER + "ui_mua_ban.wav", 0.4), "ui_mua_ban")
+	# S11
+	_report(_quest_notes(false).save(FOLDER + "ui_nhiem_vu_moi.wav", 0.42, 0.0, 0.1), "ui_nhiem_vu_moi")
+	_report(_quest_notes(true).save(FOLDER + "ui_nhiem_vu_xong.wav", 0.5, 0.0, 0.2), "ui_nhiem_vu_xong")
+	_report(_menu_tap(659.0, 0.02).save(FOLDER + "ui_chu_thoai.wav", 0.12), "ui_chu_thoai")
+	_report(_travel().save(FOLDER + "sfx_truyen_tong.wav", 0.6, 0.0, 0.3), "sfx_truyen_tong")
+	_report(_chest().save(FOLDER + "sfx_mo_ruong.wav", 0.6), "sfx_mo_ruong")
+	_report(_gate().save(FOLDER + "sfx_mo_cua.wav", 0.65), "sfx_mo_cua")
+	_report(_flag_up().save(FOLDER + "sfx_keo_co.wav", 0.6), "sfx_keo_co")
 	# S6: giao diện
 	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
 	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
@@ -739,6 +747,67 @@ func _coins() -> SoundKit:
 			Vector3(freq, 0.05, 0.8), Vector3(freq * 2.4, 0.03, 0.4),
 		], 0.6)
 	kit.add_thump(0.0, 220.0, 120.0, 0.02, 0.5)
+	return kit
+
+
+## Nhiệm vụ mới: hai nốt đàn tranh để ngỏ. Xong nhiệm vụ: đi trọn năm nốt rồi chuông ngân.
+func _quest_notes(finished: bool) -> SoundKit:
+	var kit := SoundKit.new(2.0 if finished else 1.0, 800)
+	var notes: Array[float] = [440.0, 659.3]
+	if finished:
+		notes = [440.0, 523.3, 587.3, 659.3, 880.0]
+	for i: int in notes.size():
+		kit.add_pluck(i * 0.1, notes[i], 0.6, 0.5, 0.9)
+	if finished:
+		kit.add_partials(0.5, [
+			Vector3(880.0, 0.36, 0.5), Vector3(1760.0, 0.24, 0.3), Vector3(2428.8, 0.14, 0.15),
+		], 0.6)
+	return kit
+
+
+## Truyền tống: gió hút vào, sương khép lại, chuông Linh Đài ngân xa dần.
+func _travel() -> SoundKit:
+	var kit := SoundKit.new(2.2, 810)
+	kit.add_whoosh(0.0, 0.7, Vector3(300, 2200, 3400), 0.6, 0.85, 1.0)
+	kit.add_whoosh(0.5, 1.1, Vector3(1800, 700, 240), 0.7, 0.15, 0.8)
+	kit.add_partials(0.55, [
+		Vector3(523.0, 0.4, 0.6), Vector3(784.5, 0.32, 0.4), Vector3(1443.5, 0.18, 0.2),
+	], 0.6)
+	return kit
+
+
+## Mở rương: chốt bật, bản lề cọt kẹt, nắp gỗ dừng lại.
+func _chest() -> SoundKit:
+	var kit := SoundKit.new(1.0, 820)
+	kit.add_partials(0.0, [Vector3(1320.0, 0.03, 0.8), Vector3(2870.0, 0.02, 0.4)], 0.7)
+	kit.add_burst(0.0, 0.006, 2200.0, 0.9, 0.5)
+	for creak: int in 9:
+		kit.add_burst(0.12 + creak * 0.045, 0.012, 520.0 + creak * 45.0, 0.25, 0.7)
+	kit.add_thump(0.58, 190.0, 85.0, 0.05, 1.2)
+	kit.add_burst(0.58, 0.02, 480.0, 0.9, 0.7)
+	return kit
+
+
+## Rút then, đẩy cánh cổng gỗ nặng.
+func _gate() -> SoundKit:
+	var kit := SoundKit.new(1.7, 830)
+	kit.add_whoosh(0.0, 0.3, Vector3(500, 900, 600), 0.9, 0.5, 0.7)
+	kit.add_thump(0.3, 240.0, 90.0, 0.05, 1.2)
+	kit.add_burst(0.3, 0.025, 620.0, 0.8, 0.9)
+	for creak: int in 16:
+		kit.add_burst(0.45 + creak * 0.055, 0.016, 260.0 + (creak % 5) * 38.0, 0.2, 0.8)
+	kit.add_thump(1.4, 120.0, 55.0, 0.09, 1.3)
+	return kit
+
+
+## Kéo cờ: dây chạy qua ròng rọc, rồi vải bung ra phần phật trong gió.
+func _flag_up() -> SoundKit:
+	var kit := SoundKit.new(1.9, 840)
+	for pull: int in 6:
+		kit.add_whoosh(pull * 0.13, 0.12, Vector3(900, 1700, 1100), 0.6, 0.5, 0.6)
+		kit.add_burst(pull * 0.13, 0.008, 1500.0, 0.6, 0.4)
+	for flap: int in 8:
+		kit.add_burst(0.85 + flap * 0.095, 0.026, 620.0 + (flap % 3) * 160.0, 0.9, 1.0 - flap * 0.09)
 	return kit
 
 

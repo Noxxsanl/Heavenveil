@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi mọi phần mềm, addon, font, hình ảnh, âm thanh của bên thứ ba có trong game, kèm giấy phép. Đây là nguồn để làm màn "Ghi công" trong menu chính ([docs/dac-ta/luu-game-va-cai-dat.md](docs/dac-ta/luu-game-va-cai-dat.md), mục 8).
 > **Quy tắc:** đưa asset nào vào dự án thì ghi vào đây **ngay lúc đó**, kèm link nguồn và giấy phép.
-> **Cập nhật:** 25/12/2026
+> **Cập nhật:** 28/12/2026
 
 ## 1. Engine
 
@@ -22,7 +22,7 @@ Godot còn chứa thư viện của bên thứ ba (FreeType, mbed TLS…), mỗi
 |---|---|---|---|---|---|---|
 | Aseprite Wizard | | | MIT (kiểm tra lại file LICENSE khi cài) | | | Chỉ khi dùng Aseprite; chỉ chạy trong editor |
 | GdUnit4 | | | MIT (kiểm tra lại) | | | Từ S7; chỉ để test, loại khỏi bản xuất ([docs/kiem-thu.md](docs/kiem-thu.md), mục 7) |
-| Dialogue Manager | | | MIT (kiểm tra lại) | | | Từ S11 |
+| Dialogue Manager | 4.3.0 | Nathan Hoad | MIT, toàn văn ở `addons/dialogue_manager/LICENSE` | https://github.com/nathanhoad/godot_dialogue_manager | 28/12/2026 | Đọc file `.dialogue`, có cả trong bản xuất. Không sửa file nào của addon |
 
 ## 3. Font
 
