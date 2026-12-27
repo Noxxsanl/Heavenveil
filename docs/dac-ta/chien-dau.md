@@ -3,7 +3,7 @@
 > **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
 > **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Nguyên tắc
 
@@ -24,6 +24,8 @@
 | Drink | Nhấn Hồ lô khi còn lượt | Trước 0,3 giây: Né → Dodge, không mất lượt; hết 0,9 giây → Idle | Mục 9 |
 | Art | Nhấn Bí Kỹ khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc bấm |
 | Cast | Nhấn Pháp khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc phép bay ra |
+| SwapWeapon | Nhấn Đổi vũ khí | Trước 0,2 giây (`swap_commit_time`): Né → Dodge, chưa đổi; hết 0,4 giây (`swap_duration`) → Idle | [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 2 |
+| UseItem | Nhấn Pháp khi đang chọn đan, pháp bảo; hoặc chọn Dùng trong túi đồ | Trước 0,3 giây (`item_commit_time`): Né → Dodge, không mất gì; hết 0,8 giây (`item_duration`) → Idle | [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6 |
 | Execution | Nhấn Đánh trong 2,0 m quanh địch đang choáng (mục 8) | Hết animation → Idle | Bất tử suốt đòn |
 | Rest | Tương tác với Linh Đài | Chọn "Rời đi" trong menu → Idle | Ngồi xuống, không nhận đòn, không nhận phím điều khiển ([nhan-vat-va-tien-trien.md](nhan-vat-va-tien-trien.md), mục 3) |
 | Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài | Cảnh thử không có gốc `Level` thì sống lại tại chỗ sau 2,5 giây |
@@ -81,6 +83,27 @@ Thời gian tính bằng khung hình ở 60 FPS (8 khung ≈ 0,13 giây). "Nối
 - Nhất Thiểm tốn 20 Linh Lực (cột `mana_cost` của `SkillData`), đánh trúng không hồi Linh Lực.
 - Mỗi đòn một animation dùng cho mọi hướng: mô hình xoay về hướng đánh rồi mới ra đòn ([kien-truc.md](../kien-truc.md), mục 8; QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)).
 
+**Đòn tay không** (S9, đề xuất; QĐ-042), viết như bảng trên:
+
+| ID | Khởi động | Hiệu lực | Hồi | Nối đòn từ | Né hủy từ | Hệ số đòn | Thế | Linh Lực hồi | Tầm | Góc | Bước tiến |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `atk_tay_1` | 7 | 4 | 13 | 11 | 11 | 0,90 | 8 | 3 | 1,5 m | 100° | 0,35 m |
+| `atk_tay_2` | 7 | 4 | 14 | 12 | 12 | 0,95 | 10 | 3 | 1,5 m | 100° | 0,35 m |
+| `atk_tay_3` | 12 | 5 | 22 | — | 18 | 1,30 | 20 | 5 | 1,7 m | 80° | 0,7 m |
+| `atk_tay_tu_luc` | 7 | 6 | 27 | — | 13 | 1,50 → 2,00 | 30 → 45 | 7 | 1,9 m | 120° | 1,0 m |
+| `atk_tay_phan_kich` | 5 | 6 | 21 | 11 | 11 | 1,70 | 35 | 8 | 1,9 m | 110° | 1,0 m |
+| `atk_tay_doat_menh` | 12 | 6 | 36 | — | — | 3,50 | — | 12 | 2,4 m | 60° | Như Đoạt Mệnh |
+
+**Năm Bí Kỹ mới** (S9, đề xuất; hệ số và Thế theo [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13):
+
+| ID | Khởi động | Hiệu lực | Hồi | Né hủy từ | Tầm | Góc | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| `atk_ba_dao_tram` | 22 | 5 | 33 | 36 | 2,6 m | 70° | Bước tới 1,4 m, bổ dọc |
+| `atk_huyet_anh` | 8 | 24 | 18 | 34 | 2,0 m | 130° | Bốn nhát, 6 khung một nhát, mỗi nhát Thế 10 |
+| `atk_kim_cang_quyen` | 20 | 5 | 30 | 32 | 2,0 m | 360° | Hệ số 1,4 |
+| `atk_phong_bo` | 2 | 15 | 9 | 18 | — | — | Lùi 3 m, bất tử 0,25 giây đầu, không gây đòn |
+| `atk_luu_van_kiem_y` | 16 | — | 26 | 26 | 8 m | Xòe 24° | Ba luồng kiếm khí 16 m/giây, mỗi luồng Thế 15 |
+
 ## 5. Né
 
 | Tải trọng | Kiểu né | Thời lượng | Quãng | Khung bất tử |
@@ -99,6 +122,7 @@ Dòng thời gian một cú né thường:
                                                 |---hồi---|   từ 0,40 được Đánh hoặc Né tiếp
 ```
 
+- Được Đánh hoặc Né tiếp từ 0,38 giây (né nhanh), 0,40 giây (thường), 0,55 giây (nặng) (S9, đề xuất). Quá tải mà bấm né thì HUD báo "Quá tải, không né được".
 - Né tốn 20 Thể Lực (`dodge_stamina`). Thiếu Thể Lực thì không né; thanh Thể Lực nháy và có âm báo.
 - Né hủy được giai đoạn hồi của đòn, từ khung `cancel_from_f`.
 - Đi nhanh ở đầu cú né, chậm dần về cuối (`dodge_burst`); tổng quãng đúng bằng bảng trên. Lùi ra sau dài 2,45 m với cú né thường.
@@ -161,8 +185,8 @@ Dòng thời gian một cú né thường:
 
 - **Bí Kỹ:** dùng Bí Kỹ đang lắp trên vũ khí đang cầm. Nhất Thiểm lướt tới 4 m trong khung hiệu lực, chém xuyên qua; hướng lướt là hướng của mục tiêu tự nhắm, trong 5,9 m (quãng lướt cộng tầm chém), nếu không có thì theo hướng ngắm. Lướt xuyên qua thân địch mà không đẩy nó đi; hết đà khi còn ở trong thân một con to thì được trườn ra ngoài. Vách thì chặn lại. Không bất tử khi lướt.
 - **Hướng ngắm** (QĐ-032): bấm bằng chuột hoặc bàn phím thì theo con trỏ, bấm bằng tay cầm thì theo hướng cần; đang khóa mục tiêu thì luôn về phía nó.
-- **Pháp:** nhấn là dùng món đang chọn trong vòng chọn. Trước S9 chưa có vòng chọn nên luôn là Hỏa Phù.
-- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`). Hồi 0,3 giây, né được từ 0,4 giây. Sức mạnh gốc 90 ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13), hệ số đòn 1,3 và Thế 15 (đề xuất); chưa nhân bậc ăn theo của pháp khí, có từ S9. Chạm gì cũng nổ, mỗi lá bùa chỉ trúng một địch; đứng sát vách mà niệm thì nổ ngay trên vách. Trúng thì khựng hình và rung như đòn kiếm. Niệm xong thì nhắm lại một lần, nên mục tiêu dời chỗ trong lúc niệm vẫn trúng.
+- **Pháp:** chạm rồi thả trước 0,25 giây là dùng món đang chọn trong vòng chọn; món có tác dụng lúc thả nút.
+- **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`). Hồi 0,3 giây, né được từ 0,4 giây. Sức mạnh gốc 90 ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13), hệ số đòn 1,3 và Thế 15 (đề xuất), nhân thêm bậc ăn theo của pháp khí ([du-lieu.md](../du-lieu.md), mục 5.5). Chạm gì cũng nổ, mỗi lá bùa chỉ trúng một địch; đứng sát vách mà niệm thì nổ ngay trên vách. Trúng thì khựng hình và rung như đòn kiếm. Niệm xong thì nhắm lại một lần, nên mục tiêu dời chỗ trong lúc niệm vẫn trúng.
 - Bị đánh cắt ngang khi đang niệm thì không mất Linh Lực. Bí Kỹ đã trừ lúc bấm nên bị cắt ngang vẫn mất.
 - Giữ Pháp quá 0,25 giây mở vòng chọn (S9): [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6.
 
@@ -215,7 +239,7 @@ Dòng thời gian một cú né thường:
 
 - Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Đổi được bất cứ lúc nào trong Cài đặt (thiết kế).
 - **S6** (đã làm 26/12/2026): đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`, mặc định F và RT) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
-- **S9:** vòng chọn có chế độ nhấn để mở và nhấn để đóng.
+- **S9** (đã làm 27/12/2026): vòng chọn có chế độ nhấn: nhấn để mở, nhấn lần nữa để đóng và dùng, không phải giữ nút nào.
 - **S12:** tốc độ game 70–100%; tắt rung tay cầm; ẩn gợi ý nút.
 - Không QTE, không bắt bấm liên tục (thiết kế).
 

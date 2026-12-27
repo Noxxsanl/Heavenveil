@@ -6,6 +6,12 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Thêm
 
+- 27/12/2026: Túi Càn Khôn và bảng Trang bị trong menu Tạm dừng (S9-01, S9-02, S9-07): chín tab theo loại, mặc và cởi vũ khí, giáp, ngọc bội, pháp khí; bảng so sánh chỉ số trước khi mặc.
+- 27/12/2026: tải trọng đổi kiểu né nhanh, thường, nặng, quá tải; thiếu yêu cầu thuộc tính thì có cảnh báo, đánh yếu và chậm; đổi vũ khí bằng 1, 2 hoặc D-pad (S9-03, S9-04). Ô vũ khí trống thì đánh tay không, có bộ đòn riêng.
+- 27/12/2026: vòng chọn 8 ô (S9-06): giữ nút Pháp thì thời gian chậm lại, chọn bằng cần phải hoặc chuột; có chế độ nhấn trong Cài đặt cho người không giữ nút được.
+- 27/12/2026: sáu Bí Kỹ, tám phép, hai pháp bảo, hai loại đan dùng được trong trận; chín Phú Linh (S9-05, S9-08). Lắp Bí Kỹ, Phú Linh, phép ở Linh Đài.
+- 27/12/2026: menu Linh Đài có thêm Đột phá, Tẩy tủy khi có vật phẩm trong túi.
+- 27/12/2026: ba bộ giáp, sáu ngọc bội, ba pháp khí; 36 icon món đồ, bốn mô hình vũ khí và sáu âm tạm; sáu bài thử mới; lệnh console `give`, `affinity`, `dao_tam`.
 - 27/12/2026: tạo nhân vật từ màn hình chính (S8-01, S8-02): sáu xuất thân, năm tín vật, sáu bộ màu xem trước bằng chính mô hình, tên gõ được tiếng Việt.
 - 27/12/2026: Tinh Đồ ở Linh Đài (S8-03, S8-07): dùng Linh Thạch thắp sao để lên cấp, xem trước giá và mọi chỉ số trước khi xác nhận.
 - 27/12/2026: cảnh giới Điểm Tinh, Liên Tú và mười hai Thiên Phú (S8-04, S8-05, S8-08); sáu cái đầu đã có tác dụng trong trận. Đột phá, tẩy tủy (S8-06) đang mở bằng console, vào menu Linh Đài khi có túi đồ.
@@ -18,6 +24,8 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 27/12/2026: Kiếm Khách mặc định né nhanh vì đồ nhẹ, và mang Phi Tiêu Phù thay Hỏa Phù vì chưa đủ Ngộ Tính.
+- 27/12/2026: nút Pháp có tác dụng lúc thả nút, để phân biệt với giữ.
 - 27/12/2026: hết trận mà chơi lại thì giữ nhân vật, cấp và Linh Thạch; Kiếm Khách mặc định của Thí Luyện và trận Hà Bá thì về cấp 8.
 - 27/12/2026: đang gõ chữ trong menu hay khung F8 thì chuột rê qua nút khác không làm mất ô gõ.
 - 26/12/2026: các menu dùng khung giấy cuộn, nút giấy và chú thích mới (S7-07).

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
+[ext_resource type="Texture2D" path="res://art/ui/icon_con.png" id="1_t4w85"]
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_wiswd"]
 
 [resource]
@@ -16,4 +17,5 @@ element = &"tho"
 default_art = &"art_kim_cang_quyen"
 id = &"wpn_hoang_tho_con"
 name = "Hoàng Thổ Côn"
+icon = ExtResource("1_t4w85")
 weight = 8.0

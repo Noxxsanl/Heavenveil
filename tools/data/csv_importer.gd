@@ -39,6 +39,18 @@ const TABS := {
 		"script": preload("res://data/classes/talisman_data.gd"), "prefixes": ["tsm_"],
 		"required": ["name", "weight"],
 	},
+	"catalysts": {
+		"script": preload("res://data/classes/catalyst_data.gd"), "prefixes": ["cat_"],
+		"required": ["name", "weight", "school", "power"],
+	},
+	"tools": {
+		"script": preload("res://data/classes/tool_data.gd"), "prefixes": ["tool_"],
+		"required": ["name", "cooldown", "effect"],
+	},
+	"affinities": {
+		"script": preload("res://data/classes/affinity_data.gd"), "prefixes": ["aff_"],
+		"required": ["name", "attribute", "letter"],
+	},
 	"origins": {
 		"script": preload("res://data/classes/origin_data.gd"), "prefixes": ["org_"],
 		"required": [
@@ -57,10 +69,9 @@ const TABS := {
 		"script": preload("res://data/classes/item_data.gd"), "prefixes": ["key_"],
 		"required": ["name"],
 	},
-	# Từ S10 đổi sang ConsumableData, giữ nguyên ID
 	"consumables": {
-		"script": preload("res://data/classes/item_data.gd"), "prefixes": ["con_"],
-		"required": ["name"],
+		"script": preload("res://data/classes/consumable_data.gd"), "prefixes": ["con_", "add_"],
+		"required": ["name", "kind"],
 	},
 	"factions": {
 		"script": preload("res://data/classes/faction_data.gd"), "prefixes": ["fac_"],
@@ -84,6 +95,7 @@ const SLOT_PREFIXES := {
 const BALANCE_SIZES := {
 	"level_cost": 3, "can_cot_soft_caps": 2, "attr_soft_caps": 2, "scaling_curve": 3, "scaling_letters": 6,
 	"health_growth": 4, "mana_growth": 4, "stamina_growth": 4, "equip_load_growth": 4,
+	"dodge_load_limits": 3, "dodge_fast": 5, "dodge_heavy": 5,
 	"grade_mult": 6, "max_enhance": 6, "linh_thach_by_act": 6, "role_mult": 4,
 }
 const ID_PATTERN := "^[a-z][a-z0-9_]*$"

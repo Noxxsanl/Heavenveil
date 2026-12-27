@@ -62,6 +62,10 @@ func _go_back() -> void:
 
 func _on_child_closed() -> void:
 	visible = true
-	if is_instance_valid(_return_focus):
-		_return_focus.grab_focus()
+	# Nút vừa bấm có thể đã ẩn đi, như Đột phá sau khi đột phá xong
+	var target := first_focus
+	if is_instance_valid(_return_focus) and _return_focus.is_visible_in_tree():
+		target = _return_focus
+	if target != null:
+		target.grab_focus()
 	AudioManager.play_ui(UiSound.BACK)

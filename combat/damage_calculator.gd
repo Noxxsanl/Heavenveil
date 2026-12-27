@@ -9,8 +9,8 @@ static func after_defense(raw: float, defense: float) -> float:
 	return raw * raw / (raw + maxf(defense, 0.0))
 
 
-## Hệ tính riêng ở apply_element(). Độ khó và modifier sát thương của công thức thêm vào khi có Thiên Phú
-## (S8), ngọc bội (S9), cài đặt độ khó (S12).
+## Hệ tính riêng ở apply_element(), hệ số của trang bị và Thiên Phú ở apply_multipliers(). Độ khó thêm vào
+## khi có cài đặt độ khó (S12).
 ## charge: phần tụ lực 0..1, chỉ có tác dụng với đòn tụ lực được.
 static func compute(
 		attack: AttackData, attack_power: float, defense: float, charge := 0.0
@@ -33,3 +33,13 @@ static func apply_element(
 	if weakness != &"" and info.element == weakness:
 		info.amount *= balance.element_bonus
 		info.poise_damage *= balance.element_bonus
+
+
+## Nhân hệ số của kẻ ra đòn (bonus, null là không có) và phần sát thương mục tiêu nhận vào.
+static func apply_multipliers(
+		info: DamageInfo, bonus: StrikeBonus, family: StringName, damage_taken_mult: float
+) -> void:
+	info.amount *= maxf(damage_taken_mult, 0.0)
+	if bonus != null:
+		info.amount *= bonus.damage_against(family)
+		info.poise_damage *= bonus.poise_mult

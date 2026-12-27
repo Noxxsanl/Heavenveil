@@ -38,6 +38,14 @@ extends Resource
 @export var iframes_end: float
 ## Từ mốc này của cú né được Đánh hoặc Né tiếp.
 @export var dodge_cancel_from: float
+## Tải trọng so với mức tối đa: dưới mốc đầu né nhanh, tới mốc hai né thường, tới mốc ba né nặng, hơn nữa
+## là quá tải: không né được, chỉ đi bộ.
+@export var dodge_load_limits: Array[float]
+## Né nhanh, né nặng: thời lượng, quãng né, bắt đầu và hết bất tử, từ lúc nào được làm việc khác. Các số
+## riêng lẻ ở trên là của né thường.
+@export var dodge_fast: Array[float]
+@export var dodge_heavy: Array[float]
+@export var overload_speed: float
 
 @export_group("Né Chuẩn và Phản kích")
 ## Bị đánh trúng trong khoảng này, tính từ lúc bắt đầu né, là Né Chuẩn.
@@ -66,6 +74,9 @@ extends Resource
 ## Cả động tác uống, và tốc độ đi trong lúc uống so với move_speed.
 @export var flask_duration: float
 @export_range(0.0, 1.0, 0.01) var flask_move_scale: float
+## Dùng đan, pháp bảo: tới mốc này thì có tác dụng, và cả động tác.
+@export var item_commit_time: float
+@export var item_duration: float
 
 @export_group("Linh Đài và chết")
 ## Từ lúc gục tới lúc phát player_died, rồi màn tối dần trong chừng này giây.
@@ -208,6 +219,24 @@ extends Resource
 ## Thiếu yêu cầu thuộc tính: công và tốc độ đánh còn chừng này phần.
 @export_range(0.0, 1.0, 0.01) var unmet_power_mult: float
 @export_range(0.0, 1.0, 0.01) var unmet_speed_mult: float
+## Đánh tay không: công gốc và bậc ăn theo (QĐ-042).
+@export var bare_attack: float
+@export var bare_scaling: Dictionary[StringName, StringName]
+## Đổi vũ khí: cả động tác, và lúc vũ khí mới nằm trong tay.
+@export var swap_duration: float
+@export var swap_commit_time: float
+
+@export_group("Pháp và vòng chọn")
+## Phép khác hệ với pháp khí, hoặc không đeo pháp khí: công còn chừng này phần.
+@export_range(0.0, 1.0, 0.01) var catalyst_mismatch: float
+## Giữ nút Pháp quá chừng này giây thì mở vòng chọn; tốc độ thời gian trong lúc mở.
+@export var radial_hold: float
+@export_range(0.0, 1.0, 0.01) var radial_slow: float
+## Chưởng Tâm Lôi không có ai để nhắm thì đánh xuống trước mặt chừng này mét.
+@export var blind_strike_range: float
+## Định Thân Phù giữ boss chừng này giây, dùng lại trong cùng một trận thì mỗi lần ngắn đi chừng này.
+@export var bind_boss_time: float
+@export var bind_boss_step: float
 
 @export_group("Hệ")
 ## Đánh đúng hệ khắc thì sát thương và Thế nhân chừng này.

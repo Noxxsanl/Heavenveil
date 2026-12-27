@@ -206,35 +206,33 @@ func _check_equip() -> void:
 	var stats := player.stats
 	var sword := Database.get_data(&"wpn_thanh_phong_kiem") as WeaponData
 	var robe := Database.get_data(&"arm_tu_tu_than") as ArmorData
-	check(player.weapon() == sword and player.equipment[&"body"] == robe, "vào cảnh đã mặc đồ của xuất thân")
+	check(player.loadout.weapon == sword and GameState.equipped(&"body").data() == robe, "vào cảnh đã mặc đồ của xuất thân")
 	check(player.health.max_health == stats.value(&"max_health") and player.stamina.max_stamina == stats.value(&"max_stamina")
 			and player.mana.max_mana == stats.value(&"max_mana") and player.hurtbox.defense == stats.value(&"defense"),
 			"Khí Huyết %.0f, Thể Lực %.0f, Linh Lực %.0f, phòng ngự %.0f" % [player.health.max_health,
 			player.stamina.max_stamina, player.mana.max_mana, player.hurtbox.defense])
 	var dressed := player.hurtbox.defense
-	player.equip(&"body", null)
+	wear(&"body", &"")
 	check(near(player.hurtbox.defense, dressed - robe.defense, TOLERANCE), "cởi áo: phòng ngự giảm đúng %.0f" % robe.defense)
-	player.equip(&"body", robe)
+	wear(&"body", robe.id)
 	check(player.hurtbox.defense == dressed, "mặc lại: về đúng số cũ")
-	var padded := robe.duplicate() as ArmorData
-	padded.resists = {&"hoa": 0.1}
-	player.equip(&"body", padded)
-	check(near(player.hurtbox.resists[&"hoa"], 0.1, 0.001), "áo kháng Hỏa: vùng nhận đòn có kháng")
-	player.equip(&"body", robe)
-	check(player.hurtbox.resists[&"hoa"] == 0.0, "đổi áo: hết kháng")
+	wear(&"body", &"arm_ngu_phu_than")
+	check(near(player.hurtbox.resists[&"thuy"], 0.05, 0.001), "áo kháng Thủy: vùng nhận đòn có kháng")
+	wear(&"body", robe.id)
+	check(player.hurtbox.resists[&"thuy"] == 0.0, "đổi áo: hết kháng")
 	var power := player.attack_power()
-	player.equip(&"weapon_1", Database.get_data(&"wpn_kiem_ngan") as ItemData)
+	wear(&"weapon_1", &"wpn_kiem_ngan")
 	check(player.attack_power() < power, "Đoản Kiếm yếu hơn: %.1f so với %.1f" % [player.attack_power(), power])
-	player.equip(&"weapon_1", null)
-	check(player.attack_power() == 0.0 and player.weapon() == null, "bỏ vũ khí: công 0, không lỗi")
-	player.equip(&"weapon_1", sword)
+	wear(&"weapon_1", &"")
+	check(player.loadout.is_bare_handed() and player.attack_power() < power * 0.7 and player.attack_power() > 45.0,
+			"bỏ vũ khí: tay không, công %.1f" % player.attack_power())
+	wear(&"weapon_1", sword.id)
 	check(player.attack_power() == power, "cầm lại: về đúng số cũ")
 
 	print("Đổi Khí Huyết tối đa: máu đang có giữ nguyên, chỉ cắt phần vượt")
 	var full := player.health.max_health
-	var jade := Database.get_data(&"tsm_huyet_ngoc") as TalismanData
 	player.health.apply_damage(info(100.0))
-	player.equip(&"talisman_1", jade)
+	wear(&"talisman_1", &"tsm_huyet_ngoc")
 	check(player.health.max_health > full and near(player.health.current, full - 100.0, TOLERANCE),
 			"đeo Huyết Ngọc Bội: tối đa %.1f, đang có vẫn %.0f" % [player.health.max_health, player.health.current])
 	player.revive()
@@ -242,10 +240,11 @@ func _check_equip() -> void:
 	var changes: Array[float] = []
 	var note := func(current: float, _maximum: float) -> void: changes.append(current)
 	player.health.changed.connect(note)
-	player.equip(&"talisman_1", jade.duplicate() as TalismanData)
+	GameState.give_item(&"tsm_huyet_ngoc")
+	GameState.equip(GameState.inventory.items[-1].uid, &"talisman_1")
 	player.health.changed.disconnect(note)
 	check(changes.min() == player.health.max_health, "đổi sang ngọc khác cùng tăng máu: không bị cắt máu giữa chừng")
-	player.equip(&"talisman_1", null)
+	wear(&"talisman_1", &"")
 	check(player.health.current == full and player.health.max_health == full, "tháo ra: cắt về %.0f" % full)
 	stats.set_attribute(&"can_cot", stats.points()[&"can_cot"] + 5)
 	check(player.health.max_health > full, "cộng Căn Cốt: Khí Huyết tối đa tăng ngay")
@@ -261,7 +260,7 @@ func _check_element_in_fight() -> void:
 	var poises: Array[float] = []
 	for weakness: StringName in [&"", &"tho"]:
 		await reset_player(Vector3.ZERO, Vector3.FORWARD)
-		player.equip(&"weapon_1", Database.get_data(&"wpn_hoang_tho_con") as ItemData)
+		wear(&"weapon_1", &"wpn_hoang_tho_con")
 		var enemy := await spawn_enemy(scene, Vector3(0.0, 0.05, -1.4))
 		freeze(enemy)
 		enemy.hurtbox.weakness = weakness
@@ -274,7 +273,7 @@ func _check_element_in_fight() -> void:
 		poises.append(hits[0].poise_damage)
 		await wait_state(["Idle"])
 		await clear_enemies()
-	player.equip(&"weapon_1", Database.get_data(&"wpn_thanh_phong_kiem") as ItemData)
+	wear(&"weapon_1", &"wpn_thanh_phong_kiem")
 	var bonus := player.balance.element_bonus
 	check(near(amounts[1], amounts[0] * bonus, TOLERANCE) and near(poises[1], poises[0] * bonus, TOLERANCE),
 			"sát thương %.1f → %.1f, Thế %.1f → %.1f" % [amounts[0], amounts[1], poises[0], poises[1]])

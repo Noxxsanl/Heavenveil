@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ho_tam_kinh.png" id="1_pn3ct"]
+[ext_resource type="Script" path="res://data/classes/tool_data.gd" id="1_u6kql"]
+
+[resource]
+script = ExtResource("1_u6kql")
+cooldown = 120.0
+effect = &"death_ward"
+duration = 20.0
+id = &"tool_ho_tam_kinh"
+name = "Hộ Tâm Kính"
+description = "Trong 20 giây, đòn chí mạng đầu tiên để lại 1 Khí Huyết."
+icon = ExtResource("1_pn3ct")

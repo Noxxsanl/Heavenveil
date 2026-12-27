@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_5le32"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_con.png" id="1_vqm8n"]
 
 [resource]
 script = ExtResource("1_5le32")
@@ -12,4 +13,5 @@ scaling = Dictionary[StringName, StringName]({
 })
 id = &"wpn_gay_go"
 name = "Gậy Gỗ"
+icon = ExtResource("1_vqm8n")
 weight = 3.0

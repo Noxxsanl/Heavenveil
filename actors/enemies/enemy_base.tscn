@@ -28,6 +28,7 @@
 [ext_resource type="Script" path="res://actors/enemies/states/hurt.gd" id="26_hurt"]
 [ext_resource type="Script" path="res://actors/enemies/states/stagger.gd" id="27_stagger"]
 [ext_resource type="Script" path="res://actors/enemies/states/return.gd" id="28_return"]
+[ext_resource type="Script" path="res://actors/enemies/states/bound.gd" id="30_bound"]
 [ext_resource type="Script" path="res://actors/enemies/states/dead.gd" id="29_dead"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
@@ -192,6 +193,9 @@ script = ExtResource("25_recover")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("26_hurt")
+
+[node name="Bound" type="Node" parent="StateMachine"]
+script = ExtResource("30_bound")
 
 [node name="Stagger" type="Node" parent="StateMachine"]
 script = ExtResource("27_stagger")

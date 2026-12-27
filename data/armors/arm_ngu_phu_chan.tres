@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_04khu"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_hai.png" id="1_hkv4q"]
+
+[resource]
+script = ExtResource("1_04khu")
+slot = &"legs"
+set_id = &"ngu_phu"
+defense = 3.0
+id = &"arm_ngu_phu_chan"
+name = "Giày Ngư Phủ"
+icon = ExtResource("1_hkv4q")
+weight = 2.0

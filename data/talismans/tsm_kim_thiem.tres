@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ngoc_boi.png" id="1_3pixb"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_dwdo1"]
+[ext_resource type="Script" path="res://data/classes/talisman_data.gd" id="2_3pixb"]
+
+[sub_resource type="Resource" id="Resource_og5qh"]
+script = ExtResource("1_dwdo1")
+stat = &"linh_thach_drop_mult"
+kind = 1
+value = 0.1
+
+[resource]
+script = ExtResource("2_3pixb")
+modifiers = Array[ExtResource("1_dwdo1")]([SubResource("Resource_og5qh")])
+id = &"tsm_kim_thiem"
+name = "Kim Thiềm Bội"
+description = "Linh Thạch rơi thêm 10%."
+icon = ExtResource("1_3pixb")
+weight = 0.5

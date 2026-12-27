@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://ui/menus/rest_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://ui/star_chart/star_chart.tscn" id="2_chart"]
+[ext_resource type="PackedScene" path="res://ui/menus/breakthrough_menu.tscn" id="3_breakthrough"]
+[ext_resource type="PackedScene" path="res://ui/inventory/spell_menu.tscn" id="4_spells"]
+[ext_resource type="PackedScene" path="res://ui/inventory/art_menu.tscn" id="5_arts"]
 [ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="RestMenu" type="CanvasLayer"]
@@ -32,7 +35,7 @@ theme = ExtResource("9_scroll")
 
 [node name="Box" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Panel/Box"]
 unique_name_in_owner = true
@@ -54,10 +57,39 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Thắp sao"
 
+[node name="BreakthroughButton" type="Button" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Đột phá"
+
+[node name="SpellsButton" type="Button" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tâm Khiếu"
+
+[node name="ArtsButton" type="Button" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bí Kỹ, Phú Linh"
+
+[node name="RespecButton" type="Button" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tẩy tủy"
+
 [node name="Leave" type="Button" parent="Panel/Box"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Rời đi"
 
 [node name="StarChart" parent="." instance=ExtResource("2_chart")]
+unique_name_in_owner = true
+
+[node name="BreakthroughMenu" parent="." instance=ExtResource("3_breakthrough")]
+unique_name_in_owner = true
+
+[node name="SpellMenu" parent="." instance=ExtResource("4_spells")]
+unique_name_in_owner = true
+
+[node name="ArtMenu" parent="." instance=ExtResource("5_arts")]
 unique_name_in_owner = true

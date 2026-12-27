@@ -71,6 +71,7 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 | `tsm_` | Ngọc bội | `tsm_huyet_ngoc` |
 | `cat_` | Pháp khí | `cat_phat_tran` |
 | `tool_` | Pháp bảo | `tool_dinh_than_phu` |
+| `aff_` | Phú Linh | `aff_cuong` |
 | `con_` | Đồ tiêu hao (đan, phù ném, dầu, túi Linh Thạch) | `con_hoi_xuan_dan` |
 | `add_` | Dược Dẫn | `add_cuong_luc` |
 | `mat_` | Nguyên liệu | `mat_hac_thiet` |
@@ -176,17 +177,30 @@ Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
 | `dao_tam_min`, `dao_tam_max` | Ngưỡng Đạo Tâm (thiết kế: Phật Ấn bậc cao ≥ +30, Ma Công bậc cao ≤ −30); trống là không giới hạn |
 | `effect` | ID hiệu ứng viết trong code (buff, hồi máu, tàng hình…) |
 
-Từ S7 có đủ các cột. Game mới dùng `kind`, `mana_cost`, `base_power`, `element`, `attack`; các cột còn lại đợi túi đồ (S9), Đạo Tâm (S11) và phép mới. Hai dòng: `art_nhat_thiem`, `spl_hoa_phu`.
+| `magnitude`, `duration` | Độ lớn và thời gian (giây) của `effect` |
+| `modifiers` | Buff chỉ số trong `duration` giây, viết như ngọc bội |
+
+Từ S9 game dùng mọi cột, có đủ 6 Bí Kỹ và 8 phép. Các `effect`:
+
+| `effect` | Việc | `magnitude` |
+|---|---|---|
+| `pierce` | Lướt xuyên qua thân địch | — |
+| `backstep` | Lùi ra sau, không gây đòn | Số giây bất tử |
+| `strike` | Đánh thẳng xuống chỗ mục tiêu, không có đường bay | — |
+| `buff` | Đăng ký `modifiers` trong `duration` giây | — |
+| `heal` | Hồi dần trong `duration` giây | Phần Khí Huyết tối đa |
+| `lifesteal` | Hồi theo sát thương gây ra | Phần sát thương |
+| `stealth` | Ẩn thân `duration` giây | Quái ở xa hơn chừng này mét thì không thấy |
 
 ### 4.8 `tools` → ToolData (S9)
 
-Cột: `cooldown` (giây), `effect`, `magnitude`, `duration` (giây).
+Cột: `cooldown` (giây), `effect`, `magnitude`, `duration` (giây). `effect` là `bind` (giữ một kẻ đứng yên `duration` giây, tầm `magnitude` mét) hoặc `death_ward` (đòn chí mạng đầu tiên trong `duration` giây để lại 1 Khí Huyết).
 
-### 4.9 `consumables` → ConsumableData (S10)
+### 4.9 `consumables` → ConsumableData (S9)
 
 Cột: `kind` (`pill` đan, `throwable` phù ném, `oil` dầu bôi, `additive` dược dẫn, `bag` túi Linh Thạch), `effect`, `magnitude`, `duration`, `max_stack`.
 
-Từ S8 đã có hai dòng `con_tui_linh_thach`, `con_tay_tuy_dan`, tạm là `ItemData`. S10 đổi sang `ConsumableData` thì giữ ID, sửa class ở `TABS` của `csv_importer.gd` rồi xóa hai file `.tres` cũ trước khi nhập: file cũ còn class khác thì importer báo lỗi chứ không tự đổi.
+Thêm `modifiers` như phép. Class làm sớm từ S9 để vòng chọn có đan mà thử; đã có bốn món: `con_tui_linh_thach`, `con_tay_tuy_dan`, `con_hoi_xuan_dan`, `con_tu_linh_dan`. Các món còn lại của đặc tả nhập ở S10, `effect` đang có: `heal`, `mana`, `linh_thach`, `respec`.
 
 ### 4.10 `materials`, `key_items` → ItemData (`key_items` từ S8, `materials` từ S10)
 
@@ -211,7 +225,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `shake` | Cả hai | Mức rung 0–1 |
 | `knockback` | Cả hai | Quãng đẩy lùi mục tiêu (m) |
 | `hit_range`, `hit_arc` | Cả hai | Bán kính (m) và góc quét (độ) của vùng chém hình quạt: nhiều nhất 175, hoặc 360 là cả vòng tròn. `hit_range` bằng 0 thì dùng hình đặt sẵn trong scene. Với tia nước, `hit_arc` là góc tia quét qua |
-| `hit_step_f` | Boss | Chiêu kéo dài, trúng nhiều nhát: cứ chừng này khung một nhát. 0 là cả đòn chỉ trúng một nhát |
+| `hit_step_f` | Cả hai | Chiêu kéo dài, trúng nhiều nhát: cứ chừng này khung một nhát. 0 là cả đòn chỉ trúng một nhát |
 | `lunge` | Cả hai | Bước tiến khi ra đòn (m) |
 | `lunge_stop` | Boss | Đang lao tới thì dừng khi người chơi còn ở trước mặt chừng này (m, giữa hai tâm), để đánh gần không vọt qua. 0 là luôn đi hết `lunge` |
 | `pull_speed` | Boss | Hút người chơi lại gần với tốc độ này trong lúc báo đòn (m/giây) |
@@ -224,6 +238,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `chain_next` | Boss | ID đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo để `weight` bằng 0 cho khỏi bị bốc riêng |
 | `projectile` | Cả hai | Đường dẫn scene đạn, nếu có. Đòn có đạn thì `hit_range` bằng 0 |
 | `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn, hoặc con sóng của boss (m/giây); bay hết quãng này thì mất (m) |
+| `projectile_count`, `projectile_spread` | Người chơi | Số viên mỗi lần bắn; góc xòe từ viên ngoài cùng bên này sang bên kia (độ) |
 
 ### 4.12 `enemies` → EnemyData (S7)
 
@@ -250,6 +265,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 |---|---|---|---|
 | `talents` | TalentData | `realm_min` (ID cảnh giới mà Thiên Phú này hiện ra để chọn), `modifiers`, `hook` (tên đoạn code chạy khi có sự kiện), `hook_value` (con số của hook). Trong `description`, `{value}` được thay bằng con số của modifier hoặc hook, nên đổi cân bằng không phải sửa lời | S8 |
 | `realms` | RealmData | `order`, `attribute_cap`, `spell_slots_bonus` và `talisman_slots_bonus` (cộng dồn từ Phàm Thai lên), `talent_choices` (số Thiên Phú bày ra để chọn lấy một), `required_item` | S8 |
+| `affinities` | AffinityData | `element` (hệ sát thương sau khi phú linh), `attribute` (thuộc tính được nâng), `raise` và `letter` (nâng chừng này nấc, và ít nhất là bậc này), `lower` (thuộc tính khác giảm chừng này nấc, dưới E thì mất), `poise_mult`, `attack_speed_mult`, `bane_family` và `bane_mult` (đánh dòng quái này thì sát thương nhân thêm) | S9 |
 | `recipes` | RecipeData | `station` (`forge`, `alchemy`), `output`, `output_count`, `inputs` (ID:số lượng), `linh_thach`, `quality` (0 hạ, 1 trung, 2 thượng phẩm), `unlock` (cờ hoặc vật phẩm; trống là có sẵn) | S10 |
 | `enhance_costs` | BalanceConfig | `level` (1–15), `material`, `material_count`, `linh_thach` | S10 |
 | `grade_up_costs` | BalanceConfig | `to_grade` (1–5), `ore`, `ore_count`, `core`, `core_count`, `linh_thach` | S10 |
@@ -376,7 +392,8 @@ cuối      = sau phòng × (1 − kháng hệ) × khắc hệ × hệ số đ�
 | 127 (Kiếm Khách đánh thường) | 40 (Thủy tặc) | 97 |
 | 160 (Hà Bá quật đuôi) | 34 (Kiếm Khách cấp 8) | 132 |
 
-- **Phép:** công phép = sức mạnh gốc của phép × hệ số pháp khí × (1 + Σ bậc × đường cong) theo bậc ăn theo của pháp khí; × 0,7 nếu pháp khí khác hệ với phép (thiết kế). Sau đó qua cùng công thức phòng ngự.
+- **Ngọc bội, Thiên Phú, buff, Phú Linh** (S9): sát thương × `damage_mult`, × `physical_damage_mult` khi đòn hệ `vat_ly`, × `counter_damage_mult` khi là Phản kích, × `bane_mult` khi đánh đúng dòng; Thế × `poise_damage_mult` và hệ số Thế của Phú Linh. Người chơi trúng đòn thì × `damage_taken_mult`.
+- **Phép:** công phép = sức mạnh gốc của phép × hệ số pháp khí × (1 + Σ bậc × đường cong) theo bậc ăn theo của pháp khí; × 0,7 (`catalyst_mismatch`) nếu pháp khí khác hệ với phép (thiết kế). Không đeo pháp khí thì cũng × 0,7 và không có phần ăn theo (đề xuất, S9). Thiếu yêu cầu của pháp khí thì phạt như vũ khí. Sau đó qua cùng công thức phòng ngự.
 - **Kẻ địch:** thô = sức công của địch × hệ số đòn.
 
 ### 5.6 Thế
@@ -500,6 +517,9 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `dodge_stamina` | 20 | Thể Lực mỗi lần né |
 | `dodge_cancel_from` | 0.40 | Từ lúc này trong cú né được Đánh hoặc Né tiếp |
 | `iframes_start`, `iframes_end` | 0.10, 0.40 | Khung bất tử trong cú né |
+| `dodge_load_limits` | 0.3;0.7;1 | Tải trọng so với mức tối đa: dưới mốc 1 né nhanh, tới mốc 2 né thường, tới mốc 3 né nặng, hơn nữa là quá tải |
+| `dodge_fast`, `dodge_heavy` | 0.45;4;0.08;0.38;0.38 và 0.7;2.8;0.12;0.4;0.55 | Né nhanh, né nặng: thời lượng; quãng (m); bắt đầu và hết bất tử; từ lúc này được làm việc khác |
+| `overload_speed` | 2.5 | Quá tải: tốc độ đi bộ (m/giây) |
 | `perfect_window` | 0.15 | Cửa sổ Né Chuẩn tính từ lúc bắt đầu né |
 | `perfect_slow_scale` | 0.3 | Mức chậm thời gian khi Né Chuẩn |
 | `perfect_slow_duration` | 0.5 | Giây thực |
@@ -537,6 +557,13 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `flask_heal_time` | 0.5 | Thời gian hồi |
 | `flask_commit_time`, `flask_duration` | 0.3, 0.9 | Uống tới mốc này thì trừ lượt và bắt đầu hồi, trước đó né được để hủy; cả động tác uống |
 | `flask_move_scale` | 0.4 | Tốc độ đi khi đang uống, so với `move_speed` |
+| `item_commit_time`, `item_duration` | 0.3, 0.8 | Dùng đan, pháp bảo: tới mốc này thì có tác dụng và mất món; cả động tác |
+| `bare_attack`, `bare_scaling` | 50, `luc_dao:E;than_phap:E` | Công gốc, bậc ăn theo khi đánh tay không (QĐ-042) |
+| `swap_commit_time`, `swap_duration` | 0.2, 0.4 | Đổi vũ khí: tới mốc này mới đổi; cả động tác |
+| `catalyst_mismatch` | 0.7 | Phép khác hệ pháp khí, hoặc không đeo pháp khí |
+| `radial_hold`, `radial_slow` | 0.25, 0.2 | Giữ nút Pháp quá chừng này thì mở vòng chọn; tốc độ thời gian khi đang mở |
+| `blind_strike_range` | 6 | Chưởng Tâm Lôi không có ai để nhắm thì đánh xuống trước mặt chừng này mét |
+| `bind_boss_time`, `bind_boss_step` | 1.5, 0.5 | Định Thân Phù giữ boss chừng này giây; mỗi lần dùng lại trong trận ngắn đi chừng này |
 | `death_time`, `death_fade_time` | 1.5, 1.0 | Từ lúc gục tới lúc phát `player_died`; rồi màn tối dần |
 | `safe_spot_interval` | 0.5 | Cứ chừng này giây lại ghi chỗ đứng trên mặt đất, để đặt Tàn Niệm |
 | `boss_rest_min`, `boss_rest_max` | 1.2;0.8, 2.0;1.5 | Khoảng thở của boss sau mỗi chuỗi đòn: ngắn nhất, dài nhất, lần lượt cho phase 1, 2 |
@@ -561,7 +588,7 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `item_drop_growth` | 0.01 | Tỉ lệ rơi đồ cộng mỗi điểm Cơ Duyên |
 | `scaling_letters` | E:0.25;D:0.5;C:0.75;B:0.95;A:1.2;S:1.5 | Hệ số của từng bậc ăn theo (thiết kế) |
 | `scaling_curve` | 0.5;0.85;1 | Đường cong ăn theo: giá trị ở mốc 1; ở mốc 2; ở `attribute_max` điểm (thiết kế) |
-| `unmet_power_mult`, `unmet_speed_mult` | 0.6, 0.85 | Thiếu yêu cầu thuộc tính: công, tốc độ đánh còn chừng này phần. Tốc độ đánh nối vào ở S9 |
+| `unmet_power_mult`, `unmet_speed_mult` | 0.6, 0.85 | Thiếu yêu cầu thuộc tính: công, tốc độ đánh còn chừng này phần |
 | `resist_cap` | 0.8 | Kháng hệ nhiều nhất |
 | `base_defense` | 20 | Phòng ngự gốc |
 | `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |

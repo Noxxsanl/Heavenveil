@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_luu_van_kiem_y.tres" id="1_v6ph0"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_luu_van.png" id="2_4qpld"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_cjxqa"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_4qpld"]
+
+[resource]
+script = ExtResource("3_4qpld")
+attack = ExtResource("1_v6ph0")
+mana_cost = 30.0
+weapon_types = Array[StringName]([&"kiem"])
+id = &"art_luu_van_kiem_y"
+name = "Lưu Vân Kiếm Ý"
+description = "Vung ra ba luồng kiếm khí bay 8 m."
+icon = ExtResource("2_4qpld")

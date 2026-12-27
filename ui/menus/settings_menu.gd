@@ -33,6 +33,9 @@ func _setup() -> void:
 			tr("Tắt nếu màn hình rung làm bạn khó chịu."))
 	_add_choice("gameplay", "heavy_attack_button", tr("Đòn nặng ở nút riêng"), [true, false],
 			[tr("Bật"), tr("Tắt")], tr("Bật thì giữ nút Đòn nặng để tụ lực, không phải giữ nút Đánh."))
+	_add_choice("gameplay", "radial_toggle", tr("Vòng chọn"), [false, true],
+			[tr("Giữ nút"), tr("Nhấn nút")],
+			tr("Nhấn nút: nhấn Pháp là mở vòng, nhấn lần nữa là dùng món đang trỏ, không phải giữ nút."))
 	_keys.pressed.connect(open_child.bind(_key_menu))
 	_back.pressed.connect(close)
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)

@@ -1,8 +1,9 @@
 extends "kit.gd"
 ## Người chơi máy đánh trọn trận Hà Bá để đo thời lượng và độ khó (S5-10; docs/can-bang.md). Sắp gục mà hết hồ
 ## lô thì tính một lần gục, hồi đầy rồi đánh tiếp, nên một lần chạy cho biết cả thời gian hạ boss lẫn số lần
-## gục. Chạy thêm --fixed-fps 60. Thêm ba số sau tên bài: tay nghề né đòn 0–1, số nhát trung bình mỗi lần boss
-## hở, số ngẫu nhiên. Mặc định 0,6 2,5 5.
+## gục. Chạy thêm --fixed-fps 60. Thêm bốn số sau tên bài: tay nghề né đòn 0–1, số nhát trung bình mỗi lần
+## boss hở, số ngẫu nhiên, phần tải trọng đang mang (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Mặc định 0,6
+## 2,5 5 0,5.
 
 const STEP := 1.0 / 60.0
 ## Đánh quá chừng này giây mà chưa xong thì coi như hỏng.
@@ -32,6 +33,11 @@ func scene_path() -> String:
 	return "res://levels/test/test_boss_ha_ba.tscn"
 
 
+func load_part() -> float:
+	var args := OS.get_cmdline_user_args()
+	return float(args[4]) if args.size() > 4 else super()
+
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	_skill = float(args[1]) if args.size() > 1 else _skill
@@ -51,8 +57,8 @@ func run() -> void:
 		if _boss != null and phase_two_at == 0.0 and _boss.current_phase == 2:
 			phase_two_at = _time
 	_steer(Vector3.ZERO)
-	print("tay nghề %.1f, mỗi lần hở %.1f nhát: %.0f giây (phase 1 %.0f giây), trúng %d nhát, gục %d lần, uống %d lượt" % [
-			_skill, _greed, _time, phase_two_at, _hits_taken, _falls, _drinks])
+	print("né %s, tay nghề %.1f, mỗi lần hở %.1f nhát: %.0f giây (phase 1 %.0f giây), trúng %d nhát, gục %d lần, uống %d lượt" % [
+			player.loadout.load_kind(), _skill, _greed, _time, phase_two_at, _hits_taken, _falls, _drinks])
 	print("máu mất theo chiêu: ", _taken)
 	check(_boss == null, "hạ được boss trong %.1f phút" % (_time / 60.0))
 	check(GameState.linh_thach == 1600, "được %d Linh Thạch" % GameState.linh_thach)

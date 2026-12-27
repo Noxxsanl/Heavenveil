@@ -33,7 +33,8 @@ const ACTION_NAMES: Dictionary[StringName, String] = {
 	&"move_up": "Đi lên", &"move_down": "Đi xuống", &"move_left": "Sang trái",
 	&"move_right": "Sang phải", &"attack": "Đánh", &"heavy_attack": "Đòn nặng", &"dodge": "Né",
 	&"art": "Bí Kỹ", &"cast": "Pháp", &"flask": "Hồ lô", &"interact": "Tương tác",
-	&"lock_on": "Khóa mục tiêu", &"pause": "Tạm dừng",
+	&"lock_on": "Khóa mục tiêu", &"swap_weapon": "Đổi vũ khí", &"pause": "Tạm dừng",
+	&"ui_tab_prev": "Mục trước", &"ui_tab_next": "Mục sau",
 }
 ## Chỗ chưa gán phím nào.
 const EMPTY := "—"

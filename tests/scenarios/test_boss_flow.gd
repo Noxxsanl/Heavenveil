@@ -26,6 +26,7 @@ func run() -> void:
 	_boss = _arena.boss
 	await _check_before()
 	await _check_enter()
+	await _check_bind()
 	await _check_choices(1, 45.0)
 	await _check_choices(1, 40.0, true)
 	await _check_phase()
@@ -76,6 +77,24 @@ func _check_enter() -> void:
 
 ## Để boss đánh thật chừng này giây, người chơi bất tử đi lòng vòng, hoặc áp sát nó suốt (close); ghi lại
 ## từng chiêu và khoảng nghỉ.
+func _check_bind() -> void:
+	print("Định Thân Phù: giữ boss một lúc, lần sau ngắn hơn")
+	await wait_until(func() -> bool: return _boss_state() != &"Roar", 300)
+	var times: Array[float] = []
+	for i: int in 4:
+		# Đang choáng, đang bất tử thì không giữ được; chờ lúc giữ được
+		await wait_until(func() -> bool: return not _boss.hurtbox.iframes and not _boss.hurtbox.invulnerable, 600)
+		times.append(0.0)
+		if not _boss.bind(3.0, player):
+			continue
+		var at := _boss.global_position
+		while _boss_state() == &"Bound" and times[i] < 4.0:
+			await physics_frame
+			times[i] += Engine.time_scale / 60.0
+		check(_boss.global_position.distance_to(at) < 0.1, "lần %d: đứng yên %.2f giây" % [i + 1, times[i]])
+	check(near(times[0], 1.5, 0.05) and near(times[1], 1.0, 0.05) and near(times[2], 0.5, 0.05) and times[3] == 0.0, "1,5 → 1 → 0,5 → hết tác dụng: %s" % str(times))
+
+
 func _check_choices(phase: int, seconds: float, close := false) -> void:
 	print("Phase %d: đánh thật %.0f giây, người chơi %s" % [phase, seconds, "áp sát suốt" if close else "lúc gần lúc xa"])
 	player.set_invincible(true)

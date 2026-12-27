@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_phong_bo.tres" id="1_r03f7"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_phong_bo.png" id="2_54mve"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_a5xh1"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_54mve"]
+
+[resource]
+script = ExtResource("3_54mve")
+attack = ExtResource("1_r03f7")
+effect = &"backstep"
+duration = 0.25
+mana_cost = 10.0
+id = &"art_phong_bo"
+name = "Phong Bộ"
+description = "Lùi nhanh 3 m, không nhận đòn trong lúc lùi."
+icon = ExtResource("2_54mve")

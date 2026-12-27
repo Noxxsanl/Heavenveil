@@ -211,6 +211,12 @@ func _test_hints() -> void:
 	check(not _text_of(list).contains("Space: Né"), "né ba lần thì dòng đó mất")
 	Settings.rebind(&"cast", _key(KEY_X))
 	check(_text_of(list).contains("X: Pháp"), "đổi phím thì gợi ý đổi theo")
+	check(not _text_of(list).contains("Đổi vũ khí"), "một vũ khí: chưa nhắc nút đổi")
+	wear(&"weapon_2", &"wpn_khai_son_dao")
+	var last := list.get_child(-1) as Label
+	var added := list.get_child(-2) as Label
+	check(added.text.contains("Đổi vũ khí") and last.text.contains("Khóa"), "mang thêm vũ khí thứ hai: thêm dòng \"%s\", đứng trước \"%s\"" % [added.text, last.text])
+	wear(&"weapon_2", &"")
 	GameState.add_linh_thach(638)
 	var raised := GameState.attributes.duplicate()
 	raised[&"can_cot"] += 1

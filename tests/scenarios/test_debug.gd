@@ -106,7 +106,7 @@ func _check_gear_commands() -> void:
 	console.execute("attr than_phap 16")
 	check(player.attack_power() == power, "đặt lại 16 thì về như cũ")
 	check(console.execute("attr than_phap").begins_with("Cần") and console.execute("attr mau 3").begins_with("Cần"), "thiếu số, sai tên thì báo")
-	check(console.execute("equip weapon_1 wpn_khai_son_dao").contains("Khai Sơn Đao") and player.weapon().id == &"wpn_khai_son_dao",
+	check(console.execute("equip weapon_1 wpn_khai_son_dao").contains("Khai Sơn Đao") and player.loadout.weapon.id == &"wpn_khai_son_dao",
 			"equip weapon_1: đổi vũ khí")
 	check(console.execute("equip body wpn_kiem_ngan").contains("không phải món mặc được")
 			and console.execute("equip head arm_tu_tu_than").contains("không phải món mặc được")

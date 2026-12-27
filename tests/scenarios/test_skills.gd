@@ -12,6 +12,7 @@ const PILLAR_X := -6.5
 
 func run() -> void:
 	arena.get_node("Training").free()
+	teach(&"spl_hoa_phu")
 	await _check_mana_gain()
 	await _check_art()
 	await _check_art_through()
@@ -212,6 +213,7 @@ func _check_art_refused() -> void:
 		var on_refused := func() -> void: refused.append(1)
 		player.mana.refused.connect(on_refused)
 		await tap(action, 3, "pad")
+		await ticks(2)
 		check(state() == "Idle" and refused.size() == 1 and player.mana.current == before,
 				"%s với %.0f Linh Lực: %s, báo %d lần" % [action, before, state(), refused.size()])
 		player.mana.refused.disconnect(on_refused)
@@ -237,7 +239,9 @@ func _check_cast() -> void:
 		released += 1
 	# Từ tay tới thân địch khoảng 6,1 m, bay 14 m/s
 	check(near(released / 60.0, 6.1 / 14.0, 0.06), "bay %.2f giây thì trúng" % (released / 60.0))
-	var amount := DamageCalculator.after_defense(90.0 * 1.3, enemy.data.defense)
+	# Không đeo pháp khí thì phép yếu đi, không có phần ăn theo
+	check(near(player.loadout.spell_power(GameState.selected_item() as SkillData), 90.0 * 0.7, 0.01), "không pháp khí: công 63")
+	var amount := DamageCalculator.after_defense(90.0 * 0.7 * 1.3, enemy.data.defense)
 	check(hits.size() == 1 and near(hits[0].amount, amount, 0.01) and hits[0].element == &"hoa" and hits[0].poise_damage == 15.0,
 			"mất %.1f máu, hệ %s" % [hits[0].amount, hits[0].element])
 	await wait_state(["Idle"])
@@ -431,7 +435,7 @@ func _wall(at: Vector3, size: Vector3) -> StaticBody3D:
 ## Các viên phép đang bay.
 func _bolts() -> Array[Projectile]:
 	var result: Array[Projectile] = []
-	for node: Node in player.get_children():
+	for node: Node in player.skills.get_children():
 		if node is Projectile and (node as Projectile).is_flying():
 			result.append(node)
 	return result

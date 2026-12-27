@@ -14,6 +14,8 @@ signal refused
 ## Thể Lực tối đa. Đổi qua setup() hoặc set_maximum().
 var max_stamina := 1.0
 var current := 1.0
+## Hệ số tốc độ hồi: Thiên Phú, ngọc bội.
+var regen_mult := 1.0
 
 var _regen_wait := 0.0
 
@@ -23,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		_regen_wait -= delta
 		return
 	if current < max_stamina:
-		_set_current(current + balance.stamina_regen * delta)
+		_set_current(current + balance.stamina_regen * regen_mult * delta)
 
 
 ## Đặt Thể Lực tối đa và hồi đầy.

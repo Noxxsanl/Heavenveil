@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/inventory/spell_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://ui/inventory/item_details.gd" id="2_details"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
+
+[node name="SpellMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+color = Color(0.03, 0.02, 0.04, 0.6)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme = ExtResource("9_scroll")
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Box"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Tâm Khiếu"
+horizontal_alignment = 1
+
+[node name="Count" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+
+[node name="Split" type="HBoxContainer" parent="Center/Panel/Box"]
+custom_minimum_size = Vector2(0, 560)
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Left" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="Empty" type="Label" parent="Center/Panel/Box/Split/Left"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Chưa học phép nào."
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Box/Split/Left"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel/Box/Split/Left/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Details" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+script = ExtResource("2_details")
+
+[node name="Message" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Trở lại"

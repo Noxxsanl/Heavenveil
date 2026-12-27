@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_s1mjm"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_vat_truyen.png" id="1_t1ysr"]
 
 [resource]
 script = ExtResource("1_s1mjm")
 id = &"key_chia_da_co"
 name = "Chìa Đá Cổ"
 description = "Mở sớm một cửa bí cảnh."
+icon = ExtResource("1_t1ysr")

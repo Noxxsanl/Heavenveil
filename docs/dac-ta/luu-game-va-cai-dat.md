@@ -176,7 +176,7 @@ func _migrate_1_to_2(data: Dictionary) -> Dictionary:
 | `gameplay` | `language` | `vi` | `vi` |
 | `input` | tên hành động | danh sách phím (dạng từ điển, xem dưới) | không có khóa = phím mặc định |
 
-- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`. **Để S12-02:** `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `radial_toggle` (S9), `language`.
+- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`; `radial_toggle` làm ở S9. **Để S12-02:** `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `language`.
 - `window_mode` là `windowed` thì cửa sổ bằng 85% màn hình, đặt ở giữa. Chạy bản build với `-- --windowed` thì giữ nguyên cửa sổ, để thử và đo FPS; chạy từ Godot cũng vậy.
 - Giao diện tự phóng theo cửa sổ: từ 1080p trở lên theo nấc nửa lần, vì font pixel chỉ nét ở bội số của 12; nhỏ hơn thì thu vừa khít, không dưới 0,5 lần.
 - Âm lượng: `AudioServer.set_bus_volume_db(bus, linear_to_db(v / 100.0))`; 0 thì tắt tiếng bus.

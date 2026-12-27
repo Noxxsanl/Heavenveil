@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ngoc_boi.png" id="1_12rdb"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_c4qyv"]
+[ext_resource type="Script" path="res://data/classes/talisman_data.gd" id="2_12rdb"]
+
+[sub_resource type="Resource" id="Resource_4xhix"]
+script = ExtResource("1_c4qyv")
+stat = &"stamina_regen_mult"
+kind = 1
+value = 0.15
+
+[resource]
+script = ExtResource("2_12rdb")
+modifiers = Array[ExtResource("1_c4qyv")]([SubResource("Resource_4xhix")])
+id = &"tsm_tinh_tam"
+name = "Tĩnh Tâm Bội"
+description = "Thể Lực hồi nhanh hơn 15%."
+icon = ExtResource("1_12rdb")
+weight = 0.5

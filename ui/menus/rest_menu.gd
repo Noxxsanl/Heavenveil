@@ -1,14 +1,27 @@
 class_name RestMenu
 extends GameMenu
-## Menu Linh Đài: mở khi người chơi ngồi nghỉ, đóng thì đứng dậy. Có Thắp sao và Rời đi; Đột phá, Tẩy tủy
-## vào menu khi có túi đồ, vì cần vật phẩm (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 3).
+## Menu Linh Đài: mở khi người chơi ngồi nghỉ, đóng thì đứng dậy (docs/dac-ta/nhan-vat-va-tien-trien.md, mục
+## 3). Đột phá chỉ hiện khi có vật phẩm của cảnh giới kế, Tẩy tủy chỉ hiện khi có Tẩy Tủy Đan; làm xong mới
+## tiêu vật phẩm.
+
+const RESPEC_ITEM := &"con_tay_tuy_dan"
 
 @export var player: Player
 
+# Vật phẩm của lần đột phá đang mở; đột phá xong thì cảnh giới kế đã là cái khác
+var _required_item: StringName
+
 @onready var _title: Label = %Title
 @onready var _star_chart_button: Button = %StarChartButton
+@onready var _breakthrough_button: Button = %BreakthroughButton
+@onready var _spells_button: Button = %SpellsButton
+@onready var _arts_button: Button = %ArtsButton
+@onready var _respec_button: Button = %RespecButton
 @onready var _leave: Button = %Leave
 @onready var _star_chart: StarChart = %StarChart
+@onready var _breakthrough_menu: BreakthroughMenu = %BreakthroughMenu
+@onready var _spell_menu: SpellMenu = %SpellMenu
+@onready var _art_menu: ArtMenu = %ArtMenu
 
 
 func _setup() -> void:
@@ -17,10 +30,23 @@ func _setup() -> void:
 		return
 	first_focus = _star_chart_button
 	_star_chart.player = player
+	_spell_menu.player = player
+	_art_menu.player = player
 	player.rest_started.connect(_on_rest_started)
 	player.rest_ended.connect(_on_rest_ended)
-	_star_chart_button.pressed.connect(open_child.bind(_star_chart))
+	_star_chart_button.pressed.connect(_open_star_chart.bind(StarChart.Mode.RAISE))
+	_respec_button.pressed.connect(_open_star_chart.bind(StarChart.Mode.RESPEC))
+	_star_chart.respec_done.connect(_on_respec_done)
+	_breakthrough_button.pressed.connect(_open_breakthrough)
+	_breakthrough_menu.advanced.connect(_on_advanced)
+	_spells_button.pressed.connect(open_child.bind(_spell_menu))
+	_arts_button.pressed.connect(open_child.bind(_art_menu))
 	_leave.pressed.connect(player.end_rest)
+
+
+func open() -> void:
+	_offer_buttons()
+	super()
 
 
 ## Nút quay lại của tay cầm, Esc: cũng là rời đi. Đứng dậy rồi menu mới đóng.
@@ -28,12 +54,49 @@ func _go_back() -> void:
 	player.end_rest()
 
 
+func _on_child_closed() -> void:
+	_offer_buttons()
+	super()
+
+
+## Đột phá, Tẩy tủy chỉ hiện khi làm được.
+func _offer_buttons() -> void:
+	var next := GameState.next_realm()
+	_breakthrough_button.visible = next != null and (
+			next.required_item == &"" or GameState.has_item(next.required_item))
+	if next != null:
+		_breakthrough_button.text = tr("Đột phá %s") % tr(next.name)
+	_respec_button.visible = GameState.has_item(RESPEC_ITEM)
+
+
+func _open_star_chart(mode: StarChart.Mode) -> void:
+	_star_chart.mode = mode
+	open_child(_star_chart)
+
+
+func _open_breakthrough() -> void:
+	_required_item = GameState.next_realm().required_item
+	open_child(_breakthrough_menu)
+
+
+func _on_advanced() -> void:
+	if _required_item != &"":
+		GameState.remove_item(_required_item)
+	_offer_buttons()
+
+
+func _on_respec_done() -> void:
+	GameState.remove_item(RESPEC_ITEM)
+	_offer_buttons()
+
+
 func _on_rest_started(place_name: String) -> void:
 	_title.text = place_name
 	open()
 
 
-## Đứng dậy vì lý do gì thì cũng đóng cả Tinh Đồ đang mở.
+## Đứng dậy vì lý do gì thì cũng đóng cả menu con đang mở.
 func _on_rest_ended() -> void:
-	_star_chart.close()
+	for child: GameMenu in [_star_chart, _breakthrough_menu, _spell_menu, _art_menu]:
+		child.close()
 	close()

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/tool_data.gd" id="1_f5k0c"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_dinh_than_phu.png" id="1_hpe3g"]
+
+[resource]
+script = ExtResource("1_f5k0c")
+cooldown = 30.0
+effect = &"bind"
+magnitude = 12.0
+duration = 3.0
+id = &"tool_dinh_than_phu"
+name = "Định Thân Phù"
+description = "Giữ một kẻ trước mặt đứng yên 3 giây. Boss chỉ bị giữ một lúc, và mỗi lần dùng lại càng ngắn."
+icon = ExtResource("1_hpe3g")

@@ -41,6 +41,8 @@ var is_counter := false
 var push_direction := Vector3.ZERO
 ## Hệ của đòn; ghi vào DamageInfo.
 var element: StringName = &"vat_ly"
+## Hệ số của trang bị, Thiên Phú nhân thêm vào đòn; null là không có (kẻ địch).
+var bonus: StrikeBonus
 
 var _attack: AttackData
 var _attack_power := 0.0
@@ -98,6 +100,7 @@ func _strike_overlaps() -> void:
 		info.source = source
 		info.element = element
 		DamageCalculator.apply_element(info, hurtbox.weakness, hurtbox.resists, GameState.BALANCE)
+		DamageCalculator.apply_multipliers(info, bonus, hurtbox.family, hurtbox.damage_taken_mult)
 		var away := push_direction
 		if away.is_zero_approx():
 			away = hurtbox.global_position - source.global_position

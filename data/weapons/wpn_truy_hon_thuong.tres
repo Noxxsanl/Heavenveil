@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_fhdt4"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_thuong.png" id="1_q8bo0"]
 
 [resource]
 script = ExtResource("1_fhdt4")
@@ -17,4 +18,5 @@ scaling = Dictionary[StringName, StringName]({
 default_art = &"art_phong_bo"
 id = &"wpn_truy_hon_thuong"
 name = "Truy Hồn Thương"
+icon = ExtResource("1_q8bo0")
 weight = 6.0

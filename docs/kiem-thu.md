@@ -65,6 +65,12 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_data` (nhanh) | CSV khớp `.tres`, `Database` có đủ, sáu xuất thân đúng cấp; nhập hai lần không đổi gì; sửa CSV rồi nhập thì số trong game đổi; ô, dòng, file sai thì báo đúng chỗ. Danh sách `WAITING` trong bài là ID còn chờ sprint sau: có dữ liệu thì bỏ khỏi đó |
 | `test_character` (nhanh) | Tạo nhân vật bằng bàn phím và tay cầm: sáu xuất thân đúng cấp và chỉ số, tín vật, bộ màu, tên tiếng Việt; lùi, hủy; vào trận đúng nhân vật; tô màu không lẫn sang người khác |
 | `test_progress` (nhanh) | Thắp sao, tẩy tủy, đột phá: giá, trần, hủy thì không đổi gì; sáu Thiên Phú đầu đo ngay trong trận; Linh Đài, HUD báo |
+| `test_inventory` (nhanh) | Túi đồ, ô trang bị, Bí Kỹ, Phú Linh, Tâm Khiếu, vòng chọn trong `GameState`: thêm, bớt, gộp chồng, tách phẩm, đổi chỗ, không mất và không nhân đôi món nào; ghi ra rồi đọc lại y nguyên; sáu xuất thân có đúng đồ |
+| `test_gear` (nhanh) | Đồ trên người thật: thiếu yêu cầu, bốn mức tải trọng, quãng né và khung bất tử từng kiểu, quá tải, Phú Linh, khắc hệ, tay không, đổi vũ khí, HUD |
+| `test_arts` (nhanh) | Từng Bí Kỹ, phép, pháp bảo, đan: sát thương, tầm, tiêu hao, hồi chiêu, buff, hủy bằng né, hết đồ, thiếu yêu cầu, ngưỡng Đạo Tâm |
+| `test_radial` (nhanh) | Vòng chọn bằng tay cầm và chuột: chạm, giữ, chế độ nhấn, thời gian chậm, trúng đòn, né, bấm Đánh, đang khóa mục tiêu; ô Pháp trên HUD |
+| `test_gear_menus` (nhanh) | Trang bị, Túi Càn Khôn, Tâm Khiếu, Bí Kỹ, Đột phá, Tẩy tủy bấm bằng tay cầm; vài thao tác bằng chuột; nút Y dùng đúng Bí Kỹ vừa lắp. Dùng cảnh `test_boss_ha_ba` |
+| `test_gear_layout` (nhanh) | Túi có đủ mọi món, đi qua từng món ở từng màn, ở 1600×1080 và 1920×1080: không gì ra ngoài khung, không chữ nào bị cắt. Thêm món tên dài thì chạy bài này |
 | `test_combo` | Khung hitbox, nối đòn, sát thương lên bù nhìn, một nhát trúng hai, né hủy đòn, hướng chém |
 | `test_charge` | Phân biệt nhấn với giữ, hệ số tụ lực, thiếu Thể Lực, nút đòn nặng riêng |
 | `test_dodge` | Quãng né, khung bất tử, Thể Lực, trúng đòn, choáng, gục và sống lại |
@@ -80,7 +86,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_boss_attacks` (nhanh) | Từng chiêu của Hà Bá: khớp bảng số, mốc chớp, sát thương, cách né, chạy vòng quanh thì vẫn trúng vồ cắn, bị cắt ngang thì dọn sạch |
 | `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh |
 | `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
-| `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Ba số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên. Ví dụ `-- test_duel 0.4 1.5 1` |
+| `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Bốn số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên, phần tải trọng (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Ví dụ `-- test_duel 0.4 1.5 1 0.9` |
 | `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
 | `test_settings` (nhanh) | Ghi, đọc lại, file hỏng; đổi phím có hiệu lực ngay, đổi chỗ, khôi phục; đòn nặng ở nút riêng; cò tay cầm bóp một lần chỉ ra một nhát |
 | `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; độ tương phản của chữ trên khung giấy và Tinh Đồ; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |
@@ -98,6 +104,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 - Điều hướng menu của Godot chỉ nhận phím tới ngoài nhịp vật lý: `await process_frame` trước khi gửi phím cho menu.
 - Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
 - Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), nhấn phím và nút tay cầm cho menu (`press_key()`, `press_pad()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
+- Từ S9, `kit.gd` giữ người chơi ở mức né thường (`load_part()` trả về 0,5), để số đo của các bài cũ còn so được. Bài cần tải trọng thật thì viết lại hàm đó, trả về −1. Mặc đồ, dạy phép trong bài thử: `wear(ô, id)`, `teach(id)`.
 - Thử chuột trên menu thì đặt `root.size = Vector2i(1920, 1080)` trước: cửa sổ lúc `--headless` nhỏ xíu, chuột không chạm tới nút nào mà bài thử vẫn đạt suông. Kiểm thêm `is_hovered()`.
 
 ## 3. Cảnh thử
@@ -122,7 +129,7 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | Phím | Việc | Từ sprint |
 |---|---|---|
 | F1 | Hiện hitbox (đỏ, chỉ trong khung hiệu lực), hurtbox (xanh lam, đang bất tử thì mờ đi) và số sát thương nổi trên đầu địch. `HitboxView` tạo các khối này khi bật, trong nhóm `debug_shape`, và xóa khi tắt. Bù nhìn luôn hiện số | S3 |
-| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa; từ S5 thêm Linh Lực; từ S7 thêm cấp, công, phòng ngự | S3 |
+| F2 | Trạng thái người chơi ở góc phải: tên state, số khung của đòn, khung bất tử (nhân vật ánh xanh lam), phím trong bộ đệm, thời gian giữ Đánh, Khí Huyết, Thể Lực, tốc độ thời gian. Từ S4 thêm cửa sổ Né Chuẩn (nhân vật ánh vàng), thời gian còn được Phản kích, mục tiêu đang khóa; từ S5 thêm Linh Lực; từ S7 thêm cấp, công, phòng ngự; từ S9 thêm tải trọng và kiểu né | S3 |
 | F3 | AI (`EnemyView`): trên đầu mỗi quái là trạng thái, khung của đòn, vé tấn công, Thế, chiêu định ra và hồi chiêu; trên đất là vùng phát hiện (xanh lam), tầm của chiêu định ra (cam), đường nối tới chỗ nó tin là có người chơi (trắng) ([dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 7) | S4 |
 | F4 | Bất tử cho người chơi; đang bật thì góc trái dưới ghi "Bất tử (F4)" | S3 |
 | F5 | Lưu nhanh vào `user://save_debug.json` | S12 |
@@ -150,14 +157,15 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `speed <x>` | `speed 0.5` | Tốc độ thời gian 0,1–2, qua `TimeScale` | S5 |
 | `spawn <enemy_id>` | `spawn enm_thuy_tac` | Tạo quái trước mặt | S7 |
 | `attr [<thuộc tính> <n>]` | `attr than_phap 30` | Đặt thuộc tính, bỏ qua giá và trần; không kèm gì thì liệt kê | S7 |
-| `equip [<ô> <id>]` | `equip weapon_1 wpn_khai_son_dao` | Mặc đồ vào ô, `none` thì tháo; không kèm gì thì liệt kê | S7 |
+| `equip [<ô> <id>]` | `equip weapon_1 wpn_khai_son_dao` | Mặc đồ vào ô, chưa có thì cho luôn; `none` thì cởi; không kèm gì thì liệt kê | S7 |
 | `breakthrough [<id Thiên Phú>]` | `breakthrough tln_ngo_dao_ne` | Mở màn đột phá, bỏ qua điều kiện vật phẩm; kèm ID thì đột phá luôn, không hỏi | S8 |
 | `talent [<id>]` | `talent tln_bo_phap_nhe` | Thêm Thiên Phú, không xét cảnh giới; không kèm gì thì liệt kê | S8 |
 | `respec` | | Mở màn tẩy tủy | S8 |
-| `give <id> [n]` | `give mat_hac_thiet 10` | Thêm vật phẩm vào túi | S9 |
+| `give <id> [n]` | `give con_hoi_xuan_dan 5` | Thêm vật phẩm vào túi; `give all` là mỗi thứ một ít | S9 |
+| `affinity <id>` | `affinity aff_cuong` | Phú linh vũ khí đang cầm; `none` thì gỡ | S9 |
 | `flag <id> [true/false]` | `flag f_h1_trai_da_chiem true` | Đặt cờ | S11 |
 | `quest <id> start/complete/reset` | `quest qst_hd_thiet_ty start` | Điều khiển nhiệm vụ | S11 |
-| `dao_tam <n>` | `dao_tam 30` | Đặt Đạo Tâm | S11 |
+| `dao_tam <n>` | `dao_tam 30` | Đặt Đạo Tâm, −100 tới 100 | S9 |
 | `rep <faction_id> <bậc>` | `rep fac_tan_tu 2` | Đặt danh vọng | S11 |
 | `tp <linh_dai_id>` | `tp ld_test_02` | Truyền tống | S11 |
 | `save`, `load` | | Như F5, F9 | S12 |

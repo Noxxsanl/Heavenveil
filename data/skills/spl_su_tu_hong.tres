@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_su_tu_hong.tres" id="1_mgoj8"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_4sqv4"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_su_tu_hong.png" id="2_af10q"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_af10q"]
+
+[resource]
+script = ExtResource("3_af10q")
+kind = &"spell"
+element = &"thanh"
+attack = ExtResource("1_mgoj8")
+mana_cost = 30.0
+school = &"phat_an"
+base_power = 80.0
+requirements = Dictionary[StringName, int]({
+&"tin_niem": 18
+})
+dao_tam_min = 30
+id = &"spl_su_tu_hong"
+name = "Sư Tử Hống"
+description = "Tiếng gầm đẩy bật mọi kẻ trong 3 m, làm lung lay Thế. Cần tâm hướng thiện."
+icon = ExtResource("2_af10q")

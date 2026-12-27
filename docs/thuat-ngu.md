@@ -72,12 +72,17 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Cửa sổ Né Chuẩn, cửa sổ phản kích | Khoảng đầu cú né mà trúng đòn thì thành Né Chuẩn; khoảng sau đó mà Đánh thì thành Phản kích | Perfect window, Counter window | `perfect_window`, `counter_window` |
 | Bí Kỹ | Chiêu riêng của vũ khí, tốn Linh Lực | Weapon Art | action `art`; `SkillData` loại `art` |
 | Pháp | Nút dùng phép, pháp bảo, đan, lệnh bài | Cast | action `cast` |
-| Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `radial_menu` |
+| Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `GameState.radial`; `RadialSelector`, `RadialMenu`, `RadialRing` |
 | Uống hồ lô | | Drink | action `flask`; trạng thái `Drink` |
 | Tương tác | Nhặt đồ, nói chuyện, nghỉ | Interact | action `interact` |
 | Khóa mục tiêu | | Lock-on | action `lock_on`; `Targeting` |
 | Tự nhắm mềm | Tự quay về kẻ địch gần trước mặt | Soft lock | `soft_lock` |
-| Đổi vũ khí | | Swap weapon | action `swap_weapon` |
+| Đổi vũ khí | | Swap weapon | action `swap_weapon`; trạng thái `SwapWeapon` |
+| Tay không | Ô vũ khí đang cầm để trống: đấm, đá, không có Bí Kỹ | Bare hands | bộ đòn `tay`; `Loadout.is_bare_handed()` |
+| Bộ đòn | Các đòn của một loại vũ khí | Moveset | `MovesetData` |
+| Kiểu né: nhanh, thường, nặng; quá tải | Theo tải trọng so với mức tối đa | Load: fast, normal, heavy, overloaded | `nhanh`, `thuong`, `nang`, `qua_tai`; `DodgeProfile` |
+| Bị giữ | Quái đứng yên vì Định Thân Phù | Bound | trạng thái `Bound` |
+| Buff | Tác dụng có thời hạn từ phép, đan, pháp bảo | Buff | `EffectsComponent`; nguồn modifier `buff:<id>` |
 | Phá Thế, choáng | Thế đầy làm địch choáng | Poise break, Stagger | signal `broken` của `PoiseComponent`; trạng thái `Stagger` |
 | Đoạt Mệnh | Đòn kết liễu khi địch choáng | Execution | `execution`; đòn `atk_doat_menh` |
 | Báo đòn | Tư thế và chớp sáng trước đòn của địch | Telegraph | `Telegraph`, `telegraph` |
@@ -168,7 +173,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Thăng phẩm | Lên phẩm cao hơn, giữ cấp cường hóa | Grade up | `grade_up` |
 | Bậc ăn theo | E, D, C, B, A, S: ăn theo ít hay nhiều | Scaling | cột `scaling`; hệ số `scaling_letters` |
 | Yêu cầu thuộc tính | Điểm tối thiểu để dùng tốt | Requirements | `requirements` |
-| Phú Linh | Đổi cách vũ khí ăn theo chỉ số | Affinity | `affinity` |
+| Phú Linh | Đổi cách vũ khí ăn theo chỉ số | Affinity | `AffinityData`, `affinity` |
 | Hồn Thạch | Nguyên liệu để phú linh | Soul Stone | `mat_hon_thach_<hệ>` |
 | Pháp khí | Đeo sau lưng, tăng một hệ phép | Catalyst | `CatalystData` |
 | Giáp: mũ, giáp thân, hộ uyển, hài | | Armor: head, body, arms, legs | `ArmorData`; ô `head`, `body`, `arms`, `legs` |
@@ -178,7 +183,7 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Dược Dẫn | Pha vào hồ lô để có buff | Flask Additive | `flask_additive` |
 | Nguyên liệu | Khoáng, thảo dược, yêu tài… | Material | `material` |
 | Vật phẩm truyện, vật phẩm nâng cấp | Tinh Hạch, Linh Quả Tử, chìa khóa… | Key Item | `key_item` |
-| Túi Càn Khôn | Túi đồ, không giới hạn trọng lượng | Inventory | `inventory` |
+| Túi Càn Khôn | Túi đồ, không giới hạn trọng lượng | Inventory | `Inventory`; một món là `ItemInstance` |
 | Thần binh | Vũ khí có Bí Kỹ cố định | Divine Weapon | cờ `fixed_art` |
 | Đoạn Kiếm | Vũ khí bản mệnh, ăn theo thuộc tính cao nhất | Broken Blade | `wpn_doan_kiem` |
 | Đoản Kiếm | Kiếm ngắn khởi đầu của Đạo Sĩ | Short Sword | `wpn_kiem_ngan` |

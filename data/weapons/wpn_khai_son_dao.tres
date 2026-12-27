@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_7vhbl"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_dai_dao.png" id="1_gk8fg"]
 
 [resource]
 script = ExtResource("1_7vhbl")
@@ -15,4 +16,5 @@ scaling = Dictionary[StringName, StringName]({
 default_art = &"art_ba_dao_tram"
 id = &"wpn_khai_son_dao"
 name = "Khai Sơn Đao"
+icon = ExtResource("1_gk8fg")
 weight = 10.0

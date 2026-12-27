@@ -1,0 +1,4 @@
+id,name,description,icon,price,grade,weight,school,power,scaling,requirements
+cat_phat_tran,Phất Trần,,art/ui/icon_phap_khi.png,,,1.5,dao_thuat,1,ngo_tinh:C,ngo_tinh:10
+cat_trang_hat,Tràng Hạt,,art/ui/icon_phap_khi.png,,,1,phat_an,1,tin_niem:C,tin_niem:10
+cat_huyet_tram,Huyết Trâm,,art/ui/icon_phap_khi.png,,,1,ma_cong,1,co_duyen:C,co_duyen:12

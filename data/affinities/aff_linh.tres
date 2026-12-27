@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AffinityData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/affinity_data.gd" id="1_oix2h"]
+
+[resource]
+script = ExtResource("1_oix2h")
+id = &"aff_linh"
+name = "Linh"
+description = "Nhẹ tay: ăn theo Thân Pháp nhiều hơn, đánh nhanh hơn 5%."
+element = &"vat_ly"
+attribute = &"than_phap"
+raise = 1
+attack_speed_mult = 1.05

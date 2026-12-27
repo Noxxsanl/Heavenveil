@@ -3,7 +3,7 @@ class_name ItemData
 extends Resource
 ## Phần chung của mọi vật phẩm: docs/du-lieu.md, mục 4. Nguyên liệu và vật phẩm truyện dùng thẳng lớp này.
 ## Importer ghi file .tres từ bảng tính, nên giữ đúng tên cột. Đây là mẫu gốc, chỉ đọc khi chạy: phẩm và cấp
-## cường hóa của từng món người chơi đang có nằm ở ItemInstance (S9).
+## cường hóa của từng món người chơi đang có nằm ở ItemInstance.
 
 @export var id: StringName
 ## Tên hiển thị.
@@ -16,8 +16,25 @@ extends Resource
 @export_range(0, 5, 1) var grade := 0
 ## Trọng lượng; chỉ tính vào tải trọng khi đang mặc.
 @export_range(0.0, 100.0, 0.1) var weight := 0.0
+## Mỗi chồng nhiều nhất chừng này món, với loại gộp chồng được.
+@export_range(1, 9999, 1) var max_stack := 99
 
 
 ## Các modifier khi mặc món này. Đồ không mặc được thì không có gì; lớp kế thừa viết lại.
 func equip_modifiers() -> Array[StatModifier]:
 	return []
+
+
+## Nhiều món giống nhau gộp thành một chồng; đồ mặc thì mỗi món riêng, vì phẩm và cường hóa khác nhau.
+func is_stackable() -> bool:
+	return true
+
+
+## Học một lần là đủ, có thêm bản thứ hai cũng không để làm gì: phép và Bí Kỹ.
+func is_unique() -> bool:
+	return false
+
+
+## Mặc được vào ô này (StatNames.EQUIP_SLOTS).
+func fits(_slot: StringName) -> bool:
+	return false

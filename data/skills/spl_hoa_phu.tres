@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://data/classes/skill_data.gd" id="1_skill"]
 [ext_resource type="Resource" path="res://data/attacks/atk_hoa_phu.tres" id="2_attack"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_hoa_phu.png" id="2_fx34l"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_i7ayg"]
 
 [resource]
 script = ExtResource("1_skill")
-id = &"spl_hoa_phu"
-name = "Hỏa Phù"
 kind = &"spell"
 element = &"hoa"
 attack = ExtResource("2_attack")
@@ -16,3 +16,7 @@ base_power = 90.0
 requirements = Dictionary[StringName, int]({
 &"ngo_tinh": 12
 })
+id = &"spl_hoa_phu"
+name = "Hỏa Phù"
+description = "Lá bùa lửa bay thẳng, chạm gì cũng nổ."
+icon = ExtResource("2_fx34l")

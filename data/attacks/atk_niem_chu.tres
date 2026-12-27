@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_rhcs3"]
+
+[resource]
+script = ExtResource("1_rhcs3")
+id = &"atk_niem_chu"
+owner = &"spell"
+animation = &"cast"
+startup_f = 21
+recovery_f = 18
+cancel_from_f = 24
+motion_value = 0.0

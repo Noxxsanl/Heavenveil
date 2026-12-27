@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_niem_chu.tres" id="1_c67k3"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_hoi_xuan_an.png" id="2_20nie"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_e5lf1"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_20nie"]
+
+[resource]
+script = ExtResource("3_20nie")
+kind = &"spell"
+attack = ExtResource("1_c67k3")
+effect = &"heal"
+magnitude = 0.3
+duration = 3.0
+mana_cost = 40.0
+school = &"phat_an"
+slots = 2
+requirements = Dictionary[StringName, int]({
+&"tin_niem": 15
+})
+id = &"spl_hoi_xuan_an"
+name = "Hồi Xuân Ấn"
+description = "Hồi 30% Khí Huyết tối đa trong 3 giây."
+icon = ExtResource("2_20nie")

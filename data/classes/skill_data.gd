@@ -1,21 +1,20 @@
 @tool
 class_name SkillData
-extends Resource
-## Bí Kỹ của vũ khí hoặc phép: docs/du-lieu.md, mục 4.7. Importer ghi file .tres từ bảng tính, nên giữ
-## đúng tên cột. Các cột yêu cầu, Tâm Khiếu, loại vũ khí, Đạo Tâm, effect có người dùng từ S8 tới S11.
+extends ItemData
+## Bí Kỹ của vũ khí hoặc phép: docs/du-lieu.md, mục 4.7. Cũng là vật phẩm: có trong túi là đã học.
 
-@export var id: StringName
-## Tên hiển thị.
-@export var name: String
-@export_multiline var description: String
-@export var icon: Texture2D
 ## art là Bí Kỹ, dùng công của vũ khí; spell là phép, dùng base_power.
 @export_custom(PROPERTY_HINT_ENUM, "art,spell") var kind: StringName = &"art"
 @export_custom(PROPERTY_HINT_ENUM, "vat_ly,kim,moc,thuy,hoa,tho,thanh,huyet") var element: StringName = &"vat_ly"
 ## Thời gian, hệ số đòn, Thế của chiêu.
 @export var attack: AttackData
-## ID hiệu ứng viết trong code: buff, hồi máu, tàng hình.
+## Hiệu ứng thêm: tên trong EffectsComponent, hoặc backstep, lifesteal, strike (docs/du-lieu.md, mục 4.7).
 @export var effect: StringName
+## Độ lớn và thời gian (giây) của effect; nghĩa tùy từng effect.
+@export_range(0.0, 10000.0, 0.01) var magnitude := 0.0
+@export_range(0.0, 600.0, 0.01) var duration := 0.0
+## Modifier của effect buff.
+@export var modifiers: Array[StatModifier] = []
 
 @export_group("Tiêu hao")
 ## Linh Lực tiêu.
@@ -39,3 +38,12 @@ extends Resource
 ## Đạo Tâm phải nằm trong khoảng này.
 @export_range(-100, 100, 1) var dao_tam_min := -100
 @export_range(-100, 100, 1) var dao_tam_max := 100
+
+
+func is_unique() -> bool:
+	return true
+
+
+## Lắp được Bí Kỹ này vào vũ khí này.
+func fits_weapon(weapon: WeaponData) -> bool:
+	return kind == &"art" and (weapon_types.is_empty() or weapon_types.has(weapon.weapon_type))

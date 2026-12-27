@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AffinityData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/affinity_data.gd" id="1_niv32"]
+
+[resource]
+script = ExtResource("1_niv32")
+id = &"aff_moc"
+name = "Mộc"
+description = "Sát thương thành hệ Mộc, ăn theo Ngộ Tính."
+element = &"moc"
+attribute = &"ngo_tinh"
+letter = &"C"

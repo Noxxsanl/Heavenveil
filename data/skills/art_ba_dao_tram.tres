@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_ba_dao_tram.tres" id="1_1g772"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_h8g0k"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_ba_dao_tram.png" id="2_lbbwd"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_lbbwd"]
+
+[resource]
+script = ExtResource("3_lbbwd")
+attack = ExtResource("1_1g772")
+mana_cost = 25.0
+weapon_types = Array[StringName]([&"dai_dao", &"con"])
+id = &"art_ba_dao_tram"
+name = "Bá Đao Trảm"
+description = "Bổ dọc một nhát nặng, làm đầy thanh Thế rất nhanh."
+icon = ExtResource("2_lbbwd")

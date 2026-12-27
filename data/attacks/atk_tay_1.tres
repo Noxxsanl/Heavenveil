@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_toni0"]
+
+[resource]
+script = ExtResource("1_toni0")
+id = &"atk_tay_1"
+owner = &"tay"
+animation = &"fist1"
+startup_f = 7
+active_f = 4
+recovery_f = 13
+combo_from_f = 11
+cancel_from_f = 11
+motion_value = 0.9
+poise_damage = 8.0
+mana_gain = 3.0
+hit_range = 1.5
+hit_arc = 100.0
+lunge = 0.35
+knockback = 0.2
+hitstop = 0.04
+shake = 0.1

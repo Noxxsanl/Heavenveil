@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CatalystData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_phap_khi.png" id="1_jtx0j"]
+[ext_resource type="Script" path="res://data/classes/catalyst_data.gd" id="1_p21rx"]
+
+[resource]
+script = ExtResource("1_p21rx")
+school = &"ma_cong"
+scaling = Dictionary[StringName, StringName]({
+&"co_duyen": &"C"
+})
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 12
+})
+id = &"cat_huyet_tram"
+name = "Huyết Trâm"
+icon = ExtResource("1_jtx0j")
+weight = 1.0

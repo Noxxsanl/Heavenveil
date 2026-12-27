@@ -10,3 +10,11 @@ extends ItemData
 
 func equip_modifiers() -> Array[StatModifier]:
 	return modifiers
+
+
+func is_stackable() -> bool:
+	return false
+
+
+func fits(slot: StringName) -> bool:
+	return slot.begins_with("talisman_")

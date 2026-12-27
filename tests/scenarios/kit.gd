@@ -79,6 +79,9 @@ func _go() -> void:
 	root.add_child(arena)
 	get_tree().current_scene = arena
 	player = arena.get_node("Player")
+	if load_part() >= 0.0:
+		player.loadout.changed.connect(_keep_load)
+		_keep_load()
 	await ticks(30)
 	await run()
 	for text: String in _script_errors.texts:
@@ -101,6 +104,16 @@ func keeps_enemies() -> bool:
 
 func keeps_trial() -> bool:
 	return false
+
+
+## Người chơi coi như đang mang chừng này phần tải trọng tối đa. Đồ khởi đầu rất nhẹ nên thật ra là né nhanh,
+## còn các bài thử đo theo né thường, là mức đã chỉnh ở cổng M1. −1 là để đúng trọng lượng thật.
+func load_part() -> float:
+	return 0.5
+
+
+func _keep_load() -> void:
+	player.loadout.weight = load_part() * player.stats.value(&"max_equip_load")
 
 
 ## Bài thử viết lại hàm này; ở đây chỉ chờ một nhịp để lời gọi await bên trên hợp lệ.
@@ -170,6 +183,35 @@ func reset_player(at := Vector3.ZERO, facing := Vector3.ZERO) -> void:
 	if not facing.is_zero_approx():
 		player.facing = facing.normalized()
 	await ticks(3)
+
+
+## Mặc món này vào ô, chưa có thì cho luôn; id rỗng là cởi ra. Trả về món vừa mặc.
+func wear(slot: StringName, id: StringName, props := {}) -> ItemInstance:
+	if id == &"":
+		GameState.unequip(slot)
+		return null
+	if not GameState.has_item(id) or not props.is_empty():
+		GameState.give_item(id, 1, props)
+	var found: ItemInstance = null
+	for item: ItemInstance in GameState.inventory.items:
+		if item.data_id == id:
+			found = item
+	check(GameState.equip(found.uid, slot), "mặc %s vào %s" % [id, slot])
+	return found
+
+
+## Cho phép này, bỏ các phép khác, lắp vào Tâm Khiếu và chọn sẵn cho nút Pháp; cộng đủ thuộc tính nó đòi.
+func teach(id: StringName) -> SkillData:
+	var spell := Database.get_data(id) as SkillData
+	for known: StringName in GameState.spells.duplicate():
+		GameState.unequip_spell(known)
+	for attribute: StringName in spell.requirements:
+		if GameState.attributes[attribute] < spell.requirements[attribute]:
+			GameState.set_attribute(attribute, spell.requirements[attribute])
+	GameState.give_item(id)
+	GameState.equip_spell(id)
+	GameState.select_radial(GameState.radial.find(id))
+	return spell
 
 
 ## Dời người chơi ra chỗ trống này trước khi dời kẻ địch. Dời địch vào đúng chỗ người chơi còn đứng thì hai

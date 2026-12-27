@@ -9,11 +9,12 @@
 
 - `GameState.inventory` là danh sách `ItemInstance` ([kien-truc.md](../kien-truc.md), mục 10). Túi không giới hạn trọng lượng; tải trọng chỉ tính đồ đang mặc (thiết kế).
 - **Gộp chồng:** nguyên liệu, đồ tiêu hao, vật phẩm truyện gộp theo `data_id` và `grade` (đan khác chất lượng là chồng riêng). Vũ khí, giáp, ngọc bội, pháp khí, pháp bảo không gộp: mỗi món một `uid`, vì cấp cường hóa có thể khác nhau.
-- **`uid`:** số nguyên tăng dần, lấy từ `GameState.next_item_uid` (được lưu), không dùng thời gian hay số ngẫu nhiên.
-- **Tối đa mỗi chồng:** cột `max_stack`. Tới hết Giai đoạn 2 đặt đủ lớn (99) để không chạm; phần dư vào kho ở Linh Đài làm ở Giai đoạn 3.
+- **`uid`:** số nguyên tăng dần, lấy từ `Inventory.next_uid` (được lưu), không dùng thời gian hay số ngẫu nhiên.
+- **Tối đa mỗi chồng:** cột `max_stack`. Tới hết Giai đoạn 2 đặt đủ lớn (99) để không chạm; đầy thì mở chồng mới (S9); phần dư vào kho ở Linh Đài làm ở Giai đoạn 3.
 - **Phân loại** (tab trong màn túi đồ): Vũ khí, Giáp, Ngọc bội, Pháp khí, Pháp bảo, Phép và Bí Kỹ, Tiêu hao, Nguyên liệu, Vật phẩm truyện. Sắp xếp mặc định: loại → phẩm → tên.
 - **API của `GameState`:** `give_item(id, count, props)`, `remove_item(id_or_uid, count)`, `count_of(id)`, `has_item(id, count)`. Thêm và bớt phát `item_collected`, `item_removed`.
 - **Phép và Bí Kỹ** cũng là vật phẩm trong túi (mỗi loại một bản): có trong túi là đã học.
+- **Màn Túi Càn Khôn** (S9-07, đề xuất): mở từ menu Tạm dừng. Chín tab, đổi bằng Q, E hoặc LB, RB; lưới 8 cột; bấm một món thì hiện các việc làm được: mặc, cởi, gán vào vòng chọn, dùng. Túi Linh Thạch mở ngay tại chỗ; đan thì menu đóng lại rồi nhân vật uống, vì uống phải tốn động tác.
 
 ## 2. Ô trang bị và đổi vũ khí (S9-02, S9-04)
 
@@ -27,8 +28,10 @@
 | Tâm Khiếu | danh sách phép | 2 khiếu lúc đầu | Tổng số khiếu các phép chiếm không vượt số Tâm Khiếu |
 
 - Mặc đồ → đăng ký modifier với nguồn `equip:<ô>` → `StatsComponent` tính lại. Tháo hoặc thay → gỡ modifier theo nguồn.
+- Đồ khởi đầu và tín vật nằm sẵn trong túi, mặc luôn. Nhân vật mặc định của Thí Luyện và trận Hà Bá có thêm Phi Tiêu Phù để có phép mà dùng (đề xuất, S9; QĐ-045).
 - Màn chọn đồ có bảng so sánh: chỉ số tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓; hiện yêu cầu và bậc ăn theo.
-- **Đổi vũ khí:** nhấn `swap_weapon` là đổi sang vũ khí còn lại; động tác 0,4 giây, né hủy được; không đổi được khi đang ra đòn.
+- **Đổi vũ khí:** nhấn `swap_weapon` là đổi sang vũ khí còn lại; động tác 0,4 giây, vũ khí mới vào tay từ mốc 0,2 giây, né trước mốc đó thì chưa đổi; không đổi được khi đang ra đòn. Ô kia trống thì thành tay không; cả hai ô trống thì không làm gì (đề xuất, S9).
+- Mặc món đang ở ô khác thì hai ô đổi chỗ cho nhau. Mặc, cởi được cả giữa trận, vì menu Tạm dừng dừng game (đề xuất, S9).
 - **Đánh tay không** (QĐ-042): ô vũ khí đang cầm để trống thì mọi đòn đánh thành tay không. Nút Đánh, tụ lực, Phản kích, Đoạt Mệnh vẫn dùng được, bằng bộ đòn `tay` riêng: chuỗi ba đòn, tầm ngắn hơn kiếm. Phép vẫn niệm được, vì phép đi theo pháp khí. Số v0, đề xuất:
   - Công gốc 50, ăn theo `luc_dao:E;than_phap:E`, hệ `vat_ly`, không yêu cầu thuộc tính, không tính tải trọng, không cường hóa. Thấp hơn vũ khí yếu nhất là Gậy Gỗ (công gốc 70).
   - Bí Kỹ gắn với vũ khí, nên tay không thì nút Bí Kỹ báo không dùng được và không trừ Linh Lực.
@@ -48,11 +51,12 @@ Tải trọng = tổng trọng lượng đồ đang mặc: 2 vũ khí, pháp kh�
 
 Thời lượng, quãng né, khung bất tử của từng kiểu: [chien-dau.md](chien-dau.md), mục 5. HUD hiện biểu tượng kiểu né cạnh thanh Thể Lực.
 
-**Lưu ý cân bằng:** đồ khởi đầu rất nhẹ (Kiếm Khách 8/54 = 15%), nên mọi xuất thân bắt đầu ở né nhanh, trong khi cổng M1 chỉnh theo né thường. Ở S9 phải đánh lại Hà Bá với cả ba kiểu né (mục 14).
+**Lưu ý cân bằng:** đồ khởi đầu rất nhẹ (Kiếm Khách 8/54 = 15%), nên mọi xuất thân bắt đầu ở né nhanh, trong khi cổng M1 chỉnh theo né thường. Người chơi máy đánh Hà Bá ở S9, mỗi kiểu ba trận: cả ba kiểu đều thắng, trung bình trúng 26 nhát (nhanh), 22 (thường), 23 (nặng). Số này chưa cho thấy né nặng khó hơn, vì máy canh giờ theo né thường và không biết dùng quãng né dài; người chơi phải tự thử (mục 14).
 
 ## 4. Yêu cầu thuộc tính (S9-04)
 
 - **Vũ khí, pháp khí thiếu yêu cầu:** bỏ phần ăn theo của thuộc tính bị thiếu, công × 0,6, tốc độ đánh hoặc niệm × 0,85 ([du-lieu.md](../du-lieu.md), mục 5.4).
+- **Không đeo pháp khí, hoặc pháp khí khác hệ:** phép còn 0,7 công, không có phần ăn theo (đề xuất, S9).
 - **Phép thiếu yêu cầu thuộc tính hoặc ngoài ngưỡng Đạo Tâm:** không niệm được; nút không phản hồi, có âm báo và dòng chữ "Chưa đủ Ngộ Tính".
 - Cảnh báo: biểu tượng "!" màu đỏ cạnh vũ khí trên HUD và trong màn trang bị, kèm chữ "Thiếu Lực Đạo 16" (không chỉ dựa vào màu).
 
@@ -62,7 +66,7 @@ Thời lượng, quãng né, khung bất tử của từng kiểu: [chien-dau.md
 
 - Mỗi vũ khí lắp 1 Bí Kỹ (`art_id` trên `ItemInstance`); mặc định lấy từ `default_art` của vũ khí.
 - Đổi ở Linh Đài, mục "Bí Kỹ": chọn vũ khí → chọn trong các Bí Kỹ đã học hợp loại vũ khí (cột `weapon_types`, trống là mọi loại).
-- Đề xuất: học một lần thì lắp cho bao nhiêu vũ khí cũng được (câu hỏi mở ở mục 15).
+- Đề xuất: học một lần thì lắp cho bao nhiêu vũ khí cũng được (câu hỏi mở ở mục 15). Bí Kỹ gốc của vũ khí luôn lắp lại được, kể cả khi chưa học (S9).
 - Thần binh (`fixed_art = TRUE`) không đổi được.
 - Nút Bí Kỹ dùng Bí Kỹ của vũ khí **đang cầm** ([chien-dau.md](chien-dau.md), mục 10).
 
@@ -85,14 +89,15 @@ Thời lượng, quãng né, khung bất tử của từng kiểu: [chien-dau.md
 **Mở và đóng**
 
 - Giữ `cast` quá 0,25 giây → mở vòng chọn → `TimeScale.request(&"radial", 0.2)`. Thả `cast` → đóng → `TimeScale.release(&"radial")`.
-- Chế độ nhấn (cài đặt trợ năng): nhấn `cast` mở, nhấn lần nữa đóng.
+- Chế độ nhấn (cài đặt trợ năng, cho người không giữ nút được): nhấn `cast` là mở ngay; nhấn lần nữa thì đóng và **dùng luôn** món đang trỏ; bấm Đánh thì chỉ chọn. Vậy nhấn hai cái liền là dùng món đang chọn (đề xuất, S9).
 - Chỉ mở khi đang Idle hoặc Move. Người chơi không bất tử khi vòng chọn mở; thời gian chỉ chậm lại.
-- Đóng vòng chọn chỉ **chọn** ô, không dùng. Nhấn `cast` sau đó mới dùng món đang chọn.
+- Ở chế độ giữ, đóng vòng chọn chỉ **chọn** ô, không dùng. Nhấn `cast` sau đó mới dùng món đang chọn.
+- Đang mở mà né thì vòng đóng và giữ ô đang trỏ; trúng đòn thì đóng mà không đổi ô; bấm Đánh là chốt ô, không ra đòn. Ô trống không chọn được. Cần phải và con lăn lúc đó không đổi mục tiêu đang khóa (đề xuất, S9).
 
 **Chọn ô**
 
 - Tay cầm: cần phải (hành động `aim_*`, deadzone 0,5); cần ở giữa thì giữ ô đang chọn.
-- Chuột: vị trí con trỏ so với tâm vòng; con trỏ cách tâm dưới 40 px thì giữ ô đang chọn.
+- Chuột: vị trí con trỏ so với tâm vòng; con trỏ cách tâm dưới 40 px, hoặc chưa nhích quá 12 px từ lúc mở, thì giữ ô đang chọn.
 - 8 ô, mỗi ô 45°, ô 0 ở trên cùng, đánh số theo chiều kim đồng hồ.
 
 ```gdscript
@@ -113,11 +118,11 @@ Kiểm tra: (0, −1) → 0; (1, 0) → 2; (0, 1) → 4; (−1, 0) → 6.
 | Loại | Dùng thế nào |
 |---|---|
 | Phép | [chien-dau.md](chien-dau.md), mục 10 |
-| Pháp bảo | Có hồi chiêu (`cooldown`); HUD hiện vòng hồi chiêu |
+| Pháp bảo | Có hồi chiêu (`cooldown`), về 0 khi nghỉ ở Linh Đài hoặc hồi sinh (đề xuất, S9); HUD phủ tối ô và đếm số giây. Định Thân Phù không có ai trước mặt thì không dùng, không tốn hồi chiêu |
 | Đan, phù ném | Động tác 0,8 giây như hồ lô: hủy bằng né trước mốc 0,3 giây thì không mất đan |
 | Lệnh bài triệu hồi | Giai đoạn 3 |
 
-HUD góc dưới trái hiện món đang chọn kèm số lượng hoặc hồi chiêu (thiết kế).
+HUD góc dưới trái hiện món đang chọn kèm số lượng hoặc hồi chiêu (thiết kế). Lắp một phép vào Tâm Khiếu thì phép tự vào ô trống đầu tiên của vòng chọn. Buff đang chạy hiện thành hàng icon kèm số giây; chết thì mất hết (đề xuất, S9).
 
 ## 7. Lò Rèn (S10-01)
 
@@ -250,7 +255,7 @@ Nhập vào bảng tính theo cột ở [du-lieu.md](../du-lieu.md), mục 4. T�
 | `cat_phat_tran` | Phất Trần | `dao_thuat` | `ngo_tinh:C` | `ngo_tinh:10` | 1.5 | `power` 1.0 |
 | `cat_trang_hat` | Tràng Hạt | `phat_an` | `tin_niem:C` | `tin_niem:10` | 1 | `power` 1.0 |
 | `cat_huyet_tram` | Huyết Trâm | `ma_cong` | `co_duyen:C` | `co_duyen:12` | 1 | `power` 1.0 |
-| `tool_dinh_than_phu` | Định Thân Phù | 30 giây | — | — | — | Giữ quái thường đứng yên 3 giây; boss 1,5 giây, mỗi lần dùng trong cùng trận giảm 0,5 giây |
+| `tool_dinh_than_phu` | Định Thân Phù | 30 giây | — | — | — | Giữ quái thường đứng yên 3 giây; kẻ chưa thấy người chơi thì lúc cử động lại mới đuổi theo (đề xuất, S9); boss 1,5 giây, mỗi lần dùng trong cùng trận giảm 0,5 giây |
 | `tool_ho_tam_kinh` | Hộ Tâm Kính | 120 giây | — | — | — | Trong 20 giây, đòn chí mạng đầu tiên để lại 1 Khí Huyết |
 
 **Giáp: đồ khởi đầu và 3 bộ**
@@ -264,7 +269,7 @@ Nhập vào bảng tính theo cột ở [du-lieu.md](../du-lieu.md), mục 4. T�
 
 Mỗi ô ghi "phòng ngự / nặng". Kháng: Áo Ngư Phủ `thuy:0.05`, Giáp Chấp Pháp `kim:0.05`.
 
-**6 đan, 2 dược dẫn, túi Linh Thạch** (`ConsumableData`; độ lớn ghi ở mức hạ phẩm):
+**6 đan, 2 dược dẫn, túi Linh Thạch** (`ConsumableData`; độ lớn ghi ở mức hạ phẩm). S9 đã nhập Hồi Xuân Đan, Tụ Linh Đan, Tẩy Tủy Đan, Túi Linh Thạch để vòng chọn có đồ mà thử; còn lại nhập ở S10:
 
 | ID | Tên | `kind` | Tác dụng | Giá |
 |---|---|---|---|---|
@@ -351,11 +356,11 @@ Hạ Hà Bá cho vừa đủ nguyên liệu thăng Linh phẩm, để vòng chơ
 Ngoài checklist cuối S9 và S10 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
 
 - [ ] Công của Thanh Phong Kiếm khớp bảng ở mục 7 (sai số dưới 0,1).
-- [ ] Kiếm Khách cầm Khai Sơn Đao (thiếu Lực Đạo 16): có cảnh báo; công 130 × 0,6 = 78; tốc độ đánh × 0,85.
-- [ ] Kiểu né theo tải trọng của Kiếm Khách (tối đa 54): Thanh Phong Kiếm + Áo Tử Tù = 8 → nhanh; + bộ Chấp Pháp thay áo = 21,5 → thường; + bộ Thiết Giáp = 37 → thường; thêm Khai Sơn Đao làm vũ khí 2 = 47 → nặng.
-- [ ] Đạo Sĩ (tối đa 48) mặc bộ Thiết Giáp, cầm Khai Sơn Đao và Hoàng Thổ Côn, đeo Phất Trần = 52,5 → quá tải: không né, đi bộ.
-- [ ] Đánh lại Hà Bá với né nhanh, thường và nặng: thắng được cả ba; né nặng khó hơn rõ.
-- [ ] Hoàng Thổ Côn đánh Hà Bá: sát thương × 1,25 so với vũ khí vật lý cùng sức công.
+- [x] Kiếm Khách cầm Khai Sơn Đao (thiếu Lực Đạo 16): có cảnh báo; công 130 × 0,6 = 78; tốc độ đánh × 0,85 (`test_gear`).
+- [x] Kiểu né theo tải trọng của Kiếm Khách (tối đa 54): Thanh Phong Kiếm + Áo Tử Tù = 8 → nhanh; + bộ Chấp Pháp thay áo = 21,5 → thường; + bộ Thiết Giáp = 37 → thường; thêm Khai Sơn Đao làm vũ khí 2 = 47 → nặng (`test_gear`).
+- [x] Đạo Sĩ (tối đa 48) mặc bộ Thiết Giáp, cầm Khai Sơn Đao và Hoàng Thổ Côn, đeo Phất Trần = 52,5 → quá tải: không né, đi bộ (`test_gear`).
+- [ ] Đánh lại Hà Bá với né nhanh, thường và nặng: thắng được cả ba (máy đã thắng cả ba, `test_duel`); né nặng khó hơn rõ (chờ người chơi thử).
+- [x] Hoàng Thổ Côn đánh Hà Bá: sát thương × 1,25 so với vũ khí vật lý cùng sức công (`test_gear`).
 - [ ] Bán Hồi Xuân Đan (giá 300) được 75 Linh Thạch.
 - [ ] Bảng rơi có `group`: thử 10.000 lần với `seed` cố định, không lần nào rơi 2 món giáp Chấp Pháp.
 - [ ] Hạ 30 Thủy tặc: sát thương lên Thủy tặc × 1,05, lên lính Chấp Pháp không đổi.

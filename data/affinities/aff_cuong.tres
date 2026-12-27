@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AffinityData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/affinity_data.gd" id="1_cir12"]
+
+[resource]
+script = ExtResource("1_cir12")
+id = &"aff_cuong"
+name = "Cương"
+description = "Nặng tay: ăn theo Lực Đạo nhiều hơn, Thế gây ra tăng 15%."
+element = &"vat_ly"
+attribute = &"luc_dao"
+raise = 1
+poise_mult = 1.15

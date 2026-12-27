@@ -1,9 +1,15 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
 
-[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_m432t"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_1wp31"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_tui.png" id="1_8qgf8"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="2_8qgf8"]
 
 [resource]
-script = ExtResource("1_m432t")
+script = ExtResource("2_8qgf8")
+kind = &"bag"
+effect = &"linh_thach"
+magnitude = 2000.0
 id = &"con_tui_linh_thach"
 name = "Túi Linh Thạch"
 description = "Dùng thì nhận 2.000 Linh Thạch."
+icon = ExtResource("1_8qgf8")

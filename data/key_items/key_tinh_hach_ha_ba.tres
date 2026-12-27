@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_2kll4"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_vat_truyen.png" id="1_wnb0f"]
 
 [resource]
 script = ExtResource("1_2kll4")
 id = &"key_tinh_hach_ha_ba"
 name = "Tinh Hạch Hà Bá"
 description = "Lõi của Hắc Thủy Hà Bá, dùng để đột phá Liên Tú."
+icon = ExtResource("1_wnb0f")

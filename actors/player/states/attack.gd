@@ -33,12 +33,14 @@ func physics_update(delta: float) -> void:
 	var frame := player.action.frame()
 	if _attack.cancel_from_f > 0 and frame >= _attack.cancel_from_f and try_dodge():
 		return
-	if _combo_open and try_strike(_next_attack()):
+	# Đổi vũ khí trong menu giữa combo thì chuỗi đòn đã khác, có thể không còn đòn kế
+	var next := _next_attack()
+	if _combo_open and next != null and try_strike(next):
 		return
 	if frame >= _attack.total_f():
 		machine.transition_to(&"Idle")
 		return
-	var speed := _attack.lunge_speed(frame, player.balance.swing_lead_f)
+	var speed := _attack.lunge_speed(frame, player.balance.swing_lead_f) * player.action.rate
 	if speed > 0.0 and not _held:
 		player.move(player.facing * speed, delta)
 	else:

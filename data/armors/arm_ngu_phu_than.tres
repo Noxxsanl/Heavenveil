@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ao.png" id="1_f2fb0"]
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_knyxe"]
+
+[resource]
+script = ExtResource("1_knyxe")
+set_id = &"ngu_phu"
+defense = 5.0
+resists = Dictionary[StringName, float]({
+&"thuy": 0.05
+})
+id = &"arm_ngu_phu_than"
+name = "Áo Ngư Phủ"
+icon = ExtResource("1_f2fb0")
+weight = 3.0

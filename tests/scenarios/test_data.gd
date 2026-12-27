@@ -6,9 +6,6 @@ const CsvImporter := preload("res://tools/data/csv_importer.gd")
 
 ## ID mà bảng tính đã nhắc tới nhưng tới sprint sau mới có dữ liệu. Có rồi thì bỏ khỏi đây.
 const WAITING: Array[String] = [
-	# S9-08: Bí Kỹ, phép, pháp khí
-	"art_ba_dao_tram", "art_phong_bo", "art_kim_cang_quyen", "art_huyet_anh", "art_luu_van_kiem_y",
-	"spl_kim_quang_ho_the", "cat_phat_tran", "cat_trang_hat",
 	# Giai đoạn 3: ba cảnh giới sau Liên Tú
 	"rlm_ngung_ha", "rlm_khai_cuc", "rlm_tu_thien",
 ]
@@ -134,16 +131,14 @@ func _check_change_reaches_game() -> void:
 	stamped.seek(0)
 	stamped.store_string(text.replace(" format=3]", " format=3 uid=\"uid://cyncsb\"]"))
 	stamped.close()
-	player.equip(&"weapon_1", _load("weapons/wpn_thanh_phong_kiem.tres") as ItemData)
-	var before := player.attack_power()
+	var before := player.loadout.power_of(_load("weapons/wpn_thanh_phong_kiem.tres") as WeaponData, null)
 	_edit("weapons.csv", ",kiem,kiem,100,than_phap:12,", ",kiem,kiem,150,than_phap:12,")
 	var importer := _import()
 	check(importer.errors.is_empty() and importer.updated == PackedStringArray([path]), "chỉ ghi lại đúng một file")
 	check(FileAccess.get_file_as_string(path).get_slice("\n", 0) == (
 			"[gd_resource type=\"Resource\" script_class=\"WeaponData\" format=3 uid=\"uid://cyncsb\"]"), "UID của file giữ nguyên")
-	player.equip(&"weapon_1", _load("weapons/wpn_thanh_phong_kiem.tres") as ItemData)
-	check(near(player.attack_power(), before * 1.5, 0.01), "công %.3f → %.3f" % [before, player.attack_power()])
-	player.equip(&"weapon_1", Database.get_data(&"wpn_thanh_phong_kiem") as ItemData)
+	var after := player.loadout.power_of(_load("weapons/wpn_thanh_phong_kiem.tres") as WeaponData, null)
+	check(near(after, before * 1.5, 0.01), "công %.3f → %.3f" % [before, after])
 	_edit("balance.csv", "move_speed,5,", "move_speed,6.5,")
 	importer = _import()
 	check(importer.updated.size() == 1 and is_equal_approx((_load("balance.tres") as BalanceConfig).move_speed, 6.5),
@@ -179,7 +174,7 @@ func _check_bad_cells() -> void:
 	var stamp := _snapshot()
 	for row: Array in [
 		["weapons.csv", ",kiem,kiem,80,", ",kiem,kiem,\"80,5\",", "không phải số"],
-		["weapons.csv", ",,,0,4,kiem", ",,,7,4,kiem", "ngoài khoảng"],
+		["weapons.csv", ",,0,4,kiem", ",,7,4,kiem", "ngoài khoảng"],
 		["weapons.csv", ",2,kiem,kiem,80", ",2,gay,kiem,80", "không có lựa chọn gay"],
 		["weapons.csv", "than_phap:9", "than_phap", "khóa:giá trị"],
 		["weapons.csv", "than_phap:9", "thanphap:9", "không có khóa thanphap"],

@@ -4,8 +4,8 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_het_the_luc.wav" id="2_refused"]
 [ext_resource type="PackedScene" path="res://ui/hud/action_slot.tscn" id="3_slot"]
 [ext_resource type="Texture2D" path="res://art/ui/icon_ho_lo.png" id="4_flask"]
-[ext_resource type="Texture2D" path="res://art/ui/icon_hoa_phu.png" id="5_spell"]
-[ext_resource type="Texture2D" path="res://art/ui/icon_nhat_thiem.png" id="6_art"]
+[ext_resource type="Script" path="res://ui/hud/buff_row.gd" id="5_buffs"]
+[ext_resource type="PackedScene" path="res://ui/hud/radial_menu.tscn" id="6_radial"]
 [ext_resource type="Texture2D" path="res://art/ui/icon_linh_thach.png" id="7_stone"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ho_lo_can.wav" id="8_empty"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_linh_thach.wav" id="9_stone"]
@@ -91,7 +91,7 @@ mouse_filter = 2
 layout_mode = 0
 offset_left = 32.0
 offset_top = 28.0
-offset_right = 432.0
+offset_right = 632.0
 offset_bottom = 116.0
 mouse_filter = 2
 theme_override_constants/separation = 8
@@ -164,6 +164,38 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.969, 0.643, 0.29, 0.9)
 
+[node name="LoadIcon" type="TextureRect" parent="Status/Bars/StaminaBar"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -16.0
+offset_right = 42.0
+offset_bottom = 16.0
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Warning" type="Label" parent="Status/Bars"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.643, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+
+[node name="Buffs" type="HBoxContainer" parent="Status/Bars"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("5_buffs")
+
 [node name="FlaskSlot" parent="Status" instance=ExtResource("3_slot")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -178,7 +210,7 @@ grow_vertical = 0
 icon = ExtResource("4_flask")
 action = &"flask"
 
-[node name="SpellSlot" parent="Status" instance=ExtResource("3_slot")]
+[node name="ItemSlot" parent="Status" instance=ExtResource("3_slot")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
@@ -189,8 +221,23 @@ offset_top = -128.0
 offset_right = 220.0
 offset_bottom = -28.0
 grow_vertical = 0
-icon = ExtResource("5_spell")
 action = &"cast"
+
+[node name="WeaponSlot" parent="Status" instance=ExtResource("3_slot")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -248.0
+offset_top = -128.0
+offset_right = -180.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+action = &"swap_weapon"
 
 [node name="ArtSlot" parent="Status" instance=ExtResource("3_slot")]
 unique_name_in_owner = true
@@ -206,7 +253,6 @@ offset_right = -80.0
 offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
-icon = ExtResource("6_art")
 action = &"art"
 
 [node name="BossBar" parent="Status" instance=ExtResource("10_boss")]
@@ -243,6 +289,31 @@ theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
 theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Refusal" type="Label" parent="Status"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -284.0
+offset_right = 400.0
+offset_bottom = -252.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.969, 0.643, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RadialMenu" parent="Status" instance=ExtResource("6_radial")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [node name="Stones" type="HBoxContainer" parent="."]
 anchors_preset = 1

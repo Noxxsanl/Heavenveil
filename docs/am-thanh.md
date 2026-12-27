@@ -167,7 +167,8 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_tan_niem_nhat` | Nhặt lại Tàn Niệm | S5 | 1 | Tạm (26/12/2026) |
 | `sfx_linh_thach` | Nhận Linh Thạch | S5 | 1 | Tạm (26/12/2026) |
 | `sfx_thap_sao`, `sfx_dot_pha` | Thắp sao trên Tinh Đồ; đột phá cảnh giới | S8 | 1 mỗi loại | Tạm (27/12/2026) |
-| `sfx_doi_vu_khi` | Đổi vũ khí | S9 | 1 | |
+| `sfx_doi_vu_khi`, `sfx_dung_mon` | Đổi vũ khí; dùng đan, pháp bảo | S9 | 1 mỗi loại | Tạm (27/12/2026) |
+| `sfx_niem_chu`, `sfx_set` | Niệm chú không bắn gì (Kim Quang Hộ Thể, Hồi Xuân Ấn, Ẩn Thân Phù); sét của Chưởng Tâm Lôi | S9 | 1 mỗi loại | Tạm (27/12/2026) |
 | `sfx_nhat_thiem` | Bí Kỹ Nhất Thiểm (Bí Kỹ khác dùng tạm âm này) | S5, làm sớm từ S9 | 1 | Tạm (26/12/2026) |
 | `sfx_hoa_phu_ban`, `sfx_hoa_phu_no` | Thi triển Hỏa Phù; cầu lửa nổ (Pháp khác dùng tạm) | S5, làm sớm từ S9 | 1 mỗi loại | Tạm (26/12/2026) |
 | `sfx_ren`, `sfx_cuong_hoa` | Búa rèn; cường hóa thành công | S10 | 2 + 1 | |
@@ -181,7 +182,7 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 |---|---|---|---|
 | `ui_di_chuyen`, `ui_chon`, `ui_tro_lai`, `ui_khong_duoc` | Di chuyển con trỏ; xác nhận; quay lại; thao tác không hợp lệ | S6 | Tạm (26/12/2026) |
 | `ui_mo_menu`, `ui_dong_menu` | Mở, đóng menu | S6 | Tạm (26/12/2026) |
-| `ui_trang_bi`, `ui_vong_chon` | Đổi trang bị; mở vòng chọn | S9 | |
+| `ui_trang_bi`, `ui_vong_chon` | Đổi trang bị; mở vòng chọn (trỏ sang ô khác dùng `ui_di_chuyen`) | S9 | Tạm (27/12/2026) |
 | `ui_mua_ban` | Mua, bán | S10 | |
 | `ui_nhiem_vu_moi`, `ui_nhiem_vu_xong` | Nhiệm vụ mới, cập nhật; hoàn thành | S11 | |
 | `ui_chu_thoai` | Chữ hội thoại hiện ra (tùy chọn) | S11 | |

@@ -9,9 +9,6 @@ signal respec_done
 
 enum Mode { RAISE, RESPEC }
 
-const UP_COLOR := Color(0.208, 0.322, 0.227)
-const DOWN_COLOR := Color(0.525, 0.188, 0.169)
-
 @export var player: Player
 
 var mode := Mode.RAISE
@@ -156,17 +153,18 @@ func _refresh() -> void:
 		_confirm.disabled = cost <= 0
 	for stat: StringName in StatText.DERIVED:
 		_add_change(tr(StatText.DERIVED[stat]), player.stats.value(stat), _preview.value(stat))
-	if player.weapon() != null:
-		_add_change(tr("Công"), player.attack_power(), _preview.weapon_power(player.weapon()))
+	var loadout := player.loadout
+	_add_change(tr("Công"), loadout.attack_power(),
+			loadout.power_of(loadout.weapon, loadout.instance, _preview))
 
 
 func _add_change(title: String, from: float, to: float) -> void:
 	if is_equal_approx(from, to):
 		_add_line(title, StatText.decimal(from))
 	elif to > from:
-		_add_line(title, "%s → %s ↑" % [StatText.decimal(from), StatText.decimal(to)], UP_COLOR)
+		_add_line(title, "%s → %s ↑" % [StatText.decimal(from), StatText.decimal(to)], StatText.UP_COLOR)
 	else:
-		_add_line(title, "%s → %s ↓" % [StatText.decimal(from), StatText.decimal(to)], DOWN_COLOR)
+		_add_line(title, "%s → %s ↓" % [StatText.decimal(from), StatText.decimal(to)], StatText.DOWN_COLOR)
 
 
 func _add_line(title: String, text: String, color := Color.TRANSPARENT) -> void:

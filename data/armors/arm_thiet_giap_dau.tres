@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_mu.png" id="1_2upak"]
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_argo2"]
+
+[resource]
+script = ExtResource("1_argo2")
+slot = &"head"
+set_id = &"thiet_giap"
+defense = 8.0
+id = &"arm_thiet_giap_dau"
+name = "Mũ Thiết Giáp"
+icon = ExtResource("1_2upak")
+weight = 6.0

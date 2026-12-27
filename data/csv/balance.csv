@@ -14,6 +14,10 @@ dodge_stamina,20,Thể Lực mỗi lần né
 iframes_start,0.1,"Bắt đầu bất tử, tính từ lúc bắt đầu né"
 iframes_end,0.4,"Hết bất tử, tính từ lúc bắt đầu né"
 dodge_cancel_from,0.4,Từ lúc này trong cú né được Đánh hoặc Né tiếp
+dodge_load_limits,0.3;0.7;1,Tải trọng so với mức tối đa: dưới mốc 1 né nhanh; tới mốc 2 né thường; tới mốc 3 né nặng; hơn nữa là quá tải
+dodge_fast,0.45;4;0.08;0.38;0.38,Né nhanh: thời lượng; quãng (m); bắt đầu và hết bất tử; từ lúc này được làm việc khác
+dodge_heavy,0.7;2.8;0.12;0.4;0.55,"Né nặng, ghi như trên"
+overload_speed,2.5,Quá tải: chỉ đi bộ với tốc độ này (m/giây)
 perfect_window,0.15,Cửa sổ Né Chuẩn tính từ lúc bắt đầu né
 perfect_slow_scale,0.3,Mức chậm thời gian khi Né Chuẩn
 perfect_slow_duration,0.5,Chậm trong chừng này (giây thực)
@@ -27,6 +31,8 @@ flask_heal_time,0.5,Thời gian hồi
 flask_commit_time,0.3,Uống tới mốc này thì trừ lượt và bắt đầu hồi; trước đó né được để hủy
 flask_duration,0.9,Cả động tác uống
 flask_move_scale,0.4,"Tốc độ đi khi đang uống, so với move_speed"
+item_commit_time,0.3,"Dùng đan, pháp bảo tới mốc này thì có tác dụng và mất món; trước đó né được để hủy"
+item_duration,0.8,"Cả động tác dùng đan, pháp bảo"
 death_time,1.5,Từ lúc gục tới lúc phát player_died
 death_fade_time,1,Sau đó màn tối dần trong chừng này
 safe_spot_interval,0.5,"Cứ chừng này giây lại ghi chỗ đứng trên mặt đất, để đặt Tàn Niệm"
@@ -99,6 +105,16 @@ max_enhance,5;7;9;12;15;15,"Cường hóa tối đa theo phẩm, Phàm tới Ti�
 enhance_bonus,0.08,Mỗi cấp cường hóa thêm chừng này phần công gốc (thiết kế)
 unmet_power_mult,0.6,Thiếu yêu cầu thuộc tính: công còn chừng này phần
 unmet_speed_mult,0.85,Thiếu yêu cầu thuộc tính: tốc độ đánh còn chừng này phần
+bare_attack,50,Công gốc khi đánh tay không (QĐ-042)
+bare_scaling,luc_dao:E;than_phap:E,Bậc ăn theo khi đánh tay không
+swap_duration,0.4,Cả động tác đổi vũ khí
+swap_commit_time,0.2,Tới mốc này thì vũ khí mới nằm trong tay; né trước đó thì chưa đổi
+catalyst_mismatch,0.7,"Phép khác hệ với pháp khí, hoặc không đeo pháp khí: công còn chừng này phần (thiết kế)"
+radial_hold,0.25,Giữ nút Pháp quá chừng này thì mở vòng chọn
+radial_slow,0.2,Tốc độ thời gian khi vòng chọn đang mở
+blind_strike_range,6,Chưởng Tâm Lôi không có ai để nhắm thì đánh xuống trước mặt chừng này mét
+bind_boss_time,1.5,Định Thân Phù giữ boss chừng này giây
+bind_boss_step,0.5,Mỗi lần dùng lại trong cùng một trận thì ngắn đi chừng này giây
 element_bonus,1.25,Đánh đúng hệ khắc thì sát thương và Thế nhân chừng này (thiết kế)
 resist_cap,0.8,Kháng hệ nhiều nhất chừng này phần
 sell_ratio,0.25,Bán lại được chừng này phần giá mua

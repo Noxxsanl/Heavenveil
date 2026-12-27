@@ -9,10 +9,12 @@ const FADE_TIME := 0.6
 const MOVE := &"move"
 const CHARGE := &"charge"
 const PERFECT_DODGE := &"perfect_dodge"
+const RADIAL := &"radial"
 ## Phải giữ phím đi bao lâu mới tính một lần, giây.
 const MOVE_TIME := 0.5
 const ROWS: Array[StringName] = [
-	MOVE, &"attack", CHARGE, &"dodge", PERFECT_DODGE, &"art", &"cast", &"flask", &"lock_on",
+	MOVE, &"attack", CHARGE, &"dodge", PERFECT_DODGE, &"art", &"cast", RADIAL, &"flask", &"swap_weapon",
+	&"lock_on",
 ]
 
 @export var player: Player
@@ -32,18 +34,17 @@ func _ready() -> void:
 		push_error("%s: chưa gán player" % get_path())
 		return
 	for row: StringName in ROWS:
-		if _done.get(row, 0) >= USES:
-			continue
-		var label := Label.new()
-		_list.add_child(label)
-		_labels[row] = label
+		if row != &"swap_weapon" or _has_two_weapons():
+			_add_row(row)
 	_write()
 	_panel.visible = not _labels.is_empty()
+	EventBus.equipment_changed.connect(_on_equipment_changed)
 	EventBus.input_device_changed.connect(func(_with_pad: bool) -> void: _write())
 	EventBus.settings_changed.connect(func(_section: String, _key: String) -> void: _write())
 	if not player.is_node_ready():
 		await player.ready
 	player.machine.state_changed.connect(_on_state_changed)
+	player.radial.opened.connect(_count.bind(RADIAL))
 	player.hurtbox.perfect_dodged.connect(func(_info: DamageInfo) -> void: _count(PERFECT_DODGE))
 
 
@@ -65,6 +66,33 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Quên những gì đã học, cho người chơi thử kế tiếp trên cùng máy.
 static func forget() -> void:
 	_done.clear()
+
+
+## Đã học rồi thì không thêm nữa.
+func _add_row(row: StringName) -> void:
+	if _done.get(row, 0) >= USES or _labels.has(row):
+		return
+	var label := Label.new()
+	_list.add_child(label)
+	# Vào sau thì vẫn đứng đúng thứ tự của ROWS
+	for next: StringName in ROWS.slice(ROWS.find(row) + 1):
+		if _labels.has(next):
+			_list.move_child(label, _labels[next].get_index())
+			break
+	_labels[row] = label
+
+
+## Vừa mang thêm vũ khí thứ hai thì mới nhắc nút đổi.
+func _on_equipment_changed() -> void:
+	if _has_two_weapons():
+		_add_row(&"swap_weapon")
+		_write()
+		_panel.visible = _panel.visible or not _labels.is_empty()
+
+
+## Chưa mang vũ khí thứ hai thì chưa cần nhắc tới nút đổi.
+func _has_two_weapons() -> bool:
+	return GameState.equipped(GameState.other_weapon_slot()) != null
 
 
 func _on_state_changed(_from: StringName, to: StringName) -> void:
@@ -101,6 +129,9 @@ func _text_of(row: StringName) -> String:
 			return tr("%s: đi") % " ".join(keys)
 		CHARGE:
 			return tr("Giữ %s: tụ lực") % InputPrompt.name_of(player.charge_action())
+		RADIAL:
+			var way := tr("Nhấn %s: vòng chọn") if RadialSelector.by_press() else tr("Giữ %s: vòng chọn")
+			return way % InputPrompt.name_of(&"cast")
 		PERFECT_DODGE:
 			return tr("Né sát lúc trúng đòn: Né Chuẩn")
 	return "%s: %s" % [InputPrompt.name_of(row), InputPrompt.action_name(row)]

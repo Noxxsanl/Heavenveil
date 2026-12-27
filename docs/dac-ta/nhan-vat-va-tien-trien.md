@@ -22,9 +22,9 @@
 
 - Thuộc tính khởi đầu: bảng CSV trong tài liệu thiết kế. Khí Huyết, Linh Lực, Thể Lực, Tải trọng: [du-lieu.md](../du-lieu.md), mục 5.3.
 - Mọi xuất thân mặc **Áo Tử Tù** (`arm_tu_tu_than`, phòng ngự 6, nặng 4), vì Vô Danh mở đầu là tử tù. Giáp không đổi ngoại hình (thiết kế), nên không phải vẽ thêm. Phòng ngự ở bảng trên = 20 + cấp + 6.
-- Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem`: đại đao, côn, song đoản tạm dùng animation kiếm với số liệu riêng ([du-lieu.md](../du-lieu.md), mục 4.3). Bá Đao Trảm, Huyết Ảnh tạm dùng lại animation có sẵn.
+- Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem`: đại đao, côn, song đoản tạm dùng animation kiếm với số liệu riêng ([du-lieu.md](../du-lieu.md), mục 4.3). Sáu Bí Kỹ mỗi cái một animation (S9).
 - Chưa có Mở đầu (Giai đoạn 3), nên nhân vật mới bắt đầu ở cảnh giới **Điểm Tinh**. Bản đồ thử có từ S12; tới đó, tạo xong thì vào `test_boss_ha_ba`, ở chỗ vào khu.
-- Pháp khí, phép, Bí Kỹ khởi đầu của bốn xuất thân có dữ liệu từ S9. Tới đó, mọi xuất thân dùng Nhất Thiểm và Hỏa Phù; màn chọn chỉ liệt kê món đã có.
+- Vào game thì đồ khởi đầu mặc sẵn, phép khởi đầu lắp sẵn vào Tâm Khiếu và vòng chọn, Bí Kỹ theo vũ khí (S9).
 
 **Tín vật** (chọn 1):
 
@@ -114,7 +114,7 @@ Các cảnh giới sau (thiết kế): Ngưng Hà trần 50, +1 Tâm Khiếu, +1
 
 **Đột phá ở Giai đoạn 2** là bản thử:
 
-1. Menu Linh Đài hiện "Đột phá" khi trong túi có `key_tinh_hach_ha_ba`. Túi đồ có từ S9, Tinh Hạch rơi từ Hà Bá từ S10; ở S8 thử bằng lệnh console `breakthrough`, bỏ qua điều kiện vật phẩm.
+1. Menu Linh Đài hiện "Đột phá" khi trong túi có `key_tinh_hach_ha_ba`. Tinh Hạch rơi từ Hà Bá từ S10; trước đó thử bằng console: `give key_tinh_hach_ha_ba`, hoặc `breakthrough` để bỏ qua điều kiện vật phẩm.
 2. Chưa có trận Thiên Kiếp (làm ở Giai đoạn 3): hiện hộp xác nhận thay cho trận đấu.
 3. Đồng ý → màn chọn Thiên Phú → chọn xong thì `GameState.advance_realm(talent_id)` đổi một lượt: cảnh giới, trần thuộc tính, Tâm Khiếu, ô ngọc bội, Thiên Phú; rồi phát `realm_advanced(realm_id)`. Tinh Hạch tiêu ngay sau đó, khi màn hình báo `advanced` (nối ở S9–S10).
 

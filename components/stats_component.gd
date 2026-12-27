@@ -64,9 +64,20 @@ func value(stat: StringName) -> float:
 	return _values[stat]
 
 
-## Sức công của vũ khí khi nhân vật này cầm. grade, enhance: xem StatScaling.weapon_power().
-func weapon_power(weapon: WeaponData, grade := -1, enhance := 0) -> float:
-	return StatScaling.weapon_power(weapon, _attributes, balance, grade, enhance)
+## Sức công của vũ khí khi nhân vật này cầm. grade, enhance, affinity: xem StatScaling.weapon_power().
+func weapon_power(
+		weapon: WeaponData, grade := -1, enhance := 0, affinity: AffinityData = null) -> float:
+	return StatScaling.weapon_power(weapon, _attributes, balance, grade, enhance, affinity)
+
+
+## Sức công của phép khi nhân vật này đeo pháp khí đó.
+func spell_power(spell: SkillData, catalyst: CatalystData) -> float:
+	return StatScaling.spell_power(spell, catalyst, _attributes, balance)
+
+
+## Các thuộc tính nhân vật này còn thiếu.
+func unmet(requirements: Dictionary[StringName, int]) -> Array[StringName]:
+	return StatScaling.unmet(requirements, _attributes)
 
 
 ## Thay toàn bộ modifier của một nguồn, ví dụ &"equip:body". Thay trong một lần chứ không gỡ rồi gắn: đổi
@@ -79,6 +90,18 @@ func set_modifiers(source: StringName, modifiers: Array[StatModifier]) -> void:
 		remove_modifiers(source)
 		return
 	_modifiers[source] = modifiers.duplicate()
+	_recalculate()
+
+
+## Thay mọi nguồn có tiền tố này bằng bảng mới, nguồn → modifier, trong một lần tính. Đổi cả bộ đồ thì
+## máu đang có không bị cắt ở giữa chừng.
+func replace_sources(prefix: String, sources: Dictionary[StringName, Array]) -> void:
+	for source: StringName in _modifiers.keys():
+		if source.begins_with(prefix):
+			_modifiers.erase(source)
+	for source: StringName in sources:
+		if not sources[source].is_empty():
+			_modifiers[source] = sources[source].duplicate()
 	_recalculate()
 
 

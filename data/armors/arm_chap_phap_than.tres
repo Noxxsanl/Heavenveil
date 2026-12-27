@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_cry52"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_ao.png" id="1_pioqw"]
+
+[resource]
+script = ExtResource("1_cry52")
+set_id = &"chap_phap"
+defense = 12.0
+resists = Dictionary[StringName, float]({
+&"kim": 0.05
+})
+id = &"arm_chap_phap_than"
+name = "Giáp Chấp Pháp"
+icon = ExtResource("1_pioqw")
+weight = 8.0

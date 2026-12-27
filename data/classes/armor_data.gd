@@ -16,3 +16,11 @@ func equip_modifiers() -> Array[StatModifier]:
 	for element: StringName in resists:
 		result.append(StatModifier.create(StringName("resist_" + element), resists[element]))
 	return result
+
+
+func is_stackable() -> bool:
+	return false
+
+
+func fits(target: StringName) -> bool:
+	return target == slot

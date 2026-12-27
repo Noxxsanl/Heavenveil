@@ -51,5 +51,7 @@ func _process(_delta: float) -> void:
 				floori(player.mana.current)],
 		"Cấp %d · Công %.1f · Phòng ngự %d" % [
 				player.stats.level(), player.attack_power(), roundi(player.stats.value(&"defense"))],
+		"Tải %.1f/%.0f · %s" % [player.loadout.weight, player.stats.value(&"max_equip_load"),
+				player.loadout.load_kind()],
 		"Tốc độ thời gian: %.2f" % Engine.time_scale,
 	])

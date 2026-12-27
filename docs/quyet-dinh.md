@@ -58,6 +58,7 @@
 | QĐ-042 | Không cầm vũ khí nào thì đánh tay không: vẫn ra đòn, có công và bộ đòn riêng, yếu hơn mọi vũ khí. Trả lời CQ-11, phương án (a) | Bạn chốt. Người chơi tháo được mọi ô mà không bị đứng chịu trận | Đã chốt (27/12/2026), làm ở S9 | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2 |
 | QĐ-043 | Nhân vật (tên, xuất thân, tín vật, bộ màu, thuộc tính, cảnh giới, Thiên Phú) nằm trong `GameState` và sống tới lúc tắt game. Chơi lại trận thì giữ nhân vật và Linh Thạch, chỉ khu và boss về như cũ. "Thí Luyện", "Đánh Hà Bá" luôn dùng Kiếm Khách mặc định, và nhân vật này về cấp 8 ở mỗi trận mới | S12 mới có lưu game; làm lại nhân vật sau mỗi lần thua thì không thử được lên cấp. Hai mục chơi thử của cổng M1 cần mọi người cùng một nhân vật thì số đo mới so được | Đề xuất (27/12/2026), đã làm ở S8 | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 |
 | QĐ-044 | Đột phá: chọn Thiên Phú xong mới đổi cảnh giới, cả hai trong một lượt. Đặc tả cũ đổi cảnh giới trước rồi mới mở màn chọn | Lùi lại giữa chừng thì chưa mất gì; không có lúc nào đã đột phá mà thiếu Thiên Phú, nên S12 không phải lưu trạng thái dở dang | Đề xuất (27/12/2026), đã làm ở S8 | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 6 |
+| QĐ-045 | Từ S9, Kiếm Khách mặc định của "Thí Luyện", "Đánh Hà Bá" né theo tải trọng thật, tức né nhanh (nặng 8 trên 54), và mang phép Phi Tiêu Phù thay Hỏa Phù. Người chơi thử của cổng M1 vẫn dùng bản 0.1.0: né thường, có Hỏa Phù | Đặc tả tính kiểu né theo đồ đang mặc, và Hỏa Phù cần Ngộ Tính 12 mà Kiếm Khách chỉ có 9. Số đo của cổng M1 vì thế chỉ so được trong bản 0.1.0; muốn đo trên bản mới thì cho nhân vật mặc định mặc thêm giáp để về né thường | Đề xuất (27/12/2026), đã làm ở S9 | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2, 3 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -119,6 +120,7 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S8-02 | Đổi bảng màu bằng shader trên sprite, hoặc xuất sẵn sprite cho từng bộ màu | Mô hình 3D: mỗi bộ màu là một `PaletteData`, gán màu cho vật liệu bằng `ActorModel.recolor()` (QĐ-019) |
 | S8-04 | Menu Linh Đài có mục "Đột phá" | Mục này cần Tinh Hạch trong túi đồ nên vào menu ở S9; S8 thử bằng lệnh console `breakthrough` |
 | S9-02, S9-04 | Ô trang bị; đổi vũ khí | Thêm: ô vũ khí đang cầm để trống thì đánh tay không, có bộ đòn `tay` (QĐ-042) |
+| S10-02 | Đan, túi Linh Thạch làm ở S10 | Class `ConsumableData` và bốn món đầu làm từ S9, để vòng chọn có đan mà thử |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -223,6 +225,16 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | `data/csv/` (S8) | Một câu mô tả cho mỗi tín vật, Tẩy Tủy Đan, Tinh Hạch Hà Bá và mười hai Thiên Phú | Bạn viết lại, hoặc nhờ `narrative-designer` viết nháp |
 | [am-thanh.md](am-thanh.md) (S8) | Tiếng thắp sao và đột phá tổng hợp bằng script | Tìm âm có giấy phép |
 | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2 (S9) | Đánh tay không: công gốc 50, ăn theo Lực Đạo E và Thân Pháp E, hệ vật lý; chuỗi ba đòn, tầm ngắn hơn kiếm; không có Bí Kỹ. Kiếm Khách hạ Thủy tặc sau khoảng 13 nhát, cầm kiếm là 5 | Công gốc 40 (18 nhát) hoặc 60 (10 nhát); dùng tạm bộ đòn của kiếm |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 1, 2 (S9) | Túi Càn Khôn và Trang bị mở từ menu Tạm dừng, thay đồ được cả giữa trận; đan chọn trong túi thì menu đóng rồi mới uống | Chỉ thay đồ ở Linh Đài; đan dùng ngay trong túi như nhiều game |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2 (S9) | Đổi sang ô vũ khí trống thì thành tay không | Bỏ qua ô trống, giữ vũ khí đang cầm |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 4 (S9) | Không đeo pháp khí thì phép còn 0,7 công và không ăn theo thuộc tính nào | Không phạt cho tới khi có cửa hàng bán pháp khí (S10) |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 5 (S9) | Bí Kỹ gốc của vũ khí luôn lắp lại được dù chưa học. Phú Linh đổi tự do ở Linh Đài, chưa tốn Hồn Thạch | Phải học mới lắp lại được |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 6 (S9) | Vòng chọn: ở chế độ nhấn, nhấn Pháp là mở, nhấn lần nữa là đóng và dùng luôn, bấm Đánh thì chỉ chọn; trúng đòn thì đóng mà không đổi ô; ô trống không chọn được | Chế độ nhấn vẫn chạm để dùng, mở vòng bằng một nút riêng |
+| [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 6 (S9) | Hồi chiêu pháp bảo về 0 khi nghỉ hoặc hồi sinh; chết thì mất mọi buff; Định Thân Phù không có mục tiêu thì không tốn hồi chiêu; Phá Thế làm quái thoát khỏi bị giữ; quái chưa thấy người chơi mà bị giữ thì hết giờ mới đuổi theo | Hồi chiêu chạy tiếp qua lần nghỉ |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 4, 5 (S9) | Thời gian, tầm, Thế của sáu đòn tay không, năm Bí Kỹ và các phép mới; lúc được làm việc khác của né nhanh (0,38 giây) và né nặng (0,55 giây) | Chỉnh sau khi đánh thử, sửa trong `data/csv/attacks.csv`, `balance.csv` |
+| [phong-cach-art.md](phong-cach-art.md), mục 7 (S9) | 36 icon món đồ 16×16; vũ khí theo loại, giáp theo ô, ngọc bội và pháp khí dùng chung một hình. Mô hình đại đao, côn, thương, đoản đao dựng bằng khối | Vẽ riêng từng món ở Giai đoạn 3 |
+| `data/csv/` (S9) | Một câu mô tả cho mỗi Bí Kỹ, phép, pháp bảo, đan, Phú Linh. Vũ khí, giáp, ngọc bội, pháp khí vẫn để trống mô tả và giá | Bạn viết lại, hoặc nhờ `narrative-designer` viết nháp |
+| [am-thanh.md](am-thanh.md) (S9) | Sáu âm mới tổng hợp bằng script: đổi vũ khí, dùng món, niệm chú, sét, thay đồ, mở vòng chọn | Tìm âm có giấy phép |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 | Mọi xuất thân bắt đầu với áo tử tù (Phòng ngự 6) | Mỗi xuất thân một bộ giáp |

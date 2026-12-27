@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_huyet_anh.tres" id="1_gy0b3"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_huyet_anh.png" id="2_qv2vv"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_rhfnf"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_qv2vv"]
+
+[resource]
+script = ExtResource("3_qv2vv")
+attack = ExtResource("1_gy0b3")
+mana_cost = 18.0
+weapon_types = Array[StringName]([&"song_doan", &"kiem"])
+id = &"art_huyet_anh"
+name = "Huyết Ảnh"
+description = "Áp sát, chém liền bốn nhát."
+icon = ExtResource("2_qv2vv")

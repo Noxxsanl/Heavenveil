@@ -2,6 +2,10 @@ class_name StatScaling
 ## Công thức về thuộc tính: cấp, giá lên cấp, chỉ số dẫn xuất, công vũ khí (docs/du-lieu.md, mục 5.1 đến
 ## 5.4). Hàm static, không cần scene, để test và màn xem trước chỉ số gọi thẳng. Số lấy từ BalanceConfig.
 
+const BARE_HANDS := &"tay_khong"
+## Kiểu né theo tải trọng, từ nhẹ tới nặng.
+const LOAD_KINDS: Array[StringName] = [&"nhanh", &"thuong", &"nang", &"qua_tai"]
+
 
 ## Cấp của một bộ tám thuộc tính. Cấp không được lưu, luôn tính lại từ đây.
 static func level(attributes: Dictionary[StringName, int], balance: BalanceConfig) -> int:
@@ -69,25 +73,101 @@ static func curve(points: int, balance: BalanceConfig) -> float:
 	return remap(mini(points, balance.attribute_max), caps[1], balance.attribute_max, heights[1], heights[2])
 
 
-## Sức công của vũ khí. grade: phẩm hiện tại, −1 là phẩm lúc nhặt được; mỗi phẩm thăng thêm nâng mọi bậc
-## ăn theo một nấc. Thiếu yêu cầu của thuộc tính nào thì mất phần ăn theo của nó, và cả đòn yếu đi.
+## Sức công của vũ khí. grade: phẩm hiện tại, −1 là phẩm lúc nhặt được. Thiếu yêu cầu của thuộc tính nào
+## thì mất phần ăn theo của nó, và cả đòn yếu đi.
 static func weapon_power(
 		weapon: WeaponData, attributes: Dictionary[StringName, int], balance: BalanceConfig,
-		grade := -1, enhance := 0
+		grade := -1, enhance := 0, affinity: AffinityData = null
 ) -> float:
 	var current_grade := weapon.grade if grade < 0 else grade
 	var level_ups := mini(enhance, balance.max_enhance[current_grade])
 	var missing := unmet(weapon.requirements, attributes)
-	var bonus := 1.0
+	var power := weapon.base_attack * balance.grade_mult[current_grade]
+	power *= 1.0 + balance.enhance_bonus * level_ups
+	power *= 1.0 + scaling_bonus(weapon_scaling(weapon, grade, affinity), missing, attributes, balance)
+	return power if missing.is_empty() else power * balance.unmet_power_mult
+
+
+## Bậc ăn theo thật sự của vũ khí: bậc trong dữ liệu, thêm một nấc cho mỗi lần thăng phẩm, rồi đổi theo
+## Phú Linh (docs/dac-ta/trang-bi-va-che-tao.md, mục 5). Phú Linh nâng đúng thuộc tính của nó, hạ các thuộc
+## tính khác; hạ quá E thì mất.
+static func weapon_scaling(
+		weapon: WeaponData, grade := -1, affinity: AffinityData = null
+) -> Dictionary[StringName, StringName]:
+	var result: Dictionary[StringName, StringName] = {}
+	var steps := 0 if grade < 0 else grade - weapon.grade
 	for key: StringName in weapon.scaling:
+		result[key] = raised(weapon.scaling[key], steps)
+	if affinity == null:
+		return result
+	var main: StringName = result.get(affinity.attribute, &"")
+	for key: StringName in result.keys():
+		var at := StatNames.LETTERS.find(result[key]) - affinity.lower
+		if key == affinity.attribute or at < 0:
+			result.erase(key)
+		else:
+			result[key] = StatNames.LETTERS[at]
+	if main != &"":
+		main = raised(main, affinity.raise)
+	if StatNames.LETTERS.find(main) < StatNames.LETTERS.find(affinity.letter):
+		main = affinity.letter
+	result[affinity.attribute] = main
+	return result
+
+
+## Phần công cộng thêm nhờ ăn theo, 0,3 là 30%. missing: các thuộc tính chưa đủ yêu cầu, không được tính.
+static func scaling_bonus(
+		scaling: Dictionary[StringName, StringName], missing: Array[StringName],
+		attributes: Dictionary[StringName, int], balance: BalanceConfig
+) -> float:
+	var bonus := 0.0
+	for key: StringName in scaling:
 		if missing.has(key):
 			continue
-		var letter := raised(weapon.scaling[key], current_grade - weapon.grade)
 		var points: int = highest(attributes) if key == StatNames.HIGHEST else attributes[key]
-		bonus += balance.scaling_letters[letter] * curve(points, balance)
-	var power := weapon.base_attack * balance.grade_mult[current_grade]
-	power *= (1.0 + balance.enhance_bonus * level_ups) * bonus
+		bonus += balance.scaling_letters[scaling[key]] * curve(points, balance)
+	return bonus
+
+
+## Sức công của phép khi đeo pháp khí này; null là không đeo gì. Khác hệ thì yếu đi; không có pháp khí thì
+## vừa yếu như khác hệ, vừa không có phần ăn theo.
+static func spell_power(
+		spell: SkillData, catalyst: CatalystData, attributes: Dictionary[StringName, int],
+		balance: BalanceConfig
+) -> float:
+	if catalyst == null:
+		return spell.base_power * balance.catalyst_mismatch
+	var missing := unmet(catalyst.requirements, attributes)
+	var power := spell.base_power * catalyst.power
+	power *= 1.0 + scaling_bonus(catalyst.scaling, missing, attributes, balance)
+	if spell.school != catalyst.school:
+		power *= balance.catalyst_mismatch
 	return power if missing.is_empty() else power * balance.unmet_power_mult
+
+
+## Tay không, viết dưới dạng vũ khí để mọi công thức dùng chung (QĐ-042).
+static func bare_hands(balance: BalanceConfig) -> WeaponData:
+	var hands := WeaponData.new()
+	hands.id = BARE_HANDS
+	hands.name = "Tay không"
+	hands.weapon_type = &""
+	hands.moveset = &"tay"
+	hands.base_attack = balance.bare_attack
+	hands.scaling = balance.bare_scaling
+	return hands
+
+
+## Kiểu né khi mang chừng này so với mức tối đa: đúng 30% là né thường, đúng 70% vẫn là né thường, đúng
+## 100% vẫn là né nặng (docs/dac-ta/trang-bi-va-che-tao.md, mục 3).
+static func load_kind(weight: float, maximum: float, balance: BalanceConfig) -> StringName:
+	var part := weight / maxf(maximum, 0.01)
+	var limits := balance.dodge_load_limits
+	if part < limits[0] - 0.0001:
+		return LOAD_KINDS[0]
+	for i: int in range(1, limits.size()):
+		if part <= limits[i] + 0.0001:
+			return LOAD_KINDS[i]
+	return LOAD_KINDS[-1]
 
 
 ## Các thuộc tính chưa đủ điểm để dùng món này.

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_r24f4"]
+
+[resource]
+script = ExtResource("1_r24f4")
+id = &"atk_tay_phan_kich"
+owner = &"tay"
+animation = &"counter_attack"
+startup_f = 5
+active_f = 6
+recovery_f = 21
+combo_from_f = 11
+cancel_from_f = 11
+motion_value = 1.7
+poise_damage = 35.0
+mana_gain = 8.0
+hit_range = 1.9
+hit_arc = 110.0
+lunge = 1.0
+knockback = 0.9
+hitstop = 0.08
+shake = 0.3

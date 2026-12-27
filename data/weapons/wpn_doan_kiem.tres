@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
+[ext_resource type="Texture2D" path="res://art/ui/icon_kiem.png" id="1_q5i7c"]
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_te8l8"]
 
 [resource]
@@ -10,4 +11,5 @@ scaling = Dictionary[StringName, StringName]({
 })
 id = &"wpn_doan_kiem"
 name = "Đoạn Kiếm"
+icon = ExtResource("1_q5i7c")
 weight = 3.5

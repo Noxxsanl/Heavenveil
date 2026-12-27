@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_niem_chu.tres" id="1_4bgv2"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_an_than.png" id="2_4chli"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_ckkbc"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_4chli"]
+
+[resource]
+script = ExtResource("3_4chli")
+kind = &"spell"
+attack = ExtResource("1_4bgv2")
+effect = &"stealth"
+magnitude = 4.0
+duration = 10.0
+mana_cost = 20.0
+school = &"bach_gia"
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 10
+})
+id = &"spl_an_than_phu"
+name = "Ẩn Thân Phù"
+description = "Trong 10 giây, quái ở cách hơn 4 m không nhìn thấy bạn."
+icon = ExtResource("2_4chli")

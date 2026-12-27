@@ -34,6 +34,9 @@ var enabled := true:
 		if not value:
 			release()
 
+## Tắt khi cần phải và con lăn đang dùng việc khác (vòng chọn): không đổi mục tiêu, khóa vẫn giữ.
+var switching := true
+
 # Phím vừa bấm, xét ở nhịp vật lý kế tiếp vì phải dò vách
 var _wants_toggle := false
 var _by_mouse := false
@@ -49,7 +52,10 @@ func _physics_process(delta: float) -> void:
 		_set_target(null if is_locked() else _first_target())
 	if is_locked() and _should_release(delta):
 		release()
-	if is_locked():
+	if not switching:
+		# Cần phải đang là của vòng chọn: vòng đóng rồi cũng phải thả cần về giữa mới đổi mục tiêu
+		_stick_ready = false
+	elif is_locked():
 		_read_switch()
 	_wheel_step = 0
 
@@ -82,11 +88,25 @@ func lock_direction(fallback: Vector3) -> Vector3:
 	return fallback if offset.is_zero_approx() else offset.normalized()
 
 
-## Tự nhắm mềm: hướng tới mục tiêu hợp nhất trong hình nón quanh direction, trong reach mét; ưu tiên
-## kẻ ở gần và nằm giữa hình nón. Không có ai thì trả về chính direction.
+## Tự nhắm mềm: hướng tới mục tiêu hợp nhất quanh direction, trong reach mét. Không có ai thì trả về chính
+## direction.
 func soft_lock(direction: Vector3, reach: float) -> Vector3:
+	var hurtbox := _soft_target(direction, reach)
+	return direction if hurtbox == null else _offset_to(hurtbox).normalized()
+
+
+## Mục tiêu của phép, pháp bảo đánh thẳng vào một kẻ: đang khóa thì là nó, không thì kẻ tự nhắm trúng.
+## null là không có ai trong tầm.
+func best_target(direction: Vector3, reach: float) -> Hurtbox:
+	if is_locked():
+		return target if _offset_to(target).length() <= reach else null
+	return _soft_target(direction, reach)
+
+
+## Kẻ hợp nhất trong hình nón quanh direction: ưu tiên ở gần và nằm giữa hình nón.
+func _soft_target(direction: Vector3, reach: float) -> Hurtbox:
 	var half_cone := deg_to_rad(balance.soft_lock_angle * 0.5)
-	var best := direction
+	var best: Hurtbox = null
 	var best_score := INF
 	for hurtbox: Hurtbox in _in_reach(reach):
 		var offset := _offset_to(hurtbox)
@@ -94,7 +114,7 @@ func soft_lock(direction: Vector3, reach: float) -> Vector3:
 		var score := offset.length() / reach + angle / half_cone
 		if angle <= half_cone and score < best_score:
 			best_score = score
-			best = offset.normalized()
+			best = hurtbox
 	return best
 
 

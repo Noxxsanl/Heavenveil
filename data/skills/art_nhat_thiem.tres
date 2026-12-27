@@ -2,11 +2,16 @@
 
 [ext_resource type="Script" path="res://data/classes/skill_data.gd" id="1_skill"]
 [ext_resource type="Resource" path="res://data/attacks/atk_nhat_thiem.tres" id="2_attack"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_tx54u"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_nhat_thiem.png" id="2_vfqq8"]
 
 [resource]
 script = ExtResource("1_skill")
-id = &"art_nhat_thiem"
-name = "Nhất Thiểm"
 attack = ExtResource("2_attack")
+effect = &"pierce"
 mana_cost = 20.0
 weapon_types = Array[StringName]([&"kiem", &"song_doan"])
+id = &"art_nhat_thiem"
+name = "Nhất Thiểm"
+description = "Lướt tới 4 m, chém xuyên qua mọi kẻ trên đường."
+icon = ExtResource("2_vfqq8")

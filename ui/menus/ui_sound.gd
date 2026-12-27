@@ -29,6 +29,9 @@ static func attach(root: Node) -> void:
 
 
 static func _follow_mouse(control: Control) -> void:
+	# Danh sách đang khóa lại vì người chơi đang chọn ở danh sách bên cạnh
+	if control.focus_mode == Control.FOCUS_NONE:
+		return
 	var focused := control.get_viewport().gui_get_focus_owner()
 	var line := focused as LineEdit
 	var typing := focused is TextEdit or (line != null and line.is_editing())

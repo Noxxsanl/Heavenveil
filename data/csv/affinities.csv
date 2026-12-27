@@ -1,0 +1,10 @@
+id,name,description,element,attribute,raise,letter,lower,poise_mult,attack_speed_mult,bane_family,bane_mult
+aff_cuong,Cương,"Nặng tay: ăn theo Lực Đạo nhiều hơn, Thế gây ra tăng 15%.",vat_ly,luc_dao,1,D,1,1.15,,,
+aff_linh,Linh,"Nhẹ tay: ăn theo Thân Pháp nhiều hơn, đánh nhanh hơn 5%.",vat_ly,than_phap,1,D,1,,1.05,,
+aff_kim,Kim,"Sát thương thành hệ Kim, ăn theo Ngộ Tính.",kim,ngo_tinh,0,C,1,,,,
+aff_moc,Mộc,"Sát thương thành hệ Mộc, ăn theo Ngộ Tính.",moc,ngo_tinh,0,C,1,,,,
+aff_thuy,Thủy,"Sát thương thành hệ Thủy, ăn theo Ngộ Tính.",thuy,ngo_tinh,0,C,1,,,,
+aff_hoa,Hỏa,"Sát thương thành hệ Hỏa, ăn theo Ngộ Tính.",hoa,ngo_tinh,0,C,1,,,,
+aff_tho,Thổ,"Sát thương thành hệ Thổ, ăn theo Ngộ Tính.",tho,ngo_tinh,0,C,1,,,,
+aff_thanh,Thánh,"Sát thương thành hệ Thánh, ăn theo Tín Niệm; đánh ma thú thêm 20%.",thanh,tin_niem,0,C,1,,,ma_thu,1.2
+aff_huyet,Huyết,"Sát thương thành hệ Huyết, ăn theo Cơ Duyên.",huyet,co_duyen,0,C,1,,,,

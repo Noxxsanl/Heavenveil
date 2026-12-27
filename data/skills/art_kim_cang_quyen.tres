@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_kim_cang_quyen.tres" id="1_rgiww"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_kim_cang_quyen.png" id="2_eoywd"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_r0cks"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_eoywd"]
+
+[resource]
+script = ExtResource("3_eoywd")
+attack = ExtResource("1_rgiww")
+mana_cost = 22.0
+weapon_types = Array[StringName]([&"con", &"thuong"])
+id = &"art_kim_cang_quyen"
+name = "Kim Cang Quyền"
+description = "Nện xuống đất, chấn mọi kẻ trong 2 m quanh người."
+icon = ExtResource("2_eoywd")

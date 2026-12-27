@@ -195,9 +195,7 @@ func _show_origin(origin: OriginData) -> void:
 		if origin.start_equipment.has(slot):
 			carried.append(origin.start_equipment[slot])
 	for id: StringName in carried + origin.start_spells:
-		# Pháp khí và vài phép tới S9 mới có dữ liệu
-		if Database.has_data(id):
-			gear.append(tr(Database.get_data(id).get(&"name")))
+		gear.append(tr((Database.get_data(id) as ItemData).name))
 	_gear.text = tr("Mang theo: %s.") % ", ".join(gear)
 
 

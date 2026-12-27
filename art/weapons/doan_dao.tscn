@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blade"]
+resource_name = "blade"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.78, 0.84, 0.84, 1)
+shader_parameter/band_high = 0.35
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+size = Vector3(0.016, 0.055, 0.36)
+
+[sub_resource type="PrismMesh" id="PrismMesh_tip"]
+size = Vector3(0.055, 0.09, 0.016)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bronze"]
+resource_name = "bronze"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.63, 0.54, 0.28, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_guard"]
+size = Vector3(0.034, 0.11, 0.03)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grip"]
+resource_name = "grip"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.33, 0.24, 0.21, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_grip"]
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.15
+radial_segments = 8
+rings = 1
+
+[node name="DoanDao" type="Node3D"]
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.27)
+material_override = SubResource("ShaderMaterial_blade")
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, 0, 0, -0.49)
+material_override = SubResource("ShaderMaterial_blade")
+mesh = SubResource("PrismMesh_tip")
+
+[node name="Guard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+material_override = SubResource("ShaderMaterial_bronze")
+mesh = SubResource("BoxMesh_guard")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_grip")
+mesh = SubResource("CylinderMesh_grip")

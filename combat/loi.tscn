@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/skill_blast.gd" id="1_blast"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="2_hitbox"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="3_glow"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_set.wav" id="4_sound"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_core"]
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.88, 0.94, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/pulse_rate = 9
+shader_parameter/pulse_depth = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halo"]
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.45, 0.6, 1, 1)
+shader_parameter/intensity = 1.2
+shader_parameter/pulse_rate = 0
+shader_parameter/pulse_depth = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_segment"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 1.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 1.05
+outer_radius = 1.2
+rings = 24
+ring_segments = 4
+
+[sub_resource type="Gradient" id="Gradient_burst"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 0.95, 1, 0.62, 0.8, 1, 1, 0.22, 0.24, 0.5, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_burst"]
+gradient = SubResource("Gradient_burst")
+
+[sub_resource type="Curve" id="Curve_burst"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_burst"]
+curve = SubResource("Curve_burst")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_burst"]
+scale_curve = SubResource("CurveTexture_burst")
+direction = Vector3(0, 1, 0)
+spread = 180
+initial_velocity_min = 2
+initial_velocity_max = 6
+gravity = Vector3(0, -3, 0)
+damping_min = 5
+damping_max = 9
+scale_min = 1
+scale_max = 2.4
+color_ramp = SubResource("GradientTexture1D_burst")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chip"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_chip"]
+material = SubResource("StandardMaterial3D_chip")
+size = Vector2(0.06, 0.06)
+
+[node name="Loi" type="Node3D"]
+script = ExtResource("1_blast")
+sound = ExtResource("4_sound")
+
+[node name="Bolt" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Segment1" type="MeshInstance3D" parent="Bolt"]
+transform = Transform3D(0.9806, 0.2200, 0, -0.1961, 1.1000, 0, 0, 0, 1, 0.1100, 0.5500, 0)
+material_override = SubResource("ShaderMaterial_core")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_segment")
+
+[node name="Segment2" type="MeshInstance3D" parent="Bolt"]
+transform = Transform3D(0.9487, -0.4000, 0, 0.3162, 1.2000, 0, 0, 0, 1, 0.0200, 1.7000, 0)
+material_override = SubResource("ShaderMaterial_core")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_segment")
+
+[node name="Segment3" type="MeshInstance3D" parent="Bolt"]
+transform = Transform3D(0.9598, 0.3800, 0, -0.2806, 1.3000, 0, 0, 0, 1, 0.0100, 2.9500, 0)
+material_override = SubResource("ShaderMaterial_core")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_segment")
+
+[node name="Segment4" type="MeshInstance3D" parent="Bolt"]
+transform = Transform3D(0.9880, -0.2500, 0, 0.1544, 1.6000, 0, 0, 0, 1, 0.0750, 4.4000, 0)
+material_override = SubResource("ShaderMaterial_core")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_segment")
+
+[node name="Segment5" type="MeshInstance3D" parent="Bolt"]
+transform = Transform3D(0.9965, 0.1500, 0, -0.0830, 1.8000, 0, 0, 0, 1, 0.0250, 6.1000, 0)
+material_override = SubResource("ShaderMaterial_core")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_segment")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("ShaderMaterial_halo")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ring")
+
+[node name="Light" type="OmniLight3D" parent="Bolt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(0.68, 0.8, 1, 1)
+light_energy = 3.0
+omni_range = 6.0
+
+[node name="Hitbox" type="Area3D" parent="." node_paths=PackedStringArray("shape_node")]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 64
+monitorable = false
+script = ExtResource("2_hitbox")
+shape_node = NodePath("CollisionShape3D")
+blocked_by_walls = false
+fan_height = 2.4
+fan_back = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+disabled = true
+
+[node name="Burst" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+emitting = false
+amount = 30
+lifetime = 0.45
+one_shot = true
+explosiveness = 1
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_burst")
+draw_pass_1 = SubResource("QuadMesh_chip")

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
+[ext_resource type="Texture2D" path="res://art/ui/icon_kiem.png" id="1_uegj8"]
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_wu7mv"]
 
 [resource]
@@ -16,5 +17,6 @@ element = &"thuy"
 default_art = &"art_luu_van_kiem_y"
 id = &"wpn_lam_thuy_kiem"
 name = "Lam Thủy Kiếm"
+icon = ExtResource("1_uegj8")
 grade = 1
 weight = 4.0

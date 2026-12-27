@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://actors/enemies/states/boss_attack.gd" id="st_attack"]
 [ext_resource type="Script" path="res://actors/enemies/states/recover.gd" id="st_recover"]
 [ext_resource type="Script" path="res://actors/enemies/states/stagger.gd" id="st_stagger"]
+[ext_resource type="Script" path="res://actors/enemies/states/bound.gd" id="st_bound"]
 [ext_resource type="Script" path="res://actors/enemies/states/dead.gd" id="st_dead"]
 [ext_resource type="Script" path="res://actors/enemies/ha_ba/water_jet.gd" id="mv_jet"]
 [ext_resource type="Script" path="res://actors/enemies/ha_ba/dive.gd" id="mv_dive"]
@@ -540,6 +541,9 @@ script = ExtResource("st_attack")
 
 [node name="Recover" type="Node" parent="StateMachine"]
 script = ExtResource("st_recover")
+
+[node name="Bound" type="Node" parent="StateMachine"]
+script = ExtResource("st_bound")
 
 [node name="Stagger" type="Node" parent="StateMachine"]
 script = ExtResource("st_stagger")

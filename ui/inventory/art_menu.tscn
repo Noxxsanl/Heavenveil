@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/inventory/art_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://ui/inventory/item_details.gd" id="2_details"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
+
+[node name="ArtMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+color = Color(0.03, 0.02, 0.04, 0.6)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme = ExtResource("9_scroll")
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Box"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Bí Kỹ và Phú Linh"
+horizontal_alignment = 1
+
+[node name="Split" type="HBoxContainer" parent="Center/Panel/Box"]
+custom_minimum_size = Vector2(0, 620)
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Box/Split"]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Weapons" type="VBoxContainer" parent="Center/Panel/Box/Split/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Middle" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ArtTitle" type="Label" parent="Center/Panel/Box/Split/Middle"]
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+text = "Bí Kỹ"
+
+[node name="ArtScroll" type="ScrollContainer" parent="Center/Panel/Box/Split/Middle"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Arts" type="VBoxContainer" parent="Center/Panel/Box/Split/Middle/ArtScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="AffinityBox" type="VBoxContainer" parent="Center/Panel/Box/Split/Middle"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AffinityTitle" type="Label" parent="Center/Panel/Box/Split/Middle/AffinityBox"]
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+text = "Phú Linh"
+
+[node name="AffinityNote" type="Label" parent="Center/Panel/Box/Split/Middle/AffinityBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+autowrap_mode = 3
+
+[node name="Details" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+script = ExtResource("2_details")
+
+[node name="Message" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Trở lại"

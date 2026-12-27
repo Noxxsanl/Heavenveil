@@ -24,7 +24,4 @@ func physics_update(delta: float) -> void:
 		machine.transition_to(&"Idle")
 		return
 	_time += delta
-	var direction := player.move_direction()
-	if not direction.is_zero_approx():
-		player.face(direction.normalized())
-	player.move(direction * player.run_speed() * balance.flask_move_scale, delta)
+	move_freely(balance.flask_move_scale, delta)

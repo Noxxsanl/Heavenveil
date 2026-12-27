@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_mu.png" id="1_e5uta"]
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_ghrn8"]
+
+[resource]
+script = ExtResource("1_ghrn8")
+slot = &"head"
+set_id = &"ngu_phu"
+defense = 2.0
+id = &"arm_ngu_phu_dau"
+name = "Nón Ngư Phủ"
+icon = ExtResource("1_e5uta")
+weight = 1.0

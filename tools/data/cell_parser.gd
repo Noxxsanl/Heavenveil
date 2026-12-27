@@ -9,6 +9,7 @@ const AttackScript := preload("res://data/classes/attack_data.gd")
 const DICTIONARY_KEYS := {
 	"requirements": StatNames.ATTRIBUTES,
 	"scaling": StatNames.ATTRIBUTES + [StatNames.HIGHEST],
+	"bare_scaling": StatNames.ATTRIBUTES,
 	"resists": StatNames.ELEMENTS,
 	# Giáp cộng vào chỉ số resist_<hệ> của người chơi, mà hai hệ vat_ly và thanh không có chỉ số kháng
 	"armors.resists": [&"kim", &"moc", &"thuy", &"hoa", &"tho", &"huyet"],
@@ -19,6 +20,7 @@ const DICTIONARY_KEYS := {
 ## Giá trị được dùng: ô chữ, hoặc phần sau dấu hai chấm của ô từ điển.
 const ALLOWED_VALUES := {
 	"scaling": StatNames.LETTERS,
+	"bare_scaling": StatNames.LETTERS,
 	"weakness": StatNames.ELEMENTS,
 	"weapon_types": StatNames.WEAPON_TYPES,
 }

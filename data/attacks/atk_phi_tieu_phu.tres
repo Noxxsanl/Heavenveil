@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="PackedScene" path="res://combat/phi_tieu.tscn" id="1_facux"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_qdd8l"]
+
+[resource]
+script = ExtResource("2_qdd8l")
+id = &"atk_phi_tieu_phu"
+owner = &"spl_phi_tieu_phu"
+animation = &"throw"
+startup_f = 12
+recovery_f = 15
+cancel_from_f = 16
+poise_damage = 5.0
+knockback = 0.1
+hitstop = 0.03
+shake = 0.1
+projectile = ExtResource("1_facux")
+projectile_speed = 22.0
+projectile_range = 10.0
+projectile_count = 3
+projectile_spread = 15.0

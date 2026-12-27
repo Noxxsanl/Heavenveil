@@ -19,7 +19,10 @@ const HELP: Dictionary[String, String] = {
 	"talent": "xem Thiên Phú, hoặc nhận một cái: talent tln_tai_tinh",
 	"breakthrough": "đột phá cảnh giới kế, không cần vật phẩm; kèm ID Thiên Phú thì khỏi mở màn chọn",
 	"respec": "mở màn tẩy tủy, không cần Tẩy Tủy Đan",
+	"give": "cho đồ vào túi: give wpn_khai_son_dao, give con_hoi_xuan_dan 5, give all",
 	"equip": "xem đồ đang mặc, mặc món khác, hoặc cởi ra: equip weapon_1 wpn_khai_son_dao, equip body none",
+	"affinity": "phú linh vũ khí đang cầm, hoặc gỡ ra: affinity aff_cuong, affinity none",
+	"dao_tam": "đặt Đạo Tâm, từ -100 tới 100: dao_tam -50",
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
 ## ID quái → scene của nó. Boss không có ở đây vì cần đấu trường riêng.
@@ -31,6 +34,9 @@ const SPAWNABLE: Dictionary[StringName, String] = {
 ## Quái tạo bằng lệnh spawn đứng cách người chơi chừng này mét.
 const SPAWN_DISTANCE := 3.0
 const KILLING_BLOW := 1000000.0
+## Lệnh give all: các loại đồ cho vào túi, và mỗi món đồ tiêu hao được chừng này.
+const GIVE_PREFIXES: Array[String] = ["wpn_", "arm_", "tsm_", "cat_", "tool_", "art_", "spl_", "con_"]
+const GIVE_STACK := 5
 const HOLD_ID := &"console"
 ## Màn mở bằng lệnh giữ game dừng bằng tên này, vì console đã đóng.
 const MENU_HOLD_ID := &"console_menu"
@@ -129,8 +135,14 @@ func _run(command: String, argument: String, second: String) -> String:
 			return _break_through(StringName(argument))
 		"respec":
 			return _open_respec()
+		"give":
+			return _give(StringName(argument), second)
 		"equip":
 			return _equip(StringName(argument), StringName(second))
+		"affinity":
+			return _set_affinity(StringName(argument))
+		"dao_tam":
+			return _set_dao_tam(argument)
 	return "Không có lệnh \"%s\". Gõ help để xem lệnh." % command
 
 
@@ -266,26 +278,55 @@ func _equip(slot: StringName, id: StringName) -> String:
 		if not StatNames.EQUIP_SLOTS.has(slot) or id == &"":
 			return "Cần tên ô và ID món đồ, ví dụ: equip weapon_1 wpn_khai_son_dao\nÔ: %s" % (
 					", ".join(PackedStringArray(StatNames.EQUIP_SLOTS)))
-		var item: ItemData = null
-		if id != &"none":
-			item = Database.get_data(id) as ItemData if Database.has_data(id) else null
-			if item == null or not _fits(slot, item):
+		if id == &"none":
+			GameState.unequip(slot)
+		else:
+			var item := Database.get_data(id) as ItemData if Database.has_data(id) else null
+			if item == null or not item.fits(slot):
 				return "%s không phải món mặc được ở ô %s" % [id, slot]
-		player.equip(slot, item)
+			if not GameState.is_slot_open(slot):
+				return "Ô %s chưa mở" % slot
+			# Chưa có thì cho luôn một món
+			if not GameState.has_item(id):
+				GameState.give_item(id)
+			GameState.equip(GameState.inventory.first(id).uid, slot)
 	var lines: PackedStringArray = []
-	for worn: StringName in player.equipment:
-		lines.append("%s: %s" % [worn, player.equipment[worn].name])
-	lines.append("Công %.1f · Phòng ngự %.0f · Khí Huyết %.0f" % [
-			player.attack_power(), player.stats.value(&"defense"), player.health.max_health])
+	for worn: StringName in GameState.equipment:
+		lines.append("%s: %s" % [worn, GameState.equipped(worn).data().name])
+	lines.append("Công %.1f · Phòng ngự %.0f · Khí Huyết %.0f · Tải %.1f/%.0f (%s)" % [
+			player.attack_power(), player.stats.value(&"defense"), player.health.max_health,
+			player.loadout.weight, player.stats.value(&"max_equip_load"), player.loadout.load_kind()])
 	return "\n".join(lines)
 
 
-## Vũ khí vào ô vũ khí, giáp đúng ô của nó, ngọc bội vào ô ngọc bội.
-func _fits(slot: StringName, item: ItemData) -> bool:
-	if item is ArmorData:
-		return (item as ArmorData).slot == slot
-	return slot.begins_with("weapon_" if item is WeaponData else "talisman_") and (
-			item is WeaponData or item is TalismanData)
+func _give(id: StringName, amount: String) -> String:
+	var count := amount.to_int() if amount.is_valid_int() else 1
+	if id == &"all":
+		for prefix: String in GIVE_PREFIXES:
+			for each: StringName in Database.ids(prefix):
+				GameState.give_item(each, GIVE_STACK if prefix == "con_" else 1)
+		return "Đã cho mỗi thứ một món, đồ tiêu hao %d món" % GIVE_STACK
+	if not Database.has_data(id) or Database.get_data(id) is not ItemData:
+		return "Cần ID vật phẩm, ví dụ: give wpn_khai_son_dao, give con_hoi_xuan_dan 5"
+	if not GameState.give_item(id, count):
+		return "Đã có %s rồi" % id
+	return "%s: đang có %d" % [(Database.get_data(id) as ItemData).name, GameState.count_of(id)]
+
+
+func _set_affinity(id: StringName) -> String:
+	var held := GameState.weapon_in_hand()
+	if held == null:
+		return "Đang tay không"
+	if id != &"none" and not Database.has_data(id):
+		return "Cần ID Phú Linh: none, %s" % ", ".join(PackedStringArray(Database.ids("aff_")))
+	GameState.set_affinity(held.uid, &"" if id == &"none" else id)
+	return "%s: %s" % [held.data().name, id]
+
+
+func _set_dao_tam(argument: String) -> String:
+	if argument.is_valid_int():
+		GameState.change_dao_tam(argument.to_int() - GameState.dao_tam)
+	return "Đạo Tâm: %d" % GameState.dao_tam
 
 
 func _set_speed(argument: String) -> String:

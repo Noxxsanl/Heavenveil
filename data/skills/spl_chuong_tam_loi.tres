@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_chuong_tam_loi.tres" id="1_t4ghx"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_chuong_tam_loi.png" id="2_qf0x7"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_ugn6m"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_qf0x7"]
+
+[resource]
+script = ExtResource("3_qf0x7")
+kind = &"spell"
+element = &"kim"
+attack = ExtResource("1_t4ghx")
+effect = &"strike"
+mana_cost = 28.0
+school = &"dao_thuat"
+base_power = 140.0
+slots = 2
+requirements = Dictionary[StringName, int]({
+&"ngo_tinh": 18
+})
+id = &"spl_chuong_tam_loi"
+name = "Chưởng Tâm Lôi"
+description = "Gọi sét đánh xuống chỗ kẻ đang nhắm, không cần đường bay."
+icon = ExtResource("2_qf0x7")

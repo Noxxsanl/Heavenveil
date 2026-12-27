@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_phe_huyet_trao.tres" id="1_dmhyr"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_phe_huyet_trao.png" id="2_fpymw"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_lrpi4"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_fpymw"]
+
+[resource]
+script = ExtResource("3_fpymw")
+kind = &"spell"
+element = &"huyet"
+attack = ExtResource("1_dmhyr")
+effect = &"lifesteal"
+magnitude = 0.2
+health_cost = 0.05
+school = &"ma_cong"
+base_power = 100.0
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 12
+})
+id = &"spl_phe_huyet_trao"
+name = "Phệ Huyết Trảo"
+description = "Đốt 5% Khí Huyết để vung trảo; hồi lại 20% sát thương gây ra."
+icon = ExtResource("2_fpymw")

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.5, 0.36, 0.23, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 1.7
+radial_segments = 8
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bronze"]
+resource_name = "bronze"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.63, 0.54, 0.28, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.16
+radial_segments = 8
+rings = 1
+
+[node name="ConGo" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.25)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_pole")
+
+[node name="CapFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1.04)
+material_override = SubResource("ShaderMaterial_bronze")
+mesh = SubResource("CylinderMesh_cap")
+
+[node name="CapBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.54)
+material_override = SubResource("ShaderMaterial_bronze")
+mesh = SubResource("CylinderMesh_cap")

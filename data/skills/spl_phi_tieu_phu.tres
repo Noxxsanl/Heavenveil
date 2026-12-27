@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_phi_tieu_phu.tres" id="1_j21c6"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_phi_tieu.png" id="2_omkk5"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_v31ky"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_omkk5"]
+
+[resource]
+script = ExtResource("3_omkk5")
+kind = &"spell"
+attack = ExtResource("1_j21c6")
+mana_cost = 8.0
+school = &"bach_gia"
+base_power = 35.0
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 8
+})
+id = &"spl_phi_tieu_phu"
+name = "Phi Tiêu Phù"
+description = "Ném ba phi tiêu xòe ra trước mặt."
+icon = ExtResource("2_omkk5")

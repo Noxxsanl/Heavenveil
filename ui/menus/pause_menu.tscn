@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://ui/menus/pause_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://ui/menus/settings_menu.tscn" id="2_settings"]
+[ext_resource type="PackedScene" path="res://ui/inventory/equipment_menu.tscn" id="3_equipment"]
+[ext_resource type="PackedScene" path="res://ui/inventory/inventory_menu.tscn" id="4_inventory"]
 [ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="PauseMenu" type="CanvasLayer"]
@@ -46,6 +48,18 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 text = "Tiếp tục"
 
+[node name="Equipment" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "Trang bị"
+
+[node name="Inventory" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "Túi Càn Khôn"
+
 [node name="Settings" type="Button" parent="Center/Panel/Box"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
@@ -71,4 +85,10 @@ text = "F8: báo lỗi, góp ý"
 horizontal_alignment = 1
 
 [node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+
+[node name="EquipmentMenu" parent="." instance=ExtResource("3_equipment")]
+unique_name_in_owner = true
+
+[node name="InventoryMenu" parent="." instance=ExtResource("4_inventory")]
 unique_name_in_owner = true

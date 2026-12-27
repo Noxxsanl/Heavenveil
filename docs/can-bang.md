@@ -3,7 +3,7 @@
 > **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá, từ S6 thêm Thí Luyện và cách chỉnh số theo lời người chơi thử.
 > **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); tra kết quả mong đợi của bảng tính.
 > **Nguồn:** công thức và số gốc ở [du-lieu.md](du-lieu.md), mục 5 và 7; tên thuộc tính ở [thuat-ngu.md](thuat-ngu.md), mục 3; thuộc tính khởi đầu của xuất thân ở [thiet-ke.md](thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring".
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 File này không đặt số mới: bảng ở mục 1–3 tính ra từ công thức của [du-lieu.md](du-lieu.md), bảng ở mục 4 và 6 tính và đo từ dữ liệu của game. Đổi công thức hoặc số gốc thì sửa ở nguồn trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
 
@@ -155,6 +155,14 @@ Mục tiêu 2,5–4 phút ở mức Tu Sĩ. Đo ngày 26/12/2026 bằng người
 Vồ cắn và lặn lấy nhiều máu nhất: ở hai hàng đầu, vồ cắn chiếm 29–38% số máu mất, lặn 25–28%.
 
 Chạy lại một trận: `<godot> --headless --path . --fixed-fps 60 --script tests/scenarios/run_scenario.gd -- test_duel 0.6 2.5 5`. Ba số cuối là tay nghề, số nhát trung bình mỗi lượt hở, số ngẫu nhiên.
+
+**Ba kiểu né** (S9, 27/12/2026; tay nghề 0,6, mỗi kiểu 3 trận): cả ba đều hạ được Hà Bá. Mỗi trận lệch nhau nhiều hơn mỗi kiểu, nên số này chưa nói được kiểu nào khó hơn; máy canh giờ theo né thường và không dùng tới quãng né dài.
+
+| Kiểu né | Hạ boss trong | Trúng mấy nhát | Số lần gục |
+|---|---|---|---|
+| Nhanh | 117–125 giây | 26–27 | 1–3 |
+| Thường | 121–141 giây | 21–23 | 2 |
+| Nặng | 98–153 giây | 19–27 | 1–2 |
 
 ### 4.3 Đề xuất
 

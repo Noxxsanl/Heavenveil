@@ -1,3 +1,15 @@
-id,name,description,icon,kind,school,weapon_types,slots,mana_cost,health_cost,base_power,attack,element,requirements,dao_tam_min,dao_tam_max,effect
-art_nhat_thiem,Nhất Thiểm,,,art,,kiem;song_doan,,20,,,atk_nhat_thiem,vat_ly,,,,
-spl_hoa_phu,Hỏa Phù,,,spell,dao_thuat,,1,15,,90,atk_hoa_phu,hoa,ngo_tinh:12,,,
+id,name,description,icon,kind,school,weapon_types,slots,mana_cost,health_cost,base_power,attack,element,requirements,dao_tam_min,dao_tam_max,effect,magnitude,duration,modifiers
+art_nhat_thiem,Nhất Thiểm,"Lướt tới 4 m, chém xuyên qua mọi kẻ trên đường.",art/ui/icon_nhat_thiem.png,art,,kiem;song_doan,,20,,,atk_nhat_thiem,vat_ly,,,,pierce,,,
+spl_hoa_phu,Hỏa Phù,"Lá bùa lửa bay thẳng, chạm gì cũng nổ.",art/ui/icon_hoa_phu.png,spell,dao_thuat,,1,15,,90,atk_hoa_phu,hoa,ngo_tinh:12,,,,,,
+art_ba_dao_tram,Bá Đao Trảm,"Bổ dọc một nhát nặng, làm đầy thanh Thế rất nhanh.",art/ui/icon_ba_dao_tram.png,art,,dai_dao;con,,25,,,atk_ba_dao_tram,vat_ly,,,,,,,
+art_huyet_anh,Huyết Ảnh,"Áp sát, chém liền bốn nhát.",art/ui/icon_huyet_anh.png,art,,song_doan;kiem,,18,,,atk_huyet_anh,vat_ly,,,,,,,
+art_kim_cang_quyen,Kim Cang Quyền,"Nện xuống đất, chấn mọi kẻ trong 2 m quanh người.",art/ui/icon_kim_cang_quyen.png,art,,con;thuong,,22,,,atk_kim_cang_quyen,vat_ly,,,,,,,
+art_phong_bo,Phong Bộ,"Lùi nhanh 3 m, không nhận đòn trong lúc lùi.",art/ui/icon_phong_bo.png,art,,,,10,,,atk_phong_bo,vat_ly,,,,backstep,,0.25,
+art_luu_van_kiem_y,Lưu Vân Kiếm Ý,Vung ra ba luồng kiếm khí bay 8 m.,art/ui/icon_luu_van.png,art,,kiem,,30,,,atk_luu_van_kiem_y,vat_ly,,,,,,,
+spl_chuong_tam_loi,Chưởng Tâm Lôi,"Gọi sét đánh xuống chỗ kẻ đang nhắm, không cần đường bay.",art/ui/icon_chuong_tam_loi.png,spell,dao_thuat,,2,28,,140,atk_chuong_tam_loi,kim,ngo_tinh:18,,,strike,,,
+spl_kim_quang_ho_the,Kim Quang Hộ Thể,Sát thương nhận vào giảm 20% trong 20 giây.,art/ui/icon_kim_quang.png,spell,phat_an,,1,25,,,atk_niem_chu,vat_ly,tin_niem:13,,,buff,,20,damage_taken_mult:-20%
+spl_hoi_xuan_an,Hồi Xuân Ấn,Hồi 30% Khí Huyết tối đa trong 3 giây.,art/ui/icon_hoi_xuan_an.png,spell,phat_an,,2,40,,,atk_niem_chu,vat_ly,tin_niem:15,,,heal,0.3,3,
+spl_su_tu_hong,Sư Tử Hống,"Tiếng gầm đẩy bật mọi kẻ trong 3 m, làm lung lay Thế. Cần tâm hướng thiện.",art/ui/icon_su_tu_hong.png,spell,phat_an,,1,30,,80,atk_su_tu_hong,thanh,tin_niem:18,30,,,,,
+spl_phe_huyet_trao,Phệ Huyết Trảo,Đốt 5% Khí Huyết để vung trảo; hồi lại 20% sát thương gây ra.,art/ui/icon_phe_huyet_trao.png,spell,ma_cong,,1,0,0.05,100,atk_phe_huyet_trao,huyet,co_duyen:12,,,lifesteal,0.2,,
+spl_phi_tieu_phu,Phi Tiêu Phù,Ném ba phi tiêu xòe ra trước mặt.,art/ui/icon_phi_tieu.png,spell,bach_gia,,1,8,,35,atk_phi_tieu_phu,vat_ly,co_duyen:8,,,,,,
+spl_an_than_phu,Ẩn Thân Phù,"Trong 10 giây, quái ở cách hơn 4 m không nhìn thấy bạn.",art/ui/icon_an_than.png,spell,bach_gia,,1,20,,,atk_niem_chu,vat_ly,co_duyen:10,,,stealth,4,10,

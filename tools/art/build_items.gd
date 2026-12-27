@@ -1,0 +1,247 @@
+extends SceneTree
+## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép và kiểu né (S9-06, S9-07) thành PNG trong art/ui/. Cách vẽ và bảng
+## ký hiệu giống tools/art/build_star_chart.gd. Muốn sửa tay thì sửa thẳng file PNG và đừng chạy lại script
+## này. Từ thư mục gốc dự án:
+##   <godot> --headless --path . --script tools/art/build_items.gd
+
+const ArtPalette := preload("res://tools/art/art_palette.gd")
+const PALETTE_PATH := "res://art/palette/main.gpl"
+const FOLDER := "res://art/ui/"
+const ICON_SIZE := 16
+const DRAWING_SIZE := 14
+
+## Ký hiệu trong hình → tên màu. Dấu chấm là trong suốt; viền tối quanh hình do script tự thêm.
+const INKS: Dictionary[String, String] = {
+	"W": "vai_4", "w": "vai_3", "v": "vai_2", "u": "vai_1",
+	"B": "nuoc_5", "b": "nuoc_4", "n": "nuoc_3", "m": "nuoc_2",
+	"S": "da_5", "s": "da_4", "d": "da_3", "k": "da_2",
+	"G": "reu_5", "g": "reu_4",
+	"F": "nguoi_3", "f": "nguoi_2", "h": "nguoi_1",
+	"R": "son_2", "r": "son_1",
+	"Y": "den_2", "y": "den_1", "o": "go_4", "O": "go_3",
+	"P": "sen_2", "p": "sen_1",
+}
+## Mỗi icon 14×14. Hình đối xứng thì chỉ ghi nửa trái, bảy ký hiệu một dòng.
+const ICONS: Dictionary[StringName, Array] = {
+	# --- Vũ khí
+	&"kiem": [
+		"............WS", "...........WSS", "..........WSs.", ".........WSs..", "........WSs...",
+		".......WSs....", "......WSs.....", ".y...WSs......", ".yy.WSs.......", "..yySs........",
+		"..Oyy.........", ".OO.yy........", "RO............", "RR............",
+	],
+	&"dai_dao": [
+		"........SSSS..", ".......SWWWSS.", "......SWWWWSS.", ".....SWWWWSS..", "....SWWWWSS...",
+		"....WWWWSS....", "...SWWWSS.....", ".y.WWWSS......", ".yyWSSS.......", "..yySS........",
+		".OOyyy........", "OOO..y........", "OO............", "R.............",
+	],
+	&"con": [
+		"...........yy.", "..........yyyy", ".........ooyyy", "........oooyy.", ".......ooo....",
+		"......ooO.....", ".....ooO......", "....ooO.......", "...ooO........", "..ooO.........",
+		".yyO..........", "yyyy..........", "yyy...........", ".y............",
+	],
+	&"thuong": [
+		"...........WWS", "..........WWSS", "..........WSS.", ".........RSs..", "........RRR...",
+		".......ORR....", "......OO......", ".....OO.......", "....OO........", "...OO.........",
+		"..OO..........", ".OO...........", "OO............", "O.............",
+	],
+	&"song_doan": [
+		"WS..........SW", "SWS........SWS", ".SWS......SWS.", "..SWS....SWS..", "...SWS..SWS...",
+		"....SWSSWS....", ".....SWWS.....", ".....SWWS.....", "...yySSSSyy...", "....yy..yy....",
+		"...Oyy..yyO...", "..OO.y..y.OO..", ".OO........OO.", "RR..........RR",
+	],
+	&"tay_khong": [
+		"..............", "....FF.FF.....", "...FFfFFfFF...", "...FFfFFfFFf..", "..FFFfFFfFFf..",
+		".FFFFFFFFFFf..", ".FFFFFFFFFff..", ".hFFFFFFFFff..", "..hfFFFFFfh...", "...hfffffh....",
+		"...wwwwwww....", "...wvwvwvw....", "...wwwwwww....", "..............",
+	],
+	# --- Giáp
+	&"mu": [
+		"......R", ".....RR", "......y", "....sSS", "...sSSS", "..sSSSS", "..sSSSS",
+		"..ssSSS", ".dyyyyy", ".dd....", ".dd....", ".kd....", "..k....", ".......",
+	],
+	&"ao": [
+		".......", "..vvw..", ".vwwww.", "vwwwwwv", "vwwwwwv", "vvwwwwv", ".v.wwww",
+		"...wwww", "...yyyy", "...wwww", "..vwwwv", "..vwwwv", "..vvwwv", ".......",
+	],
+	&"ho_uyen": [
+		"..............", "...ssSSss.....", "..sSSSSSSs....", "..syyyyyys....", "..sSSSSSSs....",
+		"..sSSSSSSs....", "..syyyyyys....", "..sSSSSSSs....", "...dssssd.....", "...FFFFFFF....",
+		"..FFFFFFFFf...", "..FFfFFfFFf...", "...ff.ff.ff...", "..............",
+	],
+	&"hai": [
+		"..............", "....OOOOO.....", "....OoooO.....", "....OoooO.....", "....OoooO.....",
+		"....OooooO....", "....yyyyyy....", "....OooooO....", "....OoooooOO..", "...OooooooooO.",
+		"...OoooooooooO", "...kkkkkkkkkkk", "..............", "..............",
+	],
+	# --- Đồ đeo
+	&"ngoc_boi": [
+		"......R", "......R", "....yyy", "....GGg", "..GGGgg", ".GGg...", ".Gg....",
+		".Gg....", ".GGg...", "..GGGgg", "....GGg", "......R", ".....RR", ".....R.",
+	],
+	&"phap_khi": [
+		"...........yy.", "..........yOO.", ".........OO...", "........OO....", ".......OO.....",
+		"......yy......", "....WWWy......", "...WWwW.......", "..WWwWw.......", ".WWwWw........",
+		".WwWwW........", "WWwWw.........", "WwWw..........", "Ww............",
+	],
+	&"dinh_than_phu": [
+		".......", "...yyyy", "...yyyy", "...yyrr", "...yyry", "...yrrr", "...yyry",
+		"...yrrr", "...yyry", "...yryr", "...yyry", "...yyyy", "....yyy", ".......",
+	],
+	&"ho_tam_kinh": [
+		"......R", "......R", "....yyy", "..yyBBB", ".yyBBbb", ".yBBbbb", ".yBbbbW",
+		".yBbbWW", ".yBbbbb", ".yybbbb", "..yybbb", "....yyy", ".......", ".......",
+	],
+	# --- Phép
+	&"chuong_tam_loi": [
+		"........YYYY..", ".......YYYY...", "......YYYY....", ".....YYYY.....", "....YYYYYYY...",
+		"......YYYY....", ".....YYYY.....", "....YYYY......", "...YYYYYY.....", ".....YYY......",
+		"....YYY.......", "...YYY........", "..YY..........", ".Y............",
+	],
+	&"kim_quang": [
+		"......Y", "......Y", ".Y..yyy", "..yyyYY", "..yYYYY", ".yYYWWW", ".yYYWWW",
+		".yYYWWW", "..yYYWW", "..yYYYY", "...yYYY", "....yyY", ".Y...yy", "......Y",
+	],
+	&"hoi_xuan_an": [
+		".......", "......G", ".....GG", ".....GG", "..G..GG", ".GGG.GG", ".GGGgGG",
+		"..GGggg", "...Gggg", "....ggg", "......g", ".gg...g", "..gggwg", ".......",
+	],
+	&"su_tu_hong": [
+		"..............", "..yyyy......Y.", ".yooooy..Y...Y", "yoWooWoy..Y..Y", "yooooooy..Y..Y",
+		"yoOooOoy..Y..Y", "yorrrroy..Y..Y", "yorPProy..Y..Y", "yorrrroy..Y..Y", ".yooooy..Y...Y",
+		"..yyyy......Y.", "...yy.........", "..............", "..............",
+	],
+	&"phe_huyet_trao": [
+		"..R...R...R...", "..RR..RR..RR..", "..RR..RR..RR..", "...RR..RR..RR.", "...RR..RR..RR.",
+		"...RRr.RRr.RR.", "....RR..RR..RR", "....RR..RR..RR", "....RR..RR..RR", "...rRR.rRR.RR.",
+		"...RR..RR..RR.", "..rR..rR..rR..", "..R...R...R...", ".r...r...r....",
+	],
+	&"phi_tieu": [
+		"......SS......", ".....sWS......", ".....sWS......", ".....sWS......", "SS...sWS....SS",
+		"sWS...RR...SWs", ".sWS..OO..SWs.", "..sWS.OO.SWs..", "...sWROORWs...", "....sROORs....",
+		".....OOOO.....", "....OO.OOO....", "....O...OO....", "..............",
+	],
+	&"an_than": [
+		"..............", ".....mmmm.....", "....mnnnnm....", "...mnbbbbnm...", "...mbm..mbm...",
+		"...mbbbbbbm...", "....mb..bm..b.", "..b..mnnm..bb.", ".bb.mnnnnm....", "...mnnbbnnm...",
+		"..mnnb..bnnm..", "..mn.b..b.nm..", "....b.bb.b....", "..b....b...b..",
+	],
+	# --- Bí Kỹ
+	&"ba_dao_tram": [
+		".........SWWS.", "........SWWWS.", ".......SWWWS..", "......SWWWS...", ".....SWWWS....",
+		"....yWWWS.....", "...OOySS......", "..OO...y......", ".OO...........", "..........Y...",
+		"Y...Y....Y...Y", ".Y..YY..YY..Y.", "..YYYYYYYYYY..", "...yyyyyyyy...",
+	],
+	&"huyet_anh": [
+		"R.........RR..", ".RR.....RRR...", "..RRR.RRRr....", "...RRRRRr.....", ".....RRRR..R..",
+		"R..RRRr.RRR...", ".RRRRr..RRRR..", "..RRR.RRRr.RR.", "...RRRRRr...R.", "....RRRRR.....",
+		"..RRRr.RRRR...", "RRRr.....RRR..", "Rr.........RR.", "r............r",
+	],
+	&"kim_cang_quyen": [
+		"....yyyyyy....", "...yYYYYYYy...", "...yYyYyYYy...", "...yYyYyYYYy..", "...yYYYYYYYy..",
+		"...yYYYYYYy...", "....yYYYYy....", ".....yyyy.....", "..............", "S..s......s..S",
+		".S..ssssss..S.", "..S........S..", "...SSSSSSSS...", "..............",
+	],
+	&"phong_bo": [
+		"..............", "..bbbb........", ".b....b..BB...", "......b.BBBB..", "BBBBBb..BBBB..",
+		".........BB...", "..bbbb..BBBB..", ".......BBBBBB.", "BBBBB..BBBBB..", ".......BBBB...",
+		"..bbb..BB.BB..", ".......BB..BB.", "......BB....BB", "..............",
+	],
+	&"luu_van": [
+		"..........BB..", "........BBB...", "......BBBn....", ".....BBn....BB", "....BBn...BBB.",
+		"...BBn..BBBn..", "...BB..BBn....", "...BB.BBn...BB", "...BBnBB..BBB.", "....BBBB.BBn..",
+		".....BBBBBn...", "......BBBB....", ".........BB...", "..............",
+	],
+	# --- Tiêu hao, nguyên liệu, vật phẩm truyện
+	&"dan_mau": [
+		".......", ".......", "....GGG", "..GGGGG", "..GWWGG", ".GGWGGG", ".GGGGGG",
+		".GGGGGg", ".GGGGgg", "..GGggg", "..ggggg", "....ggg", ".......", ".......",
+	],
+	&"dan_linh": [
+		".......", ".......", "....BBB", "..BBBBB", "..BWWBB", ".BBWBBB", ".BBBBBB",
+		".BBBBBn", ".BBBBnn", "..BBnnn", "..nnnnn", "....nnn", ".......", ".......",
+	],
+	&"dan_tay_tuy": [
+		".......", ".......", "....PPP", "..PPPPP", "..PWWPP", ".PPWPPP", ".PPPPPP",
+		".PPPPPp", ".PPPPpp", "..PPppp", "..ppppp", "....ppp", ".......", ".......",
+	],
+	&"tui": [
+		".......", "...o.oo", "...oooo", "....RRR", "....ooo", "...oooo", "..ooooo",
+		".ooooyy", ".oooyyy", ".oooyyy", ".Ooooyy", ".OOoooo", "..OOOOO", ".......",
+	],
+	&"nguyen_lieu": [
+		"..............", "......SS......", ".....SWWs.....", "....SWWSSs....", "...SWWSSSsd...",
+		"..SWWSSSSsd...", "..SSSSSSssd.S.", "..sSSSSssdd.SS", "...ssSssdd.SWs", "..S.ssddd..Sss",
+		".SWs.dkk...ssd", ".Sssd.......d.", "..sd..........", "..............",
+	],
+	&"vat_truyen": [
+		"..............", ".yy........yy.", ".yOwwwwwwwwOy.", "..wwwwwwwwww..", "..wuuuuwuuww..",
+		"..wwwwwwwwww..", "..wuuwuuuuww..", "..wwwwwwwwww..", "..wuuuuuwRRw..", "..wwwwwwwRRw..",
+		"..wwwwwwwwww..", ".yOwwwwwwwwOy.", ".yy........yy.", "..............",
+	],
+	# --- Kiểu né theo tải trọng
+	&"ne_nhanh": [
+		"..............", "..........WW..", ".......WWWWW..", ".....WWWWwW...", "...WWWWwWW....",
+		"..WWWwWWW.....", "..WWwWWWW.....", ".WWwWWWW......", ".WwWWWW.......", ".wWWWw........",
+		".wWw..........", "w.............", "w.............", "..............",
+	],
+	&"ne_thuong": [
+		"..............", "....OOOO......", "....OooO......", "....OooO......", "....OooO......",
+		"....OooO......", "....OoooO.....", "....OooooOO...", "....OooooooOO.", "....OoooooooO.",
+		"....OOOOOOOOO.", "..............", "..............", "..............",
+	],
+	&"ne_nang": [
+		".......", ".....ss", "....sdd", "....s..", "....s..", "...ssss", "..sSSSS",
+		"..sSSSS", ".sSSSSS", ".sSSSSS", "sSSSSSS", "ddddddd", ".......", ".......",
+	],
+	&"qua_tai": [
+		"......R", ".....RR", ".....RY", "....RRY", "....RYY", "...RRYr", "...RYYr",
+		"..RRYYr", "..RYYYr", ".RRYYYY", ".RYYYYr", "RRYYYYY", "RRRRRRR", ".......",
+	],
+}
+
+var _palette := ArtPalette.new()
+
+
+func _initialize() -> void:
+	if not _palette.load_gpl(PALETTE_PATH):
+		quit(1)
+		return
+	for icon: StringName in ICONS:
+		var image := _draw_icon(icon)
+		var error := image.save_png("%sicon_%s.png" % [FOLDER, icon])
+		if error != OK:
+			push_error("Không ghi được icon_%s.png: %s" % [icon, error_string(error)])
+	print("Đã vẽ %d icon vào %s" % [ICONS.size(), FOLDER])
+	quit()
+
+
+func _draw_icon(icon: StringName) -> Image:
+	var rows: Array = ICONS[icon]
+	if rows.size() != DRAWING_SIZE:
+		push_error("%s có %d dòng" % [icon, rows.size()])
+	var image := Image.create_empty(ICON_SIZE, ICON_SIZE, false, Image.FORMAT_RGBA8)
+	for y: int in rows.size():
+		var row: String = rows[y]
+		if row.length() * 2 == DRAWING_SIZE:
+			row += row.reverse()
+		if row.length() != DRAWING_SIZE:
+			push_error("%s, dòng %d dài %d" % [icon, y, row.length()])
+		for x: int in row.length():
+			if row[x] != ".":
+				image.set_pixel(x + 1, y + 1, _palette.color(INKS[row[x]]))
+	# Viền tối quanh hình
+	var shape := image.duplicate() as Image
+	for y: int in ICON_SIZE:
+		for x: int in ICON_SIZE:
+			if shape.get_pixel(x, y).a == 0.0 and _touches(shape, x, y):
+				image.set_pixel(x, y, _palette.color("toc_1"))
+	return image
+
+
+## Có điểm nào kề bên (trên, dưới, trái, phải) đã tô không.
+func _touches(shape: Image, x: int, y: int) -> bool:
+	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var near := Vector2i(x, y) + step
+		if Rect2i(0, 0, ICON_SIZE, ICON_SIZE).has_point(near) and shape.get_pixelv(near).a > 0.0:
+			return true
+	return false

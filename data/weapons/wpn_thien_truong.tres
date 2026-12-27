@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
+[ext_resource type="Texture2D" path="res://art/ui/icon_con.png" id="1_g2f3b"]
 [ext_resource type="Script" path="res://data/classes/weapon_data.gd" id="1_utvwr"]
 
 [resource]
@@ -17,4 +18,5 @@ scaling = Dictionary[StringName, StringName]({
 default_art = &"art_kim_cang_quyen"
 id = &"wpn_thien_truong"
 name = "Thiền Trượng"
+icon = ExtResource("1_g2f3b")
 weight = 7.0

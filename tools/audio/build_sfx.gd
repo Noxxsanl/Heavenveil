@@ -94,6 +94,13 @@ func _write_all() -> void:
 	# S8
 	_report(_star_lit().save(FOLDER + "sfx_thap_sao.wav", 0.55, 0.0, 0.2), "sfx_thap_sao")
 	_report(_breakthrough().save(FOLDER + "sfx_dot_pha.wav", 0.8, 0.8, 0.3), "sfx_dot_pha")
+	# S9
+	_report(_chant().save(FOLDER + "sfx_niem_chu.wav", 0.5, 0.0, 0.2), "sfx_niem_chu")
+	_report(_thunder().save(FOLDER + "sfx_set.wav", 0.85, 1.5, 0.1), "sfx_set")
+	_report(_weapon_swap().save(FOLDER + "sfx_doi_vu_khi.wav", 0.5), "sfx_doi_vu_khi")
+	_report(_use_item().save(FOLDER + "sfx_dung_mon.wav", 0.45), "sfx_dung_mon")
+	_report(_equip_click().save(FOLDER + "ui_trang_bi.wav", 0.4), "ui_trang_bi")
+	_report(_menu_tap(880.0, 0.05).save(FOLDER + "ui_vong_chon.wav", 0.24), "ui_vong_chon")
 	# S6: giao diện
 	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
 	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
@@ -607,6 +614,52 @@ func _spirit_stone() -> SoundKit:
 	var kit := SoundKit.new(0.5, 610)
 	kit.add_partials(0.0, [Vector3(1975, 0.05, 0.8), Vector3(3960, 0.03, 0.4)], 0.8)
 	kit.add_partials(0.06, [Vector3(2637, 0.07, 0.8), Vector3(5290, 0.03, 0.3)], 0.8)
+	return kit
+
+
+## Niệm chú: hơi thở dâng lên, chuông nhỏ ngân theo.
+func _chant() -> SoundKit:
+	var kit := SoundKit.new(1.1, 650)
+	kit.add_whoosh(0.0, 0.6, Vector3(420, 1500, 900), 0.7, 0.4, 0.8)
+	kit.add_partials(0.08, [
+		Vector3(659.3, 0.3, 0.7), Vector3(988.0, 0.24, 0.4), Vector3(1976.0, 0.12, 0.2),
+	], 0.6)
+	return kit
+
+
+## Sét đánh: tiếng nứt rất gắt, rồi rền xuống.
+func _thunder() -> SoundKit:
+	var kit := SoundKit.new(1.3, 660)
+	kit.add_burst(0.0, 0.03, 3200.0, 0.8, 1.2)
+	kit.add_burst(0.04, 0.05, 1500.0, 0.9, 0.8)
+	kit.add_thump(0.02, 180.0, 38.0, 0.18, 1.3)
+	kit.add_whoosh(0.05, 1.0, Vector3(900, 420, 140), 1.2, 0.05, 0.9)
+	return kit
+
+
+## Đổi vũ khí: tra kiếm vào vỏ rồi rút món khác ra.
+func _weapon_swap() -> SoundKit:
+	var kit := SoundKit.new(0.45, 670)
+	kit.add_whoosh(0.0, 0.14, Vector3(700, 1800, 900), 0.6, 0.6, 0.5)
+	kit.add_partials(0.2, [Vector3(1480, 0.06, 0.5), Vector3(2960, 0.04, 0.3)], 0.6)
+	kit.add_whoosh(0.2, 0.18, Vector3(1200, 3600, 2200), 0.6, 0.3, 0.6)
+	return kit
+
+
+## Dùng đan, pháp bảo: nuốt hoặc bóp vỡ, một tiếng ngân ngắn.
+func _use_item() -> SoundKit:
+	var kit := SoundKit.new(0.6, 680)
+	kit.add_burst(0.0, 0.02, 900.0, 1.0, 0.6)
+	kit.add_partials(0.05, [Vector3(784.0, 0.14, 0.7), Vector3(1568.0, 0.08, 0.3)], 0.6)
+	return kit
+
+
+## Mặc đồ: khóa đai, vải cọ.
+func _equip_click() -> SoundKit:
+	var kit := SoundKit.new(0.3, 690)
+	kit.add_whoosh(0.0, 0.14, Vector3(900, 2200, 1300), 0.8, 0.4, 0.5)
+	kit.add_partials(0.07, [Vector3(523.0, 0.05, 1.0), Vector3(1310.0, 0.03, 0.4)], 0.8)
+	kit.add_burst(0.07, 0.005, 1800.0, 1.0, 0.4)
 	return kit
 
 

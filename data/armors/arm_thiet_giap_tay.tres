@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_j8j8y"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_ho_uyen.png" id="1_s3rma"]
+
+[resource]
+script = ExtResource("1_j8j8y")
+slot = &"arms"
+set_id = &"thiet_giap"
+defense = 6.0
+id = &"arm_thiet_giap_tay"
+name = "Hộ Uyển Thiết Giáp"
+icon = ExtResource("1_s3rma")
+weight = 5.0

@@ -62,10 +62,10 @@ func _physics_process(delta: float) -> void:
 
 
 ## Bắn từ điểm này theo hướng nằm ngang này. source: người bắn, để tính hướng đẩy lùi và để Phản
-## kích biết quay về đâu. Đứng sát vách tới mức mũi đạn đã ở bên kia thì chạm vách luôn.
+## kích biết quay về đâu. bonus: xem Hitbox. Đứng sát vách tới mức mũi đạn đã ở bên kia thì chạm vách luôn.
 func launch(
 		attack: AttackData, attack_power: float, source: Node3D, from: Vector3,
-		direction: Vector3, element: StringName = &"vat_ly") -> void:
+		direction: Vector3, element: StringName = &"vat_ly", bonus: StrikeBonus = null) -> void:
 	_attack = attack
 	_direction = direction
 	_distance_left = attack.projectile_range
@@ -74,6 +74,7 @@ func launch(
 	reset_physics_interpolation()
 	_hitbox.source = source
 	_hitbox.element = element
+	_hitbox.bonus = bonus
 	_hitbox.begin(attack, attack_power)
 	_hitbox.shape_node.disabled = false
 	_streak.visible = true

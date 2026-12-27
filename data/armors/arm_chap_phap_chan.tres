@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/armor_data.gd" id="1_457ty"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_hai.png" id="1_am0nj"]
+
+[resource]
+script = ExtResource("1_457ty")
+slot = &"legs"
+set_id = &"chap_phap"
+defense = 6.0
+id = &"arm_chap_phap_chan"
+name = "Hài Chấp Pháp"
+icon = ExtResource("1_am0nj")
+weight = 4.0

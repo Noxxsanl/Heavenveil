@@ -218,7 +218,9 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - **Tinh Đồ** (S8-07, đề xuất): nền trời đêm có dải sông sao, tinh bàn đồng có vạch chia, tám icon thuộc tính xếp vòng tròn theo thứ tự chuẩn, bắt đầu từ đỉnh. Ngôi đang chọn có vòng sáng; điểm vừa thêm màu cam. Bảng chỉ số bên phải vẫn là khung giấy cuộn.
   - Icon 16×16 (`icon_<thuộc tính>.png`), nền 960×540 và tinh bàn, mọi màu lấy từ bảng màu; dựng lại: `<godot> --headless --path . --script tools/art/build_star_chart.gd`.
   - Hình của tám icon: khúc xương (Căn Cốt), mắt mở (Thần Thức), ngọn núi (Nại Lực), nắm đấm (Lực Đạo), lông vũ (Thân Pháp), sách mở (Ngộ Tính), hoa sen (Tín Niệm), đồng tiền (Cơ Duyên).
-- **HUD** (S5, đề xuất): ba thanh ở góc trái trên; ô hồ lô và phép ở góc trái dưới, Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
+- **Icon món đồ** (S9, đề xuất): 36 icon 16×16 vẽ bằng `tools/art/build_items.gd`, màu lấy từ bảng màu. Phép, Bí Kỹ, pháp bảo, đan mỗi món một hình; vũ khí theo loại, giáp theo ô, ngọc bội và pháp khí dùng chung một hình. Vẽ riêng từng món ở Giai đoạn 3.
+- **Vũ khí trên tay** (S9, đề xuất): năm mô hình theo loại (kiếm, đại đao, côn, thương, song đoản đao) trong `art/weapons/`; tay không thì không cầm gì. Bản tạm bằng khối đơn giản.
+- **HUD** (S5, S9, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 
 ## 8. Hiệu ứng
 

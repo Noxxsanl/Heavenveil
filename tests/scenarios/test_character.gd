@@ -34,9 +34,9 @@ func _check_origins() -> void:
 		var origin := Database.get_data(id) as OriginData
 		check(
 				someone.stats.level() == ORIGINS[id][0] and someone.hurtbox.defense == ORIGINS[id][1]
-				and someone.weapon().id == ORIGINS[id][2] and someone.stats.points() == origin.attributes(),
+				and someone.loadout.weapon.id == ORIGINS[id][2] and someone.stats.points() == origin.attributes(),
 				"%s: cấp %d, Phòng ngự %.0f, %s, Khí Huyết %.0f, công %.1f" % [
-					origin.name, someone.stats.level(), someone.hurtbox.defense, someone.weapon().name,
+					origin.name, someone.stats.level(), someone.hurtbox.defense, someone.loadout.weapon.name,
 					someone.health.max_health, someone.attack_power()])
 		check(someone.health.current == someone.health.max_health and someone.mana.current == someone.mana.max_mana, "vào cảnh thì đầy")
 		someone.free()
@@ -50,7 +50,7 @@ func _check_keepsakes() -> void:
 	var plain := player.health.max_health
 	GameState.start_new(&"org_kiem_khach", &"tsm_huyet_ngoc", GameState.DEFAULT_PALETTE, "")
 	var someone := await _new_player()
-	check(near(someone.health.max_health, plain * 1.05, 0.01) and someone.equipment[&"talisman_1"].id == &"tsm_huyet_ngoc", "Huyết Ngọc Bội: Khí Huyết %.0f → %.0f" % [plain, someone.health.max_health])
+	check(near(someone.health.max_health, plain * 1.05, 0.01) and GameState.equipped(&"talisman_1").data_id == &"tsm_huyet_ngoc", "Huyết Ngọc Bội: Khí Huyết %.0f → %.0f" % [plain, someone.health.max_health])
 	check(someone.health.current == someone.health.max_health and GameState.flask_max == 3, "vào cảnh thì đầy; hồ lô vẫn 3")
 	someone.free()
 	GameState.start_new(&"org_kiem_khach", &"key_linh_qua_tu", GameState.DEFAULT_PALETTE, "")
@@ -228,7 +228,7 @@ func _check_from_main_menu() -> void:
 	check(await _wait_scene(MainMenu.BOSS_SCENE), "vào cảnh có Linh Đài")
 	await ticks(10)
 	var someone := get_tree().get_first_node_in_group(Player.GROUP) as Player
-	check(someone.stats.level() == 9 and someone.weapon().id == &"wpn_khai_son_dao" and GameState.flask_max == 4, "là Võ Phu cấp %d vừa tạo, hồ lô %d lượt" % [someone.stats.level(), GameState.flask_max])
+	check(someone.stats.level() == 9 and someone.loadout.weapon.id == &"wpn_khai_son_dao" and GameState.flask_max == 4, "là Võ Phu cấp %d vừa tạo, hồ lô %d lượt" % [someone.stats.level(), GameState.flask_max])
 	check(_albedo(someone, &"robe") == (Database.get_data(&"pal_khoi_lam") as PaletteData).colors[&"robe"], "mặc đúng bộ màu đã chọn")
 	MainMenu.enter(get_tree(), MainMenu.BOSS_SCENE)
 	await ticks(10)

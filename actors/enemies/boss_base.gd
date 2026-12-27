@@ -21,6 +21,8 @@ var fighting := false
 var _last_used: Array[StringName] = []
 var _moves: Dictionary[StringName, AttackMove] = {}
 var _breaks := 0
+# Trong trận này đã bị Định Thân Phù giữ mấy lần
+var _binds := 0
 
 
 func _ready() -> void:
@@ -56,6 +58,7 @@ func reset_fight() -> void:
 	current_phase = 1
 	_cooldowns.clear()
 	_last_used.clear()
+	_binds = 0
 	restore()
 	global_position = home
 	velocity = Vector3.ZERO
@@ -153,6 +156,18 @@ func die() -> void:
 	super()
 	GameState.set_flag(data.id)
 	EventBus.boss_defeated.emit(data.id)
+
+
+## Boss chỉ bị giữ một lúc ngắn, và mỗi lần dùng lại trong cùng một trận càng ngắn đi.
+func bind(_seconds: float, player: Player) -> bool:
+	if not super(balance.bind_boss_time - balance.bind_boss_step * _binds, player):
+		return false
+	_binds += 1
+	return true
+
+
+func _is_fooled(_who: Player, _distance: float) -> bool:
+	return false
 
 
 func _on_hit_received(info: DamageInfo) -> void:

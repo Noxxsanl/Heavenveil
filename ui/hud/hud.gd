@@ -1,8 +1,9 @@
 class_name Hud
 extends CanvasLayer
-## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên; hồ lô và phép ở góc trái dưới; Bí Kỹ ở góc phải
-## dưới; Linh Thạch ở góc phải trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/
-## chien-dau.md, mục 7, 9, 10 và 12); dòng báo lên cấp, đột phá. Thanh của boss là BossBar.
+## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên, dưới đó là kiểu né, cảnh báo thiếu yêu cầu, hiệu ứng
+## đang có; hồ lô và món đang chọn ở góc trái dưới; vũ khí, Bí Kỹ ở góc phải dưới; Linh Thạch ở góc phải
+## trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/chien-dau.md, mục 7, 9, 10 và 12;
+## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá. Thanh của boss là BossBar.
 
 ## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
@@ -16,6 +17,9 @@ const STONE_GAIN_FADE := 0.6
 ## Dòng báo lên cấp, đột phá đứng yên rồi tan trong chừng này giây.
 const NOTICE_HOLD := 2.2
 const NOTICE_FADE := 0.6
+## Câu báo việc vừa bấm không làm được.
+const REFUSAL_HOLD := 1.2
+const REFUSAL_FADE := 0.4
 
 @export var player: Player
 
@@ -30,6 +34,9 @@ var _stone_tween: Tween
 # Dòng báo đang chờ hiện: loại → chữ. Lên cấp hai lần liền thì chỉ báo cấp cuối
 var _notices: Dictionary[StringName, String] = {}
 var _notice_tween: Tween
+var _refusal_tween: Tween
+# Món đang chọn cho nút Pháp; null là ô trống
+var _item: ItemData
 
 @onready var _status: Control = %Status
 @onready var _health_bar: ProgressBar = %HealthBar
@@ -39,8 +46,14 @@ var _notice_tween: Tween
 @onready var _stamina_bar: ProgressBar = %StaminaBar
 @onready var _stamina_blink: ColorRect = %StaminaBlink
 @onready var _flask_slot: ActionSlot = %FlaskSlot
-@onready var _spell_slot: ActionSlot = %SpellSlot
+@onready var _item_slot: ActionSlot = %ItemSlot
+@onready var _weapon_slot: ActionSlot = %WeaponSlot
 @onready var _art_slot: ActionSlot = %ArtSlot
+@onready var _load_icon: TextureRect = %LoadIcon
+@onready var _warning: Label = %Warning
+@onready var _buffs: BuffRow = %Buffs
+@onready var _refusal: Label = %Refusal
+@onready var _radial_menu: RadialMenu = %RadialMenu
 @onready var _prompt: Label = %Prompt
 @onready var _stone_count: Label = %StoneCount
 @onready var _stone_gain: Label = %StoneGain
@@ -68,6 +81,8 @@ func _ready() -> void:
 	player.mana.changed.connect(_on_mana_changed)
 	player.mana.refused.connect(_warn_mana)
 	player.flask_refused.connect(_warn_flask)
+	player.refused.connect(_on_refused)
+	player.loadout.changed.connect(_show_loadout)
 	player.interactor.target_changed.connect(_on_target_changed)
 	player.rest_started.connect(_on_rest_started)
 	player.rest_ended.connect(_on_rest_ended)
@@ -77,9 +92,14 @@ func _ready() -> void:
 	EventBus.realm_advanced.connect(_on_realm_advanced)
 	EventBus.input_device_changed.connect(func(_with_pad: bool) -> void: _name_keys())
 	EventBus.settings_changed.connect(_on_settings_changed)
-	player.stats.stats_changed.connect(_show_art_cost)
-	_show_art_cost()
-	_spell_slot.show_number("%d" % player.spell.mana_cost)
+	EventBus.radial_changed.connect(_show_selected_item)
+	EventBus.item_collected.connect(func(_id: StringName, _count: int) -> void: _show_selected_item())
+	EventBus.item_removed.connect(func(_id: StringName, _count: int) -> void: _show_selected_item())
+	EventBus.dao_tam_changed.connect(func(_value: int) -> void: _show_selected_item())
+	player.stats.stats_changed.connect(_show_loadout)
+	_buffs.setup(player.effects)
+	_radial_menu.setup(player)
+	_show_loadout()
 	_on_health_changed(player.health.current, player.health.max_health)
 	_on_stamina_changed(player.stamina.current, player.stamina.max_stamina)
 	_on_mana_changed(player.mana.current, player.mana.max_mana)
@@ -91,6 +111,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_stamina_blink_left = _run_blink(_stamina_blink, _stamina_blink_left, delta)
 	_mana_blink_left = _run_blink(_mana_blink, _mana_blink_left, delta)
+	if _item is ToolData:
+		var left := player.skills.cooldown_left(_item.id)
+		_item_slot.show_cooldown(left / (_item as ToolData).cooldown, left)
 	if _vignette_left > 0.0:
 		_vignette_left = maxf(_vignette_left - delta, 0.0)
 		_vignette.modulate.a = _vignette_left / VIGNETTE_TIME
@@ -103,7 +126,7 @@ func _on_settings_changed(section: String, _key: String) -> void:
 
 ## Viết lại tên phím: người chơi vừa đổi phím, hoặc vừa chuyển giữa tay cầm và bàn phím.
 func _name_keys() -> void:
-	for slot: ActionSlot in [_flask_slot, _spell_slot, _art_slot]:
+	for slot: ActionSlot in [_flask_slot, _item_slot, _weapon_slot, _art_slot]:
 		slot.show_key()
 	_on_target_changed(player.interactor.target)
 
@@ -130,14 +153,51 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 func _on_mana_changed(current: float, maximum: float) -> void:
 	_mana_bar.max_value = maximum
 	_mana_bar.value = current
-	_art_slot.set_usable(current >= player.art_cost())
-	_spell_slot.set_usable(current >= player.spell.mana_cost)
+	_mark_usable()
 
 
-## Thiên Phú làm Bí Kỹ rẻ đi, nên số trong ô đổi theo chỉ số.
-func _show_art_cost() -> void:
-	_art_slot.show_number("%d" % player.art_cost())
-	_art_slot.set_usable(player.mana.current >= player.art_cost())
+## Đồ, vũ khí đang cầm hoặc chỉ số vừa đổi. Thiên Phú làm Bí Kỹ rẻ đi, nên số trong ô cũng đổi theo.
+func _show_loadout() -> void:
+	var loadout := player.loadout
+	_load_icon.texture = ItemText.LOAD_ICONS[loadout.load_kind()]
+	_weapon_slot.show_icon(ItemText.BARE_HANDS_ICON if loadout.is_bare_handed() else loadout.weapon.icon)
+	var lacking := ItemText.missing(loadout.weapon.requirements, player.stats)
+	_weapon_slot.set_warning(lacking != "")
+	var warnings: PackedStringArray = []
+	if lacking != "":
+		warnings.append("! " + lacking)
+	if loadout.is_overloaded():
+		warnings.append("! " + tr("Quá tải: không né, không chạy được"))
+	_warning.text = "\n".join(warnings)
+	_warning.visible = not warnings.is_empty()
+	_art_slot.show_icon(player.art.icon if player.art != null else null)
+	_art_slot.show_number("%d" % player.art_cost() if player.art != null else "")
+	_show_selected_item()
+
+
+## Món đang chọn trong vòng chọn: phép ghi Linh Lực phải tốn, đồ tiêu hao ghi số còn lại, pháp bảo thì
+## _process() vẽ hồi chiêu.
+func _show_selected_item() -> void:
+	_item = GameState.selected_item()
+	_item_slot.show_cooldown(0.0, 0.0)
+	_item_slot.show_icon(_item.icon if _item != null else null)
+	if _item is SkillData:
+		_item_slot.show_number("%d" % (_item as SkillData).mana_cost)
+	else:
+		_item_slot.show_number(RadialRing.amount_text(_item) if _item != null else "")
+	_mark_usable()
+
+
+## Đủ Linh Lực, đủ điều kiện, còn đồ thì ô sáng; không thì xỉn.
+func _mark_usable() -> void:
+	var current := player.mana.current
+	_art_slot.set_usable(player.art != null and current >= player.art_cost())
+	if _item is SkillData:
+		var spell := _item as SkillData
+		_item_slot.set_usable(
+				current >= spell.mana_cost and player.loadout.spell_refusal(spell) == "")
+	else:
+		_item_slot.set_usable(_item != null and GameState.has_item(_item.id))
 
 
 func _on_flask_changed(charges: int, _maximum: int) -> void:
@@ -225,6 +285,17 @@ func _warn_stamina() -> void:
 
 func _warn_mana() -> void:
 	_mana_blink_left = BLINK_TIME
+	_play_refused(_refused_sound)
+
+
+func _on_refused(text: String) -> void:
+	_refusal.text = text
+	_refusal.modulate.a = 1.0
+	if _refusal_tween != null:
+		_refusal_tween.kill()
+	_refusal_tween = create_tween()
+	_refusal_tween.tween_interval(REFUSAL_HOLD)
+	_refusal_tween.tween_property(_refusal, ^"modulate:a", 0.0, REFUSAL_FADE)
 	_play_refused(_refused_sound)
 
 

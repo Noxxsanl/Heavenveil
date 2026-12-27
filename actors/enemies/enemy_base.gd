@@ -100,6 +100,7 @@ func _ready() -> void:
 	hurtbox.defense = data.defense
 	hurtbox.weakness = data.weakness
 	hurtbox.resists = data.resists
+	hurtbox.family = data.family
 	hurtbox.hit_received.connect(_on_hit_received)
 	poise.broken.connect(_on_poise_broken)
 	model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))
@@ -140,7 +141,7 @@ func _exit_tree() -> void:
 ## nhau thì không xét góc nhìn.
 func can_see(player: Player, all_round := false) -> bool:
 	var offset := _flat(player.global_position - global_position)
-	if offset.length() > data.detect_range:
+	if offset.length() > data.detect_range or _is_fooled(player, offset.length()):
 		return false
 	if not all_round and not offset.is_zero_approx():
 		if facing.angle_to(offset) > deg_to_rad(balance.enemy_view_angle * 0.5):
@@ -405,6 +406,15 @@ func begin_execution(from: Vector3) -> void:
 	action.start(&"executed", 0.08)
 
 
+## Bị player giữ đứng yên chừng này giây (Định Thân Phù). Trả về false khi không giữ được: đã chết, đang
+## bất tử, đang choáng.
+func bind(seconds: float, player: Player) -> bool:
+	if seconds <= 0.0 or hurtbox.invulnerable or hurtbox.iframes or poise.is_broken():
+		return false
+	machine.transition_to(&"Bound", {"time": seconds, "by": player})
+	return true
+
+
 ## Chết: không nhận đòn, không cản đường, trả vé. Trạng thái Dead gọi.
 func die() -> void:
 	forget()
@@ -439,7 +449,7 @@ func _on_hit_received(info: DamageInfo) -> void:
 	if poise.add(info.poise_damage):
 		info.broke_poise = true
 		machine.transition_to(&"Stagger")
-	elif data.poise <= 0.0 and not committed:
+	elif data.poise <= 0.0 and not committed and machine.current.name != &"Bound":
 		machine.transition_to(&"Hurt", {"info": info})
 
 
@@ -447,6 +457,11 @@ func _on_poise_broken() -> void:
 	_break_sound.play()
 	AudioManager.duck_music()
 	EventBus.enemy_staggered.emit(data.id)
+
+
+## Người chơi đang ẩn thân và đứng đủ xa thì không thấy; boss thì không bị lừa.
+func _is_fooled(player: Player, distance: float) -> bool:
+	return player.effects.hides_from(distance)
 
 
 ## Lúc này được bốc chiêu này; boss xét thêm phase và số lần lặp.

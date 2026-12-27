@@ -39,6 +39,14 @@ func apply_damage(info: DamageInfo) -> void:
 		died.emit()
 
 
+## Tự trả bằng Khí Huyết (Ma Công); không bao giờ chết vì trả, nhiều nhất là còn 1.
+func pay(amount: float) -> void:
+	if is_dead() or amount <= 0.0:
+		return
+	current = maxf(current - amount, minf(current, 1.0))
+	changed.emit(current, max_health)
+
+
 ## Hồi máu. Đã chết thì không hồi được, phải gọi setup() (hồi sinh).
 func heal(amount: float) -> void:
 	if is_dead() or amount <= 0.0 or current >= max_health:

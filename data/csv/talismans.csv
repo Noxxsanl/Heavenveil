@@ -1,2 +1,7 @@
 id,name,description,icon,price,grade,weight,modifiers,hook
-tsm_huyet_ngoc,Huyết Ngọc Bội,Khí Huyết tối đa tăng 5%.,,,,0.5,max_health:+5%,
+tsm_huyet_ngoc,Huyết Ngọc Bội,Khí Huyết tối đa tăng 5%.,art/ui/icon_ngoc_boi.png,,,0.5,max_health:+5%,
+tsm_kim_thiem,Kim Thiềm Bội,Linh Thạch rơi thêm 10%.,art/ui/icon_ngoc_boi.png,,,0.5,linh_thach_drop_mult:+10%,
+tsm_phong_linh,Phong Linh Bội,Tải trọng tối đa tăng 15%.,art/ui/icon_ngoc_boi.png,,,0.5,max_equip_load:+15%,
+tsm_long_lan,Long Lân Bội,Kháng Hỏa tăng 15%.,art/ui/icon_ngoc_boi.png,,,0.5,resist_hoa:+0.15,
+tsm_tinh_tam,Tĩnh Tâm Bội,Thể Lực hồi nhanh hơn 15%.,art/ui/icon_ngoc_boi.png,,,0.5,stamina_regen_mult:+15%,
+tsm_kiem_y,Kiếm Ý Bội,Sát thương vật lý tăng 8%.,art/ui/icon_ngoc_boi.png,,,0.5,physical_damage_mult:+8%,

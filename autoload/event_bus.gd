@@ -40,6 +40,19 @@ signal character_changed()
 signal level_up(new_level: int)
 @warning_ignore("unused_signal")
 signal realm_advanced(realm_id: StringName)
+## Nhận thêm, hoặc mất đi, chừng này món trong túi.
+@warning_ignore("unused_signal")
+signal item_collected(item_id: StringName, count: int)
+@warning_ignore("unused_signal")
+signal item_removed(item_id: StringName, count: int)
+## Đồ đang mặc, vũ khí đang cầm, Bí Kỹ hoặc Phú Linh của vũ khí vừa đổi.
+@warning_ignore("unused_signal")
+signal equipment_changed()
+## Phép trong Tâm Khiếu, món trong các ô vòng chọn, hoặc ô đang chọn vừa đổi.
+@warning_ignore("unused_signal")
+signal radial_changed()
+@warning_ignore("unused_signal")
+signal dao_tam_changed(value: int)
 ## Người chơi vừa đổi một cài đặt. section là "input" thì key là tên hành động, hoặc rỗng khi khôi phục cả bộ.
 @warning_ignore("unused_signal")
 signal settings_changed(section: String, key: String)

@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.36, 0.2, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blade"]
+resource_name = "blade"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.78, 0.84, 0.84, 1)
+shader_parameter/band_high = 0.35
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_head"]
+top_radius = 0.0
+bottom_radius = 0.045
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tassel"]
+resource_name = "tassel"
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.53, 0.19, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tassel"]
+top_radius = 0.03
+bottom_radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 1
+
+[node name="TruyHonThuong" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.3)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_pole")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1.25)
+material_override = SubResource("ShaderMaterial_blade")
+mesh = SubResource("CylinderMesh_head")
+
+[node name="Tassel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1.08)
+material_override = SubResource("ShaderMaterial_tassel")
+mesh = SubResource("CylinderMesh_tassel")

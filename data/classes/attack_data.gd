@@ -90,6 +90,9 @@ const FRAMES_PER_SECOND := 60.0
 @export_range(0.0, 60.0, 0.5, "suffix:m/s") var projectile_speed := 0.0
 ## Bay hết quãng này thì mất.
 @export_range(0.0, 60.0, 0.5, "suffix:m") var projectile_range := 0.0
+## Bắn ra chừng này viên một lúc, xòe đều trong góc này.
+@export_range(1, 9, 1) var projectile_count := 1
+@export_range(0.0, 180.0, 1.0, "suffix:°") var projectile_spread := 0.0
 
 
 ## Tổng số khung của đòn.

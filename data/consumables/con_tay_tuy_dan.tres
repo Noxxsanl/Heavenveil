@@ -1,9 +1,13 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
 
-[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_05pjq"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_mh14p"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_dan_tay_tuy.png" id="1_p3v0f"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="2_p3v0f"]
 
 [resource]
-script = ExtResource("1_05pjq")
+script = ExtResource("2_p3v0f")
+effect = &"respec"
 id = &"con_tay_tuy_dan"
 name = "Tẩy Tủy Đan"
 description = "Dùng ở Linh Đài để chia lại mọi điểm thuộc tính đã cộng."
+icon = ExtResource("1_p3v0f")

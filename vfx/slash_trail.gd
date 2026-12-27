@@ -12,6 +12,9 @@ const FADE_TIME := 0.13
 ## Quét xong thì progress bằng 1, tan hết thì bằng 2.
 const DONE := 2.0
 
+## Tắt: đánh tay không thì không có vệt lưỡi.
+var enabled := true
+
 var _attack: AttackData
 var _height := 1.0
 var _progress := DONE
@@ -26,7 +29,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var seconds := _attack.active_f / AttackData.FRAMES_PER_SECOND if _progress < 1.0 else FADE_TIME
+	var seconds := _swing_f() / AttackData.FRAMES_PER_SECOND if _progress < 1.0 else FADE_TIME
 	global_position = _pivot.global_position + Vector3.UP * _height
 	_set_progress(_progress + delta / seconds)
 
@@ -38,6 +41,8 @@ func prepare(attack: AttackData) -> void:
 ## Bắt đầu vung. roll_deg: 0 là chém ngang từ phải sang trái, 180 là từ trái sang phải, 90 là bổ từ
 ## trên xuống. pitch_deg: ngửa cả vệt lên chừng này. height: độ cao tâm vệt so với chân.
 func play(roll_deg: float, pitch_deg: float, height: float) -> void:
+	if not enabled:
+		return
 	if not _meshes.has(_attack):
 		_meshes[_attack] = build_band(_attack.hit_range, deg_to_rad(_attack.hit_arc))
 	mesh = _meshes[_attack]
@@ -47,6 +52,11 @@ func play(roll_deg: float, pitch_deg: float, height: float) -> void:
 			_pivot.global_basis * tilt, _pivot.global_position + Vector3.UP * height)
 	reset_physics_interpolation()
 	_set_progress(0.0)
+
+
+## Vung hết cung trong chừng này khung: đòn nhiều nhát thì mỗi nhát một vệt.
+func _swing_f() -> float:
+	return _attack.hit_step_f if _attack.hit_step_f > 0 else _attack.active_f
 
 
 ## Dải nằm ngang quanh hướng -Z, từ bên phải (+x) sang bên trái. inner: mép trong so với radius.

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ngoc_boi.png" id="1_lry4s"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_wcnpp"]
+[ext_resource type="Script" path="res://data/classes/talisman_data.gd" id="2_lry4s"]
+
+[sub_resource type="Resource" id="Resource_f5fih"]
+script = ExtResource("1_wcnpp")
+stat = &"resist_hoa"
+value = 0.15
+
+[resource]
+script = ExtResource("2_lry4s")
+modifiers = Array[ExtResource("1_wcnpp")]([SubResource("Resource_f5fih")])
+id = &"tsm_long_lan"
+name = "Long Lân Bội"
+description = "Kháng Hỏa tăng 15%."
+icon = ExtResource("1_lry4s")
+weight = 0.5

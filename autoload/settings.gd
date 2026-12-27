@@ -9,16 +9,16 @@ const INPUT := "input"
 const DEFAULTS: Dictionary[String, Dictionary] = {
 	"audio": {"master": 80, "music": 70, "sfx": 80, "ambient": 70, "ui": 70},
 	"video": {"preset": "chuan", "window_mode": "fullscreen"},
-	"gameplay": {"screen_shake": true, "heavy_attack_button": false},
+	"gameplay": {"screen_shake": true, "heavy_attack_button": false, "radial_toggle": false},
 }
 ## Các khóa chỉ nhận một trong những giá trị này.
 const CHOICES: Dictionary[String, Array] = {
 	"preset": ["thap", "chuan"], "window_mode": ["fullscreen", "windowed"],
 }
-## Các hành động đổi phím được, theo thứ tự hiện trong màn Đổi phím. swap_weapon thêm vào ở S9.
+## Các hành động đổi phím được, theo thứ tự hiện trong màn Đổi phím.
 const ACTIONS: Array[StringName] = [
 	&"move_up", &"move_down", &"move_left", &"move_right", &"attack", &"heavy_attack", &"dodge",
-	&"art", &"cast", &"flask", &"interact", &"lock_on", &"pause",
+	&"art", &"cast", &"flask", &"interact", &"lock_on", &"swap_weapon", &"pause",
 ]
 ## Hành động của giao diện mà đẩy cần cũng ra: phải lọc sự kiện liên tục như ACTIONS.
 const STICK_NAVIGATION: Array[StringName] = [&"ui_left", &"ui_right"]

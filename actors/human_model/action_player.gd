@@ -12,6 +12,10 @@ const RELEASE_FADE := 0.12
 
 @export var model: ActorModel
 
+## Tốc độ của động tác đang chạy: vũ khí thiếu yêu cầu thì đánh chậm hơn. Bước tiến tính theo khung phải
+## nhân thêm số này để đi đúng quãng.
+var rate := 1.0
+
 # Khớp mà từng animation có track
 var _joints: Dictionary[StringName, Array] = {}
 var _in_action := false
@@ -24,11 +28,12 @@ func _ready() -> void:
 
 
 ## Chạy animation từ khung 0; tư thế đang có chuyển dần sang nó trong fade giây.
-func start(animation: StringName, fade: float) -> void:
+func start(animation: StringName, fade: float, speed := 1.0) -> void:
+	rate = speed
 	_restore_props()
 	model.set_animated_joints(_joints_in(animation), fade)
 	_in_action = true
-	speed_scale = 1.0
+	speed_scale = rate
 	if assigned_animation == animation:
 		# Vẫn là animation lần trước thì play() chạy tiếp từ chỗ nó dừng, nên đưa về khung 0
 		stop(true)
@@ -54,7 +59,7 @@ func hold() -> void:
 
 
 func resume() -> void:
-	speed_scale = 1.0
+	speed_scale = rate
 
 
 ## Khung hiện tại, 60 khung mỗi giây, đếm từ 0. Chạy hết thì đứng ở khung cuối; không chạy động tác

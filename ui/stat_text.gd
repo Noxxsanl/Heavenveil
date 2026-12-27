@@ -31,6 +31,31 @@ const DERIVED: Dictionary[StringName, String] = {
 	&"max_health": "Khí Huyết", &"max_mana": "Linh Lực", &"max_stamina": "Thể Lực",
 	&"max_equip_load": "Tải trọng", &"defense": "Phòng ngự",
 }
+const RESISTS: Dictionary[StringName, String] = {
+	&"resist_kim": "Kháng Kim", &"resist_moc": "Kháng Mộc", &"resist_thuy": "Kháng Thủy",
+	&"resist_hoa": "Kháng Hỏa", &"resist_tho": "Kháng Thổ", &"resist_huyet": "Kháng Huyết",
+}
+const MULTIPLIERS: Dictionary[StringName, String] = {
+	&"damage_mult": "Sát thương", &"physical_damage_mult": "Sát thương vật lý",
+	&"counter_damage_mult": "Phản kích", &"poise_damage_mult": "Thế gây ra",
+	&"damage_taken_mult": "Sát thương nhận vào", &"stamina_regen_mult": "Hồi Thể Lực",
+	&"dodge_stamina_mult": "Thể Lực mỗi lần né", &"dodge_distance_mult": "Quãng né",
+	&"mana_on_hit_mult": "Linh Lực khi đánh trúng", &"art_mana_cost_mult": "Linh Lực của Bí Kỹ",
+	&"perfect_window_mult": "Cửa sổ Né Chuẩn", &"charge_time_mult": "Thời gian tụ lực",
+	&"cast_speed_mult": "Tốc độ niệm", &"flask_heal_mult": "Hồ lô hồi",
+	&"linh_thach_drop_mult": "Linh Thạch rơi", &"item_drop_mult": "Đồ rơi",
+}
+## Các chỉ số càng thấp càng tốt, để bảng so sánh tô đúng màu.
+const LOWER_IS_BETTER: Array[StringName] = [
+	&"damage_taken_mult", &"dodge_stamina_mult", &"art_mana_cost_mult", &"charge_time_mult",
+]
+const ELEMENTS: Dictionary[StringName, String] = {
+	&"vat_ly": "Vật lý", &"kim": "Kim", &"moc": "Mộc", &"thuy": "Thủy", &"hoa": "Hỏa", &"tho": "Thổ",
+	&"thanh": "Thánh", &"huyet": "Huyết",
+}
+## Chỉ số tăng là xanh, giảm là đỏ, trên nền giấy; bao giờ cũng kèm mũi tên.
+const UP_COLOR := Color(0.208, 0.322, 0.227)
+const DOWN_COLOR := Color(0.525, 0.188, 0.169)
 
 
 ## 12760 → "12.760".
@@ -50,6 +75,11 @@ static func decimal(value: float) -> String:
 	var whole := number(floori(absi(tenths) / 10.0))
 	var text := whole if tenths % 10 == 0 else "%s,%d" % [whole, absi(tenths) % 10]
 	return "-" + text if tenths < 0 else text
+
+
+## 0,15 → "15%".
+static func percent(value: float) -> String:
+	return decimal(value * 100.0) + "%"
 
 
 ## Mô tả của một Thiên Phú, với {value} thay bằng con số thật của nó để chữ không bao giờ lệch với số.

@@ -31,19 +31,20 @@ res://
 │  ├─ graphics/      # mức đồ họa thap.tres, chuan.tres (GraphicsPreset, mục 16)
 │  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
-│     skills/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
+│     skills/ affinities/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ quests/
 ├─ dialogue/         # file .dialogue theo khu vực
 ├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
 │  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019)
-│  ├─ player/        # player.tscn, player.gd, states/
+│  ├─ player/        # player.tscn, player.gd, Loadout (đồ đang dùng), SkillUser (phép, pháp bảo),
+│  │                 # RadialSelector (vòng chọn), states/, movesets/ (bộ đòn kiếm, tay không)
 │  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
 │  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1
 │  └─ npcs/
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
-├─ components/       # Health, Stamina, Mana, Poise, Stats, Hitbox, Hurtbox, HitFlash, StateMachine,
-│                    # Interactable, Interactor…
+├─ components/       # Health, Stamina, Mana, Poise, Stats, Talents, Effects, Hitbox, Hurtbox, HitFlash,
+│                    # StateMachine, Interactable, Interactor…
 ├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
 │                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường); sau này rương, lối tắt,
@@ -56,8 +57,8 @@ res://
 ├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints), menus/
 │                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
-│                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); sau này inventory/, forge/,
-│                    # star_chart/, dialogue/
+│                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); star_chart/ (Tinh Đồ),
+│                    # inventory/ (Túi Càn Khôn, Trang bị, Tâm Khiếu, Bí Kỹ, RadialRing); sau này forge/, dialogue/
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
 │                    # HitImpact (sao, hạt, tiếng khi trúng đòn), SlashTrail (vệt chém),
 │                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss),
@@ -181,8 +182,9 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `flask_changed(charges, maximum)` | GameState | HUD | S5 |
 | `tan_niem_recovered(amount)` | GameState (`recover_tan_niem()`; TanNiem gọi) | `TalentsComponent` (khi nối hook `heal_on_tan_niem`, Giai đoạn 3) | S5 |
 | `character_changed()`: thuộc tính, cảnh giới, Thiên Phú, hoặc cả nhân vật vừa đổi | GameState | Player (lấy lại chỉ số, Thiên Phú, bộ màu) | S8 |
-| `item_collected(item_id, count)` | GameState | QuestManager, HUD (thông báo nhặt) | S9 |
-| `item_removed(item_id, count)` | GameState | QuestManager | S11 |
+| `item_collected(item_id, count)`, `item_removed(item_id, count)` | GameState (`give_item()`, `remove_item()`) | HUD (số lượng ở ô Pháp; thông báo nhặt từ S10), QuestManager | S9 |
+| `equipment_changed()`: đồ đang mặc, vũ khí đang cầm, Bí Kỹ hoặc Phú Linh của vũ khí | GameState | Player (`Loadout.refresh()`), HUD | S9 |
+| `radial_changed()`: phép trong Tâm Khiếu, món trong tám ô, hoặc ô đang chọn | GameState | HUD | S9 |
 | `level_up(new_level)` | GameState (`raise_attributes()`), sau `character_changed` | HUD (thông báo, tiếng thắp sao) | S8 |
 | `realm_advanced(realm_id)` | GameState (`advance_realm()`), sau `character_changed` | HUD (thông báo, tiếng đột phá), QuestManager | S8 |
 | `npc_talked(npc_id)` | NPC | QuestManager | S11 |
@@ -191,7 +193,7 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `flag_changed(flag_id, value)` | GameState | Vật thể bền vững, QuestManager | S11 |
 | `quest_started(quest_id)`, `quest_updated(quest_id)`, `quest_completed(quest_id)` | QuestManager | HUD, nhật ký nhiệm vụ | S11 |
 | `reputation_changed(faction_id, rank)` | GameState | Màn danh vọng | S11 |
-| `dao_tam_changed(value)` | GameState | UI, NPC | S11 |
+| `dao_tam_changed(value)` | GameState (`change_dao_tam()`) | HUD (phép có ngưỡng Đạo Tâm); NPC từ S11 | S9 |
 | `game_saved(slot)`, `game_loaded(slot)` | SaveManager | HUD (biểu tượng đang lưu) | S12 |
 | `settings_changed(section, key)`; `section` là `input` thì `key` là tên hành động, rỗng khi khôi phục cả bộ | Settings | Player, CameraRig, LevelLook, AudioManager, HUD | S6 |
 | `input_device_changed(with_pad)` | Settings | HUD, bảng gợi ý phím: đổi tên phím | S6 |
@@ -223,6 +225,10 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `ManaComponent` | Player | Linh Lực; chỉ hồi khi đánh trúng và khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
 | `StatsComponent` | Player | 8 thuộc tính, modifier theo nguồn, chỉ số dẫn xuất; `value(tên)` cho giá trị cuối | `stats_changed` | S7 |
 | `TalentsComponent` | Player | Thiên Phú đang có: modifier đưa vào `StatsComponent`, hook thì nghe `EventBus` rồi tự làm; `apply(danh_sách)` thay cả danh sách | — | S8 |
+| `EffectsComponent` | Player | Hiệu ứng có thời hạn từ phép, đan, pháp bảo: buff chỉ số (modifier nguồn `buff:<id>`), hồi dần, ẩn thân, đỡ chết. Dùng lại thì tính lại giờ, không cộng dồn | `changed` | S9 |
+| `Loadout` (`actors/player/`) | Player | Vũ khí, Bí Kỹ, pháp khí, bộ đòn đang dùng, tải trọng; đọc từ `GameState`, trả lời công, tốc độ đánh, sức phép, thiếu yêu cầu gì | `changed` | S9 |
+| `SkillUser` (`actors/player/`) | Player | Bắn đạn, gọi sét của phép và Bí Kỹ; dùng đan, pháp bảo; hồi chiêu; `refusal(món)` nói vì sao chưa dùng được | `struck(target, info)` | S9 |
+| `RadialSelector` (`actors/player/`) | Player | Nút Pháp: chạm hay giữ; vòng chọn đang mở, ô đang trỏ | `opened`, `closed`, `hovered_changed` | S9 |
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
@@ -254,10 +260,10 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 
 | Nhân vật | Trạng thái |
 |---|---|
-| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, Execution, Rest, Dead |
-| Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Return, Dead |
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Execution, Rest, Dead |
+| Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Bound, Return, Dead |
 | Quái tinh anh | Như quái thường, thêm Stagger |
-| Boss | Idle, Roar, Chase, Attack, Recover, Stagger, Dead |
+| Boss | Idle, Roar, Chase, Attack, Recover, Bound, Stagger, Dead |
 
 Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 2.
 
@@ -317,6 +323,7 @@ Code: `autoload/time_scale.gd`.
 
 - **`XxxData`** là mẫu gốc: Resource lưu thành `.tres`, chỉ đọc khi chạy.
 - **`ItemInstance`** là một món cụ thể người chơi đang có (`RefCounted`, lưu được): `uid`, `data_id`, `count`, `grade`, `enhance`, `affinity`, `art_id`, cùng hàm `to_dict()` và `from_dict()`.
+- **`Inventory`** là túi đồ: danh sách `ItemInstance`, gộp chồng, phân loại, sắp xếp; cũng có `to_dict()`, `from_dict()`. Chỉ `GameState` được thêm bớt, nơi khác đọc. Đồ đang mặc lưu bằng `uid`, phép trong Tâm Khiếu và tám ô vòng chọn lưu bằng ID.
 - Không sửa Resource dùng chung khi đang chạy, vì mọi nơi dùng chung một bản. Cần sửa thì `duplicate()`.
 - **`Database`** đọc `data/index.tres` khi khởi động, `load()` khi cần rồi giữ cache; ID là tên file không đuôi. Gọi: `Database.get_data(&"wpn_thanh_phong_kiem") as WeaponData`. `Database.ids("org_")` cho mọi ID có tiền tố đó, theo thứ tự trong bảng tính.
 - **Vì sao dùng index thay vì quét thư mục:** trong bản build xuất ra, file `.tres` có thể thành `.tres.remap`, nên quét bằng `DirAccess` sẽ ra tên khác với khi chạy trong editor. Importer tạo sẵn index nên không cần quét.
@@ -324,14 +331,16 @@ Code: `autoload/time_scale.gd`.
 
 | Class | Kế thừa | Thư mục | Tab bảng tính | Từ sprint |
 |---|---|---|---|---|
-| `ItemData` | Resource | `materials/`, `key_items/`; `consumables/` tới S10 | `materials`, `key_items` | S7; có dòng từ S8 |
+| `ItemData` | Resource | `materials/`, `key_items/` | `materials`, `key_items` | S7; có dòng từ S8 |
 | `WeaponData` | ItemData | `weapons/` | `weapons` | S7 |
 | `ArmorData` | ItemData | `armors/` | `armors` | S7 |
 | `TalismanData` | ItemData | `talismans/` | `talismans` | S7 |
 | `CatalystData` | ItemData | `catalysts/` | `catalysts` | S9 |
 | `ToolData` | ItemData | `tools/` | `tools` | S9 |
-| `ConsumableData` | ItemData | `consumables/` | `consumables` | S10 |
-| `SkillData` | Resource | `skills/` | `skills` | S7 |
+| `ConsumableData` | ItemData | `consumables/` | `consumables` | S9 |
+| `SkillData` | ItemData, vì phép và Bí Kỹ cũng nằm trong túi | `skills/` | `skills` | S7 |
+| `AffinityData` | Resource | `affinities/` | `affinities` | S9 |
+| `MovesetData` | Resource | `actors/player/movesets/` | Tạo trong editor: bộ đòn của một loại vũ khí, và tay không | S9 |
 | `AttackData` | Resource | `attacks/` | `attacks` | S7 |
 | `EnemyData` | Resource | `enemies/` | `enemies` | S7 |
 | `OriginData` | Resource | `origins/` | `origins` | S7 |
@@ -356,9 +365,10 @@ Code: `autoload/time_scale.gd`.
 - Trang bị, ngọc bội, Thiên Phú, buff đăng ký modifier kèm nguồn riêng, ví dụ `&"equip:weapon_1"`, `&"talent:tln_bo_phap_nhe"`, `&"buff:con_kim_cuong_dan"`. Gỡ thì gỡ theo nguồn.
 - Có thay đổi → `StatsComponent` tính lại → phát `stats_changed` → Health, Stamina, Mana cập nhật giá trị tối đa; giá trị hiện tại giữ nguyên, chỉ cắt bớt nếu vượt mức tối đa mới.
 - Tám thuộc tính cũng nhận modifier, và chỉ số dẫn xuất tính theo thuộc tính đã cộng. Riêng cấp tính từ điểm gốc (`points()`), vì đồ mặc trên người không làm lên cấp.
-- Công thức nằm ở `StatScaling` (hàm static, không cần scene), số ở `BalanceConfig`. Công của người chơi: `player.attack_power()`; thay đồ: `player.equip(ô, món)`, ô trống thì đưa `null`.
+- Công thức nằm ở `StatScaling` (hàm static, không cần scene), số ở `BalanceConfig`. Công của người chơi: `player.attack_power()`. Thay đồ: `GameState.equip(uid, ô)`, `unequip(ô)`; `Loadout` nghe `equipment_changed` rồi đăng ký modifier nguồn `equip:<ô>`. Muốn xem trước thì `GameState.equipment_after(uid, ô)` cho bộ đồ sau khi đổi.
 - Nhân vật nằm trong `GameState`, `Player` chỉ đọc: `character_changed` tới thì `Player` đặt lại thuộc tính, gọi `talents.apply()`, tô lại màu. Muốn xem trước một bộ thuộc tính khác thì dùng một `StatsComponent` riêng và `copy_from()`.
-- Chỉ số đã nối vào trận: `perfect_window_mult`, `art_mana_cost_mult`, `dodge_stamina_mult`, `linh_thach_drop_mult`, `flask_max` (S8), cùng các mức tối đa, phòng ngự, kháng (S7). Các `_mult` còn lại đã tính ra giá trị nhưng tới lúc cần mới nối: kiểu né, pháp khí (S9), đan, hồ lô (S10), Thiên Phú của Khai Cực và Tự Thiên (Giai đoạn 3).
+- Hệ số nhân thêm vào một đòn của người chơi (`damage_mult`, `physical_damage_mult`, `counter_damage_mult`, `poise_damage_mult`, Phú Linh) gom vào một `StrikeBonus`, `Hitbox` và đạn mang theo tới lúc trúng.
+- Chỉ số đã nối vào trận: `perfect_window_mult`, `art_mana_cost_mult`, `dodge_stamina_mult`, `linh_thach_drop_mult`, `flask_max` (S8), cùng các mức tối đa, phòng ngự, kháng (S7); `damage_mult`, `physical_damage_mult`, `counter_damage_mult`, `poise_damage_mult`, `damage_taken_mult`, `stamina_regen_mult`, `dodge_distance_mult`, `cast_speed_mult`, `charge_time_mult`, `mana_on_hit_mult`, `flask_heal_mult` (S9). Chỉ còn `item_drop_mult`, đợi rơi đồ (S10).
 - Danh sách tên chỉ số dùng được cho modifier: [du-lieu.md](du-lieu.md), mục 6.
 
 ## 12. Physics layer
@@ -402,7 +412,8 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 | `flask` | R | LB | Joypad Button 9 | |
 | `interact` | E | RB | Joypad Button 10 | |
 | `lock_on` | Chuột giữa | R3 | Joypad Button 8 | Tùy chọn |
-| `swap_weapon` | 1, 2 | D-pad ←, → | Joypad Button 13, 14 | Tùy chọn |
+| `swap_weapon` | 1, 2 | D-pad ←, → | Joypad Button 13, 14 | Đổi được phím (S9) |
+| `ui_tab_prev`, `ui_tab_next` | Q; E | LB; RB | Joypad Button 9; 10 | Đổi tab trong Túi Càn Khôn (S9), không đổi được phím |
 | `pause` | Esc | Start / Menu | Joypad Button 6 | |
 | `heavy_attack` | F | RT | Joypad Axis 5 + | Chỉ dùng khi bật trợ năng "đòn nặng ở nút riêng" |
 | `ui_accept`, `ui_cancel` | Enter, Space; Esc | A; B | Joypad Button 0; 1 | Xác nhận, quay lại trong menu. Hành động có sẵn của Godot nhưng mặc định không có nút tay cầm, nên dự án khai lại (S6) |
@@ -410,7 +421,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 
 - Không có hành động nào bắt bấm nhiều nút cùng lúc (yêu cầu trợ năng của tài liệu thiết kế).
 - Gợi ý nút trên màn hình đọc từ Input Map, nên đổi phím thì gợi ý đổi theo.
-- Bảng trên là phím mặc định. `Settings` đọc phím người chơi đã đổi trong `user://settings.cfg` rồi sửa Input Map lúc mở game. Hành động đổi được nằm trong `Settings.ACTIONS`; thêm hành động mới (`swap_weapon` ở S9) thì thêm vào đó và vào `InputPrompt.ACTION_NAMES`.
+- Bảng trên là phím mặc định. `Settings` đọc phím người chơi đã đổi trong `user://settings.cfg` rồi sửa Input Map lúc mở game. Hành động đổi được nằm trong `Settings.ACTIONS`; thêm hành động mới thì thêm vào đó và vào `InputPrompt.ACTION_NAMES`.
 - Xét một phím vừa nhấn trong `_unhandled_input()` thì gọi `Settings.pressed(event, action)`, đừng gọi `event.is_action_pressed(action)`: hành động có thể gán vào cò hoặc cần tay cầm, mà bóp cò thì sự kiện tới liên tục và lần nào Godot cũng báo là nhấn. `Input.is_action_just_pressed_by_event()` không thay được: sự kiện tới trong nhịp vật lý thì nó báo "vừa nhấn" muộn một nhịp, và giao diện phóng to thì sự kiện chuột là bản sao nên nó không nhận ra.
 - Lăn chuột để đổi mục tiêu khi khóa: `Targeting` đọc thẳng `InputEventMouseButton`, không qua Input Map.
 - Phím debug (F1–F12) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
@@ -432,6 +443,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Menu mới kế thừa `GameMenu` (`ui/menus/game_menu.gd`): lo mở, đóng, đặt focus đầu tiên, nút quay lại, trả focus về chỗ cũ khi menu con đóng, và âm của nút. Menu con là node con của menu gọi nó, mở bằng `open_child()`.
 - Giao diện vẽ cho cửa sổ 1920×1080. `Settings` đặt `content_scale_factor` theo cửa sổ: từ 1080p trở lên thì phóng theo nấc 0,5 để font pixel còn nét, nhỏ hơn thì thu vừa khít.
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
+- **Món đồ trên màn hình** (`ui/inventory/`): `ItemSlot` là ô vuông có hình, số lượng, dấu đang mặc; `ItemRow` là một dòng trong danh sách; `ItemDetails` là phần xem kỹ. Chữ của món đồ (loại, phẩm, yêu cầu, bậc ăn theo) lấy từ `ItemText`, của chỉ số từ `StatText`; màn mới dùng lại chứ không tự viết.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 
 ## 16. Ngân sách hiệu năng

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_niem_chu.tres" id="1_54pef"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_m22i0"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_kim_quang.png" id="2_x0dk2"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="3_x0dk2"]
+
+[sub_resource type="Resource" id="Resource_s3yqb"]
+script = ExtResource("2_m22i0")
+stat = &"damage_taken_mult"
+kind = 1
+value = -0.2
+
+[resource]
+script = ExtResource("3_x0dk2")
+kind = &"spell"
+attack = ExtResource("1_54pef")
+effect = &"buff"
+duration = 20.0
+modifiers = Array[ExtResource("2_m22i0")]([SubResource("Resource_s3yqb")])
+mana_cost = 25.0
+school = &"phat_an"
+requirements = Dictionary[StringName, int]({
+&"tin_niem": 13
+})
+id = &"spl_kim_quang_ho_the"
+name = "Kim Quang Hộ Thể"
+description = "Sát thương nhận vào giảm 20% trong 20 giây."
+icon = ExtResource("2_x0dk2")

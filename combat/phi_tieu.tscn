@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="2_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ten_cam.wav" id="3_stick"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(0.3, 0.4, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.62, 0.68, 0.72, 1)
+metallic = 0.4
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_blade"]
+top_radius = 0.0
+bottom_radius = 0.045
+height = 0.3
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tang"]
+top_radius = 0.045
+bottom_radius = 0.0
+height = 0.14
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_streak"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.85, 0.94, 0.96, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_streak"]
+top_radius = 0.03
+bottom_radius = 0.0
+height = 1.3
+radial_segments = 6
+rings = 1
+
+[node name="PhiTieu" type="Node3D"]
+script = ExtResource("1_projectile")
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.15)
+material_override = SubResource("StandardMaterial3D_steel")
+mesh = SubResource("CylinderMesh_blade")
+
+[node name="Tang" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.07)
+material_override = SubResource("StandardMaterial3D_steel")
+mesh = SubResource("CylinderMesh_tang")
+
+[node name="Streak" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.75)
+material_override = SubResource("StandardMaterial3D_streak")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_streak")
+
+[node name="Tip" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.26)
+
+[node name="Hitbox" type="Area3D" parent="." node_paths=PackedStringArray("shape_node")]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 64
+monitorable = false
+script = ExtResource("2_hitbox")
+shape_node = NodePath("CollisionShape3D")
+blocked_by_walls = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("BoxShape3D_hit")
+disabled = true
+
+[node name="StickSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_stick")
+volume_db = -8.0
+max_distance = 25.0
+bus = &"SFX"
