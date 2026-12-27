@@ -45,17 +45,35 @@ const TABS := {
 			"name", "can_cot", "than_thuc", "nai_luc", "luc_dao", "than_phap", "ngo_tinh", "tin_niem", "co_duyen",
 		],
 	},
+	"realms": {
+		"script": preload("res://data/classes/realm_data.gd"), "prefixes": ["rlm_"],
+		"required": ["name", "order", "attribute_cap"],
+	},
+	"talents": {
+		"script": preload("res://data/classes/talent_data.gd"), "prefixes": ["tln_"],
+		"required": ["name", "description", "realm_min"],
+	},
+	"key_items": {
+		"script": preload("res://data/classes/item_data.gd"), "prefixes": ["key_"],
+		"required": ["name"],
+	},
+	# Từ S10 đổi sang ConsumableData, giữ nguyên ID
+	"consumables": {
+		"script": preload("res://data/classes/item_data.gd"), "prefixes": ["con_"],
+		"required": ["name"],
+	},
 	"factions": {
 		"script": preload("res://data/classes/faction_data.gd"), "prefixes": ["fac_"],
 		"required": ["name", "kind", "rank_names"],
 	},
 }
 ## Thư mục có dữ liệu tạo tay trong editor, chỉ ghi vào chỉ mục.
-const HAND_MADE: Array[String] = ["quests"]
+const HAND_MADE: Array[String] = ["palettes", "quests"]
 ## Cột ghi ID dưới dạng chữ → tiền tố được dùng; trống là loại nào cũng được. ID chưa có dữ liệu thì cảnh
 ## báo, vì vật phẩm được thêm dần qua các sprint.
 const ID_COLUMNS := {
 	"default_art": "art_", "loot_table": "loot_", "start_equipment": "", "start_items": "", "start_spells": "spl_",
+	"realm_min": "rlm_", "required_item": "key_",
 }
 ## Ô mang đồ → tiền tố của món vừa ô đó; các ô còn lại là giáp.
 const SLOT_PREFIXES := {

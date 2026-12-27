@@ -1,0 +1,4 @@
+id,name,order,attribute_cap,spell_slots_bonus,talisman_slots_bonus,talent_choices,required_item
+rlm_pham_thai,Phàm Thai,0,0,2,1,0,
+rlm_diem_tinh,Điểm Tinh,1,30,0,0,0,
+rlm_lien_tu,Liên Tú,2,40,1,0,3,key_tinh_hach_ha_ba

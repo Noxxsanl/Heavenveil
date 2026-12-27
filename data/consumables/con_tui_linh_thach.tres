@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_m432t"]
+
+[resource]
+script = ExtResource("1_m432t")
+id = &"con_tui_linh_thach"
+name = "Túi Linh Thạch"
+description = "Dùng thì nhận 2.000 Linh Thạch."

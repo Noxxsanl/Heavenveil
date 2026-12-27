@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/star_chart/star_chart.gd" id="1_menu"]
+[ext_resource type="Script" path="res://ui/star_chart/star_ring.gd" id="2_ring"]
+[ext_resource type="Texture2D" path="res://art/ui/nen_tinh_do.png" id="3_sky"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
+
+[node name="StarChart" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Sky" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Columns" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Ring" type="Control" parent="Columns"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_ring")
+
+[node name="Panel" type="PanelContainer" parent="Columns"]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("9_scroll")
+
+[node name="Box" type="VBoxContainer" parent="Columns/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Tinh Đồ"
+horizontal_alignment = 1
+
+[node name="Split" type="HBoxContainer" parent="Columns/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Rows" type="VBoxContainer" parent="Columns/Panel/Box/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Summary" type="GridContainer" parent="Columns/Panel/Box/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Effect" type="Label" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Columns/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Confirm" type="Button" parent="Columns/Panel/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Xác nhận"
+
+[node name="Back" type="Button" parent="Columns/Panel/Box/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Trở lại"

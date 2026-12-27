@@ -417,7 +417,9 @@ func die() -> void:
 	remove_from_group(ACTIVE_GROUP)
 	set_physics_process(false)
 	died.emit()
-	GameState.add_linh_thach(data.linh_thach_reward(balance))
+	var player := _player()
+	var drop_mult := player.stats.value(&"linh_thach_drop_mult") if player != null else 1.0
+	GameState.add_linh_thach(roundi(data.linh_thach_reward(balance) * drop_mult))
 	EventBus.enemy_killed.emit(data.id, data.role)
 
 
@@ -444,6 +446,7 @@ func _on_hit_received(info: DamageInfo) -> void:
 func _on_poise_broken() -> void:
 	_break_sound.play()
 	AudioManager.duck_music()
+	EventBus.enemy_staggered.emit(data.id)
 
 
 ## Lúc này được bốc chiêu này; boss xét thêm phase và số lần lặp.

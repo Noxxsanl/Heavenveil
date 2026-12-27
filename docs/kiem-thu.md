@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
 > **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Các tầng kiểm thử
 
@@ -53,6 +53,7 @@
 Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `test_arena`), tự gửi phím, chuột, nút tay cầm rồi đọc trạng thái từng nhịp vật lý; in từng điểm `đạt` hoặc `HỎNG`. Lỗi script trong lúc chạy cũng tính là một điểm hỏng, vì Godot chỉ in ra rồi bỏ dở hàm đang chạy. Mã thoát: 0 là đạt hết, 1 là có điểm hỏng, 2 là quá 100 giây, 3 là gọi sai tên. Chạy từ thư mục gốc dự án:
 
 - Một bài: `<godot> --headless --path . --script tests/scenarios/run_scenario.gd -- test_combo`
+- Bài **không** ghi (nhanh) thì đừng thêm `--fixed-fps`: `test_perfect_dodge`, `test_regressions` sẽ báo hỏng giả, vì khựng hình và thời gian chậm tính theo giờ thực.
 - Các bài ghi (nhanh) trong bảng thêm `--fixed-fps 60` trước `--script`: giờ game chạy nhanh hơn giờ thực nhiều lần, không thì quá hạn 100 giây.
 - `test_shake_pixels` bỏ `--headless`: bài này đo trên ảnh thật nên cần card đồ họa. Nó mở một cửa sổ giành bàn phím khoảng 10 giây, đừng gõ gì lúc đó.
 - Chạy nhiều bài cùng lúc được, nhiều nhất 6 bài. Riêng `test_rules`, `test_hitstop`, `test_shake`, `test_shake_pixels` đo giờ thực nên phải chạy một mình: máy bận thì báo hỏng giả.
@@ -62,6 +63,8 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_rules` | `InputBuffer`, `TimeScale`, công thức sát thương, thông số đòn khớp đặc tả; tên bus âm thanh trong mọi scene |
 | `test_stats` (nhanh) | Công thức của `StatScaling`, modifier cộng và gỡ, khắc hệ, kháng; thay đồ, khắc hệ trên người chơi thật trong trận |
 | `test_data` (nhanh) | CSV khớp `.tres`, `Database` có đủ, sáu xuất thân đúng cấp; nhập hai lần không đổi gì; sửa CSV rồi nhập thì số trong game đổi; ô, dòng, file sai thì báo đúng chỗ. Danh sách `WAITING` trong bài là ID còn chờ sprint sau: có dữ liệu thì bỏ khỏi đó |
+| `test_character` (nhanh) | Tạo nhân vật bằng bàn phím và tay cầm: sáu xuất thân đúng cấp và chỉ số, tín vật, bộ màu, tên tiếng Việt; lùi, hủy; vào trận đúng nhân vật; tô màu không lẫn sang người khác |
+| `test_progress` (nhanh) | Thắp sao, tẩy tủy, đột phá: giá, trần, hủy thì không đổi gì; sáu Thiên Phú đầu đo ngay trong trận; Linh Đài, HUD báo |
 | `test_combo` | Khung hitbox, nối đòn, sát thương lên bù nhìn, một nhát trúng hai, né hủy đòn, hướng chém |
 | `test_charge` | Phân biệt nhấn với giữ, hệ số tụ lực, thiếu Thể Lực, nút đòn nặng riêng |
 | `test_dodge` | Quãng né, khung bất tử, Thể Lực, trúng đòn, choáng, gục và sống lại |
@@ -80,7 +83,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Ba số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên. Ví dụ `-- test_duel 0.4 1.5 1` |
 | `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
 | `test_settings` (nhanh) | Ghi, đọc lại, file hỏng; đổi phím có hiệu lực ngay, đổi chỗ, khôi phục; đòn nặng ở nút riêng; cò tay cầm bóp một lần chỉ ra một nhát |
-| `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |
+| `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; độ tương phản của chữ trên khung giấy và Tinh Đồ; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |
 | `test_bug_report` (nhanh) | F8: nội dung báo cáo, không lộ tên người dùng Windows; mở đè lên Tạm dừng, console rồi đóng theo mọi thứ tự thì game vẫn chạy lại |
 | `test_thi_luyen` (nhanh) | Nhịp các đợt, chỗ quái ra, chết và nghỉ giữa đợt, hết giờ ở cả ba lúc (đang đánh, đang nghỉ, chết), bảng kết quả, gợi ý phím, sổ ghi |
 | `test_hitstop` | Phím bấm lúc khựng hình không mất, mức rung khi gọi thẳng, tắt rung |
@@ -95,6 +98,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 - Điều hướng menu của Godot chỉ nhận phím tới ngoài nhịp vật lý: `await process_frame` trước khi gửi phím cho menu.
 - Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
 - Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), nhấn phím và nút tay cầm cho menu (`press_key()`, `press_pad()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
+- Thử chuột trên menu thì đặt `root.size = Vector2i(1920, 1080)` trước: cửa sổ lúc `--headless` nhỏ xíu, chuột không chạm tới nút nào mà bài thử vẫn đạt suông. Kiểm thêm `is_hovered()`.
 
 ## 3. Cảnh thử
 
@@ -147,8 +151,8 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `spawn <enemy_id>` | `spawn enm_thuy_tac` | Tạo quái trước mặt | S7 |
 | `attr [<thuộc tính> <n>]` | `attr than_phap 30` | Đặt thuộc tính, bỏ qua giá và trần; không kèm gì thì liệt kê | S7 |
 | `equip [<ô> <id>]` | `equip weapon_1 wpn_khai_son_dao` | Mặc đồ vào ô, `none` thì tháo; không kèm gì thì liệt kê | S7 |
-| `breakthrough` | | Đột phá cảnh giới kế tiếp, bỏ qua điều kiện | S8 |
-| `talent <id>` | `talent tln_bo_phap_nhe` | Thêm Thiên Phú | S8 |
+| `breakthrough [<id Thiên Phú>]` | `breakthrough tln_ngo_dao_ne` | Mở màn đột phá, bỏ qua điều kiện vật phẩm; kèm ID thì đột phá luôn, không hỏi | S8 |
+| `talent [<id>]` | `talent tln_bo_phap_nhe` | Thêm Thiên Phú, không xét cảnh giới; không kèm gì thì liệt kê | S8 |
 | `respec` | | Mở màn tẩy tủy | S8 |
 | `give <id> [n]` | `give mat_hac_thiet 10` | Thêm vật phẩm vào túi | S9 |
 | `flag <id> [true/false]` | `flag f_h1_trai_da_chiem true` | Đặt cờ | S11 |

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_8wyki"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_3o6qt"]
+
+[sub_resource type="Resource" id="Resource_2qig6"]
+script = ExtResource("1_8wyki")
+stat = &"mana_on_hit_mult"
+kind = 1
+value = 0.5
+
+[resource]
+script = ExtResource("2_3o6qt")
+id = &"tln_hap_linh"
+name = "Hấp Linh"
+description = "Đánh trúng hồi thêm {value} Linh Lực."
+realm_min = &"rlm_tu_thien"
+modifiers = Array[ExtResource("1_8wyki")]([SubResource("Resource_2qig6")])

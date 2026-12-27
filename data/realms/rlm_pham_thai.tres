@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RealmData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/realm_data.gd" id="1_hf5my"]
+
+[resource]
+script = ExtResource("1_hf5my")
+id = &"rlm_pham_thai"
+name = "Phàm Thai"
+spell_slots_bonus = 2
+talisman_slots_bonus = 1

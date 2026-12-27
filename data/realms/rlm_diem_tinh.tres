@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RealmData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/realm_data.gd" id="1_qupkq"]
+
+[resource]
+script = ExtResource("1_qupkq")
+id = &"rlm_diem_tinh"
+name = "Điểm Tinh"
+order = 1
+attribute_cap = 30

@@ -14,4 +14,5 @@ script = ExtResource("2_ti3rx")
 modifiers = Array[ExtResource("1_g41n1")]([SubResource("Resource_1ye6c")])
 id = &"tsm_huyet_ngoc"
 name = "Huyết Ngọc Bội"
+description = "Khí Huyết tối đa tăng 5%."
 weight = 0.5

@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/character_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://ui/menus/model_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://ui/menus/choice_button.gd" id="3_choice"]
+[ext_resource type="PackedScene" path="res://actors/human_model/human_model.tscn" id="4_model"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
+
+[sub_resource type="Environment" id="Environment_stage"]
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.72, 0.92, 1)
+ambient_light_energy = 0.65
+
+[node name="CharacterMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+color = Color(0.05, 0.04, 0.08, 0.6)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Columns" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_scroll")
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="Columns"]
+custom_minimum_size = Vector2(1000, 790)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Box" type="VBoxContainer" parent="Columns/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Xuất thân"
+horizontal_alignment = 1
+
+[node name="OriginPage" type="VBoxContainer" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Origins" type="GridContainer" parent="Columns/Panel/Box/OriginPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="OriginNote" type="Label" parent="Columns/Panel/Box/OriginPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+horizontal_alignment = 1
+
+[node name="Attributes" type="GridContainer" parent="Columns/Panel/Box/OriginPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="Derived" type="GridContainer" parent="Columns/Panel/Box/OriginPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="Gear" type="Label" parent="Columns/Panel/Box/OriginPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="KeepsakePage" type="VBoxContainer" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Keepsakes" type="VBoxContainer" parent="Columns/Panel/Box/KeepsakePage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="KeepsakeNote" type="Label" parent="Columns/Panel/Box/KeepsakePage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+
+[node name="LookPage" type="VBoxContainer" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Palettes" type="GridContainer" parent="Columns/Panel/Box/LookPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="LookNote" type="Label" parent="Columns/Panel/Box/LookPage"]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Màu tóc, da và áo đổi theo bộ. Đồ mặc không làm đổi dáng vẻ."
+horizontal_alignment = 1
+
+[node name="NamePage" type="VBoxContainer" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="NameNote" type="Label" parent="Columns/Panel/Box/NamePage"]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Gõ tên, tối đa 16 chữ cái, hoặc chọn một tên gợi ý."
+horizontal_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="Columns/Panel/Box/NamePage"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Suggestion" type="Button" parent="Columns/Panel/Box/NamePage"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_choice")
+
+[node name="NameDone" type="Button" parent="Columns/Panel/Box/NamePage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tiếp tục"
+
+[node name="ReviewPage" type="VBoxContainer" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="Review" type="GridContainer" parent="Columns/Panel/Box/ReviewPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Start" type="Button" parent="Columns/Panel/Box/ReviewPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bắt đầu"
+
+[node name="Back" type="Button" parent="Columns/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hủy"
+
+[node name="Frame" type="PanelContainer" parent="Columns"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"DarkPanel"
+
+[node name="Stage" type="SubViewportContainer" parent="Columns/Frame"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(480, 720)
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+stretch_shrink = 3
+script = ExtResource("2_stage")
+
+[node name="View" type="SubViewport" parent="Columns/Frame/Stage"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 0
+size = Vector2i(160, 240)
+render_target_update_mode = 3
+
+[node name="Camera" type="Camera3D" parent="Columns/Frame/Stage/View"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.55, 3.8)
+environment = SubResource("Environment_stage")
+projection = 1
+size = 2.3
+near = 0.1
+far = 20.0
+
+[node name="Light" type="DirectionalLight3D" parent="Columns/Frame/Stage/View"]
+transform = Transform3D(0.819152, 0.368688, -0.439385, 0, 0.766044, 0.642788, 0.573576, -0.526541, 0.627507, 0, 4, 0)
+light_color = Color(1, 0.92, 0.76, 1)
+light_energy = 1.5
+
+[node name="Model" parent="Columns/Frame/Stage/View" instance=ExtResource("4_model")]
+unique_name_in_owner = true

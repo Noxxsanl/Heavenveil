@@ -43,7 +43,7 @@ func physics_update(delta: float) -> void:
 	if reached(_time, balance.dodge_duration):
 		machine.transition_to(&"Idle")
 		return
-	player.hurtbox.perfect_window = not _perfect and not reached(_time, balance.perfect_window)
+	player.hurtbox.perfect_window = not _perfect and not reached(_time, player.perfect_window())
 	player.hurtbox.iframes = (
 			(_perfect or reached(_time, balance.iframes_start))
 			and not reached(_time, balance.iframes_end))

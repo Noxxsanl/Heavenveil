@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/breakthrough_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://art/ui/nen_tinh_do.png" id="2_sky"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
+
+[node name="BreakthroughMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Sky" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme = ExtResource("9_scroll")
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Đột phá"
+horizontal_alignment = 1
+
+[node name="Ask" type="VBoxContainer" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Changes" type="GridContainer" parent="Center/Panel/Box/Ask"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="AskNote" type="Label" parent="Center/Panel/Box/Ask"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Đột phá xong thì được chọn một trong 3 Thiên Phú."
+horizontal_alignment = 1
+
+[node name="Accept" type="Button" parent="Center/Panel/Box/Ask"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Đột phá"
+
+[node name="Later" type="Button" parent="Center/Panel/Box/Ask"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Để sau"
+
+[node name="Choose" type="VBoxContainer" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Note" type="Label" parent="Center/Panel/Box/Choose"]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Chọn một Thiên Phú. Có hiệu lực ngay."
+horizontal_alignment = 1
+
+[node name="Talents" type="VBoxContainer" parent="Center/Panel/Box/Choose"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16

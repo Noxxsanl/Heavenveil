@@ -3,7 +3,7 @@
 > **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số ở mục 1 đã chốt ngày 25/12/2026.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ![Góc đầm ở cổng M0](anh/ra-chat-m0.png)
 
@@ -69,6 +69,17 @@
 | Áo | (0,78; 0,73; 0,61) | Dép rơm | (0,67; 0,56; 0,34) |
 | Áo, chỗ tối | (0,50; 0,45; 0,37) | Dây buộc tóc | (0,56; 0,24; 0,20) |
 | Mắt | (0,10; 0,07; 0,07) | Đốm sao | (0,78; 0,90; 1,00), sáng ×2,5 |
+
+**Bộ màu lúc tạo nhân vật** (S8, đề xuất 27/12/2026): sáu `PaletteData` trong `data/palettes/`, mỗi bộ đổi cả áo, quần, thắt lưng, dây buộc tóc, tóc, da, dép. Mắt và đốm sao giữ nguyên. Chỉnh màu ngay trong Inspector; ba màu dễ nhận nhất:
+
+| Bộ màu | Áo | Áo, chỗ tối | Dây buộc tóc |
+|---|---|---|---|
+| Vải Thô | Màu gốc ở bảng trên | | |
+| Khói Lam | (0,64; 0,74; 0,82) | (0,39; 0,47; 0,57) | (0,27; 0,43; 0,60) |
+| Nghệ Vàng | (0,88; 0,68; 0,34) | (0,60; 0,41; 0,20) | (0,60; 0,22; 0,17) |
+| Ngọc Bích | (0,58; 0,79; 0,69) | (0,29; 0,50; 0,47) | (0,85; 0,66; 0,30) |
+| Sen Hồng | (0,89; 0,65; 0,66) | (0,60; 0,36; 0,42) | (0,74; 0,32; 0,42) |
+| Sương Bạc | (0,85; 0,86; 0,85) | (0,56; 0,60; 0,67) | (0,34; 0,50; 0,62) |
 
 **Kẻ địch của S4** (đề xuất 26/12/2026), đều dùng mô hình người chung:
 
@@ -204,6 +215,9 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - **Khung giấy cuộn** (S7-07, đề xuất): bức trướng treo, trục gỗ trên dưới bịt đầu sơn đỏ, nẹp lụa chàm, mặt giấy ngà có đường viền mực; chữ mực tàu, đề mục và dòng cần để ý màu son. Nút là miếng giấy sẫm: đang chọn thì nền son viền cam, đang nhấn thì nền mực, tắt thì nhạt. Chú thích nền mực, chữ sáng.
   - Chín ảnh 9-slice trong `art/ui/` (`khung_cuon`, `khung_chu_thich`, `nut_giay*`, `con_truot*`), vẽ bằng script theo bảng màu chính; dựng lại: `<godot> --headless --path . --script tools/art/build_ui.gd`. Sửa thẳng PNG cũng được, nhưng chạy lại script là mất.
   - Mọi cặp chữ và nền có độ tương phản từ 4,5 trở lên (`test_menus` đo).
+- **Tinh Đồ** (S8-07, đề xuất): nền trời đêm có dải sông sao, tinh bàn đồng có vạch chia, tám icon thuộc tính xếp vòng tròn theo thứ tự chuẩn, bắt đầu từ đỉnh. Ngôi đang chọn có vòng sáng; điểm vừa thêm màu cam. Bảng chỉ số bên phải vẫn là khung giấy cuộn.
+  - Icon 16×16 (`icon_<thuộc tính>.png`), nền 960×540 và tinh bàn, mọi màu lấy từ bảng màu; dựng lại: `<godot> --headless --path . --script tools/art/build_star_chart.gd`.
+  - Hình của tám icon: khúc xương (Căn Cốt), mắt mở (Thần Thức), ngọn núi (Nại Lực), nắm đấm (Lực Đạo), lông vũ (Thân Pháp), sách mở (Ngộ Tính), hoa sen (Tín Niệm), đồng tiền (Cơ Duyên).
 - **HUD** (S5, đề xuất): ba thanh ở góc trái trên; ô hồ lô và phép ở góc trái dưới, Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 
 ## 8. Hiệu ứng

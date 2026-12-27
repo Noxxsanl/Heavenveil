@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
 > **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
-> **Cập nhật:** 26/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+> **Cập nhật:** 27/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
 
 ## 1. Nguyên tắc
 
@@ -173,17 +173,18 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `linh_dai_rested(linh_dai_id)`; rỗng như trên | GameState (`rest_at()`; LinhDai và lúc hồi sinh gọi) | Player (hồi đầy), EnemySpawner (hồi sinh quái), SaveManager (tự lưu) | S5 |
 | `linh_dai_discovered(linh_dai_id)` | GameState (`discover_linh_dai()`; LinhDai gọi) | QuestManager, HUD (thông báo, S11) | S5 |
 | `enemy_killed(enemy_id, role)` | EnemyBase (Linh Thạch cộng thẳng qua `GameState.add_linh_thach()`, vì số tính từ `EnemyData` của nó) | Vạn Thú Lục, QuestManager | S5 |
-| `enemy_staggered(enemy_id)` | PoiseComponent của địch | Thiên Phú dạng hook | S8 |
+| `enemy_staggered(enemy_id)` | EnemyBase (nghe `broken` của `PoiseComponent`, vì component không biết ID) | `TalentsComponent` | S8 |
 | `boss_fight_started(boss)` | `BossArena`: cửa sương vừa đóng | HUD (thanh máu boss) | S5 |
 | `boss_fight_ended(boss_id)` | `BossArena`: boss chết, hoặc người chơi hồi sinh | HUD | S5 |
 | `boss_defeated(boss_id)` | BossBase (tự đặt cờ `boss_id` trong `GameState`) | QuestManager; `BossArena` nghe thẳng signal `died` của boss | S5 |
 | `linh_thach_changed(total)` | GameState | HUD | S5 |
 | `flask_changed(charges, maximum)` | GameState | HUD | S5 |
-| `tan_niem_recovered(amount)` | GameState (`recover_tan_niem()`; TanNiem gọi) | Thiên Phú dạng hook | S5 |
+| `tan_niem_recovered(amount)` | GameState (`recover_tan_niem()`; TanNiem gọi) | `TalentsComponent` (khi nối hook `heal_on_tan_niem`, Giai đoạn 3) | S5 |
+| `character_changed()`: thuộc tính, cảnh giới, Thiên Phú, hoặc cả nhân vật vừa đổi | GameState | Player (lấy lại chỉ số, Thiên Phú, bộ màu) | S8 |
 | `item_collected(item_id, count)` | GameState | QuestManager, HUD (thông báo nhặt) | S9 |
 | `item_removed(item_id, count)` | GameState | QuestManager | S11 |
-| `level_up(new_level)` | GameState | HUD | S8 |
-| `realm_advanced(realm_id)` | GameState | HUD, QuestManager | S8 |
+| `level_up(new_level)` | GameState (`raise_attributes()`), sau `character_changed` | HUD (thông báo, tiếng thắp sao) | S8 |
+| `realm_advanced(realm_id)` | GameState (`advance_realm()`), sau `character_changed` | HUD (thông báo, tiếng đột phá), QuestManager | S8 |
 | `npc_talked(npc_id)` | NPC | QuestManager | S11 |
 | `dialogue_choice(choice_id)` | File thoại (lệnh `do`) | QuestManager | S11 |
 | `area_entered(area_id)` | SceneManager, vùng kích hoạt | QuestManager, AudioManager | S11 |
@@ -221,6 +222,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `Targeting` (`combat/`) | Player | Hướng tự nhắm mềm; mục tiêu đang khóa. Mục tiêu là `Hurtbox`, nên vật nào đánh được thì nhắm được | `target_changed(target)` | S4 |
 | `ManaComponent` | Player | Linh Lực; chỉ hồi khi đánh trúng và khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
 | `StatsComponent` | Player | 8 thuộc tính, modifier theo nguồn, chỉ số dẫn xuất; `value(tên)` cho giá trị cuối | `stats_changed` | S7 |
+| `TalentsComponent` | Player | Thiên Phú đang có: modifier đưa vào `StatsComponent`, hook thì nghe `EventBus` rồi tự làm; `apply(danh_sách)` thay cả danh sách | — | S8 |
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
@@ -322,7 +324,7 @@ Code: `autoload/time_scale.gd`.
 
 | Class | Kế thừa | Thư mục | Tab bảng tính | Từ sprint |
 |---|---|---|---|---|
-| `ItemData` | Resource | `materials/`, `key_items/` | `materials`, `key_items` | S7 |
+| `ItemData` | Resource | `materials/`, `key_items/`; `consumables/` tới S10 | `materials`, `key_items` | S7; có dòng từ S8 |
 | `WeaponData` | ItemData | `weapons/` | `weapons` | S7 |
 | `ArmorData` | ItemData | `armors/` | `armors` | S7 |
 | `TalismanData` | ItemData | `talismans/` | `talismans` | S7 |
@@ -335,6 +337,7 @@ Code: `autoload/time_scale.gd`.
 | `OriginData` | Resource | `origins/` | `origins` | S7 |
 | `TalentData` | Resource | `talents/` | `talents` | S8 |
 | `RealmData` | Resource | `realms/` | `realms` | S8 |
+| `PaletteData` | Resource | `palettes/` | Tạo trong editor | S8 |
 | `RecipeData` | Resource | `recipes/` | `recipes` | S10 |
 | `LootTableData` | Resource | `loot/` | `loot` | S10 |
 | `VendorData` | Resource | `vendors/` | `vendors` | S10 |
@@ -354,7 +357,8 @@ Code: `autoload/time_scale.gd`.
 - Có thay đổi → `StatsComponent` tính lại → phát `stats_changed` → Health, Stamina, Mana cập nhật giá trị tối đa; giá trị hiện tại giữ nguyên, chỉ cắt bớt nếu vượt mức tối đa mới.
 - Tám thuộc tính cũng nhận modifier, và chỉ số dẫn xuất tính theo thuộc tính đã cộng. Riêng cấp tính từ điểm gốc (`points()`), vì đồ mặc trên người không làm lên cấp.
 - Công thức nằm ở `StatScaling` (hàm static, không cần scene), số ở `BalanceConfig`. Công của người chơi: `player.attack_power()`; thay đồ: `player.equip(ô, món)`, ô trống thì đưa `null`.
-- Chỉ số `_mult` và `flask_max` đã tính ra giá trị, nhưng tới sprint cần mới nối vào trận: Thiên Phú (S8), kiểu né, pháp khí (S9), đan, hồ lô (S10).
+- Nhân vật nằm trong `GameState`, `Player` chỉ đọc: `character_changed` tới thì `Player` đặt lại thuộc tính, gọi `talents.apply()`, tô lại màu. Muốn xem trước một bộ thuộc tính khác thì dùng một `StatsComponent` riêng và `copy_from()`.
+- Chỉ số đã nối vào trận: `perfect_window_mult`, `art_mana_cost_mult`, `dodge_stamina_mult`, `linh_thach_drop_mult`, `flask_max` (S8), cùng các mức tối đa, phòng ngự, kháng (S7). Các `_mult` còn lại đã tính ra giá trị nhưng tới lúc cần mới nối: kiểu né, pháp khí (S9), đan, hồ lô (S10), Thiên Phú của Khai Cực và Tự Thiên (Giai đoạn 3).
 - Danh sách tên chỉ số dùng được cho modifier: [du-lieu.md](du-lieu.md), mục 6.
 
 ## 12. Physics layer

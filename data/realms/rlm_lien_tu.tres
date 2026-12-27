@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RealmData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/realm_data.gd" id="1_7h1sq"]
+
+[resource]
+script = ExtResource("1_7h1sq")
+id = &"rlm_lien_tu"
+name = "Liên Tú"
+order = 2
+attribute_cap = 40
+spell_slots_bonus = 1
+talent_choices = 3
+required_item = &"key_tinh_hach_ha_ba"

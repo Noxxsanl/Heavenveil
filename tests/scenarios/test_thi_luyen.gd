@@ -211,10 +211,15 @@ func _test_hints() -> void:
 	check(not _text_of(list).contains("Space: Né"), "né ba lần thì dòng đó mất")
 	Settings.rebind(&"cast", _key(KEY_X))
 	check(_text_of(list).contains("X: Pháp"), "đổi phím thì gợi ý đổi theo")
+	GameState.add_linh_thach(638)
+	var raised := GameState.attributes.duplicate()
+	raised[&"can_cot"] += 1
+	GameState.raise_attributes(raised)
 	var file := FileAccess.get_file_as_string(Trial.session_path)
 	check(
 			file.contains("chết lần 1") and file.contains("hết giờ") and file.contains("chọn: keep"),
 			"sổ ghi buổi chơi đủ: chết, hết giờ, lựa chọn")
+	check(file.contains("Kiếm Khách cấp 8") and file.contains("lên cấp 9"), "sổ ghi cả cấp lúc vào và lúc lên cấp")
 
 
 func _enemies() -> Array[EnemyBase]:

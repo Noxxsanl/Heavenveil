@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_q2tlk"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_l7cp4"]
+
+[resource]
+script = ExtResource("2_l7cp4")
+id = &"tln_tan_niem_quy_nguyen"
+name = "Tàn Niệm Quy Nguyên"
+description = "Nhặt lại Tàn Niệm thì hồi {value} Khí Huyết tối đa."
+realm_min = &"rlm_tu_thien"
+hook = &"heal_on_tan_niem"
+hook_value = 0.3

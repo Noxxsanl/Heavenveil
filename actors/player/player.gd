@@ -45,8 +45,6 @@ const ENEMY_MASK := 1 << (ENEMY_LAYER - 1)
 
 ## Hằng số cân bằng: data/balance.tres.
 @export var balance: BalanceConfig
-## Xuất thân: tám thuộc tính và đồ khởi đầu. Trước khi có màn tạo nhân vật (S8) thì luôn là Kiếm Khách.
-@export var origin: OriginData
 
 @export_group("Bộ chiêu")
 ## Chuỗi đòn thường, theo thứ tự nối.
@@ -111,6 +109,7 @@ var _projectiles: Array[Projectile] = []
 @onready var action: ActionPlayer = %ActionPlayer
 @onready var machine: StateMachine = %StateMachine
 @onready var stats: StatsComponent = %Stats
+@onready var talents: TalentsComponent = %Talents
 @onready var health: HealthComponent = %Health
 @onready var stamina: StaminaComponent = %Stamina
 @onready var mana: ManaComponent = %Mana
@@ -136,20 +135,18 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	process_physics_priority = PHYSICS_PRIORITY
 	if (
-			balance == null or origin == null or combo.is_empty() or charged_attack == null
+			balance == null or combo.is_empty() or charged_attack == null
 			or counter_attack == null or execution_attack == null or art == null or spell == null
 	):
-		push_error("Player: chưa gán đủ balance, origin và bộ chiêu")
+		push_error("Player: chưa gán đủ balance và bộ chiêu")
 		process_mode = Node.PROCESS_MODE_DISABLED
 		return
-	stats.setup(origin.attributes())
-	for slot: StringName in origin.start_equipment:
-		# Vài món khởi đầu tới S9 mới có dữ liệu; importer đã cảnh báo
-		if Database.has_data(origin.start_equipment[slot]):
-			equip(slot, Database.get_data(origin.start_equipment[slot]) as ItemData)
+	_sync_character()
+	_wear_start_equipment()
 	stats.stats_changed.connect(_apply_stats)
 	_apply_stats()
 	_refill()
+	EventBus.character_changed.connect(_on_character_changed)
 	EventBus.linh_dai_rested.connect(_on_linh_dai_rested)
 	EventBus.settings_changed.connect(_on_settings_changed)
 	separate_heavy_button = Settings.is_on("gameplay", "heavy_attack_button")
@@ -309,6 +306,21 @@ func attack_power() -> float:
 	return stats.weapon_power(weapon()) if weapon() != null else 0.0
 
 
+## Linh Lực của Bí Kỹ đang lắp, đã tính Thiên Phú. Làm tròn để số trên HUD đúng bằng số bị trừ.
+func art_cost() -> float:
+	return roundf(art.mana_cost * stats.value(&"art_mana_cost_mult"))
+
+
+## Thể Lực mỗi lần né.
+func dodge_cost() -> float:
+	return balance.dodge_stamina * stats.value(&"dodge_stamina_mult")
+
+
+## Cửa sổ Né Chuẩn, giây tính từ lúc bắt đầu né.
+func perfect_window() -> float:
+	return balance.perfect_window * stats.value(&"perfect_window_mult")
+
+
 ## Bắt đầu một đòn theo hướng facing. charge: phần tụ lực 0..1.
 func start_attack(attack: AttackData, charge: float) -> void:
 	_hitbox.element = weapon().element if weapon() != null else &"vat_ly"
@@ -420,6 +432,33 @@ func set_invincible(on: bool) -> void:
 	hurtbox.invulnerable = on or health.is_dead()
 
 
+## Lấy thuộc tính, Thiên Phú, bộ màu của nhân vật từ GameState.
+func _sync_character() -> void:
+	stats.setup(GameState.attributes)
+	talents.apply(GameState.talents)
+	var palette := Database.get_data(GameState.palette_id) as PaletteData
+	if palette != null:
+		model.recolor(palette.colors)
+
+
+## Mặc đồ của xuất thân, đeo tín vật nếu nó là ngọc bội. Từ S9 thì đồ nằm trong túi của GameState.
+func _wear_start_equipment() -> void:
+	var start_equipment := GameState.origin().start_equipment
+	for slot: StringName in start_equipment:
+		# Vài món khởi đầu tới S9 mới có dữ liệu; importer đã cảnh báo
+		if Database.has_data(start_equipment[slot]):
+			equip(slot, Database.get_data(start_equipment[slot]) as ItemData)
+	if GameState.keepsake.begins_with("tsm_"):
+		equip(&"talisman_1", Database.get_data(GameState.keepsake) as ItemData)
+
+
+## Lên cấp, đột phá, tẩy tủy. Làm ở Linh Đài thì hồi đầy theo mức mới; ngoài đó phần đang có giữ nguyên.
+func _on_character_changed() -> void:
+	_sync_character()
+	if machine.current != null and machine.current.name == &"Rest":
+		_refill()
+
+
 ## Chỉ số vừa đổi: đổi mức tối đa, phần đang có giữ nguyên.
 func _apply_stats() -> void:
 	health.set_maximum(stats.value(&"max_health"))
@@ -428,6 +467,7 @@ func _apply_stats() -> void:
 	hurtbox.defense = stats.value(&"defense")
 	for resist: StringName in StatNames.RESISTS:
 		hurtbox.resists[StringName(resist.trim_prefix("resist_"))] = stats.value(resist)
+	GameState.set_flask_bonus(roundi(stats.value(StatNames.FLASK_MAX)))
 
 
 func _refill() -> void:

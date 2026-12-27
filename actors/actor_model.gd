@@ -32,6 +32,8 @@ var _yaw_rate := 0.0
 var _fade_from: Array[Transform3D] = []
 var _fade_time := 0.0
 var _fade_left := 0.0
+# Mảnh của mô hình → vật liệu trước lần recolor() đầu tiên
+var _original_materials: Dictionary[MeshInstance3D, ShaderMaterial] = {}
 
 
 func _ready() -> void:
@@ -79,6 +81,28 @@ func snap_facing(facing: Vector3) -> void:
 	_yaw = atan2(-facing.x, -facing.z)
 	_yaw_rate = 0.0
 	global_rotation.y = _yaw
+
+
+## Đổi màu albedo của các vật liệu có tên này (robe, skin, hair…). Mỗi mô hình có bản vật liệu riêng, nên
+## mô hình khác dùng chung scene không đổi theo. Gọi lại bao nhiêu lần cũng được; tên không có trong
+## colors thì về màu gốc.
+func recolor(colors: Dictionary[StringName, Color]) -> void:
+	if _original_materials.is_empty():
+		for node: Node in find_children("*", "MeshInstance3D", true, false):
+			var part := node as MeshInstance3D
+			if part.material_override is ShaderMaterial:
+				_original_materials[part] = part.material_override
+	var tinted: Dictionary[Material, ShaderMaterial] = {}
+	for part: MeshInstance3D in _original_materials:
+		var original := _original_materials[part]
+		var material_name := StringName(original.resource_name)
+		if not colors.has(material_name):
+			part.material_override = original
+			continue
+		if not tinted.has(original):
+			tinted[original] = original.duplicate() as ShaderMaterial
+			tinted[original].set_shader_parameter(&"albedo", colors[material_name])
+		part.material_override = tinted[original]
 
 
 ## Lớp con: nhịp bước tiến theo quãng đường, chưa đặt khớp nào.

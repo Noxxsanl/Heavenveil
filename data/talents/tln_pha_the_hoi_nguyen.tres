@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_0embu"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_kkwlh"]
+
+[resource]
+script = ExtResource("2_kkwlh")
+id = &"tln_pha_the_hoi_nguyen"
+name = "Phá Thế Hồi Nguyên"
+description = "Mỗi lần địch bị Phá Thế thì hồi {value} Khí Huyết tối đa."
+realm_min = &"rlm_ngung_ha"
+hook = &"heal_on_stagger"
+hook_value = 0.05

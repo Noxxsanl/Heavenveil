@@ -1,32 +1,39 @@
 class_name RestMenu
-extends CanvasLayer
-## Menu Linh Đài: mở khi người chơi ngồi nghỉ, đóng thì đứng dậy. Hiện chỉ có "Rời đi"; thắp sao, chuẩn
-## bị, truyền tống thêm vào từ S8 (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 3).
+extends GameMenu
+## Menu Linh Đài: mở khi người chơi ngồi nghỉ, đóng thì đứng dậy. Có Thắp sao và Rời đi; Đột phá, Tẩy tủy
+## vào menu khi có túi đồ, vì cần vật phẩm (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 3).
 
 @export var player: Player
 
 @onready var _title: Label = %Title
+@onready var _star_chart_button: Button = %StarChartButton
 @onready var _leave: Button = %Leave
+@onready var _star_chart: StarChart = %StarChart
 
 
-func _ready() -> void:
-	visible = false
+func _setup() -> void:
 	if player == null:
 		push_error("%s: chưa gán player" % get_path())
 		return
-	player.rest_started.connect(_open)
-	player.rest_ended.connect(hide)
+	first_focus = _star_chart_button
+	_star_chart.player = player
+	player.rest_started.connect(_on_rest_started)
+	player.rest_ended.connect(_on_rest_ended)
+	_star_chart_button.pressed.connect(open_child.bind(_star_chart))
 	_leave.pressed.connect(player.end_rest)
 
 
-## Nút quay lại của tay cầm, Esc: cũng là rời đi.
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed(&"ui_cancel"):
-		get_viewport().set_input_as_handled()
-		player.end_rest()
+## Nút quay lại của tay cầm, Esc: cũng là rời đi. Đứng dậy rồi menu mới đóng.
+func _go_back() -> void:
+	player.end_rest()
 
 
-func _open(place_name: String) -> void:
+func _on_rest_started(place_name: String) -> void:
 	_title.text = place_name
-	visible = true
-	_leave.grab_focus()
+	open()
+
+
+## Đứng dậy vì lý do gì thì cũng đóng cả Tinh Đồ đang mở.
+func _on_rest_ended() -> void:
+	_star_chart.close()
+	close()

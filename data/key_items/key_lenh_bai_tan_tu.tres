@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_36vjg"]
+
+[resource]
+script = ExtResource("1_36vjg")
+id = &"key_lenh_bai_tan_tu"
+name = "Lệnh Bài Tán Tu"
+description = "Gọi một tán tu đến giúp đánh ba lần."

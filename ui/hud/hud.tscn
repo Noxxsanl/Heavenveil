@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ho_lo_can.wav" id="8_empty"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_linh_thach.wav" id="9_stone"]
 [ext_resource type="PackedScene" path="res://ui/hud/boss_bar.tscn" id="10_boss"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_thap_sao.wav" id="11_level_up"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_dot_pha.wav" id="12_realm"]
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
 offsets = PackedFloat32Array(0.45, 0.72, 1)
@@ -279,6 +281,36 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 36
 text = "0"
 vertical_alignment = 1
+
+[node name="Notice" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 168.0
+offset_right = 400.0
+offset_bottom = 232.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"TitleLabel"
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelUpSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("11_level_up")
+bus = &"SFX"
+
+[node name="RealmSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("12_realm")
+bus = &"SFX"
 
 [node name="EmptySound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true

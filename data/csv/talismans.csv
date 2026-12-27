@@ -1,2 +1,2 @@
 id,name,description,icon,price,grade,weight,modifiers,hook
-tsm_huyet_ngoc,Huyết Ngọc Bội,,,,,0.5,max_health:+5%,
+tsm_huyet_ngoc,Huyết Ngọc Bội,Khí Huyết tối đa tăng 5%.,,,,0.5,max_health:+5%,

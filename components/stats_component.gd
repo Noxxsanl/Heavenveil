@@ -25,6 +25,13 @@ func setup(starting: Dictionary[StringName, int]) -> void:
 	_recalculate()
 
 
+## Chép thuộc tính và mọi modifier của bộ khác, để tính thử mà không đụng tới bộ thật.
+func copy_from(other: StatsComponent) -> void:
+	_points = other._points.duplicate()
+	_modifiers = other._modifiers.duplicate()
+	_recalculate()
+
+
 func set_attribute(attribute: StringName, amount: int) -> void:
 	if not StatNames.ATTRIBUTES.has(attribute):
 		push_error("StatsComponent: không có thuộc tính %s" % attribute)

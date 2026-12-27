@@ -27,7 +27,7 @@ func run() -> void:
 func _test_scroll_theme() -> void:
 	print("Theme giấy cuộn")
 	var scroll := load("res://ui/theme/scroll_theme.tres") as Theme
-	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "tools/bug_report"]:
+	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "ui/menus/breakthrough_menu", "ui/star_chart/star_chart", "tools/bug_report"]:
 		var menu := (load("res://%s.tscn" % path) as PackedScene).instantiate()
 		check((menu.find_child("Panel") as PanelContainer).theme == scroll, "%s dùng khung giấy cuộn" % path)
 		menu.free()
@@ -38,7 +38,16 @@ func _test_scroll_theme() -> void:
 		"ghi chú": [scroll.get_color(&"font_color", &"NoteLabel"), paper],
 		"dòng cần để ý": [scroll.get_color(&"font_color", &"StrongLabel"), paper],
 		"chú thích": [scroll.get_color(&"font_color", &"TooltipLabel"), _middle_of(scroll.get_stylebox(&"panel", &"TooltipPanel"))],
+		"chỉ số tăng": [StarChart.UP_COLOR, paper],
+		"chỉ số giảm": [StarChart.DOWN_COLOR, paper],
 	}
+	var text_box := (scroll.get_stylebox(&"normal", &"LineEdit") as StyleBoxFlat).bg_color
+	rows["ô nhập"] = [scroll.get_color(&"font_color", &"LineEdit"), text_box]
+	var hint := scroll.get_color(&"font_placeholder_color", &"LineEdit")
+	rows["ô nhập, chữ gợi ý"] = [text_box.lerp(Color(hint, 1.0), hint.a), text_box]
+	# Chữ quanh vòng sao nằm trên đĩa và nền trời; lấy chỗ sáng nhất của nền
+	for color: Color in [StarRing.TEXT_COLOR, StarRing.CHOSEN_COLOR, StarRing.RAISED_COLOR]:
+		rows["Tinh Đồ #%s" % color.to_html(false)] = [color, _brightest_of("res://art/ui/nen_tinh_do.png", 0.99)]
 	for style: String in ["normal", "hover", "focus", "pressed", "disabled"]:
 		var font := &"font_color" if style == "normal" else StringName("font_%s_color" % style)
 		rows["nút " + style] = [scroll.get_color(font, &"Button"), _middle_of(scroll.get_stylebox(style, &"Button"))]
@@ -52,6 +61,17 @@ func _middle_of(box: StyleBox) -> Color:
 	var path := (box as StyleBoxTexture).texture.resource_path
 	var image := Image.load_from_file(ProjectSettings.globalize_path(path))
 	return image.get_pixelv(Vector2i(image.get_size() * 0.5))
+
+
+## Màu của ảnh mà chừng này phần điểm ảnh tối hơn hoặc bằng nó; bỏ phần còn lại vì là mấy chấm sao.
+func _brightest_of(path: String, part: float) -> Color:
+	var image := Image.load_from_file(ProjectSettings.globalize_path(path))
+	var colors: Array[Color] = []
+	for y: int in range(0, image.get_height(), 4):
+		for x: int in range(0, image.get_width(), 4):
+			colors.append(image.get_pixel(x, y))
+	colors.sort_custom(func(a: Color, b: Color) -> bool: return a.get_luminance() < b.get_luminance())
+	return colors[int(part * (colors.size() - 1))]
 
 
 func _contrast(a: Color, b: Color) -> float:
@@ -168,6 +188,8 @@ func _test_rest() -> void:
 	print("Đang nghỉ ở Linh Đài")
 	player.start_rest("Thử")
 	await ticks(5)
+	check(focus_name() == "StarChartButton", "focus ở Thắp sao: %s" % focus_name())
+	await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)
 	check(await wait_state(["Idle"], 60) >= 0, "tay cầm: A ở nút Rời đi là đứng dậy")
 	player.start_rest("Thử")
@@ -192,8 +214,8 @@ func _test_main_menu() -> void:
 	root.add_child(menu)
 	await ticks(3)
 	check(focus_name() == "Arena", "focus ở Thí Luyện: %s" % focus_name())
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_DPAD_DOWN)
+	for i: int in 3:
+		await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)
 	check((menu.get_node("%SettingsMenu") as SettingsMenu).visible, "mở được Cài đặt")
 	await _pad(JOY_BUTTON_B)

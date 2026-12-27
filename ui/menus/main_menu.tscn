@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://ui/menus/settings_menu.tscn" id="2_settings"]
 [ext_resource type="Script" path="res://tools/debug_keys.gd" id="3_debug"]
 [ext_resource type="Texture2D" path="res://art/ui/nen_man_hinh_chinh.png" id="4_back"]
+[ext_resource type="PackedScene" path="res://ui/menus/character_menu.tscn" id="5_character"]
 
 [sub_resource type="Gradient" id="Gradient_shade"]
 offsets = PackedFloat32Array(0, 0.38, 0.75)
@@ -52,9 +53,9 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 140.0
-offset_top = -260.0
+offset_top = -290.0
 offset_right = 620.0
-offset_bottom = 260.0
+offset_bottom = 290.0
 grow_vertical = 2
 theme_override_constants/separation = 16
 alignment = 1
@@ -81,6 +82,11 @@ text = "Thí Luyện (10 phút)"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Đánh Hà Bá"
+
+[node name="Create" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tạo nhân vật"
 
 [node name="Settings" type="Button" parent="Panel"]
 unique_name_in_owner = true
@@ -140,6 +146,9 @@ theme_override_constants/outline_size = 8
 text = "F8: báo lỗi, góp ý"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+
+[node name="CharacterMenu" parent="." instance=ExtResource("5_character")]
 unique_name_in_owner = true
 
 [node name="DebugKeys" type="Node" parent="."]

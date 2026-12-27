@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_31phw"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_n1l6k"]
+
+[sub_resource type="Resource" id="Resource_e3fru"]
+script = ExtResource("1_31phw")
+stat = &"art_mana_cost_mult"
+kind = 1
+value = -0.2
+
+[resource]
+script = ExtResource("2_n1l6k")
+id = &"tln_tiet_linh"
+name = "Tiết Linh"
+description = "Bí Kỹ tốn ít Linh Lực hơn {value}."
+realm_min = &"rlm_lien_tu"
+modifiers = Array[ExtResource("1_31phw")]([SubResource("Resource_e3fru")])

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_2kll4"]
+
+[resource]
+script = ExtResource("1_2kll4")
+id = &"key_tinh_hach_ha_ba"
+name = "Tinh Hạch Hà Bá"
+description = "Lõi của Hắc Thủy Hà Bá, dùng để đột phá Liên Tú."

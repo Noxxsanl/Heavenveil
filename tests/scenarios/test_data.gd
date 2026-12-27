@@ -9,6 +9,8 @@ const WAITING: Array[String] = [
 	# S9-08: Bí Kỹ, phép, pháp khí
 	"art_ba_dao_tram", "art_phong_bo", "art_kim_cang_quyen", "art_huyet_anh", "art_luu_van_kiem_y",
 	"spl_kim_quang_ho_the", "cat_phat_tran", "cat_trang_hat",
+	# Giai đoạn 3: ba cảnh giới sau Liên Tú
+	"rlm_ngung_ha", "rlm_khai_cuc", "rlm_tu_thien",
 ]
 
 var _folder := "user://thu_nhap_%d" % OS.get_process_id()

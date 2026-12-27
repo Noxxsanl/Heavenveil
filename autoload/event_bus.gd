@@ -16,6 +16,9 @@ signal linh_dai_rested(linh_dai_id: StringName)
 signal linh_dai_discovered(linh_dai_id: StringName)
 @warning_ignore("unused_signal")
 signal enemy_killed(enemy_id: StringName, role: StringName)
+## Địch vừa bị Phá Thế.
+@warning_ignore("unused_signal")
+signal enemy_staggered(enemy_id: StringName)
 ## Trận boss bắt đầu; boss là BossBase.
 @warning_ignore("unused_signal")
 signal boss_fight_started(boss: Node)
@@ -30,6 +33,13 @@ signal linh_thach_changed(total: int)
 signal flask_changed(charges: int, maximum: int)
 @warning_ignore("unused_signal")
 signal tan_niem_recovered(amount: int)
+## Thuộc tính, cảnh giới, Thiên Phú hoặc cả nhân vật vừa đổi: Player đọc lại từ GameState.
+@warning_ignore("unused_signal")
+signal character_changed()
+@warning_ignore("unused_signal")
+signal level_up(new_level: int)
+@warning_ignore("unused_signal")
+signal realm_advanced(realm_id: StringName)
 ## Người chơi vừa đổi một cài đặt. section là "input" thì key là tên hành động, hoặc rỗng khi khôi phục cả bộ.
 @warning_ignore("unused_signal")
 signal settings_changed(section: String, key: String)

@@ -6,6 +6,10 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Thêm
 
+- 27/12/2026: tạo nhân vật từ màn hình chính (S8-01, S8-02): sáu xuất thân, năm tín vật, sáu bộ màu xem trước bằng chính mô hình, tên gõ được tiếng Việt.
+- 27/12/2026: Tinh Đồ ở Linh Đài (S8-03, S8-07): dùng Linh Thạch thắp sao để lên cấp, xem trước giá và mọi chỉ số trước khi xác nhận.
+- 27/12/2026: cảnh giới Điểm Tinh, Liên Tú và mười hai Thiên Phú (S8-04, S8-05, S8-08); sáu cái đầu đã có tác dụng trong trận. Đột phá, tẩy tủy (S8-06) đang mở bằng console, vào menu Linh Đài khi có túi đồ.
+- 27/12/2026: hai âm tạm `sfx_thap_sao`, `sfx_dot_pha`; hai bài thử `test_character`, `test_progress`; lệnh console `breakthrough`, `talent`, `respec`.
 - 26/12/2026: lớp dữ liệu (S7-01 đến S7-03, S7-08): vũ khí, giáp, ngọc bội, xuất thân, nhiệm vụ, phe là Resource; số liệu gốc nằm ở `data/csv/`, importer trong `tools/data/` ghi ra `.tres` và báo đúng ô sai. Bảng tính `docs/bang-can-bang.xlsx` có sẵn công thức công vũ khí, đường cong chỉ số, kinh tế, thời lượng đòn. Autoload `Database` tra dữ liệu theo ID.
 - 26/12/2026: sáu xuất thân, mười vũ khí, Áo Tử Tù, Huyết Ngọc Bội dưới dạng dữ liệu; chưa có màn chọn (S8) và túi đồ (S9).
 - 26/12/2026: `StatsComponent`, `StatScaling`: tám thuộc tính, chỉ số dẫn xuất, vũ khí ăn theo thuộc tính, modifier cộng và gỡ theo nguồn (S7-04, S7-05).
@@ -14,6 +18,8 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 27/12/2026: hết trận mà chơi lại thì giữ nhân vật, cấp và Linh Thạch; Kiếm Khách mặc định của Thí Luyện và trận Hà Bá thì về cấp 8.
+- 27/12/2026: đang gõ chữ trong menu hay khung F8 thì chuột rê qua nút khác không làm mất ô gõ.
 - 26/12/2026: các menu dùng khung giấy cuộn, nút giấy và chú thích mới (S7-07).
 - 26/12/2026: chỉ số người chơi tính từ xuất thân và đồ đang mặc, thay cho `data/player_stats.tres`; con số lúc bắt đầu không đổi.
 

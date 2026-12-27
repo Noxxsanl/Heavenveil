@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức bus, cách phát âm thanh trong code, quy ước file, danh sách SFX và nhạc cần cho tới hết Giai đoạn 2. Mục 10–12 là sản phẩm của việc S2-09 (moodboard nhạc và danh sách SFX).
 > **Dùng khi:** S2-09; S3 (âm vung, âm trúng đòn tạm); S5 (`AudioManager`, S5-09); S6 (âm UI); S12 (cài đặt âm lượng).
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Hướng âm thanh
 
@@ -166,7 +166,7 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_linh_dai` | Thắp, nghỉ ở Linh Đài | S5 | 1 | Tạm (26/12/2026) |
 | `sfx_tan_niem_nhat` | Nhặt lại Tàn Niệm | S5 | 1 | Tạm (26/12/2026) |
 | `sfx_linh_thach` | Nhận Linh Thạch | S5 | 1 | Tạm (26/12/2026) |
-| `sfx_thap_sao`, `sfx_dot_pha` | Thắp sao trên Tinh Đồ; đột phá cảnh giới | S8 | 1 mỗi loại | |
+| `sfx_thap_sao`, `sfx_dot_pha` | Thắp sao trên Tinh Đồ; đột phá cảnh giới | S8 | 1 mỗi loại | Tạm (27/12/2026) |
 | `sfx_doi_vu_khi` | Đổi vũ khí | S9 | 1 | |
 | `sfx_nhat_thiem` | Bí Kỹ Nhất Thiểm (Bí Kỹ khác dùng tạm âm này) | S5, làm sớm từ S9 | 1 | Tạm (26/12/2026) |
 | `sfx_hoa_phu_ban`, `sfx_hoa_phu_no` | Thi triển Hỏa Phù; cầu lửa nổ (Pháp khác dùng tạm) | S5, làm sớm từ S9 | 1 mỗi loại | Tạm (26/12/2026) |

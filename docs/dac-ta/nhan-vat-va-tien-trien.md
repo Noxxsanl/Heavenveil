@@ -3,7 +3,7 @@
 > **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring" và "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S5 và S8.
 > **Số liệu:** công thức và chỉ số dẫn xuất ở [du-lieu.md](../du-lieu.md), mục 5. Tên Thiên Phú, tên NPC trong tài liệu này là tên tạm.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Tạo nhân vật (S8-01)
 
@@ -23,30 +23,35 @@
 - Thuộc tính khởi đầu: bảng CSV trong tài liệu thiết kế. Khí Huyết, Linh Lực, Thể Lực, Tải trọng: [du-lieu.md](../du-lieu.md), mục 5.3.
 - Mọi xuất thân mặc **Áo Tử Tù** (`arm_tu_tu_than`, phòng ngự 6, nặng 4), vì Vô Danh mở đầu là tử tù. Giáp không đổi ngoại hình (thiết kế), nên không phải vẽ thêm. Phòng ngự ở bảng trên = 20 + cấp + 6.
 - Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem`: đại đao, côn, song đoản tạm dùng animation kiếm với số liệu riêng ([du-lieu.md](../du-lieu.md), mục 4.3). Bá Đao Trảm, Huyết Ảnh tạm dùng lại animation có sẵn.
-- Chưa có Mở đầu (Giai đoạn 3), nên nhân vật mới bắt đầu ở cảnh giới **Điểm Tinh**, đứng ở Linh Đài đầu tiên của bản đồ thử.
+- Chưa có Mở đầu (Giai đoạn 3), nên nhân vật mới bắt đầu ở cảnh giới **Điểm Tinh**. Bản đồ thử có từ S12; tới đó, tạo xong thì vào `test_boss_ha_ba`, ở chỗ vào khu.
+- Pháp khí, phép, Bí Kỹ khởi đầu của bốn xuất thân có dữ liệu từ S9. Tới đó, mọi xuất thân dùng Nhất Thiểm và Hỏa Phù; màn chọn chỉ liệt kê món đã có.
 
 **Tín vật** (chọn 1):
 
 | Tín vật | ID | Tác dụng | Có hiệu lực từ |
 |---|---|---|---|
 | Linh Quả Tử | `key_linh_qua_tu` | +1 lượt hồ lô, dùng ngay khi tạo nhân vật | S8 |
-| Huyết Ngọc Bội | `tsm_huyet_ngoc` | Ngọc bội +5% Khí Huyết, tự đeo vào ô ngọc bội | S9 (khi có ô trang bị) |
+| Huyết Ngọc Bội | `tsm_huyet_ngoc` | Ngọc bội +5% Khí Huyết, tự đeo vào ô ngọc bội | S8 (đeo sẵn; tháo, đổi được từ S9) |
 | Túi 2.000 Linh Thạch | `con_tui_linh_thach` | Dùng thì nhận 2.000 Linh Thạch | S10 (khi có đồ tiêu hao) |
 | Lệnh Bài Tán Tu | `key_lenh_bai_tan_tu` | Gọi một tán tu giúp đánh 3 lần | Giai đoạn 3; tới đó chỉ là vật phẩm truyện |
 | Chìa Đá Cổ | `key_chia_da_co` | Mở sớm một cửa bí cảnh | Giai đoạn 3; tới đó chỉ là vật phẩm truyện |
 
-S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ thống. Lưu game có từ S12, nên không phải lo save cũ thiếu vật phẩm.
+S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ thống; ba món còn lại, màn chọn ghi rõ là chưa dùng được trong bản này. Lưu game có từ S12, nên không phải lo save cũ thiếu vật phẩm.
 
 **Tên**
 
 - `LineEdit` tối đa 16 ký tự, gõ được tiếng Việt có dấu; bỏ khoảng trắng đầu và cuối; để trống thì dùng "Vô Danh".
-- Nếu bộ gõ tiếng Việt lỗi trong game (rủi ro của S8): cho đặt tên không dấu và có nút chọn từ danh sách tên gợi ý.
+- Có sẵn dòng chọn từ bảy tên gợi ý, cho tay cầm và khi bộ gõ tiếng Việt trục trặc (rủi ro của S8). Tên đã gõ đứng đầu dòng này, nên lỡ bấm sang tên khác vẫn lấy lại được.
+- Đang gõ thì chuột rê qua nút khác không làm mất ô tên.
+
+**Giữ nhân vật** (S8, đề xuất): tới khi có lưu game (S12), nhân vật nằm trong `GameState` tới lúc tắt game. Về màn hình chính rồi chọn "Tạo nhân vật" lần nữa là làm lại từ đầu. Hết trận mà chơi lại thì giữ nhân vật, cấp, Thiên Phú và Linh Thạch, chỉ khu và boss về như cũ (`GameState.restart()`). "Thí Luyện" và "Đánh Hà Bá" ở màn hình chính luôn dùng Kiếm Khách mặc định, và mỗi trận mới nhân vật này về lại cấp 8, để kết quả chơi thử của cổng M1 so được với nhau. Trong một trận thì vẫn thắp sao được; sổ ghi buổi chơi ghi lại từng lần lên cấp.
 
 ## 2. Đổi bảng màu (S8-02)
 
 - Nhân vật là mô hình 3D toon (QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)); mỗi vùng đổi màu (tóc, da, áo) là một vật liệu riêng. Một bộ màu là một hàng màu cho các vật liệu đó; chọn bộ nào thì gán `albedo` của các vật liệu tương ứng.
-- Đề xuất 6 bộ màu; màn tạo nhân vật xem trước bằng chính mô hình trong game.
-- **Lưu ý:** vật liệu nằm trong scene `HumanModel`, dùng chung cho mọi bản thể; đổi màu thì `duplicate()` vật liệu trước khi gán. Shader thay màu và phương án xuất sẵn sprite cho từng bộ màu (ghi chú S8) không còn cần.
+- Đề xuất 6 bộ màu, là `PaletteData` trong `data/palettes/`: Vải Thô (màu gốc), Khói Lam, Nghệ Vàng, Ngọc Bích, Sen Hồng, Sương Bạc. Màu cụ thể: [phong-cach-art.md](../phong-cach-art.md), mục 3. Màn tạo nhân vật xem trước bằng chính mô hình trong game, đứng quay chậm.
+- Đổi màu bằng `ActorModel.recolor(colors)`: khóa là tên vật liệu gốc; vật liệu không có trong bộ màu thì về màu gốc.
+- **Lưu ý:** vật liệu nằm trong scene `HumanModel`, dùng chung cho mọi bản thể, nên `recolor()` nhân bản vật liệu trước khi gán. Shader thay màu và phương án xuất sẵn sprite cho từng bộ màu (ghi chú S8) không còn cần.
 
 ## 3. Linh Đài (S5)
 
@@ -64,7 +69,7 @@ S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ
 | Mục | Từ sprint | Hiện khi |
 |---|---|---|
 | Thắp sao (lên cấp) | S8 | Luôn hiện |
-| Đột phá | S8 | Có vật phẩm `required_item` của cảnh giới kế tiếp |
+| Đột phá | S9; ở S8 gọi bằng lệnh console `breakthrough` | Có vật phẩm `required_item` của cảnh giới kế tiếp |
 | Tâm Khiếu (đổi phép) | S9 | Luôn hiện |
 | Bí Kỹ (lắp Bí Kỹ) | S9 | Luôn hiện |
 | Hồ lô (dược dẫn) | S10 | Có ít nhất một dược dẫn |
@@ -87,11 +92,13 @@ Code: `Level` (`levels/level.gd`) lo các bước này, trạng thái Tàn Niệ
 ## 5. Lên cấp — màn Tinh Đồ (S8-03)
 
 - 8 chòm sao ứng với 8 thuộc tính, theo thứ tự chuẩn ở [thuat-ngu.md](../thuat-ngu.md), mục 3. Bản Giai đoạn 2 là bản đơn giản: 8 biểu tượng xếp vòng tròn kèm số điểm; sao và hiệu ứng làm ở Giai đoạn 3.
-- Chọn thuộc tính rồi bấm +/− để dồn nhiều điểm trước khi xác nhận. Mỗi điểm thêm là một cấp; giá cấp L → L+1 là C(L) = 2L² + 30L + 270.
+- Vòng sao để nhìn và bấm chuột. Bên cạnh là danh sách tám dòng, để bàn phím và tay cầm chỉ cần đi lên xuống: trái, phải là bớt, thêm điểm (S8, đề xuất).
+- Chọn thuộc tính rồi bấm ◄ ► để dồn nhiều điểm trước khi xác nhận. Mỗi điểm thêm là một cấp; giá cấp L → L+1 là C(L) = 2L² + 30L + 270.
 - Cột xem trước: cấp mới, tổng giá, Linh Thạch còn lại, các chỉ số dẫn xuất thay đổi (tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓). Bậc ăn theo của vũ khí đang cầm cũng đổi theo.
-- Không cho bấm + khi: thiếu Linh Thạch cho cấp kế tiếp (hiện số còn thiếu), hoặc thuộc tính đã chạm trần của cảnh giới.
-- Xác nhận → `GameState.spend_linh_thach(tổng)` → cập nhật thuộc tính → `StatsComponent` tính lại → phát `level_up(new_level)`. Thoát mà không xác nhận thì không đổi gì.
-- Xem trước bằng một bản sao thuộc tính tạm, không sửa thuộc tính thật trước khi xác nhận.
+- Không cho thêm khi: thiếu Linh Thạch cho cấp kế tiếp (hiện số còn thiếu), hoặc thuộc tính đã chạm trần của cảnh giới.
+- Xác nhận → `GameState.raise_attributes(bản nháp)`: xét trần, trừ Linh Thạch, đổi thuộc tính, phát `character_changed` (người chơi tính lại chỉ số, hồi đầy vì đang ngồi ở Linh Đài) rồi `level_up(new_level)`. Thoát mà không xác nhận thì không đổi gì.
+- Xem trước bằng một bản sao thuộc tính và modifier (`StatsComponent.copy_from()`), không sửa thuộc tính thật trước khi xác nhận.
+- Xác nhận xong thì ở lại màn này, để thắp tiếp được ngay.
 
 **Ví dụ để kiểm tra:** Kiếm Khách cấp 8 lên 9 tốn C(8) = 638; lên 10 tốn thêm C(9) = 702, tổng 1.340. Từ 8 lên 20 tốn 12.760 ([du-lieu.md](../du-lieu.md), mục 5.2).
 
@@ -109,7 +116,11 @@ Các cảnh giới sau (thiết kế): Ngưng Hà trần 50, +1 Tâm Khiếu, +1
 
 1. Menu Linh Đài hiện "Đột phá" khi trong túi có `key_tinh_hach_ha_ba`. Túi đồ có từ S9, Tinh Hạch rơi từ Hà Bá từ S10; ở S8 thử bằng lệnh console `breakthrough`, bỏ qua điều kiện vật phẩm.
 2. Chưa có trận Thiên Kiếp (làm ở Giai đoạn 3): hiện hộp xác nhận thay cho trận đấu.
-3. Tiêu Tinh Hạch → đổi cảnh giới → nâng trần thuộc tính, thêm Tâm Khiếu, ô ngọc bội theo bảng → mở màn chọn Thiên Phú → phát `realm_advanced(realm_id)`.
+3. Đồng ý → màn chọn Thiên Phú → chọn xong thì `GameState.advance_realm(talent_id)` đổi một lượt: cảnh giới, trần thuộc tính, Tâm Khiếu, ô ngọc bội, Thiên Phú; rồi phát `realm_advanced(realm_id)`. Tinh Hạch tiêu ngay sau đó, khi màn hình báo `advanced` (nối ở S9–S10).
+
+Chọn Thiên Phú **trước** rồi mới đổi cảnh giới (S8, đề xuất): lùi lại giữa chừng thì chưa mất gì, và không có lúc nào đã đột phá mà chưa có Thiên Phú, nên file lưu không phải ghi trạng thái dở dang.
+
+Vừa bấm đồng ý thì ba Thiên Phú khóa 0,4 giây, để bấm liền tay không chọn nhầm cái đầu.
 
 Khi có Thiên Kiếp: thua thì đánh lại ngay, Tinh Hạch không mất (thiết kế); chỉ tiêu Tinh Hạch khi thắng.
 
@@ -135,6 +146,8 @@ Khi có Thiên Kiếp: thua thì đánh lại ngay, Tinh Hạch không mất (th
 | `tln_tan_niem_quy_nguyen` | Tàn Niệm Quy Nguyên | Tự Thiên | Nhặt Tàn Niệm thì hồi 30% Khí Huyết tối đa | Hook `heal_on_tan_niem`, nghe `tan_niem_recovered` |
 
 - **S8-05 cài 6 Thiên Phú đầu** (Liên Tú và Ngưng Hà). Ở Giai đoạn 2 chỉ đột phá được tới Liên Tú; 3 Thiên Phú của Ngưng Hà thử bằng lệnh console `talent <id>`.
+- Từng chỗ một: `Player.perfect_window()`, `art_cost()` (làm tròn tới 1 Linh Lực, để số trên HUD đúng bằng số bị trừ), `dodge_cost()`; Linh Thạch rơi nhân ở `EnemyBase`; lượt hồ lô qua `GameState.set_flask_bonus()`, đột phá xong thì rót đầy. Hook nằm ở `TalentsComponent`.
+- Sáu cái sau (Khai Cực, Tự Thiên) đã có dữ liệu nhưng chưa nối vào trận, làm ở Giai đoạn 3 cùng hai cảnh giới đó. Riêng Huyết Khí Sung Mãn đã chạy, vì `max_health` nối sẵn từ S7.
 - Năm ví dụ trong tài liệu thiết kế đều có trong bảng (hồ lô, Né Chuẩn, Bí Kỹ, hồi máu khi Phá Thế, Linh Thạch).
 
 ## 8. Tẩy Tủy Đan (S8-06)
@@ -142,18 +155,19 @@ Khi có Thiên Kiếp: thua thì đánh lại ngay, Tinh Hạch không mất (th
 - Vật phẩm `con_tay_tuy_dan`. S8 dùng tạm class `ItemData`; S10 chuyển sang `ConsumableData`, **giữ nguyên ID**.
 - Dùng ở Linh Đài (mục "Tẩy tủy"): mọi điểm đã cộng thêm so với xuất thân trả về thành điểm tự do, rồi chia lại tùy ý. Cấp giữ nguyên, không tốn Linh Thạch.
 - Không hạ thuộc tính dưới mức của xuất thân; vẫn tôn trọng trần của cảnh giới.
-- Xác nhận xong mới tiêu viên đan; hủy giữa chừng thì không mất gì.
+- Xác nhận xong mới tiêu viên đan; hủy giữa chừng thì không mất gì. Phải chia hết điểm và khác lúc đầu thì nút Xác nhận mới sáng.
+- Màn hình là Tinh Đồ ở chế độ tẩy tủy (`StarChart.Mode.RESPEC`); xong thì phát `respec_done` để nơi mở nó tiêu viên đan.
 - Nguồn trong game: Đan Minh luyện từ Hồi 2, cần Tẩy Tủy Thảo (thiết kế). Ở Giai đoạn 2 lấy bằng lệnh console hoặc công thức thử ở [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13.
 
 ## 9. Chỉ tiêu chấp nhận
 
 Ngoài checklist cuối S8 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
 
-- [ ] Tạo đủ 6 xuất thân; cấp, thuộc tính, chỉ số dẫn xuất khớp bảng ở [du-lieu.md](../du-lieu.md), mục 5.3.
-- [ ] Kiếm Khách cấp 8 → 10 trừ đúng 1.340 Linh Thạch.
-- [ ] Không cộng được thuộc tính quá 30 ở Điểm Tinh; sau khi đột phá Liên Tú thì lên được tới 40.
-- [ ] Chọn Ngộ Đạo Né: cửa sổ Né Chuẩn đo được là 0,195 giây (0,15 × 1,3).
-- [ ] Tẩy tủy rồi chia lại: tổng điểm và cấp không đổi; không thuộc tính nào thấp hơn mức xuất thân.
+- [ ] Tạo đủ 6 xuất thân; cấp, thuộc tính, chỉ số dẫn xuất khớp bảng ở [du-lieu.md](../du-lieu.md), mục 5.3 (`test_character`).
+- [ ] Kiếm Khách cấp 8 → 10 trừ đúng 1.340 Linh Thạch (`test_progress`).
+- [ ] Không cộng được thuộc tính quá 30 ở Điểm Tinh; sau khi đột phá Liên Tú thì lên được tới 40 (`test_progress`).
+- [ ] Chọn Ngộ Đạo Né: cửa sổ Né Chuẩn đo được là 0,195 giây (0,15 × 1,3) (`test_progress`).
+- [ ] Tẩy tủy rồi chia lại: tổng điểm và cấp không đổi; không thuộc tính nào thấp hơn mức xuất thân (`test_progress`).
 - [ ] Chết hai lần liền không nhặt: Tàn Niệm thứ nhất biến mất, chỉ còn cái thứ hai (`test_linh_dai`).
 - [ ] Nghỉ ở Linh Đài: hồi đầy, quái thường hồi sinh, Tàn Niệm vẫn nằm đó (`test_linh_dai`).
 

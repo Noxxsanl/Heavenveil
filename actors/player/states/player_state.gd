@@ -36,7 +36,7 @@ func try_act() -> bool:
 
 ## Có phím Bí Kỹ đang chờ và đủ Linh Lực thì ra Bí Kỹ. Linh Lực trừ ngay.
 func try_art() -> bool:
-	if not player.buffer.consume(&"art") or not player.mana.try_spend(player.art.mana_cost):
+	if not player.buffer.consume(&"art") or not player.mana.try_spend(player.art_cost()):
 		return false
 	machine.transition_to(&"Art")
 	return true
@@ -69,7 +69,7 @@ func try_drink() -> bool:
 func try_dodge() -> bool:
 	if not player.buffer.consume(&"dodge"):
 		return false
-	if not player.stamina.try_spend(player.balance.dodge_stamina):
+	if not player.stamina.try_spend(player.dodge_cost()):
 		return false
 	machine.transition_to(&"Dodge")
 	return true

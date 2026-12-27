@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_ax26v"]
 [ext_resource type="Resource" path="res://data/balance.tres" id="2_lsqbn"]
 [ext_resource type="PackedScene" path="res://actors/human_model/human_model.tscn" id="3_hmdl"]
-[ext_resource type="Resource" path="res://data/origins/org_kiem_khach.tres" id="4_origin"]
+[ext_resource type="Script" path="res://components/talents_component.gd" id="4_talents"]
 [ext_resource type="Script" path="res://components/stats_component.gd" id="54_stats"]
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="5_attack"]
 [ext_resource type="Resource" path="res://data/attacks/atk_kiem_1.tres" id="6_kiem1"]
@@ -78,7 +78,6 @@ floor_max_angle = 0.87266463
 platform_floor_layers = 1
 script = ExtResource("1_ax26v")
 balance = ExtResource("2_lsqbn")
-origin = ExtResource("4_origin")
 combo = Array[ExtResource("5_attack")]([ExtResource("6_kiem1"), ExtResource("7_kiem2"), ExtResource("8_kiem3")])
 charged_attack = ExtResource("9_tuluc")
 counter_attack = ExtResource("34_counter")
@@ -111,6 +110,12 @@ balance = ExtResource("2_lsqbn")
 [node name="Health" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("11_health")
+
+[node name="Talents" type="Node" parent="." node_paths=PackedStringArray("stats", "health")]
+unique_name_in_owner = true
+script = ExtResource("4_talents")
+stats = NodePath("../Stats")
+health = NodePath("../Health")
 
 [node name="Stamina" type="Node" parent="."]
 unique_name_in_owner = true

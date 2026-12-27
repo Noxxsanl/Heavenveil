@@ -2,7 +2,7 @@
 
 > **Phạm vi:** S12 (SaveManager, cài đặt, menu chính và tạm dừng, GitHub Actions). Phần đổi phím bắt đầu từ S6.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "UI / UX" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S6 và S12; [kien-truc.md](../kien-truc.md), mục 4 và 14.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Ô lưu và thời điểm lưu
 
@@ -42,7 +42,7 @@
 		"name": "Vô Danh",
 		"origin": "org_kiem_khach",
 		"keepsake": "key_linh_qua_tu",
-		"palette": 2,
+		"palette": "pal_khoi_lam",
 		"attributes": {"can_cot": 14, "than_thuc": 10, "nai_luc": 12, "luc_dao": 11, "than_phap": 20, "ngo_tinh": 9, "tin_niem": 8, "co_duyen": 9},
 		"realm": "rlm_lien_tu",
 		"talents": ["tln_ngo_dao_ne"],
@@ -51,7 +51,7 @@
 		"active_weapon": 1,
 		"spells": ["spl_hoa_phu"],
 		"radial": ["spl_hoa_phu", "tool_dinh_than_phu", "con_hoi_xuan_dan", "", "", "", "", ""],
-		"flask": {"max": 4, "potency": 0, "additives": ["add_cuong_luc", ""]}
+		"flask": {"fruits": 1, "potency": 0, "additives": ["add_cuong_luc", ""]}
 	},
 	"inventory": [
 		{"uid": 1, "id": "wpn_thanh_phong_kiem", "count": 1, "grade": 0, "enhance": 3, "affinity": "", "art": "art_nhat_thiem"},
@@ -81,6 +81,7 @@
 ```
 
 - `-1` là ô trống. Không có Tàn Niệm thì `"tan_niem": null`.
+- `flask.fruits` là số Linh Quả Tử đã dùng. Số lượt tối đa không lưu: nó bằng `flask_start` cộng số quả, cộng Thiên Phú và ngọc bội, tính lại khi tải (S8).
 - Món không gộp chồng ghi đủ trường; món gộp chồng chỉ cần `uid`, `id`, `count` (và `grade` nếu là đan có chất lượng).
 
 ## 4. Quy tắc ghi và đọc JSON

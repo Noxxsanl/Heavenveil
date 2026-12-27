@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PaletteData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/palette_data.gd" id="1_palette"]
+
+[resource]
+script = ExtResource("1_palette")
+id = &"pal_nghe_vang"
+name = "Nghệ Vàng"
+order = 2
+colors = Dictionary[StringName, Color]({
+&"robe": Color(0.88, 0.68, 0.34, 1),
+&"robe_dark": Color(0.6, 0.41, 0.2, 1),
+&"pants": Color(0.47, 0.37, 0.29, 1),
+&"rope": Color(0.55, 0.27, 0.2, 1),
+&"hair": Color(0.2, 0.13, 0.1, 1),
+&"skin": Color(0.74, 0.53, 0.39, 1),
+&"tie": Color(0.6, 0.22, 0.17, 1),
+&"straw": Color(0.63, 0.5, 0.3, 1)
+})

@@ -82,6 +82,7 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 | `boss_` | Boss | `boss_ha_ba` |
 | `tln_` | Thiên Phú | `tln_bo_phap_nhe` |
 | `rlm_` | Cảnh giới | `rlm_lien_tu` |
+| `pal_` | Bộ màu nhân vật | `pal_khoi_lam` |
 | `rcp_` | Công thức | `rcp_hoi_xuan_dan_0` |
 | `loot_` | Bảng rơi đồ | `loot_thuy_tac` |
 | `vnd_` | Người bán | `vnd_cho_trai` |
@@ -91,6 +92,7 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 
 **Không nằm trong bảng tính:**
 
+- Bộ màu nhân vật (`PaletteData`, `data/palettes/`) và nhiệm vụ: tạo trong editor, vì màu phải nhìn mới chọn được. Importer vẫn đưa chúng vào `data/index.tres`, nên thêm bộ màu xong thì chạy importer một lần.
 - Vật thể bền vững đặt trong level: `<loại>_<khu>_<số>`, ví dụ `chest_test_01`, `shortcut_test_01`, `gather_test_01`, `tinh_phach_h1_01`. Đây cũng là tên cờ của chúng trong `GameState`.
 - Cờ truyện: `f_<hồi>_<sự_việc>`, ví dụ `f_h1_trai_da_chiem`.
 
@@ -184,7 +186,9 @@ Cột: `cooldown` (giây), `effect`, `magnitude`, `duration` (giây).
 
 Cột: `kind` (`pill` đan, `throwable` phù ném, `oil` dầu bôi, `additive` dược dẫn, `bag` túi Linh Thạch), `effect`, `magnitude`, `duration`, `max_stack`.
 
-### 4.10 `materials`, `key_items` → ItemData (S10)
+Từ S8 đã có hai dòng `con_tui_linh_thach`, `con_tay_tuy_dan`, tạm là `ItemData`. S10 đổi sang `ConsumableData` thì giữ ID, sửa class ở `TABS` của `csv_importer.gd` rồi xóa hai file `.tres` cũ trước khi nhập: file cũ còn class khác thì importer báo lỗi chứ không tự đổi.
+
+### 4.10 `materials`, `key_items` → ItemData (`key_items` từ S8, `materials` từ S10)
 
 Cột: `grade` (phẩm của nguyên liệu, nếu có), `max_stack`, `use_effect` (chỉ vật phẩm nâng cấp, ví dụ `flask_charge` cho Linh Quả Tử, `flask_potency` cho Linh Lộ).
 
@@ -244,8 +248,8 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 
 | Tab | Class | Cột | Từ sprint |
 |---|---|---|---|
-| `talents` | TalentData | `modifiers`, `hook`, `realm_min` | S8 |
-| `realms` | RealmData | `order`, `attribute_cap`, `spell_slots_bonus`, `talisman_slots_bonus`, `talent_choices`, `required_item` | S8 |
+| `talents` | TalentData | `realm_min` (ID cảnh giới mà Thiên Phú này hiện ra để chọn), `modifiers`, `hook` (tên đoạn code chạy khi có sự kiện), `hook_value` (con số của hook). Trong `description`, `{value}` được thay bằng con số của modifier hoặc hook, nên đổi cân bằng không phải sửa lời | S8 |
+| `realms` | RealmData | `order`, `attribute_cap`, `spell_slots_bonus` và `talisman_slots_bonus` (cộng dồn từ Phàm Thai lên), `talent_choices` (số Thiên Phú bày ra để chọn lấy một), `required_item` | S8 |
 | `recipes` | RecipeData | `station` (`forge`, `alchemy`), `output`, `output_count`, `inputs` (ID:số lượng), `linh_thach`, `quality` (0 hạ, 1 trung, 2 thượng phẩm), `unlock` (cờ hoặc vật phẩm; trống là có sẵn) | S10 |
 | `enhance_costs` | BalanceConfig | `level` (1–15), `material`, `material_count`, `linh_thach` | S10 |
 | `grade_up_costs` | BalanceConfig | `to_grade` (1–5), `ore`, `ore_count`, `core`, `core_count`, `linh_thach` | S10 |

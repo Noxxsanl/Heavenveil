@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_05pjq"]
+
+[resource]
+script = ExtResource("1_05pjq")
+id = &"con_tay_tuy_dan"
+name = "Tẩy Tủy Đan"
+description = "Dùng ở Linh Đài để chia lại mọi điểm thuộc tính đã cộng."

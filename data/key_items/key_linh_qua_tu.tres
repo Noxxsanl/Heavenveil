@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_4c84c"]
+
+[resource]
+script = ExtResource("1_4c84c")
+id = &"key_linh_qua_tu"
+name = "Linh Quả Tử"
+description = "Hồ lô thêm 1 lượt."

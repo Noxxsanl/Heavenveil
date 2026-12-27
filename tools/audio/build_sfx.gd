@@ -91,6 +91,9 @@ func _write_all() -> void:
 	_report(_swift_flash().save(FOLDER + "sfx_nhat_thiem.wav", 0.7, 0.8, 0.05), "sfx_nhat_thiem")
 	_report(_fire_cast().save(FOLDER + "sfx_hoa_phu_ban.wav", 0.6, 0.8, 0.05), "sfx_hoa_phu_ban")
 	_report(_fire_burst().save(FOLDER + "sfx_hoa_phu_no.wav", 0.85, 1.4, 0.1), "sfx_hoa_phu_no")
+	# S8
+	_report(_star_lit().save(FOLDER + "sfx_thap_sao.wav", 0.55, 0.0, 0.2), "sfx_thap_sao")
+	_report(_breakthrough().save(FOLDER + "sfx_dot_pha.wav", 0.8, 0.8, 0.3), "sfx_dot_pha")
 	# S6: giao diện
 	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
 	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
@@ -567,6 +570,35 @@ func _memory_back() -> SoundKit:
 	for i: int in notes.size():
 		kit.add_partials(0.12 + i * 0.11, [
 			Vector3(notes[i], 0.22, 0.7), Vector3(notes[i] * 2.01, 0.12, 0.25),
+		], 0.6)
+	return kit
+
+
+## Thắp sao: hai nốt đàn gảy rồi một tiếng ngân trong, như sao vừa sáng.
+func _star_lit() -> SoundKit:
+	var kit := SoundKit.new(1.6, 601)
+	kit.add_pluck(0.0, 587.0, 0.4, 0.5, 0.8)
+	kit.add_pluck(0.09, 880.0, 0.45, 0.5, 0.8)
+	kit.add_partials(0.2, [
+		Vector3(1174.7, 0.34, 0.6), Vector3(2349.3, 0.2, 0.3), Vector3(3520.0, 0.12, 0.15),
+	], 0.6)
+	return kit
+
+
+## Đột phá: khí dồn lên, chuông lớn vỡ ra, năm tiếng ngân đi lên.
+func _breakthrough() -> SoundKit:
+	var kit := SoundKit.new(3.4, 602)
+	kit.add_whoosh(0.0, 0.75, Vector3(180, 900, 2600), 1.0, 0.85, 0.9)
+	kit.add_thump(0.7, 170.0, 46.0, 0.2, 1.3)
+	var bell := 293.7
+	kit.add_partials(0.7, [
+		Vector3(bell, 0.75, 0.9), Vector3(bell * 1.5, 0.6, 0.5), Vector3(bell * 2.0, 0.5, 0.45),
+		Vector3(bell * 2.76, 0.3, 0.25), Vector3(bell * 5.4, 0.12, 0.12),
+	], 0.8)
+	var notes: Array[float] = [587.3, 698.5, 880.0, 1174.7, 1396.9]
+	for i: int in notes.size():
+		kit.add_partials(0.85 + i * 0.1, [
+			Vector3(notes[i], 0.3, 0.5), Vector3(notes[i] * 2.01, 0.16, 0.2),
 		], 0.6)
 	return kit
 

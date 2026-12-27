@@ -16,6 +16,9 @@ const HELP: Dictionary[String, String] = {
 	"kill_all": "hạ mọi quái trong khu; boss thì chỉ khi đang đánh",
 	"spawn": "tạo quái trước mặt: spawn enm_thuy_tac",
 	"attr": "xem chỉ số, hoặc đặt một thuộc tính: attr than_phap 30",
+	"talent": "xem Thiên Phú, hoặc nhận một cái: talent tln_tai_tinh",
+	"breakthrough": "đột phá cảnh giới kế, không cần vật phẩm; kèm ID Thiên Phú thì khỏi mở màn chọn",
+	"respec": "mở màn tẩy tủy, không cần Tẩy Tủy Đan",
 	"equip": "xem đồ đang mặc, mặc món khác, hoặc cởi ra: equip weapon_1 wpn_khai_son_dao, equip body none",
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
@@ -29,10 +32,16 @@ const SPAWNABLE: Dictionary[StringName, String] = {
 const SPAWN_DISTANCE := 3.0
 const KILLING_BLOW := 1000000.0
 const HOLD_ID := &"console"
+## Màn mở bằng lệnh giữ game dừng bằng tên này, vì console đã đóng.
+const MENU_HOLD_ID := &"console_menu"
+const BREAKTHROUGH_MENU := "res://ui/menus/breakthrough_menu.tscn"
+const STAR_CHART := "res://ui/star_chart/star_chart.tscn"
 
 var player: Player
 
 var _last_command := ""
+# Nút của menu phía sau đang có focus lúc mở console
+var _return_focus: Control
 
 @onready var _log: RichTextLabel = %Log
 @onready var _line: LineEdit = %Line
@@ -71,6 +80,7 @@ func open() -> void:
 	if visible:
 		return
 	visible = true
+	_return_focus = get_viewport().gui_get_focus_owner()
 	TimeScale.hold_pause(HOLD_ID, true)
 	_line.clear()
 	_line.grab_focus()
@@ -81,6 +91,7 @@ func close() -> void:
 		return
 	visible = false
 	TimeScale.hold_pause(HOLD_ID, false)
+	_give_focus_back(_return_focus)
 
 
 ## Chạy một dòng lệnh, trả về câu trả lời.
@@ -112,6 +123,12 @@ func _run(command: String, argument: String, second: String) -> String:
 			return _spawn(StringName(argument))
 		"attr":
 			return _set_attribute(StringName(argument), second)
+		"talent":
+			return _learn_talent(StringName(argument))
+		"breakthrough":
+			return _break_through(StringName(argument))
+		"respec":
+			return _open_respec()
 		"equip":
 			return _equip(StringName(argument), StringName(second))
 	return "Không có lệnh \"%s\". Gõ help để xem lệnh." % command
@@ -183,11 +200,63 @@ func _set_attribute(attribute: StringName, points: String) -> String:
 		if not StatNames.ATTRIBUTES.has(attribute) or not points.is_valid_int():
 			return "Cần tên thuộc tính và số điểm, ví dụ: attr than_phap 30\nThuộc tính: %s" % (
 					", ".join(PackedStringArray(StatNames.ATTRIBUTES)))
-		player.stats.set_attribute(attribute, points.to_int())
+		GameState.set_attribute(attribute, points.to_int())
 	var lines: PackedStringArray = ["Cấp %d · Công %.1f" % [player.stats.level(), player.attack_power()]]
 	for stat: StringName in StatNames.ATTRIBUTES + StatNames.DERIVED:
 		lines.append("%s: %s" % [stat, player.stats.value(stat)])
 	return "\n".join(lines)
+
+
+func _learn_talent(id: StringName) -> String:
+	if id != &"" and not (Database.has_data(id) and Database.get_data(id) is TalentData):
+		return "Không có Thiên Phú %s" % id
+	if id != &"" and not GameState.learn_talent(id):
+		return "Đã có %s rồi" % id
+	var lines: PackedStringArray = []
+	for known: StringName in Database.ids("tln_"):
+		var talent := Database.get_data(known) as TalentData
+		lines.append("%s %s — %s: %s" % [
+				"[có]" if GameState.talents.has(known) else "[  ]", known, talent.name, StatText.talent(talent)])
+	return "\n".join(lines)
+
+
+func _break_through(talent_id: StringName) -> String:
+	var next := GameState.next_realm()
+	if next == null:
+		return "Đang ở %s, chưa có dữ liệu cảnh giới kế" % GameState.realm().name
+	if talent_id == &"":
+		return _open_menu((load(BREAKTHROUGH_MENU) as PackedScene).instantiate() as GameMenu)
+	if not GameState.advance_realm(talent_id):
+		return "%s chỉ có: %s" % [next.name, ", ".join(PackedStringArray(GameState.talent_options(next)))]
+	return "Đã đột phá %s: trần %d, %d Tâm Khiếu" % [
+			next.name, GameState.attribute_cap(), GameState.spell_slots()]
+
+
+func _open_respec() -> String:
+	if not is_instance_valid(player):
+		return "Cảnh này không có người chơi"
+	var chart := (load(STAR_CHART) as PackedScene).instantiate() as StarChart
+	chart.mode = StarChart.Mode.RESPEC
+	chart.player = player
+	return _open_menu(chart)
+
+
+## Đóng console rồi mở màn này, game vẫn dừng; đóng màn thì game chạy tiếp và màn bị xóa.
+func _open_menu(menu: GameMenu) -> String:
+	get_parent().add_child(menu)
+	menu.tree_exiting.connect(TimeScale.hold_pause.bind(MENU_HOLD_ID, false))
+	menu.closed.connect(menu.queue_free)
+	menu.closed.connect(_give_focus_back.bind(_return_focus))
+	TimeScale.hold_pause(MENU_HOLD_ID, true)
+	close()
+	menu.open()
+	return "Đã mở"
+
+
+## Trả focus về nút của menu đang mở phía sau, không thì tay cầm và phím mũi tên hết chỗ bám.
+func _give_focus_back(control: Control) -> void:
+	if is_instance_valid(control) and control.is_visible_in_tree():
+		control.grab_focus()
 
 
 func _equip(slot: StringName, id: StringName) -> String:
@@ -230,11 +299,17 @@ func _set_speed(argument: String) -> String:
 func _on_submitted(text: String) -> void:
 	_line.clear()
 	# Enter làm ô nhập mất con trỏ
-	_line.grab_focus.call_deferred()
+	_keep_typing.call_deferred()
 	if text.strip_edges() == "":
 		return
 	_last_command = text
 	_say("> %s\n%s" % [text, execute(text)])
+
+
+## Lệnh vừa rồi có thể đã đóng console để mở một màn khác; lúc đó đừng giành focus.
+func _keep_typing() -> void:
+	if visible:
+		_line.grab_focus()
 
 
 func _say(text: String) -> void:

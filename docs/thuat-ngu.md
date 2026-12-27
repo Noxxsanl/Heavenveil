@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -128,17 +128,21 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Trong game | Nghĩa | Tiếng Anh | Trong code |
 |---|---|---|---|
 | Cấp | Tổng 8 thuộc tính − 79 | Level | `level` |
-| Tinh Đồ | Màn lên cấp: thắp sao, cộng thuộc tính | Star Chart | `star_chart` |
+| Tinh Đồ | Màn lên cấp: thắp sao, cộng thuộc tính | Star Chart | `StarChart` |
+| Thắp sao | Cộng điểm thuộc tính bằng Linh Thạch; mỗi điểm là một cấp | Light a star, Level up | `raise_attributes()`; signal `level_up` |
+| Tẩy tủy | Chia lại các điểm đã cộng thêm so với xuất thân | Respec | `respec()`, `StarChart.Mode.RESPEC` |
 | Cảnh giới | Bậc tu luyện, nâng trần thuộc tính | Realm | `realm`, `RealmData` |
-| Đột phá | Lên cảnh giới mới | Breakthrough | `breakthrough` |
+| Đột phá | Lên cảnh giới mới | Breakthrough | `BreakthroughMenu`, `advance_realm()` |
 | Thiên Kiếp | Trận thử thách khi đột phá | Heavenly Tribulation | `thien_kiep` |
 | Tâm Ma | Thử thách đột phá cuối Hồi 4 | Inner Demon | `tam_ma` |
 | Tinh Hạch | Lõi của boss chính, cần để đột phá | Star Core | `tinh_hach`; vật phẩm `key_tinh_hach_<boss>` |
-| Thiên Phú | Chọn 1 trong 3 mỗi lần đột phá | Talent | `talent`, `TalentData` |
+| Thiên Phú | Chọn 1 trong 3 mỗi lần đột phá | Talent | `TalentData`, `TalentsComponent` |
+| Hook của Thiên Phú | Đoạn code chạy khi có sự kiện, cho Thiên Phú không chỉ là một con số cộng thêm | Hook | cột `hook`, `hook_value` |
 | Tâm Khiếu | Ô lắp phép | Spell Slot | `spell_slots` |
 | Trần thuộc tính | Điểm tối đa mỗi thuộc tính theo cảnh giới | Attribute cap | `attribute_cap` |
 | Xuất thân | Tiền kiếp chọn khi tạo nhân vật | Origin | `origin`, `OriginData` |
 | Tín vật | Vật phẩm khởi đầu chọn thêm | Keepsake | `keepsake` |
+| Bộ màu | Màu tóc, da, áo của nhân vật, chọn lúc tạo | Palette | `PaletteData`, `palette_id` |
 | Tẩy Tủy Đan | Đặt lại điểm thuộc tính | Marrow Pill | `con_tay_tuy_dan` |
 
 **Cảnh giới:**

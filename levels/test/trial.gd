@@ -46,6 +46,8 @@ func _ready() -> void:
 	EventBus.player_died.connect(_on_player_died)
 	EventBus.boss_fight_started.connect(_on_boss_fight_started)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
+	# Lên cấp thì trận dễ đi, nên người đọc sổ phải biết
+	EventBus.level_up.connect(func(level: int) -> void: _note("lên cấp %d" % level))
 	if director != null:
 		director.wave_started.connect(func(number: int) -> void: _note("bắt đầu đợt %d" % number))
 		director.wave_cleared.connect(func(number: int) -> void: _note("xong đợt %d" % number))
@@ -56,8 +58,9 @@ func _ready() -> void:
 	player.hurtbox.perfect_dodged.connect(
 			func(_info: DamageInfo) -> void: _perfect_dodges += 1)
 	player.machine.state_changed.connect(_on_state_changed)
-	_note("vào %s · đồ họa %s · %s" % [
+	_note("vào %s · %s cấp %d · đồ họa %s · %s" % [
 			get_tree().current_scene.scene_file_path.get_file() if get_tree().current_scene != null else "?",
+			GameState.origin().name, GameState.level(),
 			Settings.value("video", "preset"), "tay cầm" if Settings.with_pad else "bàn phím"])
 
 

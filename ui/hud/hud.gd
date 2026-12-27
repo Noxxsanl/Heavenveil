@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên; hồ lô và phép ở góc trái dưới; Bí Kỹ ở góc phải
 ## dưới; Linh Thạch ở góc phải trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/
-## chien-dau.md, mục 7, 9, 10 và 12). Thanh của boss là BossBar.
+## chien-dau.md, mục 7, 9, 10 và 12); dòng báo lên cấp, đột phá. Thanh của boss là BossBar.
 
 ## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
@@ -13,6 +13,9 @@ const VIGNETTE_TIME := 0.5
 const STONE_COUNT_TIME := 0.5
 const STONE_GAIN_HOLD := 1.2
 const STONE_GAIN_FADE := 0.6
+## Dòng báo lên cấp, đột phá đứng yên rồi tan trong chừng này giây.
+const NOTICE_HOLD := 2.2
+const NOTICE_FADE := 0.6
 
 @export var player: Player
 
@@ -24,6 +27,9 @@ var _stones := 0
 var _stones_shown := 0.0
 var _stones_gained := 0
 var _stone_tween: Tween
+# Dòng báo đang chờ hiện: loại → chữ. Lên cấp hai lần liền thì chỉ báo cấp cuối
+var _notices: Dictionary[StringName, String] = {}
+var _notice_tween: Tween
 
 @onready var _status: Control = %Status
 @onready var _health_bar: ProgressBar = %HealthBar
@@ -42,6 +48,9 @@ var _stone_tween: Tween
 @onready var _refused_sound: AudioStreamPlayer = %RefusedSound
 @onready var _empty_sound: AudioStreamPlayer = %EmptySound
 @onready var _stone_sound: AudioStreamPlayer = %StoneSound
+@onready var _notice: Label = %Notice
+@onready var _level_up_sound: AudioStreamPlayer = %LevelUpSound
+@onready var _realm_sound: AudioStreamPlayer = %RealmSound
 
 
 func _ready() -> void:
@@ -61,12 +70,15 @@ func _ready() -> void:
 	player.flask_refused.connect(_warn_flask)
 	player.interactor.target_changed.connect(_on_target_changed)
 	player.rest_started.connect(_on_rest_started)
-	player.rest_ended.connect(_status.show)
+	player.rest_ended.connect(_on_rest_ended)
 	EventBus.flask_changed.connect(_on_flask_changed)
 	EventBus.linh_thach_changed.connect(_on_linh_thach_changed)
+	EventBus.level_up.connect(_on_level_up)
+	EventBus.realm_advanced.connect(_on_realm_advanced)
 	EventBus.input_device_changed.connect(func(_with_pad: bool) -> void: _name_keys())
 	EventBus.settings_changed.connect(_on_settings_changed)
-	_art_slot.show_number("%d" % player.art.mana_cost)
+	player.stats.stats_changed.connect(_show_art_cost)
+	_show_art_cost()
 	_spell_slot.show_number("%d" % player.spell.mana_cost)
 	_on_health_changed(player.health.current, player.health.max_health)
 	_on_stamina_changed(player.stamina.current, player.stamina.max_stamina)
@@ -118,8 +130,14 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 func _on_mana_changed(current: float, maximum: float) -> void:
 	_mana_bar.max_value = maximum
 	_mana_bar.value = current
-	_art_slot.set_usable(current >= player.art.mana_cost)
+	_art_slot.set_usable(current >= player.art_cost())
 	_spell_slot.set_usable(current >= player.spell.mana_cost)
+
+
+## Thiên Phú làm Bí Kỹ rẻ đi, nên số trong ô đổi theo chỉ số.
+func _show_art_cost() -> void:
+	_art_slot.show_number("%d" % player.art_cost())
+	_art_slot.set_usable(player.mana.current >= player.art_cost())
 
 
 func _on_flask_changed(charges: int, _maximum: int) -> void:
@@ -163,6 +181,41 @@ func _on_target_changed(target: Interactable) -> void:
 ## Nghỉ ở Linh Đài: menu che màn hình, chỉ để lại số Linh Thạch.
 func _on_rest_started(_place_name: String) -> void:
 	_status.hide()
+
+
+func _on_rest_ended() -> void:
+	_status.show()
+	_show_next_notice()
+
+
+func _on_level_up(new_level: int) -> void:
+	_level_up_sound.play()
+	_add_notice(&"level", tr("Cấp %d") % new_level)
+
+
+func _on_realm_advanced(realm_id: StringName) -> void:
+	_realm_sound.play()
+	_add_notice(&"realm", tr("Đột phá: %s") % tr((Database.get_data(realm_id) as RealmData).name))
+
+
+func _add_notice(kind: StringName, text: String) -> void:
+	_notices[kind] = text
+	if _notice_tween == null or not _notice_tween.is_running():
+		_show_next_notice()
+
+
+## Đang nghỉ ở Linh Đài thì menu che mất, nên đợi đứng dậy mới hiện.
+func _show_next_notice() -> void:
+	if _notices.is_empty() or not _status.visible:
+		return
+	var kind: StringName = _notices.keys()[0]
+	_notice.text = _notices[kind]
+	_notices.erase(kind)
+	_notice.modulate.a = 1.0
+	_notice_tween = create_tween()
+	_notice_tween.tween_interval(NOTICE_HOLD)
+	_notice_tween.tween_property(_notice, ^"modulate:a", 0.0, NOTICE_FADE)
+	_notice_tween.tween_callback(_show_next_notice)
 
 
 func _warn_stamina() -> void:

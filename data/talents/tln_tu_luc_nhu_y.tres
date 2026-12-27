@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_gvm8v"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_hhdrq"]
+
+[sub_resource type="Resource" id="Resource_qq1nk"]
+script = ExtResource("1_gvm8v")
+stat = &"charge_time_mult"
+kind = 1
+value = -0.25
+
+[resource]
+script = ExtResource("2_hhdrq")
+id = &"tln_tu_luc_nhu_y"
+name = "Tụ Lực Như Ý"
+description = "Tụ lực nhanh hơn {value}."
+realm_min = &"rlm_tu_thien"
+modifiers = Array[ExtResource("1_gvm8v")]([SubResource("Resource_qq1nk")])

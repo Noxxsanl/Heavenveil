@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_a576d"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_0hu0e"]
+
+[sub_resource type="Resource" id="Resource_ddb0l"]
+script = ExtResource("1_a576d")
+stat = &"flask_max"
+value = 1.0
+
+[resource]
+script = ExtResource("2_0hu0e")
+id = &"tln_ho_lo_du_tuu"
+name = "Hồ Lô Dư Tửu"
+description = "Hồ lô thêm {value} lượt."
+realm_min = &"rlm_lien_tu"
+modifiers = Array[ExtResource("1_a576d")]([SubResource("Resource_ddb0l")])

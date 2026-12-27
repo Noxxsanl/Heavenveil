@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TalentData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="1_5nwxw"]
+[ext_resource type="Script" path="res://data/classes/talent_data.gd" id="2_8cd73"]
+
+[sub_resource type="Resource" id="Resource_8ysqp"]
+script = ExtResource("1_5nwxw")
+stat = &"dodge_stamina_mult"
+kind = 1
+value = -0.2
+
+[resource]
+script = ExtResource("2_8cd73")
+id = &"tln_bo_phap_nhe"
+name = "Bộ Pháp Nhẹ"
+description = "Né tốn ít Thể Lực hơn {value}."
+realm_min = &"rlm_ngung_ha"
+modifiers = Array[ExtResource("1_5nwxw")]([SubResource("Resource_8ysqp")])

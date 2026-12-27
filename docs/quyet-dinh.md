@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi một chỗ mọi quyết định kỹ thuật và thiết kế đã chốt hoặc đang đề xuất, kèm lý do; danh sách câu hỏi cần chốt và hạn chốt.
 > **Dùng khi:** trước khi đổi một cách làm đã có; khi đặc tả có chỗ ghi "(đề xuất)"; đầu mỗi sprint, xem câu hỏi nào sắp tới hạn.
-> **Cập nhật:** 26/12/2026
+> **Cập nhật:** 27/12/2026
 
 **Trạng thái**
 
@@ -56,6 +56,8 @@
 | QĐ-040 | Khung giấy cuộn là Theme riêng `scroll_theme.tres`, chỉ gắn vào khung của menu. HUD, màn hình chính, gợi ý phím giữ `main_theme` | Chữ trên HUD nằm đè lên cảnh nên cần chữ sáng viền tối; chữ trên giấy cần ngược lại. Một Theme chung thì mỗi bên phải sửa màu tay | Đề xuất (26/12/2026), đã làm ở S7 | [kien-truc.md](kien-truc.md), mục 15; [phong-cach-art.md](phong-cach-art.md), mục 7 |
 | QĐ-041 | Chỉ số giữ số lẻ, chỉ làm tròn khi hiện lên màn hình: Thể Lực ở 99 điểm là 189,5 | Tải trọng vốn giữ số lẻ; làm tròn giữa chừng thì cộng phần trăm của ngọc bội lệch dần | Đề xuất (26/12/2026), đã làm ở S7 | [du-lieu.md](du-lieu.md), mục 5.3 |
 | QĐ-042 | Không cầm vũ khí nào thì đánh tay không: vẫn ra đòn, có công và bộ đòn riêng, yếu hơn mọi vũ khí. Trả lời CQ-11, phương án (a) | Bạn chốt. Người chơi tháo được mọi ô mà không bị đứng chịu trận | Đã chốt (27/12/2026), làm ở S9 | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2 |
+| QĐ-043 | Nhân vật (tên, xuất thân, tín vật, bộ màu, thuộc tính, cảnh giới, Thiên Phú) nằm trong `GameState` và sống tới lúc tắt game. Chơi lại trận thì giữ nhân vật và Linh Thạch, chỉ khu và boss về như cũ. "Thí Luyện", "Đánh Hà Bá" luôn dùng Kiếm Khách mặc định, và nhân vật này về cấp 8 ở mỗi trận mới | S12 mới có lưu game; làm lại nhân vật sau mỗi lần thua thì không thử được lên cấp. Hai mục chơi thử của cổng M1 cần mọi người cùng một nhân vật thì số đo mới so được | Đề xuất (27/12/2026), đã làm ở S8 | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 |
+| QĐ-044 | Đột phá: chọn Thiên Phú xong mới đổi cảnh giới, cả hai trong một lượt. Đặc tả cũ đổi cảnh giới trước rồi mới mở màn chọn | Lùi lại giữa chừng thì chưa mất gì; không có lúc nào đã đột phá mà thiếu Thiên Phú, nên S12 không phải lưu trạng thái dở dang | Đề xuất (27/12/2026), đã làm ở S8 | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 6 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -114,6 +116,8 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S5-09 | Âm trúng đòn từ thư viện miễn phí | Bốn bộ âm trúng đòn đã có từ S3, tổng hợp bằng script. S5 làm tiếng gầm và âm của boss, cùng cách; không tải gì |
 | S6, ghi chú kỹ thuật | `remap()` xóa phím cũ cùng loại thiết bị rồi gán phím mới | `Settings.rebind()`: phím mới đang thuộc hành động khác thì hai hành động đổi chỗ, nên không hành động nào mất phím |
 | S6-02, demo cuối sprint | Đấu trường 10 phút | Cảnh `test_thi_luyen` (QĐ-034) |
+| S8-02 | Đổi bảng màu bằng shader trên sprite, hoặc xuất sẵn sprite cho từng bộ màu | Mô hình 3D: mỗi bộ màu là một `PaletteData`, gán màu cho vật liệu bằng `ActorModel.recolor()` (QĐ-019) |
+| S8-04 | Menu Linh Đài có mục "Đột phá" | Mục này cần Tinh Hạch trong túi đồ nên vào menu ở S9; S8 thử bằng lệnh console `breakthrough` |
 | S9-02, S9-04 | Ô trang bị; đổi vũ khí | Thêm: ô vũ khí đang cầm để trống thì đánh tay không, có bộ đòn `tay` (QĐ-042) |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
@@ -211,6 +215,13 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [phong-cach-art.md](phong-cach-art.md), mục 7 (S7) | Khung menu là bức trướng: trục gỗ, nẹp lụa chàm, giấy ngà; nút đang chọn nền son | Cuộn giấy nằm ngang; nẹp lụa màu khác |
 | [can-bang.md](can-bang.md), mục 5 (S7) | Kiểm kinh tế giả định Hồi 2 đến 5 có số quái như Hồi 1, mỗi Hồi nâng một vũ khí hết phẩm. Hồi 4 vì thế chỉ còn dư 640 Linh Thạch | Giảm giá thăng Thiên phẩm, hoặc tăng quái ở Hồi 4; xem lại ở S10 |
 | `data/csv/` (S7) | Để trống `description`, `icon`, `price` của mọi món đồ và `family` của Hà Bá: chưa có trong tài liệu nào | Bạn đặt; hoặc nhờ `narrative-designer` viết nháp mô tả, `balance-designer` tính giá ở S9–S10 |
+| [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 (S8) | Bảy tên gợi ý: Vô Danh, Lý Thanh Vân, Trần Tiểu Vũ, Hàn Mặc, Cố Dạ Vũ, Diệp Vô Ưu, Mộ Dung Tuyết | Bạn đặt tên khác: `NAMES` trong `ui/menus/character_menu.gd` |
+| [phong-cach-art.md](phong-cach-art.md), mục 3 (S8) | Tên và màu của sáu bộ màu: Vải Thô, Khói Lam, Nghệ Vàng, Ngọc Bích, Sen Hồng, Sương Bạc | Chỉnh sau khi xem trong game, sửa thẳng trong `data/palettes/` |
+| [phong-cach-art.md](phong-cach-art.md), mục 7 (S8) | Hình của tám icon thuộc tính; nền trời đêm và tinh bàn | Vẽ tay khi làm bản đẹp ở Giai đoạn 3 |
+| [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 5 (S8) | Tinh Đồ có vòng sao để nhìn và danh sách tám dòng để thao tác; xác nhận xong thì ở lại để thắp tiếp | Đi thẳng trên vòng sao bằng cần tay cầm; xác nhận xong thì đóng |
+| [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 7 (S8) | Linh Lực của Bí Kỹ làm tròn sau khi giảm; Thiên Phú của cảnh giới chưa mở thì có dữ liệu trước, nối vào trận sau | Giữ số lẻ; nối cả mười hai cái ngay |
+| `data/csv/` (S8) | Một câu mô tả cho mỗi tín vật, Tẩy Tủy Đan, Tinh Hạch Hà Bá và mười hai Thiên Phú | Bạn viết lại, hoặc nhờ `narrative-designer` viết nháp |
+| [am-thanh.md](am-thanh.md) (S8) | Tiếng thắp sao và đột phá tổng hợp bằng script | Tìm âm có giấy phép |
 | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2 (S9) | Đánh tay không: công gốc 50, ăn theo Lực Đạo E và Thân Pháp E, hệ vật lý; chuỗi ba đòn, tầm ngắn hơn kiếm; không có Bí Kỹ. Kiếm Khách hạ Thủy tặc sau khoảng 13 nhát, cầm kiếm là 5 | Công gốc 40 (18 nhát) hoặc 60 (10 nhát); dùng tạm bộ đòn của kiếm |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Quái hồi đầy máu khi quay về chỗ cũ | Giữ máu đã mất |
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 9 | Chết trong trận boss: Tàn Niệm đặt trước cửa sương | Đúng chỗ chết |
