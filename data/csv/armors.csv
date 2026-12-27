@@ -1,14 +1,14 @@
 id,name,description,icon,price,grade,weight,slot,set_id,defense,resists
 arm_tu_tu_than,Áo Tử Tù,,art/ui/icon_ao.png,,,4,body,,6,
-arm_ngu_phu_dau,Nón Ngư Phủ,,art/ui/icon_mu.png,,,1,head,ngu_phu,2,
-arm_ngu_phu_than,Áo Ngư Phủ,,art/ui/icon_ao.png,,,3,body,ngu_phu,5,thuy:0.05
-arm_ngu_phu_tay,Bao Tay Ngư Phủ,,art/ui/icon_ho_uyen.png,,,1,arms,ngu_phu,2,
-arm_ngu_phu_chan,Giày Ngư Phủ,,art/ui/icon_hai.png,,,2,legs,ngu_phu,3,
-arm_chap_phap_dau,Mũ Chấp Pháp,,art/ui/icon_mu.png,,,3,head,chap_phap,5,
-arm_chap_phap_than,Giáp Chấp Pháp,,art/ui/icon_ao.png,,,8,body,chap_phap,12,kim:0.05
-arm_chap_phap_tay,Hộ Uyển Chấp Pháp,,art/ui/icon_ho_uyen.png,,,2.5,arms,chap_phap,4,
-arm_chap_phap_chan,Hài Chấp Pháp,,art/ui/icon_hai.png,,,4,legs,chap_phap,6,
-arm_thiet_giap_dau,Mũ Thiết Giáp,,art/ui/icon_mu.png,,,6,head,thiet_giap,8,
-arm_thiet_giap_than,Áo Thiết Giáp,,art/ui/icon_ao.png,,,15,body,thiet_giap,18,
-arm_thiet_giap_tay,Hộ Uyển Thiết Giáp,,art/ui/icon_ho_uyen.png,,,5,arms,thiet_giap,6,
-arm_thiet_giap_chan,Hài Thiết Giáp,,art/ui/icon_hai.png,,,7,legs,thiet_giap,9,
+arm_ngu_phu_dau,Nón Ngư Phủ,,art/ui/icon_mu.png,600,,1,head,ngu_phu,2,
+arm_ngu_phu_than,Áo Ngư Phủ,,art/ui/icon_ao.png,900,,3,body,ngu_phu,5,thuy:0.05
+arm_ngu_phu_tay,Bao Tay Ngư Phủ,,art/ui/icon_ho_uyen.png,600,,1,arms,ngu_phu,2,
+arm_ngu_phu_chan,Giày Ngư Phủ,,art/ui/icon_hai.png,700,,2,legs,ngu_phu,3,
+arm_chap_phap_dau,Mũ Chấp Pháp,,art/ui/icon_mu.png,900,,3,head,chap_phap,5,
+arm_chap_phap_than,Giáp Chấp Pháp,,art/ui/icon_ao.png,1800,,8,body,chap_phap,12,kim:0.05
+arm_chap_phap_tay,Hộ Uyển Chấp Pháp,,art/ui/icon_ho_uyen.png,800,,2.5,arms,chap_phap,4,
+arm_chap_phap_chan,Hài Chấp Pháp,,art/ui/icon_hai.png,1000,,4,legs,chap_phap,6,
+arm_thiet_giap_dau,Mũ Thiết Giáp,,art/ui/icon_mu.png,1500,,6,head,thiet_giap,8,
+arm_thiet_giap_than,Áo Thiết Giáp,,art/ui/icon_ao.png,3000,,15,body,thiet_giap,18,
+arm_thiet_giap_tay,Hộ Uyển Thiết Giáp,,art/ui/icon_ho_uyen.png,1400,,5,arms,thiet_giap,6,
+arm_thiet_giap_chan,Hài Thiết Giáp,,art/ui/icon_hai.png,1800,,7,legs,thiet_giap,9,

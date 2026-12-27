@@ -17,4 +17,5 @@ default_art = &"art_nhat_thiem"
 id = &"wpn_thanh_phong_kiem"
 name = "Thanh Phong Kiếm"
 icon = ExtResource("1_yapod")
+price = 1200
 weight = 4.0

@@ -19,4 +19,5 @@ default_art = &"art_kim_cang_quyen"
 id = &"wpn_thien_truong"
 name = "Thiền Trượng"
 icon = ExtResource("1_g2f3b")
+price = 1400
 weight = 7.0

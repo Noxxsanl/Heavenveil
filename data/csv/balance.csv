@@ -28,6 +28,8 @@ flask_start,3,Lượt hồ lô lúc đầu (thiết kế)
 flask_cap,10,Lượt hồ lô nhiều nhất (thiết kế)
 flask_heal,0.35,Phần Khí Huyết mỗi lượt
 flask_heal_time,0.5,Thời gian hồi
+flask_potency_step,0.05,Mỗi Linh Lộ thêm chừng này vào flask_heal (thiết kế)
+flask_heal_cap,0.6,Linh Lộ nâng flask_heal nhiều nhất tới mức này
 flask_commit_time,0.3,Uống tới mốc này thì trừ lượt và bắt đầu hồi; trước đó né được để hủy
 flask_duration,0.9,Cả động tác uống
 flask_move_scale,0.4,"Tốc độ đi khi đang uống, so với move_speed"
@@ -120,3 +122,12 @@ resist_cap,0.8,Kháng hệ nhiều nhất chừng này phần
 sell_ratio,0.25,Bán lại được chừng này phần giá mua
 linh_thach_by_act,40;40;90;170;210;230,"Linh Thạch mỗi con quái thường, Mở đầu tới Hồi 5 (thiết kế, v0)"
 role_mult,thuong:1;tinh_anh:5;thu_vuong:15;boss:40,Vai của kẻ địch nhân Linh Thạch chừng này lần (thiết kế)
+quality_mult,1;1.5;2,"Đan hạ, trung, thượng phẩm: độ lớn của hiệu ứng nhân chừng này"
+craft_batch_max,99,"Mỗi lần luyện, mua, bán nhiều nhất chừng này món"
+loot_pick_range,1,Đồ rơi: tới gần chừng này mét thì nhặt. Đề xuất (S10)
+loot_pick_delay,0.35,"Đồ rơi: vừa rơi thì chờ chừng này giây mới nhặt được, để kịp thấy. Đề xuất (S10)"
+loot_fly_delay,3,Vật phẩm truyện không nhặt thì sau chừng này giây tự bay về người chơi. Đề xuất (S10)
+gather_commit_time,0.4,"Hái, đào: tới mốc này thì có đồ; né trước đó thì thôi. 0,4 là đề xuất (S10)"
+gather_duration,0.6,"Cả động tác hái, đào"
+bestiary_marks,1;10;30,Vạn Thú Lục: số con phải hạ để mở mốc 1; 2; 3 (thiết kế)
+bestiary_bonus,0.05,Mở mốc 3 thì sát thương lên loài đó thêm chừng này phần (thiết kế)

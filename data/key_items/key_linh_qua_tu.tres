@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/item_data.gd" id="1_4c84c"]
-[ext_resource type="Texture2D" path="res://art/ui/icon_vat_truyen.png" id="1_16o0q"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_linh_qua_tu.png" id="1_16o0q"]
 
 [resource]
 script = ExtResource("1_4c84c")
 id = &"key_linh_qua_tu"
 name = "Linh Quả Tử"
-description = "Hồ lô thêm 1 lượt."
+description = "Quả của cây tiên không gốc. Dùng ở Linh Đài: hồ lô thêm 1 lượt."
 icon = ExtResource("1_16o0q")
+use_effect = &"flask_charge"

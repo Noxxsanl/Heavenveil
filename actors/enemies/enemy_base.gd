@@ -9,6 +9,7 @@ extends CharacterBody3D
 signal noticed
 signal died
 
+const LOOT_DROP := preload("res://objects/loot_drop/loot_drop.tscn")
 const GROUP := &"enemies"
 ## Quái đang chạy AI. Bảng F10 đếm nhóm này (docs/kien-truc.md, mục 16).
 const ACTIVE_GROUP := &"active_enemies"
@@ -101,6 +102,7 @@ func _ready() -> void:
 	hurtbox.weakness = data.weakness
 	hurtbox.resists = data.resists
 	hurtbox.family = data.family
+	hurtbox.species = data.id
 	hurtbox.hit_received.connect(_on_hit_received)
 	poise.broken.connect(_on_poise_broken)
 	model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))
@@ -430,6 +432,10 @@ func die() -> void:
 	var player := _player()
 	var drop_mult := player.stats.value(&"linh_thach_drop_mult") if player != null else 1.0
 	GameState.add_linh_thach(roundi(data.linh_thach_reward(balance) * drop_mult))
+	if Database.has_data(data.loot_table):
+		var table := Database.get_data(data.loot_table) as LootTableData
+		var item_mult := player.stats.value(&"item_drop_mult") if player != null else 1.0
+		LootDrop.spill(LOOT_DROP, table.roll(LootDrop.rng, item_mult), self)
 	EventBus.enemy_killed.emit(data.id, data.role)
 
 

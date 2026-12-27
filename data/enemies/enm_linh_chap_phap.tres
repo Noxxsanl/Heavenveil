@@ -4,12 +4,16 @@
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
 [ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_ban.tres" id="3_ban"]
 [ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_da.tres" id="4_da"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_linh_chap_phap.png" id="4_ftxaf"]
 
 [resource]
 script = ExtResource("1_enemy")
 id = &"enm_linh_chap_phap"
 name = "Lính Chấp Pháp"
+icon = ExtResource("4_ftxaf")
 family = &"quai"
+loot_table = &"loot_linh_chap_phap"
+bestiary_text = "Quân của Chấp Pháp Đường xuống trần truy bắt kẻ nghịch thiên. Bắn trước, đọc cáo trạng sau. Tới sát người thì chỉ còn biết đá."
 health = 300.0
 defense = 25.0
 attack_power = 90.0

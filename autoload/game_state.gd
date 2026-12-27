@@ -18,6 +18,8 @@ const DEFAULT_SPELL := &"spl_phi_tieu_phu"
 const RADIAL_SIZE := 8
 const DAO_TAM_MAX := 100
 const WEAPON_SLOTS: Array[StringName] = [&"weapon_1", &"weapon_2"]
+## Số ô dược dẫn của hồ lô.
+const ADDITIVE_SLOTS := 2
 
 ## Nhân vật: tên, và ID của xuất thân, tín vật (rỗng là không chọn), bộ màu.
 var player_name := DEFAULT_NAME
@@ -48,6 +50,12 @@ var flask_charges := 0
 var flask_max := 0
 ## Số Linh Quả Tử đã dùng, mỗi quả thêm một lượt hồ lô.
 var flask_fruits := 0
+## Số Linh Lộ đã dùng, mỗi giọt làm mỗi lượt hồi thêm.
+var flask_potency := 0
+## Dược dẫn pha trong hồ lô: ID ở từng ô, rỗng là ô trống. Chỉ lượt uống đầu sau mỗi lần nghỉ mới có dược
+## dẫn, nên additives_ready tắt sau lượt đó.
+var additives: Array[StringName] = []
+var additives_ready := true
 ## Linh Đài nghỉ gần nhất, chỗ hồi sinh; rỗng là chưa nghỉ ở đâu.
 var last_linh_dai: StringName = &""
 ## Linh Đài đã thắp: ID → {"name": String, "level": String}.
@@ -56,6 +64,12 @@ var discovered_linh_dai: Dictionary[StringName, Dictionary] = {}
 var tan_niem_amount := 0
 var tan_niem_level := ""
 var tan_niem_position := Vector3.ZERO
+## uid của các điểm thu thập thường đã hái từ lần nghỉ trước; điểm hiếm thì ghi vào cờ, không hồi lại.
+var gathered_temp: Array[StringName] = []
+## Người bán → món → còn bao nhiêu. Món chưa bán cái nào thì chưa có ở đây.
+var vendor_stock: Dictionary[StringName, Dictionary] = {}
+## Vạn Thú Lục: loài → số con đã hạ.
+var bestiary: Dictionary[StringName, int] = {}
 
 # Cờ: boss đã hạ, rương đã mở…
 var _flags: Dictionary[StringName, bool] = {}
@@ -65,6 +79,7 @@ var _flask_bonus := 0
 
 func _ready() -> void:
 	reset()
+	EventBus.enemy_killed.connect(_on_enemy_killed)
 
 
 ## Bắt đầu lại từ đầu như chơi mới, với nhân vật mặc định.
@@ -85,6 +100,10 @@ func start_new(new_origin: StringName, new_keepsake: StringName, palette: String
 	realm_id = START_REALM
 	talents.clear()
 	flask_fruits = 1 if keepsake == LINH_QUA_TU else 0
+	flask_potency = 0
+	additives.clear()
+	additives.resize(ADDITIVE_SLOTS)
+	bestiary.clear()
 	_flask_bonus = 0
 	linh_thach = 0
 	dao_tam = 0
@@ -96,14 +115,17 @@ func start_new(new_origin: StringName, new_keepsake: StringName, palette: String
 	EventBus.radial_changed.emit()
 
 
-## Chơi lại khu từ đầu với nhân vật đang có: chưa nghỉ ở đâu, boss chưa hạ. Linh Thạch giữ nguyên, kể cả
-## phần còn nằm trong Tàn Niệm chưa nhặt.
+## Chơi lại khu từ đầu với nhân vật đang có: chưa nghỉ ở đâu, boss chưa hạ, chưa hái, chưa mua gì. Đồ đạc và
+## Linh Thạch giữ nguyên, kể cả phần còn nằm trong Tàn Niệm chưa nhặt.
 func restart() -> void:
 	linh_thach += tan_niem_amount
 	_clear_tan_niem()
 	last_linh_dai = &""
 	discovered_linh_dai.clear()
 	_flags.clear()
+	gathered_temp.clear()
+	vendor_stock.clear()
+	additives_ready = true
 	EventBus.linh_thach_changed.emit(linh_thach)
 	_update_flask_max()
 	refill_flask()
@@ -285,8 +307,11 @@ func remove_item(which: Variant, count := 1) -> bool:
 		id = StringName(which)
 		if not inventory.take_id(id, count, equipment.values()):
 			return false
-	if spells.has(id) and not has_item(id):
+	if not has_item(id):
 		unequip_spell(id)
+		for i: int in additives.size():
+			if additives[i] == id:
+				additives[i] = &""
 	EventBus.item_removed.emit(id, count)
 	return true
 
@@ -500,6 +525,179 @@ func spend_linh_thach(amount: int) -> bool:
 	return true
 
 
+# --- Lò Rèn, Đan Phòng ---
+
+
+## Đủ cả nguyên liệu lẫn Linh Thạch.
+func can_afford(cost: CraftCost) -> bool:
+	if linh_thach < cost.linh_thach:
+		return false
+	for id: StringName in cost.inputs:
+		if not has_item(id, cost.inputs[id]):
+			return false
+	return true
+
+
+## Cường hóa vũ khí này lên một cấp. Trả về false và không tốn gì khi đã tối đa của phẩm, hoặc thiếu.
+func enhance(uid: int) -> bool:
+	var instance := inventory.find(uid)
+	var cost := CraftCost.enhance(instance, BALANCE)
+	if cost == null or not _pay(cost):
+		return false
+	instance.enhance += 1
+	EventBus.equipment_changed.emit()
+	return true
+
+
+## Thăng vũ khí này lên một phẩm; cấp cường hóa giữ nguyên, bậc ăn theo lên một nấc là do phẩm mới. Trả về
+## false và không tốn gì khi chưa cường hóa tối đa, không lên được nữa, hoặc thiếu.
+func grade_up(uid: int) -> bool:
+	var instance := inventory.find(uid)
+	var cost := CraftCost.grade_up(instance, BALANCE)
+	if cost == null or not _pay(cost):
+		return false
+	instance.grade += 1
+	EventBus.equipment_changed.emit()
+	return true
+
+
+## Đã biết công thức này: biết sẵn, hoặc đã có cờ hay vật phẩm mở nó.
+func is_known(recipe: RecipeData) -> bool:
+	return recipe.unlock == &"" or has_flag(recipe.unlock) or has_item(recipe.unlock)
+
+
+## Làm chừng này lần theo công thức. Đan ra có phẩm bằng chất lượng của công thức. Trả về false và không tốn
+## gì khi chưa biết công thức, hoặc thiếu.
+func craft(recipe_id: StringName, times := 1) -> bool:
+	var recipe := Database.get_data(recipe_id) as RecipeData
+	if recipe == null or times <= 0 or not is_known(recipe):
+		return false
+	var output := Database.get_data(recipe.output) as ItemData
+	if output == null or _is_learned(output, times) or not _pay(CraftCost.of(recipe).times(times)):
+		return false
+	var props := {"grade": recipe.quality} if output is ConsumableData else {}
+	return give_item(recipe.output, recipe.output_count * times, props)
+
+
+# --- Mua bán ---
+
+
+## Người này còn bán bao nhiêu món đó; VendorEntry.UNLIMITED là không giới hạn.
+func stock_left(vendor: VendorData, item_id: StringName) -> int:
+	var entry := vendor.entry_of(item_id)
+	if entry == null or entry.stock == VendorEntry.UNLIMITED:
+		return 0 if entry == null else VendorEntry.UNLIMITED
+	return vendor_stock.get(vendor.id, {}).get(item_id, entry.stock)
+
+
+## Giá mua một món: giá riêng của người bán, không có thì theo giá của món.
+func price_of(entry: VendorEntry) -> int:
+	return entry.price if entry.price > 0 else (Database.get_data(entry.item) as ItemData).price
+
+
+## Mua. Trả về false và không mất gì khi không bán, chưa có giá, không đủ hàng, thiếu tiền, hoặc phép, Bí Kỹ
+## đã học.
+func buy(vendor_id: StringName, item_id: StringName, count := 1) -> bool:
+	var vendor := Database.get_data(vendor_id) as VendorData
+	var entry := vendor.entry_of(item_id) if vendor != null else null
+	if entry == null or count <= 0:
+		return false
+	var item := Database.get_data(item_id) as ItemData
+	if item == null or price_of(entry) <= 0 or _is_learned(item, count):
+		return false
+	var left := stock_left(vendor, item_id)
+	if left != VendorEntry.UNLIMITED and left < count:
+		return false
+	if not spend_linh_thach(price_of(entry) * count):
+		return false
+	if left != VendorEntry.UNLIMITED:
+		vendor_stock.get_or_add(vendor_id, {})[item_id] = left - count
+	return give_item(item_id, count)
+
+
+## Bán một món loại này được bao nhiêu; 0 là không ai mua.
+func sell_price(item: ItemData) -> int:
+	return floori(item.price * BALANCE.sell_ratio)
+
+
+## Bán được món này: có giá, không phải vật phẩm truyện, không đang mặc, không đang lắp hay đang pha.
+func can_sell(uid: int) -> bool:
+	var instance := inventory.find(uid)
+	if instance == null or slot_of(uid) != &"":
+		return false
+	if spells.has(instance.data_id) or additives.has(instance.data_id):
+		return false
+	for item: ItemInstance in inventory.items:
+		if item.art_id == instance.data_id:
+			return false
+	return Inventory.category_of(instance.data()) != &"key" and sell_price(instance.data()) > 0
+
+
+func sell(uid: int, count := 1) -> bool:
+	if not can_sell(uid):
+		return false
+	var item := inventory.find(uid).data()
+	if not remove_item(uid, count):
+		return false
+	add_linh_thach(sell_price(item) * count)
+	return true
+
+
+# --- Thu thập ---
+
+
+func is_gathered(uid: StringName) -> bool:
+	return gathered_temp.has(uid) or has_flag(uid)
+
+
+## Đã hái điểm này. rare: không bao giờ mọc lại.
+func mark_gathered(uid: StringName, rare: bool) -> void:
+	if rare:
+		set_flag(uid)
+	elif not gathered_temp.has(uid):
+		gathered_temp.append(uid)
+
+
+# --- Vạn Thú Lục ---
+
+
+## Loài này có trang trong Vạn Thú Lục.
+func has_page(enemy_id: StringName) -> bool:
+	var data := Database.get_data(enemy_id) as EnemyData if Database.has_data(enemy_id) else null
+	return data != null and data.bestiary_text != ""
+
+
+func add_kills(enemy_id: StringName, count := 1) -> void:
+	if count <= 0 or not has_page(enemy_id):
+		return
+	var before := bestiary_rank(enemy_id)
+	bestiary[enemy_id] = kills_of(enemy_id) + count
+	if bestiary_rank(enemy_id) > before:
+		EventBus.bestiary_advanced.emit(enemy_id, bestiary_rank(enemy_id))
+
+
+func kills_of(enemy_id: StringName) -> int:
+	return bestiary.get(enemy_id, 0)
+
+
+## Đã mở mấy mốc của loài này, 0 tới 3 (docs/dac-ta/trang-bi-va-che-tao.md, mục 12).
+func bestiary_rank(enemy_id: StringName) -> int:
+	var rank := 0
+	for mark: int in BALANCE.bestiary_marks:
+		if kills_of(enemy_id) >= mark:
+			rank += 1
+	return rank
+
+
+## Các loài đã mở đủ mốc: đánh chúng mạnh hơn.
+func mastered_species() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for enemy_id: StringName in bestiary:
+		if bestiary_rank(enemy_id) == BALANCE.bestiary_marks.size():
+			result.append(enemy_id)
+	return result
+
+
 # --- Hồ lô ---
 
 
@@ -515,6 +713,62 @@ func use_flask() -> bool:
 func refill_flask() -> void:
 	flask_charges = flask_max
 	EventBus.flask_changed.emit(flask_charges, flask_max)
+
+
+## Mỗi lượt hồi chừng này phần Khí Huyết tối đa, đã tính Linh Lộ.
+func flask_heal() -> float:
+	return minf(BALANCE.flask_heal + flask_potency * BALANCE.flask_potency_step, BALANCE.flask_heal_cap)
+
+
+## Còn nâng hồ lô kiểu này được nữa: flask_charge thêm lượt, flask_potency tăng độ hồi.
+func can_upgrade_flask(use_effect: StringName) -> bool:
+	match use_effect:
+		&"flask_charge":
+			# Tính cả lượt mà Thiên Phú, ngọc bội cộng thêm: đã chạm trần thì dùng quả nữa là phí
+			return BALANCE.flask_start + flask_fruits + _flask_bonus < BALANCE.flask_cap
+		&"flask_potency":
+			return flask_heal() < BALANCE.flask_heal_cap - 0.0001
+	return false
+
+
+## Dùng một Linh Quả Tử hoặc Linh Lộ, rồi rót đầy. Trả về false và không mất gì khi hồ lô đã tới mức cao nhất.
+func upgrade_flask(id: StringName) -> bool:
+	var item := Database.get_data(id) as ItemData
+	if item == null or not can_upgrade_flask(item.use_effect) or not remove_item(id):
+		return false
+	if item.use_effect == &"flask_charge":
+		flask_fruits += 1
+	else:
+		flask_potency += 1
+	_update_flask_max()
+	refill_flask()
+	return true
+
+
+## Pha dược dẫn vào ô này; rỗng là tháo ra. Đang ở ô kia thì hai ô đổi chỗ. Pha vào không mất dược dẫn.
+func set_additive(index: int, id: StringName) -> bool:
+	if index < 0 or index >= ADDITIVE_SLOTS:
+		return false
+	if id != &"":
+		var item := Database.get_data(id) as ConsumableData
+		if item == null or item.kind != &"additive" or not has_item(id):
+			return false
+		var from := additives.find(id)
+		if from >= 0:
+			additives[from] = additives[index]
+	additives[index] = id
+	return true
+
+
+## Vừa uống một lượt: trả về các dược dẫn có tác dụng ở lượt này, chỉ có ở lượt đầu sau mỗi lần nghỉ.
+func take_additives() -> Array[ConsumableData]:
+	var result: Array[ConsumableData] = []
+	if additives_ready:
+		additives_ready = false
+		for id: StringName in additives:
+			if id != &"":
+				result.append(Database.get_data(id) as ConsumableData)
+	return result
 
 
 ## Số lượt mà Thiên Phú, ngọc bội đang cộng thêm; Player gọi mỗi khi chỉ số đổi. Chỉ đổi số lượt tối đa,
@@ -536,12 +790,16 @@ func discover_linh_dai(id: StringName, display_name: String, level_path: String)
 	EventBus.linh_dai_discovered.emit(id)
 
 
-## Nghỉ ở Linh Đài này, hoặc hồi sinh ở đó: nạp đầy hồ lô, nhớ làm chỗ hồi sinh. Người chơi hồi đầy và
-## quái hồi sinh là do nghe linh_dai_rested. id rỗng: hồi sinh khi chưa nghỉ ở Linh Đài nào.
+## Nghỉ ở Linh Đài này, hoặc hồi sinh ở đó: nạp đầy hồ lô, điểm thu thập thường mọc lại, người bán có hàng
+## mới, nhớ làm chỗ hồi sinh. Người chơi hồi đầy và quái hồi sinh là do nghe linh_dai_rested. id rỗng: hồi
+## sinh khi chưa nghỉ ở Linh Đài nào.
 func rest_at(id: StringName) -> void:
 	if id != &"":
 		last_linh_dai = id
 	refill_flask()
+	additives_ready = true
+	gathered_temp.clear()
+	_restock()
 	EventBus.linh_dai_rested.emit(id)
 
 
@@ -583,6 +841,21 @@ func has_flag(id: StringName) -> bool:
 	return _flags.get(id, false)
 
 
+## Phép, Bí Kỹ học một lần là đủ: đã có thì không nhận thêm, và không nhận hai bản một lúc.
+func _is_learned(item: ItemData, count: int) -> bool:
+	return item.is_unique() and (has_item(item.id) or count > 1)
+
+
+## Trừ nguyên liệu và Linh Thạch. Thiếu thì trả về false và không trừ gì.
+func _pay(cost: CraftCost) -> bool:
+	if not can_afford(cost):
+		return false
+	spend_linh_thach(cost.linh_thach)
+	for id: StringName in cost.inputs:
+		remove_item(id, cost.inputs[id])
+	return true
+
+
 func _update_flask_max() -> void:
 	flask_max = clampi(BALANCE.flask_start + flask_fruits + _flask_bonus, 0, BALANCE.flask_cap)
 	flask_charges = mini(flask_charges, flask_max)
@@ -618,6 +891,19 @@ func _pack_start_items(data: OriginData) -> void:
 func _give_worn(id: StringName, slot: StringName) -> void:
 	if give_item(id):
 		equip(inventory.first(id).uid, slot)
+
+
+## Hàng bổ sung mỗi lần nghỉ thì đầy lại; hàng bán một lần thì thôi.
+func _restock() -> void:
+	for vendor_id: StringName in vendor_stock:
+		var vendor := Database.get_data(vendor_id) as VendorData
+		for item_id: StringName in vendor_stock[vendor_id].keys():
+			if vendor.entry_of(item_id).restock == &"rest":
+				vendor_stock[vendor_id].erase(item_id)
+
+
+func _on_enemy_killed(enemy_id: StringName, _role: StringName) -> void:
+	add_kills(enemy_id)
 
 
 ## Player nghe character_changed rồi báo lại số lượt hồ lô mới, xong mới rót đầy.

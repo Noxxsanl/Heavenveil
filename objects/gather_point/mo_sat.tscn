@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://objects/gather_point/gather_point.tscn" id="1_base"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rock"]
+resource_name = "rock"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.29, 0.3, 0.33, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rock_light"]
+resource_name = "rock_light"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.42, 0.43, 0.45, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ore"]
+resource_name = "ore"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.16, 0.2, 0.3, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ore_edge"]
+resource_name = "ore_edge"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(0.5, 0.62, 0.78, 1)
+shader_parameter/intensity = 0.55
+shader_parameter/pulse_rate = 0.3
+shader_parameter/pulse_depth = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_rock"]
+radius = 0.42
+height = 0.66
+radial_segments = 7
+rings = 3
+
+[sub_resource type="BoxMesh" id="BoxMesh_ore"]
+size = Vector3(0.14, 0.34, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chip"]
+size = Vector3(0.05, 0.12, 0.05)
+
+[node name="MoSat" instance=ExtResource("1_base")]
+loot_table = &"loot_gather_mo_sat"
+
+[node name="Interactable" parent="." index="0"]
+prompt = "Đào"
+
+[node name="Rock1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.930548, -0.13078, 0.34202, 0.139173, 0.990268, 0, -0.338692, 0.0476, 0.939693, 0, 0.17, 0)
+material_override = SubResource("ShaderMaterial_rock")
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Rock2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.205212, 0, 0.563816, 0, 0.62, 0, -0.563816, 0, 0.205212, 0.42, 0.1, 0.12)
+material_override = SubResource("ShaderMaterial_rock_light")
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Rock3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.353533, 0.046443, 0.472346, 0, 0.576823, -0.064808, -0.421324, -0.03897, -0.396345, -0.38, 0.1, 0.16)
+material_override = SubResource("ShaderMaterial_rock")
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Ore1" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.917151, 0.210053, 0.338692, -0.171958, 0.975224, -0.139173, -0.359534, 0.069402, 0.930548, 0.04, 0.46, 0.02)
+material_override = SubResource("ShaderMaterial_ore")
+mesh = SubResource("BoxMesh_ore")
+
+[node name="Edge1" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.917151, 0.210053, 0.338692, -0.171958, 0.975224, -0.139173, -0.359534, 0.069402, 0.930548, 0.04, 0.52, 0.075)
+material_override = SubResource("ShaderMaterial_ore_edge")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_chip")
+
+[node name="Ore2" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.360784, 0.476726, 0.53157, -0.420376, 0.623232, -0.273616, -0.577165, -0.155929, 0.53157, 0.2, 0.36, 0.12)
+material_override = SubResource("ShaderMaterial_ore")
+mesh = SubResource("BoxMesh_ore")
+
+[node name="Edge2" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.360784, 0.476726, 0.53157, -0.420376, 0.623232, -0.273616, -0.577165, -0.155929, 0.53157, 0.2, 0.408, 0.175)
+material_override = SubResource("ShaderMaterial_ore_edge")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_chip")
+
+[node name="Ore3" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.73919, -0.396698, 0.136853, 0.417633, 0.668352, -0.318416, 0.040998, 0.344146, 0.776133, -0.2, 0.36, 0.1)
+material_override = SubResource("ShaderMaterial_ore")
+mesh = SubResource("BoxMesh_ore")
+
+[node name="Edge3" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.73919, -0.396698, 0.136853, 0.417633, 0.668352, -0.318416, 0.040998, 0.344146, 0.776133, -0.2, 0.411, 0.155)
+material_override = SubResource("ShaderMaterial_ore_edge")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_chip")
+
+[node name="Ore4" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.676148, 0.138787, 0.116456, 0, 0.449951, -0.536231, -0.181173, 0.517959, 0.43462, 0.05, 0.3, 0.3)
+material_override = SubResource("ShaderMaterial_ore")
+mesh = SubResource("BoxMesh_ore")
+
+[node name="Edge4" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.676148, 0.138787, 0.116456, 0, 0.449951, -0.536231, -0.181173, 0.517959, 0.43462, 0.05, 0.342, 0.355)
+material_override = SubResource("ShaderMaterial_ore_edge")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_chip")

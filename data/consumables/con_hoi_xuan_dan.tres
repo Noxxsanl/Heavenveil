@@ -11,6 +11,6 @@ magnitude = 0.2
 duration = 10.0
 id = &"con_hoi_xuan_dan"
 name = "Hồi Xuân Đan"
-description = "Hồi 20% Khí Huyết tối đa trong 10 giây."
+description = "Ấm bụng rồi vết thương khép dần. Tán tu nào cũng giắt vài viên trong người."
 icon = ExtResource("1_u6yqa")
 price = 300

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_hon_thach.png" id="1_a1jqm"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_m6wuv"]
+
+[resource]
+script = ExtResource("2_m6wuv")
+id = &"mat_hon_thach_thuy"
+name = "Hồn Thạch Thủy"
+description = "Viên đá giữ tiếng nước chảy. Dùng để phú linh hệ Thủy."
+icon = ExtResource("1_a1jqm")
+grade = 1

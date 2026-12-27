@@ -17,4 +17,5 @@ id = &"tsm_kim_thiem"
 name = "Kim Thiềm Bội"
 description = "Linh Thạch rơi thêm 10%."
 icon = ExtResource("1_3pixb")
+price = 2500
 weight = 0.5

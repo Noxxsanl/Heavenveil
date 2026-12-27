@@ -53,7 +53,7 @@
 | [playtest.md](playtest.md) | Tổ chức chơi thử cho cổng M1 và M2: kịch bản, phiếu hỏi, tổng hợp |
 | [huong-dan-choi-thu.txt](huong-dan-choi-thu.txt) | Hướng dẫn cho người chơi thử, đi kèm bản build trong file zip |
 
-**Nhật ký** (`nhat-ky/`): mỗi sprint một file: [S1](nhat-ky/sprint-S01.md), [S2](nhat-ky/sprint-S02.md), [S3](nhat-ky/sprint-S03.md), [S4](nhat-ky/sprint-S04.md), [S5](nhat-ky/sprint-S05.md), [S6](nhat-ky/sprint-S06.md), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md); kết quả chơi thử ghi vào [playtest-M1.md](nhat-ky/playtest-M1.md) (đã có mẫu), `playtest-M2.md`.
+**Nhật ký** (`nhat-ky/`): mỗi sprint một file: [S1](nhat-ky/sprint-S01.md), [S2](nhat-ky/sprint-S02.md), [S3](nhat-ky/sprint-S03.md), [S4](nhat-ky/sprint-S04.md), [S5](nhat-ky/sprint-S05.md), [S6](nhat-ky/sprint-S06.md), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md); kết quả chơi thử ghi vào [playtest-M1.md](nhat-ky/playtest-M1.md) (đã có mẫu), `playtest-M2.md`.
 
 **Devlog** (`devlog/`): bài viết cho người theo dõi dự án, đăng ra ngoài; [devlog-00.md](devlog/devlog-00.md), [devlog-01.md](devlog/devlog-01.md). Ảnh dùng trong tài liệu nằm ở `anh/`.
 

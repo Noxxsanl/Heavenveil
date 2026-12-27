@@ -44,9 +44,20 @@ func show_item(item: ItemInstance) -> void:
 	_show(item.data(), item, ItemText.title(item), item.grade)
 
 
-## Món chưa có trong túi, hoặc loại đồ nói chung: phép, Bí Kỹ.
-func show_data(data: ItemData) -> void:
-	_show(data, null, tr(data.name), data.grade)
+## Món chưa có trong túi, hoặc loại đồ nói chung: phép, Bí Kỹ. quality: chất lượng của viên đan sắp luyện.
+func show_data(data: ItemData, quality := 0) -> void:
+	_show(data, null, tr(data.name), maxi(data.grade, quality))
+
+
+## Thứ không phải món đồ, như một trang Vạn Thú Lục.
+func show_facts(
+		icon: Texture2D, title: String, note: String, description: String, facts: Array[ItemText.Fact]
+) -> void:
+	_icon.texture = icon
+	_name_label.text = title
+	_kind.text = note
+	_describe(description)
+	_list(facts)
 
 
 ## Ô trống: chỉ có một dòng chữ.
@@ -63,8 +74,12 @@ func _show(data: ItemData, item: ItemInstance, title: String, grade: int) -> voi
 	_name_label.text = title
 	_kind.text = ItemText.kind(data, grade)
 	_describe(tr(data.description))
+	_list(ItemText.facts(data, item, player, grade))
+
+
+func _list(facts: Array[ItemText.Fact]) -> void:
 	_clear()
-	for fact: ItemText.Fact in ItemText.facts(data, item, player):
+	for fact: ItemText.Fact in facts:
 		var name_label := Label.new()
 		name_label.text = fact.title
 		name_label.theme_type_variation = &"NoteLabel"

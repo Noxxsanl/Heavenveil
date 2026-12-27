@@ -19,4 +19,5 @@ default_art = &"art_huyet_anh"
 id = &"wpn_song_doan_dao"
 name = "Song Đoản Đao"
 icon = ExtResource("1_3dqau")
+price = 1200
 weight = 4.5

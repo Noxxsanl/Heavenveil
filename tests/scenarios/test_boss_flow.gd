@@ -18,6 +18,10 @@ func scene_path() -> String:
 	return "res://levels/test/test_boss_ha_ba.tscn"
 
 
+func keeps_trial() -> bool:
+	return true
+
+
 func run() -> void:
 	GameState.reset()
 	seed(20261226)
@@ -335,6 +339,14 @@ func _check_victory() -> void:
 	check(_bar().visible and _bar().modulate.a > 0.95 and (_bar().get_node("%BossLag") as ProgressBar).value < 1.0, "thanh boss còn đứng lại tới khi phần máu nhạt cạn hết")
 	await game_time(3.0)
 	check(not is_instance_valid(_boss) and not _bar().visible, "xác chìm xuống, thanh boss ẩn")
+	var table := arena.get_node("ResultMenu") as ResultMenu
+	await wait_until(func() -> bool: return table.visible, 300)
+	var first := table.get_node("%Buttons").get_child(0) as Button
+	await wait_until(func() -> bool: return not first.disabled, 300)
+	check(first.text == "Ở lại" and first.has_focus(), "bảng kết quả: nút đầu là %s" % first.text)
+	first.pressed.emit()
+	await ticks(5)
+	check(not table.visible and not get_tree().paused and get_tree().current_scene == arena, "chọn thì chơi tiếp trong cảnh, còn đi nhặt đồ và chế tạo")
 
 
 func _check_gone() -> void:

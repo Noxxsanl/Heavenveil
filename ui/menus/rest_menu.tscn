@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://ui/menus/breakthrough_menu.tscn" id="3_breakthrough"]
 [ext_resource type="PackedScene" path="res://ui/inventory/spell_menu.tscn" id="4_spells"]
 [ext_resource type="PackedScene" path="res://ui/inventory/art_menu.tscn" id="5_arts"]
+[ext_resource type="PackedScene" path="res://ui/crafting/flask_menu.tscn" id="6_flask"]
 [ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
 
 [node name="RestMenu" type="CanvasLayer"]
@@ -72,6 +73,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Bí Kỹ, Phú Linh"
 
+[node name="FlaskButton" type="Button" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hồ lô"
+
 [node name="RespecButton" type="Button" parent="Panel/Box"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -92,4 +98,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="ArtMenu" parent="." instance=ExtResource("5_arts")]
+unique_name_in_owner = true
+
+[node name="FlaskMenu" parent="." instance=ExtResource("6_flask")]
 unique_name_in_owner = true

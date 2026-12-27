@@ -17,4 +17,5 @@ id = &"tsm_kiem_y"
 name = "Kiếm Ý Bội"
 description = "Sát thương vật lý tăng 8%."
 icon = ExtResource("1_aihjv")
+price = 3200
 weight = 0.5

@@ -20,7 +20,7 @@ const VARIANTS: Dictionary[String, int] = {
 	"sfx_hit_da": 2, "sfx_hit_nuoc": 2,
 	"sfx_dich_phat_hien": 2, "sfx_dich_vung": 2, "sfx_ten_ban": 2, "sfx_dich_chet": 2,
 	"sfx_buoc_chan_co": 4, "sfx_buoc_chan_go": 4, "sfx_buoc_chan_da": 4, "sfx_buoc_chan_nuoc": 4,
-	"sfx_ha_ba_gam": 2, "sfx_ha_ba_dap": 2,
+	"sfx_ha_ba_gam": 2, "sfx_ha_ba_dap": 2, "sfx_ren": 2,
 }
 
 var _failed := false
@@ -101,6 +101,14 @@ func _write_all() -> void:
 	_report(_use_item().save(FOLDER + "sfx_dung_mon.wav", 0.45), "sfx_dung_mon")
 	_report(_equip_click().save(FOLDER + "ui_trang_bi.wav", 0.4), "ui_trang_bi")
 	_report(_menu_tap(880.0, 0.05).save(FOLDER + "ui_vong_chon.wav", 0.24), "ui_vong_chon")
+	# S10
+	for i: int in 2:
+		_save(_forge_blow(i), "sfx_ren", i, 0.6, 1.1)
+	_report(_enhanced().save(FOLDER + "sfx_cuong_hoa.wav", 0.55, 0.0, 0.2), "sfx_cuong_hoa")
+	_report(_brew().save(FOLDER + "sfx_luyen_dan.wav", 0.5, 0.0, 0.2), "sfx_luyen_dan")
+	_report(_pick_up().save(FOLDER + "sfx_nhat_do.wav", 0.4), "sfx_nhat_do")
+	_report(_gather().save(FOLDER + "sfx_thu_thap.wav", 0.5), "sfx_thu_thap")
+	_report(_coins().save(FOLDER + "ui_mua_ban.wav", 0.4), "ui_mua_ban")
 	# S6: giao diện
 	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
 	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
@@ -660,6 +668,77 @@ func _equip_click() -> SoundKit:
 	kit.add_whoosh(0.0, 0.14, Vector3(900, 2200, 1300), 0.8, 0.4, 0.5)
 	kit.add_partials(0.07, [Vector3(523.0, 0.05, 1.0), Vector3(1310.0, 0.03, 0.4)], 0.8)
 	kit.add_burst(0.07, 0.005, 1800.0, 1.0, 0.4)
+	return kit
+
+
+## Búa nện xuống đe: tiếng thép dày, ngân trầm hơn kiếm chạm giáp.
+func _forge_blow(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.9, 740 + i)
+	var base: float = [742.0, 690.0][i]
+	kit.add_partials(0.0, [
+		Vector3(base, 0.22, 0.9), Vector3(base * 1.47, 0.17, 0.7), Vector3(base * 2.09, 0.13, 0.5),
+		Vector3(base * 3.36, 0.07, 0.4), Vector3(base * 5.4, 0.04, 0.3),
+	], 0.6)
+	kit.add_burst(0.0, 0.005, 4200.0, 0.8, 0.8)
+	kit.add_thump(0.0, 150.0, 58.0, 0.06, 1.1)
+	return kit
+
+
+## Cường hóa, thăng phẩm xong: thép đỏ nhúng nước xèo lên, hai nốt chuông đi lên. Mở đầu bằng một quãng
+## lặng để kêu sau tiếng búa.
+func _enhanced() -> SoundKit:
+	var kit := SoundKit.new(1.5, 750)
+	kit.add_whoosh(0.18, 0.6, Vector3(5200, 3800, 1800), 1.2, 0.1, 0.5)
+	for note: int in 2:
+		var freq: float = [880.0, 1318.5][note]
+		kit.add_partials(0.3 + note * 0.14, [
+			Vector3(freq, 0.26, 0.8), Vector3(freq * 2.0, 0.16, 0.35), Vector3(freq * 3.01, 0.08, 0.2),
+		], 0.6)
+	return kit
+
+
+## Luyện đan: lò sôi lục bục, lửa phụt, nắp đồng kêu một tiếng.
+func _brew() -> SoundKit:
+	var kit := SoundKit.new(1.5, 760)
+	kit.add_whoosh(0.0, 0.8, Vector3(240, 900, 320), 1.1, 0.35, 0.9)
+	for bubble: int in 7:
+		var at := 0.1 + bubble * 0.085
+		kit.add_thump(at, 260.0 + (bubble % 3) * 70.0, 420.0 + (bubble % 4) * 60.0, 0.022, 0.6)
+	kit.add_partials(0.78, [
+		Vector3(587.3, 0.24, 0.8), Vector3(1244.0, 0.15, 0.4), Vector3(1870.0, 0.08, 0.25),
+	], 0.7)
+	return kit
+
+
+## Nhặt đồ rơi: hai nốt gảy nhanh đi lên, nhẹ, vì nghe rất nhiều lần.
+func _pick_up() -> SoundKit:
+	var kit := SoundKit.new(0.45, 770)
+	kit.add_burst(0.0, 0.008, 2400.0, 1.0, 0.25)
+	kit.add_pluck(0.0, 784.0, 0.26, 0.6, 0.9)
+	kit.add_pluck(0.06, 1174.7, 0.3, 0.6, 0.9)
+	return kit
+
+
+## Hái ở điểm thu thập: gạt lá sột soạt rồi bứt lên.
+func _gather() -> SoundKit:
+	var kit := SoundKit.new(0.6, 780)
+	kit.add_whoosh(0.0, 0.2, Vector3(2200, 4200, 2600), 1.2, 0.4, 0.5)
+	for leaf: int in 6:
+		kit.add_burst(0.02 + leaf * 0.028, 0.01, 2800.0 + (leaf % 3) * 700.0, 1.1, 0.4)
+	kit.add_thump(0.24, 320.0, 120.0, 0.025, 0.9)
+	kit.add_burst(0.24, 0.012, 1700.0, 1.0, 0.6)
+	return kit
+
+
+## Mua, bán: vài viên Linh Thạch chạm nhau trên mặt gỗ.
+func _coins() -> SoundKit:
+	var kit := SoundKit.new(0.5, 790)
+	for coin: int in 4:
+		var freq: float = [1760.0, 2093.0, 1865.0, 2349.0][coin]
+		kit.add_partials([0.0, 0.05, 0.12, 0.17][coin] as float, [
+			Vector3(freq, 0.05, 0.8), Vector3(freq * 2.4, 0.03, 0.4),
+		], 0.6)
+	kit.add_thump(0.0, 220.0, 120.0, 0.02, 0.5)
 	return kit
 
 

@@ -122,7 +122,8 @@ func _on_boss_defeated(_boss_id: StringName) -> void:
 		tr("Né Chuẩn"): str(_perfect_dodges),
 		tr("Đoạt Mệnh"): str(_executions),
 	}, {
-		AGAIN: tr("Đánh lại Hà Bá"), ARENA: tr("Thí Luyện"), MENU: tr("Về màn hình chính"),
+		# Đứng đầu: rời cảnh là mất đồ boss vừa rơi và các điểm hái, trạm chế tạo còn chưa dùng tới
+		KEEP: tr("Ở lại"), AGAIN: tr("Đánh lại Hà Bá"), ARENA: tr("Thí Luyện"), MENU: tr("Về màn hình chính"),
 	})
 
 
@@ -144,7 +145,8 @@ func _on_chosen(id: StringName) -> void:
 	_note("chọn: %s" % id)
 	match id:
 		KEEP:
-			director.keep_going()
+			if director != null:
+				director.keep_going()
 		AGAIN, BOSS:
 			MainMenu.enter(get_tree(), MainMenu.BOSS_SCENE)
 		ARENA:

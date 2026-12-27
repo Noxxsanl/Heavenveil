@@ -1,5 +1,10 @@
 id,name,description,icon,price,grade,kind,effect,magnitude,duration,modifiers
 con_tui_linh_thach,Túi Linh Thạch,Dùng thì nhận 2.000 Linh Thạch.,art/ui/icon_tui.png,,,bag,linh_thach,2000,,
 con_tay_tuy_dan,Tẩy Tủy Đan,Dùng ở Linh Đài để chia lại mọi điểm thuộc tính đã cộng.,art/ui/icon_dan_tay_tuy.png,,,pill,respec,,,
-con_hoi_xuan_dan,Hồi Xuân Đan,Hồi 20% Khí Huyết tối đa trong 10 giây.,art/ui/icon_dan_mau.png,300,,pill,heal,0.2,10,
-con_tu_linh_dan,Tụ Linh Đan,Hồi 40 Linh Lực.,art/ui/icon_dan_linh.png,250,,pill,mana,40,,
+con_hoi_xuan_dan,Hồi Xuân Đan,Ấm bụng rồi vết thương khép dần. Tán tu nào cũng giắt vài viên trong người.,art/ui/icon_dan_mau.png,300,,pill,heal,0.2,10,
+con_tu_linh_dan,Tụ Linh Đan,Gom linh khí quanh mình về đan điền trong một nhịp thở.,art/ui/icon_dan_linh.png,250,,pill,mana,40,,
+con_kim_cuong_dan,Kim Cương Đan,Da thịt cứng lại như đồng. Vị kim loại còn đọng trên lưỡi rất lâu.,art/ui/icon_dan_kim_cuong.png,400,,pill,buff,,60,damage_taken_mult:-10%
+con_khinh_than_dan,Khinh Thân Đan,"Người nhẹ như lau trước gió, né mấy lượt cũng chưa hụt hơi.",art/ui/icon_dan_khinh_than.png,400,,pill,buff,,60,dodge_stamina_mult:-25%
+con_khang_hoa_dan,Kháng Hỏa Đan,Luyện bằng yêu đan loài sống dưới nước. Nuốt vào thì lửa liếm qua cũng chỉ thấy ấm.,art/ui/icon_dan_khang_hoa.png,300,,pill,buff,,60,resist_hoa:+0.2
+add_cuong_luc,Cường Lực Dẫn,Dược dẫn pha vào hồ lô. Ngụm đầu sau mỗi lần nghỉ làm gân cốt nóng ran.,art/ui/icon_duoc_dan.png,1200,,additive,buff,,30,damage_mult:+10%
+add_ho_the,Hộ Thể Dẫn,Dược dẫn pha vào hồ lô. Ngụm đầu sau mỗi lần nghỉ phủ một lớp khí mỏng quanh người.,art/ui/icon_duoc_dan.png,1200,,additive,buff,,30,damage_taken_mult:-10%

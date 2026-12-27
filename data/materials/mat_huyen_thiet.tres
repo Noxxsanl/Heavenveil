@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_nguyen_lieu.png" id="1_jesqt"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_qcorc"]
+
+[resource]
+script = ExtResource("2_qcorc")
+id = &"mat_huyen_thiet"
+name = "Huyền Thiết"
+description = "Nặng gấp ba sắt thường, để ngoài nắng vẫn lạnh."
+icon = ExtResource("1_jesqt")
+grade = 2

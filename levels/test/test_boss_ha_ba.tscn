@@ -29,6 +29,14 @@
 [ext_resource type="PackedScene" path="res://ui/menus/result_menu.tscn" id="result_menu"]
 [ext_resource type="PackedScene" path="res://ui/hud/control_hints.tscn" id="hints"]
 [ext_resource type="Script" path="res://levels/test/trial.gd" id="trial"]
+[ext_resource type="PackedScene" path="res://objects/station/lo_ren.tscn" id="lo_ren"]
+[ext_resource type="PackedScene" path="res://objects/station/dan_phong.tscn" id="dan_phong"]
+[ext_resource type="PackedScene" path="res://objects/station/sap_hang.tscn" id="sap_hang"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/linh_chi.tscn" id="linh_chi"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/mo_sat.tscn" id="mo_sat"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/huyet_sam.tscn" id="huyet_sam"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/tay_tuy_thao.tscn" id="tay_tuy"]
+[ext_resource type="PackedScene" path="res://ui/crafting/crafting_menus.tscn" id="crafting"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_arena"]
 sky_top_color = Color(0.52, 0.66, 0.85, 1)
@@ -613,6 +621,56 @@ size = Vector3(12, 2.4, 20)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.6, 30)
 size = Vector3(11, 2.4, 20)
 
+[node name="Stations" type="Node3D" parent="." groups=["navmesh_source"]]
+
+[node name="LoRen" parent="Stations" instance=ExtResource("lo_ren")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 0, 32.1)
+
+[node name="DanPhong" parent="Stations" instance=ExtResource("dan_phong")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.3, 0, 34.7)
+
+[node name="SapHang" parent="Stations" instance=ExtResource("sap_hang")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.2, 0, 29.5)
+vendor_id = &"vnd_cho_trai"
+
+[node name="GatherPoints" type="Node3D" parent="."]
+
+[node name="LinhChi01" parent="GatherPoints" instance=ExtResource("linh_chi")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -5.3, 0, 32.3)
+uid = &"gather_ben_lau_01"
+
+[node name="LinhChi02" parent="GatherPoints" instance=ExtResource("linh_chi")]
+transform = Transform3D(0.642788, 0, -0.766044, 0, 1, 0, 0.766044, 0, 0.642788, -2.6, 0, 21.4)
+uid = &"gather_ben_lau_02"
+
+[node name="LinhChi03" parent="GatherPoints" instance=ExtResource("linh_chi")]
+transform = Transform3D(-0.642788, 0, 0.766044, 0, 1, 0, -0.766044, 0, -0.642788, 2.5, 0, 18.9)
+uid = &"gather_ben_lau_03"
+
+[node name="MoSat01" parent="GatherPoints" instance=ExtResource("mo_sat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.4, 0, 24.9)
+uid = &"gather_ben_lau_04"
+
+[node name="MoSat02" parent="GatherPoints" instance=ExtResource("mo_sat")]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 3.3, 0, 26.4)
+uid = &"gather_ben_lau_05"
+
+[node name="HuyetSam01" parent="GatherPoints" instance=ExtResource("huyet_sam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, 29.4)
+uid = &"gather_ben_lau_06"
+
+[node name="HuyetSam02" parent="GatherPoints" instance=ExtResource("huyet_sam")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 2.5, 0, 24.2)
+uid = &"gather_ben_lau_07"
+
+[node name="HuyetSam03" parent="GatherPoints" instance=ExtResource("huyet_sam")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -3.4, 0, 17.3)
+uid = &"gather_ben_lau_08"
+
+[node name="TayTuyThao01" parent="GatherPoints" instance=ExtResource("tay_tuy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0, 16.4)
+uid = &"gather_ben_lau_09"
+
 [node name="Player" parent="." instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34)
 
@@ -641,6 +699,9 @@ level_look = NodePath("../LevelLook")
 player = NodePath("../Player")
 
 [node name="PauseMenu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("pause_menu")]
+player = NodePath("../Player")
+
+[node name="CraftingMenus" parent="." node_paths=PackedStringArray("player") instance=ExtResource("crafting")]
 player = NodePath("../Player")
 
 [node name="ControlHints" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hints")]

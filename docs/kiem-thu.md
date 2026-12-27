@@ -68,6 +68,8 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_inventory` (nhanh) | Túi đồ, ô trang bị, Bí Kỹ, Phú Linh, Tâm Khiếu, vòng chọn trong `GameState`: thêm, bớt, gộp chồng, tách phẩm, đổi chỗ, không mất và không nhân đôi món nào; ghi ra rồi đọc lại y nguyên; sáu xuất thân có đúng đồ |
 | `test_gear` (nhanh) | Đồ trên người thật: thiếu yêu cầu, bốn mức tải trọng, quãng né và khung bất tử từng kiểu, quá tải, Phú Linh, khắc hệ, tay không, đổi vũ khí, HUD |
 | `test_arts` (nhanh) | Từng Bí Kỹ, phép, pháp bảo, đan: sát thương, tầm, tiêu hao, hồi chiêu, buff, hủy bằng né, hết đồ, thiếu yêu cầu, ngưỡng Đạo Tâm |
+| `test_crafting` (nhanh) | Rèn, thăng phẩm, luyện đan, mua bán, hồ lô, rơi đồ, thu thập, Vạn Thú Lục trong `GameState` và trong trận: đúng giá, đúng chỉ số, thiếu gì thì không mất gì; bảng rơi thử 10.000 lần; dược dẫn khi uống thật; hạ 30 con thì +5% |
+| `test_crafting_menus` (nhanh) | Các màn Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục bấm bằng tay cầm và chuột; đi bộ tới được từng trạm, từng điểm hái. Dùng cảnh `test_boss_ha_ba` |
 | `test_radial` (nhanh) | Vòng chọn bằng tay cầm và chuột: chạm, giữ, chế độ nhấn, thời gian chậm, trúng đòn, né, bấm Đánh, đang khóa mục tiêu; ô Pháp trên HUD |
 | `test_gear_menus` (nhanh) | Trang bị, Túi Càn Khôn, Tâm Khiếu, Bí Kỹ, Đột phá, Tẩy tủy bấm bằng tay cầm; vài thao tác bằng chuột; nút Y dùng đúng Bí Kỹ vừa lắp. Dùng cảnh `test_boss_ha_ba` |
 | `test_gear_layout` (nhanh) | Túi có đủ mọi món, đi qua từng món ở từng màn, ở 1600×1080 và 1920×1080: không gì ra ngoài khung, không chữ nào bị cắt. Thêm món tên dài thì chạy bài này |
@@ -84,7 +86,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_skills` (nhanh) | Linh Lực, Nhất Thiểm, Hỏa Phù: tiêu, hồi, thiếu; quãng lướt, xuyên qua địch, vướng vách thì tự lách ra, đạn, niệm sát vách; vách 1 m và trụ 2 m (QĐ-031) |
 | `test_linh_dai` (nhanh) | Thắp, nghỉ, menu, quái hồi sinh; chết, hồi sinh, Tàn Niệm cả ba trường hợp. Dùng cảnh `test_boss_ha_ba` |
 | `test_boss_attacks` (nhanh) | Từng chiêu của Hà Bá: khớp bảng số, mốc chớp, sát thương, cách né, chạy vòng quanh thì vẫn trúng vồ cắn, bị cắt ngang thì dọn sạch |
-| `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh |
+| `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh, "Ở lại" trên bảng kết quả |
 | `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
 | `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Bốn số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên, phần tải trọng (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Ví dụ `-- test_duel 0.4 1.5 1 0.9` |
 | `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
@@ -118,7 +120,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `levels/test/test_ui.tscn` | Khung giấy cuộn: tiêu đề, các kiểu chữ, nút ở mọi trạng thái, thanh trượt, ô nhập, chú thích khi rê chuột; chỉ số sáu xuất thân đọc từ `Database` (S7-07) | S7 |
 | `levels/test/test_arena.tscn` | Sân đá lát 22×22 m có tường bao, để thử đòn (S3). Ba bù nhìn 450 Khí Huyết, phòng ngự 40, luôn hiện số sát thương, ngừng bị đánh 3 giây thì hồi đầy, hết máu thì đổ rồi 2 giây sau dựng lại: một con đứng riêng, hai con đứng sát nhau để thử một nhát trúng hai, trong đó một con mặc giáp để nghe tiếng kim loại. Một vùng thử né (`pulse_zone.tscn`): vòng trên đất đầy dần, chớp trắng 0,25 giây rồi gây đòn, 2 giây một lượt. Từ S4 có quái, chỗ đứng là `EnemyPost`: chết 3 giây và người chơi đi xa hơn 9 m thì dựng lại. Nhìn trên màn hình: hai Thủy tặc ở góc dưới (một con đi tuần), một Thủy tặc với một lính Chấp Pháp ở góc trái, Thủy tặc tinh anh ở góc phải. Vách đá chữ L cao 1 m và trụ đá 2 m để thử vòng tránh, che tầm bắn. Có HUD tạm, đủ phím F1 đến F4, F7, F10, F11, F12. Đấu trường 10 phút của cổng M1 là cảnh riêng, `test_thi_luyen` | S3 |
 | `levels/test/test_dodge.tscn` | Một vùng đòn quanh bù nhìn, 2 giây một lượt: lượt chớp trắng xen lượt chớp đỏ có âm trầm. Để tập Né Chuẩn và Phản kích mà không vướng quái. Chỉ tiêu né: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 15 | S4 |
-| `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Hạ được boss thì 6 giây sau hiện bảng kết quả (S6). Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
+| `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Từ S10, bên phải chỗ vào có sạp hàng, Lò Rèn, Đan Phòng; dọc lối đi có chín điểm hái và mỏ (`GatherPoints`). Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Hạ được boss thì 6 giây sau hiện bảng kết quả (S6); chọn "Ở lại" để nhặt đồ và chế tạo tiếp (S10). Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
 | `levels/test/test_thi_luyen.tscn` | **Thí Luyện**, đấu trường 10 phút của cổng M1 (S6-02): sân 22×22 m, quái ra theo đợt từ 8 chỗ quanh sân, 12 đợt rồi quay vòng từ đợt 7; bảng đợt ở `data/waves/thi_luyen.tres`. Có Linh Đài "Sân Luyện": nghỉ hoặc chết giữa đợt thì đánh lại đợt đó. Hết giờ thì đánh nốt đợt đang dở rồi hiện bảng kết quả. Bản debug vào thẳng một đợt bằng `--wave=12` sau dấu `--`. Vào từ màn hình chính | S6 |
 | `levels/test/test_systems.tscn` | Bản đồ của S12-05: 2 Linh Đài, 6 quái, Lò Rèn, Đan Phòng, cửa hàng, 3 nhiệm vụ mẫu | S12 |
 
@@ -161,9 +163,10 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `breakthrough [<id Thiên Phú>]` | `breakthrough tln_ngo_dao_ne` | Mở màn đột phá, bỏ qua điều kiện vật phẩm; kèm ID thì đột phá luôn, không hỏi | S8 |
 | `talent [<id>]` | `talent tln_bo_phap_nhe` | Thêm Thiên Phú, không xét cảnh giới; không kèm gì thì liệt kê | S8 |
 | `respec` | | Mở màn tẩy tủy | S8 |
-| `give <id> [n]` | `give con_hoi_xuan_dan 5` | Thêm vật phẩm vào túi; `give all` là mỗi thứ một ít | S9 |
+| `give <id> [n]` | `give con_hoi_xuan_dan 5` | Thêm vật phẩm vào túi; `give all` là mỗi thứ một ít, nguyên liệu mỗi loại 20 | S9 |
+| `kills <enemy_id> <n>` | `kills enm_thuy_tac 29` | Cộng số con đã hạ trong Vạn Thú Lục | S10 |
 | `affinity <id>` | `affinity aff_cuong` | Phú linh vũ khí đang cầm; `none` thì gỡ | S9 |
-| `flag <id> [true/false]` | `flag f_h1_trai_da_chiem true` | Đặt cờ | S11 |
+| `flag <id> [true/false]` | `flag f_hd_thiet_ty true` | Đặt cờ; ví dụ này mở công thức rèn Cường Hóa Thạch | S10 |
 | `quest <id> start/complete/reset` | `quest qst_hd_thiet_ty start` | Điều khiển nhiệm vụ | S11 |
 | `dao_tam <n>` | `dao_tam 30` | Đặt Đạo Tâm, −100 tới 100 | S9 |
 | `rep <faction_id> <bậc>` | `rep fac_tan_tu 2` | Đặt danh vọng | S11 |

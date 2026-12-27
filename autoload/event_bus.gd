@@ -16,6 +16,9 @@ signal linh_dai_rested(linh_dai_id: StringName)
 signal linh_dai_discovered(linh_dai_id: StringName)
 @warning_ignore("unused_signal")
 signal enemy_killed(enemy_id: StringName, role: StringName)
+## Loài này vừa tới mốc 1, 2 hoặc 3 trong Vạn Thú Lục.
+@warning_ignore("unused_signal")
+signal bestiary_advanced(enemy_id: StringName, rank: int)
 ## Địch vừa bị Phá Thế.
 @warning_ignore("unused_signal")
 signal enemy_staggered(enemy_id: StringName)

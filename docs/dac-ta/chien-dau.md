@@ -26,6 +26,7 @@
 | Cast | Nhấn Pháp khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc phép bay ra |
 | SwapWeapon | Nhấn Đổi vũ khí | Trước 0,2 giây (`swap_commit_time`): Né → Dodge, chưa đổi; hết 0,4 giây (`swap_duration`) → Idle | [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 2 |
 | UseItem | Nhấn Pháp khi đang chọn đan, pháp bảo; hoặc chọn Dùng trong túi đồ | Trước 0,3 giây (`item_commit_time`): Né → Dodge, không mất gì; hết 0,8 giây (`item_duration`) → Idle | [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6 |
+| Gather | Tương tác với điểm hái, mỏ (S10) | Trước 0,4 giây (`gather_commit_time`): Né → Dodge, điểm còn nguyên; hết 0,6 giây (`gather_duration`) → Idle |
 | Execution | Nhấn Đánh trong 2,0 m quanh địch đang choáng (mục 8) | Hết animation → Idle | Bất tử suốt đòn |
 | Rest | Tương tác với Linh Đài | Chọn "Rời đi" trong menu → Idle | Ngồi xuống, không nhận đòn, không nhận phím điều khiển ([nhan-vat-va-tien-trien.md](nhan-vat-va-tien-trien.md), mục 3) |
 | Dead | Khí Huyết về 0 | Hồi sinh ở Linh Đài | Cảnh thử không có gốc `Level` thì sống lại tại chỗ sau 2,5 giây |

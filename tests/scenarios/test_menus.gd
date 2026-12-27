@@ -27,7 +27,7 @@ func run() -> void:
 func _test_scroll_theme() -> void:
 	print("Theme giấy cuộn")
 	var scroll := load("res://ui/theme/scroll_theme.tres") as Theme
-	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "ui/menus/breakthrough_menu", "ui/star_chart/star_chart", "ui/inventory/inventory_menu", "ui/inventory/equipment_menu", "ui/inventory/spell_menu", "ui/inventory/art_menu", "tools/bug_report"]:
+	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "ui/menus/breakthrough_menu", "ui/star_chart/star_chart", "ui/inventory/inventory_menu", "ui/inventory/equipment_menu", "ui/inventory/spell_menu", "ui/inventory/art_menu", "ui/menus/bestiary_menu", "ui/crafting/forge_menu", "ui/crafting/alchemy_menu", "ui/crafting/shop_menu", "ui/crafting/flask_menu", "tools/bug_report"]:
 		var menu := (load("res://%s.tscn" % path) as PackedScene).instantiate()
 		check((menu.find_child("Panel") as PanelContainer).theme == scroll, "%s dùng khung giấy cuộn" % path)
 		menu.free()
@@ -92,7 +92,7 @@ func _test_pause() -> void:
 	check(not AudioManager.is_muffled(), "nhạc trở lại")
 	await _pad(JOY_BUTTON_START)
 	check(get_tree().paused, "Start của tay cầm cũng mở")
-	for button: String in ["Equipment", "Inventory", "Settings"]:
+	for button: String in ["Equipment", "Inventory", "Bestiary", "Settings"]:
 		await _pad(JOY_BUTTON_DPAD_DOWN)
 		check(focus_name() == button, "D-pad xuống nút %s" % focus_name())
 	await _pad(JOY_BUTTON_B)
@@ -104,7 +104,7 @@ func _test_pause() -> void:
 func _test_settings() -> void:
 	print("Cài đặt")
 	await _pad(JOY_BUTTON_START)
-	for i: int in 3:
+	for i: int in 4:
 		await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)
 	check(settings_menu.visible and not pause.visible, "A mở Cài đặt, menu mẹ ẩn đi")
@@ -191,10 +191,10 @@ func _test_rest() -> void:
 	player.start_rest("Thử")
 	await ticks(5)
 	check(focus_name() == "StarChartButton", "focus ở Thắp sao: %s" % focus_name())
-	# Tâm Khiếu, Bí Kỹ rồi tới Rời đi; Đột phá, Tẩy tủy ẩn vì chưa có vật phẩm
-	for i: int in 3:
+	# Tâm Khiếu, Bí Kỹ, Hồ lô rồi tới Rời đi; Đột phá, Tẩy tủy ẩn vì chưa có vật phẩm
+	for i: int in 4:
 		await _pad(JOY_BUTTON_DPAD_DOWN)
-	check(focus_name() == "Leave", "xuống ba nút là Rời đi: %s" % focus_name())
+	check(focus_name() == "Leave", "xuống bốn nút là Rời đi: %s" % focus_name())
 	await _pad(JOY_BUTTON_A)
 	check(await wait_state(["Idle"], 60) >= 0, "tay cầm: A ở nút Rời đi là đứng dậy")
 	player.start_rest("Thử")

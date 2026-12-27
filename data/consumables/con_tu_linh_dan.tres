@@ -10,6 +10,6 @@ effect = &"mana"
 magnitude = 40.0
 id = &"con_tu_linh_dan"
 name = "Tụ Linh Đan"
-description = "Hồi 40 Linh Lực."
+description = "Gom linh khí quanh mình về đan điền trong một nhịp thở."
 icon = ExtResource("1_527xc")
 price = 250

@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/list_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://ui/inventory/item_details.gd" id="2_details"]
+[ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="9_scroll"]
+
+[node name="ListMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 31
+visible = false
+script = ExtResource("1_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+color = Color(0.03, 0.02, 0.04, 0.6)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme = ExtResource("9_scroll")
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+horizontal_alignment = 1
+
+[node name="Stones" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+
+[node name="TabLine" type="HBoxContainer" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="TabName" type="Label" parent="Center/Panel/Box/TabLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+
+[node name="TabKeys" type="Label" parent="Center/Panel/Box/TabLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+
+[node name="Split" type="HBoxContainer" parent="Center/Panel/Box"]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Left" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+custom_minimum_size = Vector2(530, 0)
+layout_mode = 2
+
+[node name="Empty" type="Label" parent="Center/Panel/Box/Split/Left"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Box/Split/Left"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel/Box/Split/Left/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Details" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+script = ExtResource("2_details")
+
+[node name="Work" type="VBoxContainer" parent="Center/Panel/Box/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Changes" type="GridContainer" parent="Center/Panel/Box/Split/Work"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Options" type="VBoxContainer" parent="Center/Panel/Box/Split/Work"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CostTitle" type="Label" parent="Center/Panel/Box/Split/Work"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+
+[node name="Costs" type="GridContainer" parent="Center/Panel/Box/Split/Work"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Action" type="Button" parent="Center/Panel/Box/Split/Work"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Message" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StrongLabel"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Trở lại"

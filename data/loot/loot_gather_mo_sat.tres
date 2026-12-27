@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_gngoq"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_54xxf"]
+
+[sub_resource type="Resource" id="Resource_xlh4n"]
+script = ExtResource("1_gngoq")
+item = &"mat_hac_thiet"
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_81ngt"]
+script = ExtResource("1_gngoq")
+item = &"mat_cuong_hoa_thach_ha"
+chance = 0.25
+
+[resource]
+script = ExtResource("2_54xxf")
+id = &"loot_gather_mo_sat"
+entries = Array[ExtResource("1_gngoq")]([SubResource("Resource_xlh4n"), SubResource("Resource_81ngt")])

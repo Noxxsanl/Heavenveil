@@ -11,4 +11,5 @@ defense = 4.0
 id = &"arm_chap_phap_tay"
 name = "Hộ Uyển Chấp Pháp"
 icon = ExtResource("1_dph5d")
+price = 800
 weight = 2.5

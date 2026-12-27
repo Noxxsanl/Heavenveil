@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://objects/gather_point/gather_point.tscn" id="1_base"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rock"]
+resource_name = "rock"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.36, 0.38, 0.4, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_moss"]
+resource_name = "moss"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.27, 0.4, 0.3, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_leaf"]
+resource_name = "leaf"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.22, 0.42, 0.4, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_petal"]
+resource_name = "petal"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.86, 0.91, 0.98, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_heart"]
+resource_name = "heart"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(0.5, 0.8, 1, 1)
+shader_parameter/intensity = 1.8
+shader_parameter/pulse_rate = 0.35
+shader_parameter/pulse_depth = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aura"]
+resource_name = "aura"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(0.3, 0.55, 0.95, 1)
+shader_parameter/intensity = 0.5
+shader_parameter/pulse_rate = 0.35
+shader_parameter/pulse_depth = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_rock"]
+radius = 0.32
+height = 0.4
+radial_segments = 7
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_leaf"]
+radius = 0.2
+height = 0.05
+radial_segments = 6
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stem"]
+top_radius = 0.014
+bottom_radius = 0.02
+height = 0.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_petal"]
+radius = 0.12
+height = 0.05
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_heart"]
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_aura"]
+radius = 0.24
+height = 0.48
+radial_segments = 10
+rings = 5
+
+[node name="TayTuyThao" instance=ExtResource("1_base")]
+loot_table = &"loot_gather_tay_tuy"
+rare = true
+
+[node name="Rock" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0.06, 0)
+material_override = SubResource("ShaderMaterial_rock")
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Moss" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.222584, 0, 0.830696, 0, 0.9, 0, -0.830696, 0, 0.222584, 0, 0.1, 0)
+material_override = SubResource("ShaderMaterial_moss")
+mesh = SubResource("SphereMesh_rock")
+
+[node name="Leaf1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.229813, -0.198632, 0.67246, 0, 0.951057, 0.339919, -0.192836, -0.236721, 0.801407, 0.102846, 0.3, 0.122567)
+material_override = SubResource("ShaderMaterial_leaf")
+mesh = SubResource("SphereMesh_leaf")
+
+[node name="Leaf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.192836, -0.236721, 0.801407, 0, 0.951057, 0.339919, -0.229813, 0.198632, -0.67246, 0.122567, 0.3, -0.102846)
+material_override = SubResource("ShaderMaterial_leaf")
+mesh = SubResource("SphereMesh_leaf")
+
+[node name="Leaf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.229813, 0.198632, -0.67246, 0, 0.951057, 0.339919, 0.192836, 0.236721, -0.801407, -0.102846, 0.3, -0.122567)
+material_override = SubResource("ShaderMaterial_leaf")
+mesh = SubResource("SphereMesh_leaf")
+
+[node name="Leaf4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.192836, 0.236721, -0.801407, 0, 0.951057, 0.339919, 0.229813, -0.198632, 0.67246, -0.122567, 0.3, 0.102846)
+material_override = SubResource("ShaderMaterial_leaf")
+mesh = SubResource("SphereMesh_leaf")
+
+[node name="Stem" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+material_override = SubResource("ShaderMaterial_leaf")
+mesh = SubResource("CylinderMesh_stem")
+
+[node name="Petal1" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.5, 0, 0, 0, 0.848048, 0.529919, 0, -0.529919, 0.848048, 0, 0.6, 0.1)
+material_override = SubResource("ShaderMaterial_petal")
+mesh = SubResource("SphereMesh_petal")
+
+[node name="Petal2" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.25, -0.458924, 0.734431, 0, 0.848048, 0.529919, -0.433013, -0.26496, 0.424024, 0.086603, 0.6, 0.05)
+material_override = SubResource("ShaderMaterial_petal")
+mesh = SubResource("SphereMesh_petal")
+
+[node name="Petal3" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(-0.25, -0.458924, 0.734431, 0, 0.848048, 0.529919, -0.433013, 0.26496, -0.424024, 0.086603, 0.6, -0.05)
+material_override = SubResource("ShaderMaterial_petal")
+mesh = SubResource("SphereMesh_petal")
+
+[node name="Petal4" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(-0.5, 0, 0, 0, 0.848048, 0.529919, 0, 0.529919, -0.848048, 0, 0.6, -0.1)
+material_override = SubResource("ShaderMaterial_petal")
+mesh = SubResource("SphereMesh_petal")
+
+[node name="Petal5" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(-0.25, 0.458924, -0.734431, 0, 0.848048, 0.529919, 0.433013, 0.26496, -0.424024, -0.086603, 0.6, -0.05)
+material_override = SubResource("ShaderMaterial_petal")
+mesh = SubResource("SphereMesh_petal")
+
+[node name="Petal6" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(0.25, 0.458924, -0.734431, 0, 0.848048, 0.529919, 0.433013, -0.26496, 0.424024, -0.086603, 0.6, 0.05)
+material_override = SubResource("ShaderMaterial_petal")
+mesh = SubResource("SphereMesh_petal")
+
+[node name="Heart" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+material_override = SubResource("ShaderMaterial_heart")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_heart")
+
+[node name="Aura" type="MeshInstance3D" parent="Ripe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+material_override = SubResource("ShaderMaterial_aura")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_aura")

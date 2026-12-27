@@ -13,4 +13,5 @@ resists = Dictionary[StringName, float]({
 id = &"arm_chap_phap_than"
 name = "Giáp Chấp Pháp"
 icon = ExtResource("1_pioqw")
+price = 1800
 weight = 8.0

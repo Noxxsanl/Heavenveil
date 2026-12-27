@@ -10,6 +10,8 @@ var columns: PackedStringArray = []
 ## Mỗi phần tử gồm line (dòng trong bảng tính), cells (tên cột → chữ trong ô), problem (vì sao không dùng
 ## được dòng này; trống là dùng được). Dòng có ô đầu trống thì bỏ.
 var rows: Array[Dictionary] = []
+## Các dòng bị bỏ vì ô đầu trống mà ô khác vẫn có chữ.
+var unnamed_lines: Array[int] = []
 
 
 static func read(path: String) -> RefCounted:
@@ -48,6 +50,8 @@ func _read(path: String) -> void:
 			if columns.has(header[i]):
 				cells[header[i]] = values[i].strip_edges()
 		if cells.get(columns[0], "").is_empty():
+			if cells.values().any(func(text: String) -> bool: return not text.is_empty()):
+				unnamed_lines.append(line)
 			continue
 		var problem := ""
 		if values.size() != header.size():

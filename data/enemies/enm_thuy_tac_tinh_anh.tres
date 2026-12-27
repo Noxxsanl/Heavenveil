@@ -4,13 +4,17 @@
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_chem.tres" id="3_chem"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_dam.tres" id="4_dam"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_thuy_tac_tinh_anh.png" id="4_uurmi"]
 
 [resource]
 script = ExtResource("1_enemy")
 id = &"enm_thuy_tac_tinh_anh"
 name = "Thủy tặc tinh anh"
+icon = ExtResource("4_uurmi")
 family = &"quai"
 role = &"tinh_anh"
+loot_table = &"loot_thuy_tac_tinh_anh"
+bestiary_text = "Sống sót đủ lâu trên đầm thì người ta thôi gọi tên, chỉ còn nhớ vết sẹo. Đao nặng tay hơn, lại chịu đòn được lâu hơn bọn đàn em."
 health = 1125.0
 defense = 40.0
 attack_power = 130.0

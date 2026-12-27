@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_dan_khinh_than.png" id="1_qt1m2"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_mtwi8"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="3_g0haw"]
+
+[sub_resource type="Resource" id="Resource_te8ab"]
+script = ExtResource("2_mtwi8")
+stat = &"dodge_stamina_mult"
+kind = 1
+value = -0.25
+
+[resource]
+script = ExtResource("3_g0haw")
+effect = &"buff"
+duration = 60.0
+modifiers = Array[ExtResource("2_mtwi8")]([SubResource("Resource_te8ab")])
+id = &"con_khinh_than_dan"
+name = "Khinh Thân Đan"
+description = "Người nhẹ như lau trước gió, né mấy lượt cũng chưa hụt hơi."
+icon = ExtResource("1_qt1m2")
+price = 400

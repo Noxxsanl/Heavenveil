@@ -17,4 +17,5 @@ id = &"tsm_huyet_ngoc"
 name = "Huyết Ngọc Bội"
 description = "Khí Huyết tối đa tăng 5%."
 icon = ExtResource("1_ti3rx")
+price = 2000
 weight = 0.5

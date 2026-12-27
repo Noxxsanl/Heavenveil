@@ -11,4 +11,5 @@ defense = 2.0
 id = &"arm_ngu_phu_tay"
 name = "Bao Tay Ngư Phủ"
 icon = ExtResource("1_jwlf5")
+price = 600
 weight = 1.0

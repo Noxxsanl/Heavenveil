@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/recipe_data.gd" id="1_j17p2"]
+
+[resource]
+script = ExtResource("1_j17p2")
+id = &"rcp_tu_linh_dan_2"
+station = &"alchemy"
+output = &"con_tu_linh_dan"
+output_count = 1
+inputs = Dictionary[StringName, int]({
+&"mat_linh_chi": 9
+})
+linh_thach = 0
+quality = 2
+unlock = &""

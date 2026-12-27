@@ -1,5 +1,6 @@
-id,name,description,icon,price,grade
-key_linh_qua_tu,Linh Quả Tử,Hồ lô thêm 1 lượt.,art/ui/icon_vat_truyen.png,,
-key_lenh_bai_tan_tu,Lệnh Bài Tán Tu,Gọi một tán tu đến giúp đánh ba lần.,art/ui/icon_vat_truyen.png,,
-key_chia_da_co,Chìa Đá Cổ,Mở sớm một cửa bí cảnh.,art/ui/icon_vat_truyen.png,,
-key_tinh_hach_ha_ba,Tinh Hạch Hà Bá,"Lõi của Hắc Thủy Hà Bá, dùng để đột phá Liên Tú.",art/ui/icon_vat_truyen.png,,
+id,name,description,icon,price,grade,use_effect
+key_linh_qua_tu,Linh Quả Tử,Quả của cây tiên không gốc. Dùng ở Linh Đài: hồ lô thêm 1 lượt.,art/ui/icon_linh_qua_tu.png,,,flask_charge
+key_lenh_bai_tan_tu,Lệnh Bài Tán Tu,Gọi một tán tu đến giúp đánh ba lần.,art/ui/icon_vat_truyen.png,,,
+key_chia_da_co,Chìa Đá Cổ,Mở sớm một cửa bí cảnh.,art/ui/icon_vat_truyen.png,,,
+key_tinh_hach_ha_ba,Tinh Hạch Hà Bá,"Lõi của Hắc Thủy Hà Bá, dùng để đột phá Liên Tú.",art/ui/icon_tinh_hach.png,,,
+key_linh_lo,Linh Lộ,Giọt sương đọng trên mặt trống đá. Dùng ở Linh Đài: mỗi lượt hồ lô hồi thêm.,art/ui/icon_linh_lo.png,,,flask_potency

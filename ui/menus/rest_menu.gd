@@ -16,12 +16,14 @@ var _required_item: StringName
 @onready var _breakthrough_button: Button = %BreakthroughButton
 @onready var _spells_button: Button = %SpellsButton
 @onready var _arts_button: Button = %ArtsButton
+@onready var _flask_button: Button = %FlaskButton
 @onready var _respec_button: Button = %RespecButton
 @onready var _leave: Button = %Leave
 @onready var _star_chart: StarChart = %StarChart
 @onready var _breakthrough_menu: BreakthroughMenu = %BreakthroughMenu
 @onready var _spell_menu: SpellMenu = %SpellMenu
 @onready var _art_menu: ArtMenu = %ArtMenu
+@onready var _flask_menu: FlaskMenu = %FlaskMenu
 
 
 func _setup() -> void:
@@ -32,6 +34,7 @@ func _setup() -> void:
 	_star_chart.player = player
 	_spell_menu.player = player
 	_art_menu.player = player
+	_flask_menu.player = player
 	player.rest_started.connect(_on_rest_started)
 	player.rest_ended.connect(_on_rest_ended)
 	_star_chart_button.pressed.connect(_open_star_chart.bind(StarChart.Mode.RAISE))
@@ -41,6 +44,7 @@ func _setup() -> void:
 	_breakthrough_menu.advanced.connect(_on_advanced)
 	_spells_button.pressed.connect(open_child.bind(_spell_menu))
 	_arts_button.pressed.connect(open_child.bind(_art_menu))
+	_flask_button.pressed.connect(open_child.bind(_flask_menu))
 	_leave.pressed.connect(player.end_rest)
 
 
@@ -97,6 +101,6 @@ func _on_rest_started(place_name: String) -> void:
 
 ## Đứng dậy vì lý do gì thì cũng đóng cả menu con đang mở.
 func _on_rest_ended() -> void:
-	for child: GameMenu in [_star_chart, _breakthrough_menu, _spell_menu, _art_menu]:
+	for child: GameMenu in [_star_chart, _breakthrough_menu, _spell_menu, _art_menu, _flask_menu]:
 		child.close()
 	close()

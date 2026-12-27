@@ -29,6 +29,7 @@ const PART_RANGES := {
 	"requirements": [1, 99],
 	"resists": [0, 1],
 	"start_items": [1, 999],
+	"inputs": [1, 999],
 	"phase_thresholds": [0, 1],
 }
 ## Chữ mà bảng tính ghi ra CSV khi công thức hỏng.

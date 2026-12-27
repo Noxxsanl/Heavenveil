@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_dan_khang_hoa.png" id="1_vna8n"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_r7jbn"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="3_3bayi"]
+
+[sub_resource type="Resource" id="Resource_273l3"]
+script = ExtResource("2_r7jbn")
+stat = &"resist_hoa"
+value = 0.2
+
+[resource]
+script = ExtResource("3_3bayi")
+effect = &"buff"
+duration = 60.0
+modifiers = Array[ExtResource("2_r7jbn")]([SubResource("Resource_273l3")])
+id = &"con_khang_hoa_dan"
+name = "Kháng Hỏa Đan"
+description = "Luyện bằng yêu đan loài sống dưới nước. Nuốt vào thì lửa liếm qua cũng chỉ thấy ấm."
+icon = ExtResource("1_vna8n")
+price = 300

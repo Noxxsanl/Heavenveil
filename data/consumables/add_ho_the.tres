@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_duoc_dan.png" id="1_38gcy"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_gbosg"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="3_mpems"]
+
+[sub_resource type="Resource" id="Resource_yfiui"]
+script = ExtResource("2_gbosg")
+stat = &"damage_taken_mult"
+kind = 1
+value = -0.1
+
+[resource]
+script = ExtResource("3_mpems")
+kind = &"additive"
+effect = &"buff"
+duration = 30.0
+modifiers = Array[ExtResource("2_gbosg")]([SubResource("Resource_yfiui")])
+id = &"add_ho_the"
+name = "Hộ Thể Dẫn"
+description = "Dược dẫn pha vào hồ lô. Ngụm đầu sau mỗi lần nghỉ phủ một lớp khí mỏng quanh người."
+icon = ExtResource("1_38gcy")
+price = 1200

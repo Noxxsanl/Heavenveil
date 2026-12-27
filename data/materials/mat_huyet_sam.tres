@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_huyet_sam.png" id="1_3b63o"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_kt1m6"]
+
+[resource]
+script = ExtResource("2_kt1m6")
+id = &"mat_huyet_sam"
+name = "Huyết Sâm"
+description = "Rễ sâm đỏ như máu, chỉ mọc nơi từng có người ngã xuống."
+icon = ExtResource("1_3b63o")
+price = 300
+grade = 1

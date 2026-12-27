@@ -4,12 +4,13 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
 
 ![Góc đầm lau sậy ở cổng M0](docs/anh/ra-chat-m0.png)
 
-**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.1.0`. S3 đến S9 đã code xong, bản build cho người chơi thử đã sẵn sàng. Mở game là tới màn hình chính, chọn:
+**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.1.0`. S3 đến S10 đã code xong, bản build cho người chơi thử đã sẵn sàng. Mở game là tới màn hình chính, chọn:
 
 - **Thí Luyện:** đấu trường 10 phút, đánh Thủy tặc, lính bắn tên và quái tinh anh theo từng đợt; combo ba đòn, tụ lực, Né Chuẩn và Phản kích, Phá Thế rồi Đoạt Mệnh.
 - **Đánh Hà Bá:** boss mẫu hai phase; hồ lô, Bí Kỹ Nhất Thiểm, phép Hỏa Phù; chết thì hồi sinh ở Linh Đài và quay lại nhặt Linh Thạch.
 - **Tạo nhân vật** (chưa có trong bản 0.1.0 đã đóng gói): chọn xuất thân, tín vật, bộ màu, tên rồi vào trận Hà Bá; ngồi ở Linh Đài để thắp sao lên cấp.
 - **Trang bị, Túi Càn Khôn** (trong menu Tạm dừng, cũng chưa có trong bản 0.1.0): mặc giáp, đổi vũ khí, thấy kiểu né đổi theo tải trọng; giữ nút Pháp để mở vòng chọn 8 ô cho phép, pháp bảo và đan.
+- **Rèn, luyện đan, mua bán** (cạnh chỗ vào trận Hà Bá, cũng chưa có trong bản 0.1.0): quái rơi Linh Thạch và nguyên liệu, hái thuốc và đào mỏ dọc đường; cường hóa, thăng phẩm vũ khí, luyện đan, pha dược dẫn vào hồ lô; Vạn Thú Lục ghi lại từng loài đã hạ.
 
 Tiếp theo: 3–5 người chơi thử theo [docs/playtest.md](docs/playtest.md), chỉnh số theo kết quả, rồi quyết định cổng M1.
 

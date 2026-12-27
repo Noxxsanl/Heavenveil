@@ -58,6 +58,14 @@ const UP_COLOR := Color(0.208, 0.322, 0.227)
 const DOWN_COLOR := Color(0.525, 0.188, 0.169)
 
 
+## Tên của một chỉ số bất kỳ, chưa dịch.
+static func title_of(stat: StringName) -> String:
+	for names: Dictionary[StringName, String] in [ATTRIBUTES, DERIVED, RESISTS, MULTIPLIERS]:
+		if names.has(stat):
+			return names[stat]
+	return stat
+
+
 ## 12760 → "12.760".
 static func number(value: int) -> String:
 	var digits := str(absi(value))

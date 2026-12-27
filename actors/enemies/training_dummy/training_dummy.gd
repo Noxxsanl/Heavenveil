@@ -45,6 +45,7 @@ func _ready() -> void:
 	_hurtbox.weakness = data.weakness
 	_hurtbox.resists = data.resists
 	_hurtbox.family = data.family
+	_hurtbox.species = data.id
 	_health.setup(data.health)
 	_health.died.connect(_fall)
 	_hurtbox.hit_received.connect(_on_hit_received)

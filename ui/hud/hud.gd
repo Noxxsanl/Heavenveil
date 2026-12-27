@@ -3,7 +3,8 @@ extends CanvasLayer
 ## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên, dưới đó là kiểu né, cảnh báo thiếu yêu cầu, hiệu ứng
 ## đang có; hồ lô và món đang chọn ở góc trái dưới; vũ khí, Bí Kỹ ở góc phải dưới; Linh Thạch ở góc phải
 ## trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/chien-dau.md, mục 7, 9, 10 và 12;
-## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá. Thanh của boss là BossBar.
+## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá, Vạn Thú Lục. Đồ vừa nhặt là
+## PickupList, thanh của boss là BossBar.
 
 ## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
@@ -90,6 +91,7 @@ func _ready() -> void:
 	EventBus.linh_thach_changed.connect(_on_linh_thach_changed)
 	EventBus.level_up.connect(_on_level_up)
 	EventBus.realm_advanced.connect(_on_realm_advanced)
+	EventBus.bestiary_advanced.connect(_on_bestiary_advanced)
 	EventBus.input_device_changed.connect(func(_with_pad: bool) -> void: _name_keys())
 	EventBus.settings_changed.connect(_on_settings_changed)
 	EventBus.radial_changed.connect(_show_selected_item)
@@ -213,7 +215,8 @@ func _on_linh_thach_changed(total: int) -> void:
 	_stones = total
 	_stone_gain.text = "+%d" % _stones_gained if _stones_gained > 0 else ""
 	_stone_gain.modulate.a = 1.0
-	if gained > 0:
+	# Bán đồ thì cửa hàng đã kêu, mà game đang dừng nên tiếng này tới lúc đóng màn mới phát
+	if gained > 0 and not get_tree().paused:
 		_stone_sound.play()
 	if _stone_tween != null:
 		_stone_tween.kill()
@@ -256,6 +259,11 @@ func _on_level_up(new_level: int) -> void:
 func _on_realm_advanced(realm_id: StringName) -> void:
 	_realm_sound.play()
 	_add_notice(&"realm", tr("Đột phá: %s") % tr((Database.get_data(realm_id) as RealmData).name))
+
+
+## Vạn Thú Lục mở thêm một mốc.
+func _on_bestiary_advanced(enemy_id: StringName, _rank: int) -> void:
+	_add_notice(StringName("bestiary:" + enemy_id), tr("Vạn Thú Lục: %s") % tr((Database.get_data(enemy_id) as EnemyData).name))
 
 
 func _add_notice(kind: StringName, text: String) -> void:

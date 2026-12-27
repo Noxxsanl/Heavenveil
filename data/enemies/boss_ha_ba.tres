@@ -8,15 +8,19 @@
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_lan.tres" id="6_lan"]
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_song.tres" id="7_song"]
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_combo.tres" id="8_combo"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_ha_ba.png" id="9_3nboy"]
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_xoay.tres" id="9_xoay"]
 
 [resource]
 script = ExtResource("1_enemy")
 id = &"boss_ha_ba"
 name = "Hà Bá"
+icon = ExtResource("9_3nboy")
 role = &"boss"
 weakness = &"tho"
 phase_thresholds = Array[float]([0.5])
+loot_table = &"loot_ha_ba"
+bestiary_text = "Từng là thủy thần được dựng miếu dọc hai bờ. Linh khí ô uế đổ xuống sông bao nhiêu năm, ngài nuốt bấy nhiêu năm, cho tới khi không còn nhận ra ai thắp hương cho mình."
 health = 5000.0
 defense = 60.0
 attack_power = 160.0

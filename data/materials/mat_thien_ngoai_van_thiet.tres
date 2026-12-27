@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_nguyen_lieu.png" id="1_5nsei"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_sb887"]
+
+[resource]
+script = ExtResource("2_sb887")
+id = &"mat_thien_ngoai_van_thiet"
+name = "Thiên Ngoại Vẫn Thiết"
+description = "Rơi xuống từ bên kia Thiên Mạc. Không lò thường nào nung chảy được."
+icon = ExtResource("1_5nsei")
+grade = 4

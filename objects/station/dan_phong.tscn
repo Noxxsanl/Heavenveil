@@ -1,0 +1,338 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/station/station.gd" id="1_script"]
+[ext_resource type="Script" path="res://components/interactable.gd" id="2_interact"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="glow"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 1.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.5, 1.2, 0.9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bronze"]
+resource_name = "bronze"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.45, 0.36, 0.2, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bronze_dark"]
+resource_name = "bronze_dark"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.29, 0.25, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jade"]
+resource_name = "jade"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.3, 0.52, 0.44, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.38, 0.26, 0.19, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood_dark"]
+resource_name = "wood_dark"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.25, 0.17, 0.15, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cloth"]
+resource_name = "cloth"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.52, 0.18, 0.16, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
+resource_name = "fire"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(1, 0.5, 0.16, 1)
+shader_parameter/intensity = 1.9
+shader_parameter/pulse_rate = 1.9
+shader_parameter/pulse_depth = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_steam"]
+resource_name = "steam"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(0.45, 0.85, 0.7, 1)
+shader_parameter/intensity = 0.22
+shader_parameter/pulse_rate = 0.4
+shader_parameter/pulse_depth = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clay"]
+resource_name = "clay"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.6, 0.42, 0.3, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_bowl"]
+radius = 0.42
+height = 0.66
+radial_segments = 12
+rings = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_rim"]
+inner_radius = 0.34
+outer_radius = 0.43
+rings = 16
+ring_segments = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_lid"]
+radius = 0.35
+height = 0.26
+radial_segments = 12
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_knob"]
+radius = 0.07
+height = 0.14
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_leg"]
+top_radius = 0.07
+bottom_radius = 0.045
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_ear"]
+inner_radius = 0.07
+outer_radius = 0.11
+rings = 10
+ring_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_flame"]
+top_radius = 0
+bottom_radius = 0.16
+height = 0.26
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_log"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.5
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_puff"]
+radius = 0.12
+height = 0.24
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(0.5, 0.05, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tleg"]
+size = Vector3(0.05, 0.46, 0.05)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jar"]
+radius = 0.09
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cork"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.05
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_runner"]
+size = Vector3(0.2, 0.06, 0.44)
+
+[node name="DanPhong" type="Node3D"]
+script = ExtResource("1_script")
+kind = &"alchemy"
+display_name = "Đan Phòng"
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.3)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interact")
+prompt = "Luyện đan"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.68, 0)
+material_override = SubResource("ShaderMaterial_bronze")
+mesh = SubResource("SphereMesh_bowl")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.86, 0)
+material_override = SubResource("ShaderMaterial_bronze_dark")
+mesh = SubResource("TorusMesh_rim")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.87, 0)
+material_override = SubResource("ShaderMaterial_bronze")
+mesh = SubResource("SphereMesh_lid")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.17, 0)
+material_override = SubResource("ShaderMaterial_jade")
+mesh = SubResource("SphereMesh_knob")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007513, 0.21, 0.14)
+material_override = SubResource("ShaderMaterial_bronze_dark")
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.21, -0.28)
+material_override = SubResource("ShaderMaterial_bronze_dark")
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.492487, 0.21, 0.14)
+material_override = SubResource("ShaderMaterial_bronze_dark")
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="EarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.68, 0.98, 0)
+material_override = SubResource("ShaderMaterial_bronze_dark")
+mesh = SubResource("TorusMesh_ear")
+
+[node name="EarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.18, 0.98, 0)
+material_override = SubResource("ShaderMaterial_bronze_dark")
+mesh = SubResource("TorusMesh_ear")
+
+[node name="Flame1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.16, 0.02)
+material_override = SubResource("ShaderMaterial_fire")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_flame")
+
+[node name="Flame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.38, 0.13, 0.08)
+material_override = SubResource("ShaderMaterial_fire")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_flame")
+
+[node name="Flame3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.13, 0.13, 0.08)
+material_override = SubResource("ShaderMaterial_fire")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_flame")
+
+[node name="Log1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.819152, 0.573576, 1, 0, 0, 0, 0.573576, 0.819152, -0.25, 0.045, 0.06)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("CylinderMesh_log")
+
+[node name="Log2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.766044, -0.642788, 1, 0, 0, 0, -0.642788, 0.766044, -0.25, 0.07, 0.06)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("CylinderMesh_log")
+
+[node name="Steam1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.36, 0)
+material_override = SubResource("ShaderMaterial_steam")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_puff")
+
+[node name="Steam2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.28, 1.56, 0.03)
+material_override = SubResource("ShaderMaterial_steam")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_puff")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.48, 0.02)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("BoxMesh_board")
+
+[node name="Runner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.48, 0.02)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("BoxMesh_runner")
+
+[node name="TableLeg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.23, -0.15)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_tleg")
+
+[node name="TableLeg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73, 0.23, -0.15)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_tleg")
+
+[node name="TableLeg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.23, 0.19)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_tleg")
+
+[node name="TableLeg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73, 0.23, 0.19)
+material_override = SubResource("ShaderMaterial_wood_dark")
+mesh = SubResource("BoxMesh_tleg")
+
+[node name="Jar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.6, -0.03)
+material_override = SubResource("ShaderMaterial_clay")
+mesh = SubResource("SphereMesh_jar")
+
+[node name="Cork1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.705, -0.03)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("CylinderMesh_cork")
+
+[node name="Jar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0.55, 0.585, -0.06)
+material_override = SubResource("ShaderMaterial_jade")
+mesh = SubResource("SphereMesh_jar")
+
+[node name="Cork2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0.55, 0.67425, -0.06)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("CylinderMesh_cork")
+
+[node name="Jar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.68, 0.575, 0.06)
+material_override = SubResource("ShaderMaterial_clay")
+mesh = SubResource("SphereMesh_jar")
+
+[node name="Cork3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.68, 0.65375, 0.06)
+material_override = SubResource("ShaderMaterial_cloth")
+mesh = SubResource("CylinderMesh_cork")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.3, 0.6)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.1
+omni_range = 3.0
+omni_attenuation = 1.3

@@ -18,4 +18,5 @@ default_art = &"art_kim_cang_quyen"
 id = &"wpn_hoang_tho_con"
 name = "Hoàng Thổ Côn"
 icon = ExtResource("1_t4w85")
+price = 1800
 weight = 8.0

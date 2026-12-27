@@ -3,13 +3,17 @@
 [ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_chem.tres" id="3_chem"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_thuy_tac.png" id="4_24s7l"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_dam.tres" id="4_dam"]
 
 [resource]
 script = ExtResource("1_enemy")
 id = &"enm_thuy_tac"
 name = "Thủy tặc"
+icon = ExtResource("4_24s7l")
 family = &"quai"
+loot_table = &"loot_thuy_tac"
+bestiary_text = "Khăn đỏ, đao cùn, thuyền nan. Quan phủ gọi là giặc nước; dân ven đầm bảo họ từng thả lưới ở đúng khúc sông này, trước khi cá thành thuế."
 health = 450.0
 defense = 40.0
 attack_power = 100.0

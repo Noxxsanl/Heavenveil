@@ -1,0 +1,263 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/station/station.gd" id="1_script"]
+[ext_resource type="Script" path="res://components/interactable.gd" id="2_interact"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="glow"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 1.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.7, 1.3, 0.8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stone"]
+resource_name = "stone"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.37, 0.36, 0.37, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stone_dark"]
+resource_name = "stone_dark"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.25, 0.24, 0.27, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brick"]
+resource_name = "brick"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.46, 0.3, 0.24, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iron"]
+resource_name = "iron"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.22, 0.24, 0.29, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.4, 0.28, 0.2, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
+resource_name = "fire"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(1, 0.45, 0.12, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/pulse_rate = 1.7
+shader_parameter/pulse_depth = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ember"]
+resource_name = "ember"
+render_priority = 0
+shader = ExtResource("glow")
+shader_parameter/color = Color(1, 0.72, 0.3, 1)
+shader_parameter/intensity = 1.6
+shader_parameter/pulse_rate = 2.3
+shader_parameter/pulse_depth = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_steel"]
+resource_name = "steel"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.62, 0.66, 0.72, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(1, 0.75, 0.75)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_top"]
+top_radius = 0.2
+bottom_radius = 0.52
+height = 0.55
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_chimney"]
+size = Vector3(0.3, 0.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rim"]
+size = Vector3(1.08, 0.1, 0.83)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mouth"]
+size = Vector3(0.46, 0.34, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arch"]
+size = Vector3(0.62, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.08, 0.42, 0.12)
+
+[sub_resource type="SphereMesh" id="SphereMesh_coal"]
+radius = 0.07
+height = 0.12
+radial_segments = 6
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stump"]
+top_radius = 0.2
+bottom_radius = 0.23
+height = 0.42
+radial_segments = 9
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_anvil"]
+size = Vector3(0.42, 0.12, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_waist"]
+size = Vector3(0.18, 0.12, 0.13)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_horn"]
+top_radius = 0.01
+bottom_radius = 0.075
+height = 0.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_handle"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.34
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+size = Vector3(0.09, 0.09, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+size = Vector3(0.05, 0.015, 0.4)
+
+[node name="LoRen" type="Node3D"]
+script = ExtResource("1_script")
+kind = &"forge"
+display_name = "Lò Rèn"
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -0.1)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.3)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interact")
+prompt = "Rèn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.375, -0.15)
+material_override = SubResource("ShaderMaterial_stone")
+mesh = SubResource("BoxMesh_base")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.78, -0.15)
+material_override = SubResource("ShaderMaterial_stone_dark")
+mesh = SubResource("BoxMesh_rim")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.3, 1.1, -0.15)
+material_override = SubResource("ShaderMaterial_brick")
+mesh = SubResource("CylinderMesh_top")
+
+[node name="Chimney" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.6, -0.15)
+material_override = SubResource("ShaderMaterial_stone_dark")
+mesh = SubResource("BoxMesh_chimney")
+
+[node name="Mouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.4, 0.225)
+material_override = SubResource("ShaderMaterial_fire")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_mouth")
+
+[node name="Arch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.61, 0.25)
+material_override = SubResource("ShaderMaterial_brick")
+mesh = SubResource("BoxMesh_arch")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 0.4, 0.25)
+material_override = SubResource("ShaderMaterial_brick")
+mesh = SubResource("BoxMesh_post")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.4, 0.25)
+material_override = SubResource("ShaderMaterial_brick")
+mesh = SubResource("BoxMesh_post")
+
+[node name="Coal1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.25, 0.27)
+material_override = SubResource("ShaderMaterial_ember")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_coal")
+
+[node name="Coal2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.25, 0.27)
+material_override = SubResource("ShaderMaterial_ember")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_coal")
+
+[node name="Coal3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.25, 0.27)
+material_override = SubResource("ShaderMaterial_ember")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_coal")
+
+[node name="Stump" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.21, 0.08)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_stump")
+
+[node name="Waist" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.47, 0.08)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("BoxMesh_waist")
+
+[node name="Anvil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.58, 0.08)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("BoxMesh_anvil")
+
+[node name="Horn" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.86, 0.59, 0.08)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("CylinderMesh_horn")
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, 0.55, 0.65, 0.12)
+material_override = SubResource("ShaderMaterial_steel")
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.142244, -0.806707, 0.573576, 0.984808, 0.173648, 0, -0.099601, 0.564863, 0.819152, 0.5, 0.68, -0.02)
+material_override = SubResource("ShaderMaterial_wood")
+mesh = SubResource("CylinderMesh_handle")
+
+[node name="Hammer" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, 0.64, 0.7, -0.1)
+material_override = SubResource("ShaderMaterial_iron")
+mesh = SubResource("BoxMesh_head")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, 0.7)
+light_color = Color(1, 0.58, 0.28, 1)
+light_energy = 1.3
+omni_range = 3.5
+omni_attenuation = 1.3

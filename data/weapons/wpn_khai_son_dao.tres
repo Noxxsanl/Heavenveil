@@ -17,4 +17,5 @@ default_art = &"art_ba_dao_tram"
 id = &"wpn_khai_son_dao"
 name = "Khai Sơn Đao"
 icon = ExtResource("1_gk8fg")
+price = 1600
 weight = 10.0

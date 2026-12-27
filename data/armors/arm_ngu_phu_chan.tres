@@ -11,4 +11,5 @@ defense = 3.0
 id = &"arm_ngu_phu_chan"
 name = "Giày Ngư Phủ"
 icon = ExtResource("1_hkv4q")
+price = 700
 weight = 2.0

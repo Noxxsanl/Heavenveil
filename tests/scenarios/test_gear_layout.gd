@@ -5,7 +5,9 @@ extends "kit.gd"
 
 ## Hai cỡ vùng nhìn của giao diện: hẹp nhất (tỉ lệ 4:3) và 16:9.
 const SCREENS: Array[Vector2i] = [Vector2i(1600, 1080), Vector2i(1920, 1080)]
-const PREFIXES: Array[String] = ["wpn_", "arm_", "tsm_", "cat_", "tool_", "art_", "spl_", "con_"]
+const PREFIXES: Array[String] = [
+	"wpn_", "arm_", "tsm_", "cat_", "tool_", "art_", "spl_", "con_", "add_", "mat_",
+]
 
 var _pause: PauseMenu
 var _rest: RestMenu
@@ -44,6 +46,7 @@ func run() -> void:
 		await _measure_equipment()
 		await _measure_inventory()
 		await _measure_rest_menus()
+		await _measure_crafting()
 		await _measure_others()
 
 
@@ -124,6 +127,64 @@ func _measure_rest_menus() -> void:
 		menu.close()
 	player.end_rest()
 	await wait_state(["Idle"], 100)
+
+
+## Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục: đứng vào từng dòng, rồi sang cột phải.
+func _measure_crafting() -> void:
+	GameState.set_flag(&"f_hd_thiet_ty")
+	for id: StringName in [&"enm_thuy_tac", &"enm_linh_chap_phap", &"enm_thuy_tac_tinh_anh", &"boss_ha_ba"]:
+		GameState.add_kills(id, 1000)
+	GameState.give_item(&"wpn_song_doan_dao", 1, {"grade": 4, "enhance": 15, "affinity": Database.ids("aff_")[0]})
+	GameState.give_item(&"wpn_truy_hon_thuong", 1, {"grade": 3, "enhance": 12})
+	GameState.set_additive(0, &"add_cuong_luc")
+	player.start_rest("Thử")
+	await _frames(3)
+	await _measure_list(_rest.get_node("%FlaskMenu") as ListMenu)
+	player.end_rest()
+	await wait_state(["Idle"], 100)
+	_pause.open()
+	await _measure_list(_pause.get_node("%BestiaryMenu") as ListMenu)
+	_pause.close()
+	for stones: int in [0, 9999999]:
+		GameState.spend_linh_thach(GameState.linh_thach)
+		GameState.add_linh_thach(stones)
+		for station: Station in arena.get_node("Stations").get_children():
+			player.open_station(station)
+			for menu: ListMenu in arena.get_node("CraftingMenus").get_children():
+				if not menu.visible:
+					continue
+				await _measure_list(menu)
+				# Danh sách bán không đổi theo số tiền, nên đo một lượt
+				if menu is ShopMenu and stones > 0:
+					menu.open()
+					await _frames(25)
+					press_pad(JOY_BUTTON_RIGHT_SHOULDER)
+					await _frames(1)
+					check((menu.get_node("%TabName") as Label).text == "Bán", "đo tab Bán")
+					await _measure_list(menu)
+				menu.close()
+
+
+func _measure_list(menu: ListMenu) -> void:
+	if not menu.visible:
+		menu.open()
+	await _frames(2)
+	var problems := {}
+	var tallest := 0.0
+	var rows := menu.get_node("%Rows")
+	for i: int in rows.get_child_count():
+		(rows.get_child(i) as Control).grab_focus()
+		await _frames(2)
+		tallest = maxf(tallest, _inspect(menu, problems))
+		(rows.get_child(i) as Button).pressed.emit()
+		if menu._action.visible and GameState.linh_thach == 0:
+			# Thiếu đủ thứ thì câu báo dài nhất
+			menu._action.pressed.emit()
+		await _frames(2)
+		tallest = maxf(tallest, _inspect(menu, problems))
+		if menu._working:
+			menu._go_back()
+	_report("%s, %d dòng" % [menu.name, rows.get_child_count()], problems, tallest)
 
 
 func _measure_others() -> void:

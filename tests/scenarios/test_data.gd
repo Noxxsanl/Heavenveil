@@ -17,6 +17,7 @@ var _out := _folder.path_join("data")
 
 func run() -> void:
 	_check_project_data()
+	_check_command_line()
 	_check_classes()
 	_check_database()
 	_check_origins()
@@ -50,12 +51,27 @@ func _check_project_data() -> void:
 	check(done.is_empty(), "danh sách chờ không có món nào đã xong %s" % str(done))
 
 
+## Chạy importer như người dùng gõ. --script được nạp trước autoload, nên class dữ liệu nào dính tới Database,
+## GameState là in lỗi đỏ, dù bài thử ở trên vẫn đạt.
+func _check_command_line() -> void:
+	var output: Array = []
+	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"),
+			"--script", "tools/data/run_import.gd", "--", "--check"], output, true)
+	var text := "".join(output)
+	# Windows trả chữ có dấu sai bảng mã, nên chỉ tìm chữ không dấu
+	check(code == 0 and text.contains("Godot Engine"), "importer chạy từ dòng lệnh, mã thoát %d" % code)
+	check(not text.contains("ERROR"), "và không in lỗi nào")
+
+
 ## Lỗi đã gặp: data/index.tres trống trong bản xuất ra, còn chạy từ dự án thì đủ (xem csv_importer.gd).
 func _check_classes() -> void:
 	print("Class dữ liệu nhập và xuất build được trọn vẹn")
 	var scripts: Array = [CsvImporter.BalanceScript, CsvImporter.IndexScript, CsvImporter.CellParser.StatModifierScript]
 	for tab: String in CsvImporter.TABS:
 		scripts.append(CsvImporter.TABS[tab]["script"])
+	for tab: String in CsvImporter.GROUPED:
+		scripts.append(CsvImporter.GROUPED[tab]["script"])
+		scripts.append(CsvImporter.GROUPED[tab]["entry"])
 	var not_tool: Array = scripts.filter(func(script: Script) -> bool: return not script.is_tool())
 	check(not_tool.is_empty(), "%d class đều có @tool %s" % [scripts.size(), str(not_tool)])
 	var packed: Array[String] = []
@@ -119,6 +135,13 @@ func _check_import_twice() -> void:
 	var jade := _load("talismans/tsm_huyet_ngoc.tres") as TalismanData
 	check(jade.modifiers.size() == 1 and jade.modifiers[0].kind == StatModifier.Kind.PERCENT
 			and is_equal_approx(jade.modifiers[0].value, 0.05), "+5% thành modifier phần trăm 0,05")
+	var loot := _load("loot/loot_linh_chap_phap.tres") as LootTableData
+	check(loot.entries.size() == 5 and loot.entries[4].group == &"giap" and is_equal_approx(loot.entries[2].chance, 0.02),
+			"các dòng chung ID gộp thành một bảng rơi đồ, đúng thứ tự")
+	check((_load("vendors/vnd_cho_trai.tres") as VendorData).entries.size() == 11, "người bán cũng vậy")
+	var balance := _load("balance.tres") as BalanceConfig
+	check(balance.enhance_linh_thach.size() == 15 and balance.enhance_linh_thach[4] == 1500
+			and balance.grade_core[0] == &"mat_yeu_dan_ha", "bảng giá rèn vào BalanceConfig")
 	var paths := (_load("index.tres") as DataIndex).paths
 	check(paths.has(_out.path_join("origins/org_vo_can.tres")), "chỉ mục có đủ")
 
@@ -174,7 +197,7 @@ func _check_bad_cells() -> void:
 	var stamp := _snapshot()
 	for row: Array in [
 		["weapons.csv", ",kiem,kiem,80,", ",kiem,kiem,\"80,5\",", "không phải số"],
-		["weapons.csv", ",,0,4,kiem", ",,7,4,kiem", "ngoài khoảng"],
+		["weapons.csv", ",1200,0,4,kiem", ",1200,7,4,kiem", "ngoài khoảng"],
 		["weapons.csv", ",2,kiem,kiem,80", ",2,gay,kiem,80", "không có lựa chọn gay"],
 		["weapons.csv", "than_phap:9", "than_phap", "khóa:giá trị"],
 		["weapons.csv", "than_phap:9", "thanphap:9", "không có khóa thanphap"],
@@ -192,7 +215,7 @@ func _check_bad_cells() -> void:
 		# Thừa, thiếu một ô: các ô sau lệch cột, có khi vẫn đúng kiểu nên phải bỏ cả dòng
 		["balance.csv", "move_speed,6.5,", "move_speed,6,5,", "có 4 ô, dòng tên cột có 3"],
 		["weapons.csv", ",vat_ly,art_nhat_thiem,\n", ",vat_ly\n", "có 13 ô, dòng tên cột có 15"],
-		["enemies.csv", ",40,100,0,2.5,", ",40,0,2.5,", "có 25 ô, dòng tên cột có 26"],
+		["enemies.csv", ",40,100,0,2.5,", ",40,0,2.5,", "có 26 ô, dòng tên cột có 27"],
 		["balance.csv", "move_speed,6.5", "move_speed,-6.5", "số âm"],
 		["balance.csv", "resist_cap,0.8", "resist_cap,8", "ngoài khoảng"],
 		["enemies.csv", ",1125,40,", ",-1125,40,", "ngoài khoảng"],
@@ -205,6 +228,21 @@ func _check_bad_cells() -> void:
 		["weapons.csv", "art_nhat_thiem", "spl_hoa_phu", "phải bắt đầu bằng art_"],
 		["origins.csv", "weapon_1:wpn_khai_son_dao", "weapon_1:arm_tu_tu_than", "phải bắt đầu bằng wpn_"],
 		["origins.csv", "body:arm_tu_tu_than", "head:arm_tu_tu_than", "không mặc được vào ô head"],
+		# Bảng nhiều dòng chung ID: sai một dòng thì cả bảng đó giữ nguyên
+		["loot.csv", "loot_thuy_tac,mat_hac_thiet,0.3,", "loot_thuy_tac,mat_hac_thiet,3,", "ngoài khoảng"],
+		["loot.csv", "loot_ha_ba,mat_yeu_dan_ha,1,1,1,", "loot_ha_ba,mat_yeu_dan_ha,1,1,1", "có 5 ô, dòng tên cột có 6"],
+		["loot.csv", "loot_ha_ba,mat_yeu_dan_ha", "ha_ba,mat_yeu_dan_ha", "phải bắt đầu bằng loot_"],
+		["vendors.csv", "vnd_cho_trai,mat_linh_chi,,-1,never", "vnd_cho_trai,mat_linh_chi,,-1,ngay", "không có lựa chọn ngay"],
+		["vendors.csv", "vnd_cho_trai,mat_linh_chi,,-1", "vnd_cho_trai,mat_linh_chi,,", "không được để trống"],
+		["recipes.csv", "alchemy,con_tu_linh_dan,1,mat_linh_chi:3", "alchemy,con_tu_linh_dan,1,con_tu_linh_dan:3", "phải bắt đầu bằng mat_"],
+		["loot.csv", "loot_thuy_tac,mat_hac_thiet,0.3,1,1,", "loot_thuy_tac,mat_hac_thiet,0.3,3,1,", "min_count lớn hơn max_count"],
+		["loot.csv", "loot_thuy_tac,con_hoi_xuan_dan,", ",con_hoi_xuan_dan,", "trống table_id"],
+		["loot.csv", ",min_count,", ",min,", "cột min không có biến"],
+		["vendors.csv", "vnd_cho_trai,con_tu_linh_dan,", "vnd_cho_trai,con_hoi_xuan_dan,", "con_hoi_xuan_dan đã có ở dòng trên"],
+		# Bảng giá: lệch một dòng là lệch mọi dòng sau, nên sai một ô thì giữ nguyên cả bảng
+		["enhance_costs.csv", "3,mat_cuong_hoa_thach_ha,2,600", "4,mat_cuong_hoa_thach_ha,2,600", "cột level phải là 3"],
+		["enhance_costs.csv", "3,mat_cuong_hoa_thach_ha,2,600", "3,mat_cuong_hoa_thach_ha,0,600", "phải từ 1 trở lên"],
+		["grade_up_costs.csv", "1,mat_tinh_thiet,3,", "1,,3,", "không được để trống"],
 	]:
 		var original := FileAccess.get_file_as_string(_csv.path_join(row[0]))
 		if not original.contains(row[1]):

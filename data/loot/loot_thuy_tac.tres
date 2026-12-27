@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_iujf2"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_vhf31"]
+
+[sub_resource type="Resource" id="Resource_6nuso"]
+script = ExtResource("1_iujf2")
+item = &"mat_hac_thiet"
+chance = 0.3
+
+[sub_resource type="Resource" id="Resource_xfox7"]
+script = ExtResource("1_iujf2")
+item = &"mat_cuong_hoa_thach_ha"
+chance = 0.15
+
+[sub_resource type="Resource" id="Resource_cggnx"]
+script = ExtResource("1_iujf2")
+item = &"con_hoi_xuan_dan"
+chance = 0.05
+
+[resource]
+script = ExtResource("2_vhf31")
+id = &"loot_thuy_tac"
+entries = Array[ExtResource("1_iujf2")]([SubResource("Resource_6nuso"), SubResource("Resource_xfox7"), SubResource("Resource_cggnx")])

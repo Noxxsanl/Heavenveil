@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_dan_kim_cuong.png" id="1_p4x2l"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_dcggn"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="3_y2jo0"]
+
+[sub_resource type="Resource" id="Resource_arhm1"]
+script = ExtResource("2_dcggn")
+stat = &"damage_taken_mult"
+kind = 1
+value = -0.1
+
+[resource]
+script = ExtResource("3_y2jo0")
+effect = &"buff"
+duration = 60.0
+modifiers = Array[ExtResource("2_dcggn")]([SubResource("Resource_arhm1")])
+id = &"con_kim_cuong_dan"
+name = "Kim Cương Đan"
+description = "Da thịt cứng lại như đồng. Vị kim loại còn đọng trên lưỡi rất lâu."
+icon = ExtResource("1_p4x2l")
+price = 400

@@ -1,0 +1,17 @@
+id,name,description,icon,price,grade
+mat_hac_thiet,Hắc Thiết,Quặng sắt đen đào được ở khắp đầm. Thợ rèn nào cũng bắt đầu từ nó.,art/ui/icon_nguyen_lieu.png,150,0
+mat_tinh_thiet,Tinh Thiết,"Sắt đã ngấm linh khí lâu năm, gõ vào nghe như tiếng chuông xa.",art/ui/icon_nguyen_lieu.png,800,1
+mat_huyen_thiet,Huyền Thiết,"Nặng gấp ba sắt thường, để ngoài nắng vẫn lạnh.",art/ui/icon_nguyen_lieu.png,,2
+mat_dia_mach_tinh,Địa Mạch Tinh,Kết tinh từ chỗ địa mạch bị đứt. Cầm trong tay thấy nó đập nhè nhẹ.,art/ui/icon_nguyen_lieu.png,,3
+mat_thien_ngoai_van_thiet,Thiên Ngoại Vẫn Thiết,Rơi xuống từ bên kia Thiên Mạc. Không lò thường nào nung chảy được.,art/ui/icon_nguyen_lieu.png,,4
+mat_cuong_hoa_thach_ha,Cường Hóa Thạch hạ phẩm,Đá mài ngấm linh khí. Miết lên lưỡi thép thì vết mẻ tự liền.,art/ui/icon_cuong_hoa_thach.png,400,0
+mat_cuong_hoa_thach_trung,Cường Hóa Thạch trung phẩm,"Đá mài hiếm hơn, dùng cho binh khí đã qua năm lần rèn.",art/ui/icon_cuong_hoa_thach.png,,1
+mat_cuong_hoa_thach_thuong,Cường Hóa Thạch thượng phẩm,Trong lòng đá có vệt sáng chạy theo đường gân của thép.,art/ui/icon_cuong_hoa_thach.png,,2
+mat_yeu_dan_ha,Yêu Đan hạ phẩm,Viên đan kết trong bụng yêu vật non. Còn hơi tanh.,art/ui/icon_yeu_dan.png,600,0
+mat_yeu_dan_trung,Yêu Đan trung phẩm,Yêu vật trăm năm mới kết được một viên.,art/ui/icon_yeu_dan.png,,1
+mat_yeu_dan_thuong,Yêu Đan thượng phẩm,Đặt trong tối vẫn thấy bóng con thú cuộn mình bên trong.,art/ui/icon_yeu_dan.png,,2
+mat_yeu_dan_cuc,Yêu Đan cực phẩm,Người ta giết nhau vì thứ này trước khi con yêu kịp tắt thở.,art/ui/icon_yeu_dan.png,,3
+mat_linh_chi,Linh Chi,"Mọc trên gỗ mục quanh đầm. Đan sư gọi là ""cơm của lò đan"".",art/ui/icon_linh_chi.png,80,0
+mat_huyet_sam,Huyết Sâm,"Rễ sâm đỏ như máu, chỉ mọc nơi từng có người ngã xuống.",art/ui/icon_huyet_sam.png,300,1
+mat_tay_tuy_thao,Tẩy Tủy Thảo,Hoa nở một đêm rồi tàn. Vị thuốc chính của Tẩy Tủy Đan.,art/ui/icon_tay_tuy_thao.png,,2
+mat_hon_thach_thuy,Hồn Thạch Thủy,Viên đá giữ tiếng nước chảy. Dùng để phú linh hệ Thủy.,art/ui/icon_hon_thach.png,,1

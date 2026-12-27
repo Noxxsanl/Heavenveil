@@ -33,6 +33,8 @@ flask_start = 3
 flask_cap = 10
 flask_heal = 0.35
 flask_heal_time = 0.5
+flask_potency_step = 0.05
+flask_heal_cap = 0.6
 flask_commit_time = 0.3
 flask_duration = 0.9
 flask_move_scale = 0.4
@@ -140,3 +142,20 @@ role_mult = Dictionary[StringName, int]({
 &"thuong": 1,
 &"tinh_anh": 5
 })
+enhance_material = Array[StringName]([&"mat_cuong_hoa_thach_ha", &"mat_cuong_hoa_thach_ha", &"mat_cuong_hoa_thach_ha", &"mat_cuong_hoa_thach_ha", &"mat_cuong_hoa_thach_ha", &"mat_cuong_hoa_thach_trung", &"mat_cuong_hoa_thach_trung", &"mat_cuong_hoa_thach_trung", &"mat_cuong_hoa_thach_trung", &"mat_cuong_hoa_thach_trung", &"mat_cuong_hoa_thach_thuong", &"mat_cuong_hoa_thach_thuong", &"mat_cuong_hoa_thach_thuong", &"mat_cuong_hoa_thach_thuong", &"mat_cuong_hoa_thach_thuong"])
+enhance_material_count = Array[int]([1, 2, 2, 3, 3, 1, 2, 2, 3, 3, 1, 2, 2, 3, 3])
+enhance_linh_thach = Array[int]([100, 300, 600, 1000, 1500, 2100, 2800, 3600, 4500, 5500, 6600, 7800, 9100, 10500, 12000])
+grade_ore = Array[StringName]([&"mat_tinh_thiet", &"mat_huyen_thiet", &"mat_dia_mach_tinh", &"mat_thien_ngoai_van_thiet"])
+grade_ore_count = Array[int]([3, 4, 5, 5])
+grade_core = Array[StringName]([&"mat_yeu_dan_ha", &"mat_yeu_dan_trung", &"mat_yeu_dan_thuong", &"mat_yeu_dan_cuc"])
+grade_core_count = Array[int]([1, 1, 1, 1])
+grade_linh_thach = Array[int]([1000, 4000, 10000, 20000])
+quality_mult = Array[float]([1.0, 1.5, 2.0])
+craft_batch_max = 99
+loot_pick_range = 1.0
+loot_pick_delay = 0.35
+loot_fly_delay = 3.0
+gather_commit_time = 0.4
+gather_duration = 0.6
+bestiary_marks = Array[int]([1, 10, 30])
+bestiary_bonus = 0.05

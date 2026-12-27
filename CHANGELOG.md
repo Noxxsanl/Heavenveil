@@ -6,6 +6,15 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Thêm
 
+- 27/12/2026: Lò Rèn (S10-01): cường hóa mỗi cấp +8% công, thăng phẩm giữ cấp và nâng mọi bậc ăn theo một nấc; xem trước công, bậc và nguyên liệu còn thiếu.
+- 27/12/2026: Đan Phòng (S10-02): sáu loại đan, năm loại có ba mức chất lượng, hai dược dẫn. Màn Hồ lô ở Linh Đài: thêm lượt, tăng độ hồi, pha dược dẫn cho ngụm đầu sau mỗi lần nghỉ.
+- 27/12/2026: cửa hàng mua bán bằng Linh Thạch (S10-03): hàng có số lượng, bổ sung khi nghỉ; bán đồ đã cường hóa hoặc trên Phàm phẩm thì hỏi lại.
+- 27/12/2026: hạ Hà Bá xong, bảng kết quả có thêm "Ở lại" để nhặt đồ, chế tạo tiếp trong cảnh.
+- 27/12/2026: sửa gợi ý phím còn treo trên màn hình sau khi nhặt hoặc hái xong.
+- 27/12/2026: quái rơi nguyên liệu, đan, giáp theo bảng rơi (S10-04); Cơ Duyên giờ tăng tỉ lệ rơi đồ. Chạm đốm sáng là nhặt, HUD báo món vừa nhặt.
+- 27/12/2026: điểm thu thập (S10-05): Linh Chi và mỏ sắt mọc lại khi nghỉ, Huyết Sâm và Tẩy Tủy Thảo chỉ hái một lần.
+- 27/12/2026: Vạn Thú Lục trong menu Tạm dừng (S10-06): mốc 1, 10, 30 con; đủ 30 thì đánh loài đó mạnh thêm 5%.
+- 27/12/2026: 16 nguyên liệu, 19 công thức, giá mua cho mọi trang bị (S10-08); 17 icon, bảy âm tạm; hai bài thử `test_crafting`, `test_crafting_menus`; lệnh console `flag`, `kills`.
 - 27/12/2026: Túi Càn Khôn và bảng Trang bị trong menu Tạm dừng (S9-01, S9-02, S9-07): chín tab theo loại, mặc và cởi vũ khí, giáp, ngọc bội, pháp khí; bảng so sánh chỉ số trước khi mặc.
 - 27/12/2026: tải trọng đổi kiểu né nhanh, thường, nặng, quá tải; thiếu yêu cầu thuộc tính thì có cảnh báo, đánh yếu và chậm; đổi vũ khí bằng 1, 2 hoặc D-pad (S9-03, S9-04). Ô vũ khí trống thì đánh tay không, có bộ đòn riêng.
 - 27/12/2026: vòng chọn 8 ô (S9-06): giữ nút Pháp thì thời gian chậm lại, chọn bằng cần phải hoặc chuột; có chế độ nhấn trong Cài đặt cho người không giữ nút được.
@@ -30,6 +39,10 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 - 27/12/2026: đang gõ chữ trong menu hay khung F8 thì chuột rê qua nút khác không làm mất ô gõ.
 - 26/12/2026: các menu dùng khung giấy cuộn, nút giấy và chú thích mới (S7-07).
 - 26/12/2026: chỉ số người chơi tính từ xuất thân và đồ đang mặc, thay cho `data/player_stats.tres`; con số lúc bắt đầu không đổi.
+
+### Sửa
+
+- 27/12/2026: vật tương tác biến mất khi đang đứng cạnh thì chữ nhắc phím không còn kẹt lại trên màn hình.
 
 ## [0.1.0] — 26/12/2026
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_cuong_hoa_thach.png" id="1_mfrav"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_igc7e"]
+
+[resource]
+script = ExtResource("2_igc7e")
+id = &"mat_cuong_hoa_thach_ha"
+name = "Cường Hóa Thạch hạ phẩm"
+description = "Đá mài ngấm linh khí. Miết lên lưỡi thép thì vết mẻ tự liền."
+icon = ExtResource("1_mfrav")
+price = 400

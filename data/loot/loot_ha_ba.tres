@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_ekf0k"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_e1lsh"]
+
+[sub_resource type="Resource" id="Resource_n214i"]
+script = ExtResource("1_ekf0k")
+item = &"key_tinh_hach_ha_ba"
+
+[sub_resource type="Resource" id="Resource_t2v0s"]
+script = ExtResource("1_ekf0k")
+item = &"mat_tinh_thiet"
+min_count = 3
+max_count = 3
+
+[sub_resource type="Resource" id="Resource_6dmwg"]
+script = ExtResource("1_ekf0k")
+item = &"mat_yeu_dan_ha"
+
+[resource]
+script = ExtResource("2_e1lsh")
+id = &"loot_ha_ba"
+entries = Array[ExtResource("1_ekf0k")]([SubResource("Resource_n214i"), SubResource("Resource_t2v0s"), SubResource("Resource_6dmwg")])

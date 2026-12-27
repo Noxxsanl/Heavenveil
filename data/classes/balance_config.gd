@@ -69,6 +69,9 @@ extends Resource
 ## Mỗi lượt hồi chừng này phần Khí Huyết tối đa, trong chừng này giây.
 @export_range(0.0, 1.0, 0.01) var flask_heal: float
 @export var flask_heal_time: float
+## Mỗi Linh Lộ thêm chừng này vào flask_heal, tổng nhiều nhất tới mức này.
+@export_range(0.0, 1.0, 0.01) var flask_potency_step: float
+@export_range(0.0, 1.0, 0.01) var flask_heal_cap: float
 ## Nâng hồ lô tới mốc này thì trừ lượt và bắt đầu hồi; trước đó né được để hủy.
 @export var flask_commit_time: float
 ## Cả động tác uống, và tốc độ đi trong lúc uống so với move_speed.
@@ -251,3 +254,34 @@ extends Resource
 @export var linh_thach_by_act: Array[int]
 ## Vai của kẻ địch → nhân thêm chừng này lần.
 @export var role_mult: Dictionary[StringName, int]
+
+@export_group("Lò Rèn, Đan Phòng")
+## Giá lên từng cấp cường hóa, bắt đầu từ +1: loại đá, số đá, Linh Thạch. Nhập từ tab enhance_costs.
+@export var enhance_material: Array[StringName]
+@export var enhance_material_count: Array[int]
+@export var enhance_linh_thach: Array[int]
+## Giá lên từng phẩm, từ Linh tới Thiên: khoáng, số khoáng, lõi, số lõi, Linh Thạch. Nhập từ tab
+## grade_up_costs. Tiên phẩm chỉ lên theo truyện.
+@export var grade_ore: Array[StringName]
+@export var grade_ore_count: Array[int]
+@export var grade_core: Array[StringName]
+@export var grade_core_count: Array[int]
+@export var grade_linh_thach: Array[int]
+## Đan hạ, trung, thượng phẩm: độ lớn của hiệu ứng nhân chừng này.
+@export var quality_mult: Array[float]
+## Mỗi lần luyện, mua, bán nhiều nhất chừng này món.
+@export var craft_batch_max: int
+
+@export_group("Rơi đồ, thu thập, Vạn Thú Lục")
+## Đồ rơi: tới gần chừng này mét thì nhặt; vừa rơi thì chờ chừng này giây; vật phẩm truyện nằm yên chừng này
+## giây rồi tự bay về người chơi.
+@export var loot_pick_range: float
+@export var loot_pick_delay: float
+@export var loot_fly_delay: float
+## Hái, đào: tới mốc này thì có đồ, và cả động tác.
+@export var gather_commit_time: float
+@export var gather_duration: float
+## Số con phải hạ để mở mốc 1, 2, 3 của một loài.
+@export var bestiary_marks: Array[int]
+## Mở mốc 3 thì sát thương lên loài đó thêm chừng này phần.
+@export var bestiary_bonus: float

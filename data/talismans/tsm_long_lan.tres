@@ -16,4 +16,5 @@ id = &"tsm_long_lan"
 name = "Long Lân Bội"
 description = "Kháng Hỏa tăng 15%."
 icon = ExtResource("1_lry4s")
+price = 2200
 weight = 0.5

@@ -1,7 +1,7 @@
 class_name PauseMenu
 extends GameMenu
-## Menu Tạm dừng: phím pause mở và đóng; từ đây vào Trang bị, Túi Càn Khôn, Cài đặt. Đang nghỉ ở Linh Đài,
-## đã chết, hoặc game đang dừng vì việc khác (console, báo lỗi) thì không mở.
+## Menu Tạm dừng: phím pause mở và đóng; từ đây vào Trang bị, Túi Càn Khôn, Vạn Thú Lục, Cài đặt. Đang
+## nghỉ ở Linh Đài, đã chết, hoặc game đang dừng vì việc khác (console, báo lỗi) thì không mở.
 
 const MAIN_MENU := "res://ui/menus/main_menu.tscn"
 ## Tên của menu này khi xin dừng game, xin làm nghẹt nhạc.
@@ -12,12 +12,14 @@ const HOLD_ID := &"pause"
 @onready var _resume: Button = %Resume
 @onready var _equipment: Button = %Equipment
 @onready var _inventory: Button = %Inventory
+@onready var _bestiary: Button = %Bestiary
 @onready var _settings: Button = %Settings
 @onready var _main_menu: Button = %MainMenu
 @onready var _quit: Button = %Quit
 @onready var _settings_menu: SettingsMenu = %SettingsMenu
 @onready var _equipment_menu: EquipmentMenu = %EquipmentMenu
 @onready var _inventory_menu: InventoryMenu = %InventoryMenu
+@onready var _bestiary_menu: BestiaryMenu = %BestiaryMenu
 
 
 func _setup() -> void:
@@ -28,6 +30,7 @@ func _setup() -> void:
 	_equipment.pressed.connect(open_child.bind(_equipment_menu))
 	_inventory.pressed.connect(open_child.bind(_inventory_menu))
 	_inventory_menu.used.connect(_on_item_used)
+	_bestiary.pressed.connect(open_child.bind(_bestiary_menu))
 	_settings.pressed.connect(open_child.bind(_settings_menu))
 	_main_menu.pressed.connect(_leave)
 	_quit.pressed.connect(func() -> void: get_tree().quit())
@@ -74,7 +77,7 @@ func _can_pause() -> bool:
 func _is_pausing() -> bool:
 	return (
 			visible or _settings_menu.visible or _settings_menu.is_key_menu_open()
-			or _equipment_menu.visible or _inventory_menu.visible)
+			or _equipment_menu.visible or _inventory_menu.visible or _bestiary_menu.visible)
 
 
 func _release() -> void:
@@ -83,10 +86,10 @@ func _release() -> void:
 
 
 ## Uống đan, ném phù thì phải trở lại game mới làm được động tác.
-func _on_item_used(item: ItemData) -> void:
+func _on_item_used(item: ItemInstance) -> void:
 	_inventory_menu.close()
 	close()
-	player.use_from_bag(item)
+	player.use_from_bag(item.data(), item.uid)
 
 
 func _leave() -> void:

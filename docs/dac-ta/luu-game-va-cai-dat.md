@@ -82,6 +82,7 @@
 
 - `-1` là ô trống. Không có Tàn Niệm thì `"tan_niem": null`.
 - `flask.fruits` là số Linh Quả Tử đã dùng. Số lượt tối đa không lưu: nó bằng `flask_start` cộng số quả, cộng Thiên Phú và ngọc bội, tính lại khi tải (S8).
+- Dược dẫn còn hay hết tác dụng trong lần nghỉ này (`GameState.additives_ready`) không lưu, vì tải lại tính như một lần nghỉ (S10).
 - Món không gộp chồng ghi đủ trường; món gộp chồng chỉ cần `uid`, `id`, `count` (và `grade` nếu là đan có chất lượng).
 
 ## 4. Quy tắc ghi và đọc JSON

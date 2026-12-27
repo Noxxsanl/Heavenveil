@@ -7,6 +7,8 @@ extends Resource
 @export var id: StringName
 ## Tên hiển thị.
 @export var name: String
+## Mặt của loài trong Vạn Thú Lục.
+@export var icon: Texture2D
 ## Dòng kẻ địch: quái, yêu thú, ma thú, dị thú.
 @export_custom(PROPERTY_HINT_ENUM_SUGGESTION, "quai,yeu_thu,ma_thu,di_thu") var family: StringName
 ## Vai, quyết định Linh Thạch rơi: thường, tinh anh, thú vương, boss.
@@ -19,9 +21,9 @@ extends Resource
 @export var weakness: StringName = &""
 ## Boss: Khí Huyết còn dưới tỉ lệ này thì sang phase kế. Phần tử đầu là ngưỡng sang phase 2.
 @export var phase_thresholds: Array[float] = []
-## ID bảng rơi đồ, dùng từ S10.
+## ID bảng rơi đồ (LootTableData).
 @export var loot_table: StringName
-## Lời trong Vạn Thú Lục, dùng từ S10.
+## Lời trong Vạn Thú Lục; trống thì loài này không có trang.
 @export_multiline var bestiary_text: String
 
 @export_group("Chỉ số")

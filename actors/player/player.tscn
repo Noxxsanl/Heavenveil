@@ -54,6 +54,7 @@
 [ext_resource type="Script" path="res://actors/player/states/art.gd" id="51_art"]
 [ext_resource type="Script" path="res://actors/player/states/cast.gd" id="52_cast"]
 [ext_resource type="Script" path="res://actors/player/states/rest.gd" id="53_rest"]
+[ext_resource type="Script" path="res://actors/player/states/gather.gd" id="54_gather"]
 [ext_resource type="PackedScene" path="res://art/weapons/khai_son_dao.tscn" id="55_dai_dao"]
 [ext_resource type="PackedScene" path="res://art/weapons/con_go.tscn" id="56_con"]
 [ext_resource type="PackedScene" path="res://art/weapons/truy_hon_thuong.tscn" id="57_thuong"]
@@ -352,6 +353,9 @@ script = ExtResource("42_swap")
 
 [node name="UseItem" type="Node" parent="StateMachine"]
 script = ExtResource("43_use")
+
+[node name="Gather" type="Node" parent="StateMachine"]
+script = ExtResource("54_gather")
 
 [node name="Rest" type="Node" parent="StateMachine"]
 script = ExtResource("53_rest")

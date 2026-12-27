@@ -15,4 +15,5 @@ requirements = Dictionary[StringName, int]({
 id = &"cat_phat_tran"
 name = "Phất Trần"
 icon = ExtResource("1_0nto5")
+price = 1500
 weight = 1.5

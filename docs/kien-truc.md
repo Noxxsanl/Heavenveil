@@ -47,8 +47,9 @@ res://
 │                    # StateMachine, Interactable, Interactor…
 ├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
 │                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
-├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường); sau này rương, lối tắt,
-│                    # điểm thu thập
+├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường), loot_drop/ (đồ rơi),
+│                    # gather_point/ (điểm hái, mỗi loại cây và mỏ một scene), station/ (Lò Rèn, Đan Phòng, sạp hàng);
+│                    # sau này rương, lối tắt
 ├─ levels/           # Level: gốc của một khu (âm nền, chết, hồi sinh); LevelLook: không khí và mức đồ họa;
 │                    # GroundBody, GroundSound: mặt đất dưới chân và tiếng bước; BossArena, ArenaFloor,
 │                    # DeepWater; WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
@@ -58,7 +59,8 @@ res://
 │                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); star_chart/ (Tinh Đồ),
-│                    # inventory/ (Túi Càn Khôn, Trang bị, Tâm Khiếu, Bí Kỹ, RadialRing); sau này forge/, dialogue/
+│                    # inventory/ (Túi Càn Khôn, Trang bị, Tâm Khiếu, Bí Kỹ, RadialRing); crafting/ (Lò Rèn, Đan Phòng,
+│                    # cửa hàng, hồ lô); sau này dialogue/
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
 │                    # HitImpact (sao, hạt, tiếng khi trúng đòn), SlashTrail (vệt chém),
 │                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss),
@@ -173,7 +175,8 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `player_respawned(linh_dai_id)`; rỗng là chưa nghỉ ở đâu, hồi sinh ở chỗ vào khu | `Level` | `BossArena` (trận đang đánh dở về như cũ) | S5 |
 | `linh_dai_rested(linh_dai_id)`; rỗng như trên | GameState (`rest_at()`; LinhDai và lúc hồi sinh gọi) | Player (hồi đầy), EnemySpawner (hồi sinh quái), SaveManager (tự lưu) | S5 |
 | `linh_dai_discovered(linh_dai_id)` | GameState (`discover_linh_dai()`; LinhDai gọi) | QuestManager, HUD (thông báo, S11) | S5 |
-| `enemy_killed(enemy_id, role)` | EnemyBase (Linh Thạch cộng thẳng qua `GameState.add_linh_thach()`, vì số tính từ `EnemyData` của nó) | Vạn Thú Lục, QuestManager | S5 |
+| `enemy_killed(enemy_id, role)` | EnemyBase (Linh Thạch cộng thẳng qua `GameState.add_linh_thach()`, vì số tính từ `EnemyData` của nó) | GameState (đếm cho Vạn Thú Lục), QuestManager | S5 |
+| `bestiary_advanced(enemy_id, rank)`: một loài vừa tới mốc 1, 2 hoặc 3 trong Vạn Thú Lục | GameState (`add_kills()`) | HUD (thông báo) | S10 |
 | `enemy_staggered(enemy_id)` | EnemyBase (nghe `broken` của `PoiseComponent`, vì component không biết ID) | `TalentsComponent` | S8 |
 | `boss_fight_started(boss)` | `BossArena`: cửa sương vừa đóng | HUD (thanh máu boss) | S5 |
 | `boss_fight_ended(boss_id)` | `BossArena`: boss chết, hoặc người chơi hồi sinh | HUD | S5 |
@@ -182,7 +185,7 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `flask_changed(charges, maximum)` | GameState | HUD | S5 |
 | `tan_niem_recovered(amount)` | GameState (`recover_tan_niem()`; TanNiem gọi) | `TalentsComponent` (khi nối hook `heal_on_tan_niem`, Giai đoạn 3) | S5 |
 | `character_changed()`: thuộc tính, cảnh giới, Thiên Phú, hoặc cả nhân vật vừa đổi | GameState | Player (lấy lại chỉ số, Thiên Phú, bộ màu) | S8 |
-| `item_collected(item_id, count)`, `item_removed(item_id, count)` | GameState (`give_item()`, `remove_item()`) | HUD (số lượng ở ô Pháp; thông báo nhặt từ S10), QuestManager | S9 |
+| `item_collected(item_id, count)`, `item_removed(item_id, count)` | GameState (`give_item()`, `remove_item()`) | HUD (số lượng ở ô Pháp; báo nhặt, `PickupList`), QuestManager | S9 |
 | `equipment_changed()`: đồ đang mặc, vũ khí đang cầm, Bí Kỹ hoặc Phú Linh của vũ khí | GameState | Player (`Loadout.refresh()`), HUD | S9 |
 | `radial_changed()`: phép trong Tâm Khiếu, món trong tám ô, hoặc ô đang chọn | GameState | HUD | S9 |
 | `level_up(new_level)` | GameState (`raise_attributes()`), sau `character_changed` | HUD (thông báo, tiếng thắp sao) | S8 |
@@ -230,7 +233,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `SkillUser` (`actors/player/`) | Player | Bắn đạn, gọi sét của phép và Bí Kỹ; dùng đan, pháp bảo; hồi chiêu; `refusal(món)` nói vì sao chưa dùng được | `struck(target, info)` | S9 |
 | `RadialSelector` (`actors/player/`) | Player | Nút Pháp: chạm hay giữ; vòng chọn đang mở, ô đang trỏ | `opened`, `closed`, `hovered_changed` | S9 |
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
-| `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết | `target_changed(target)` | S5 |
+| `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết. Vật bị xóa lúc đang đứng cạnh cũng báo `target_changed(null)` | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`; đọc cờ từ `GameState` khi vào khu | — | S11 |
 | `StatusEffectComponent` | Player, Enemy | Thanh tích hiệu ứng ngũ hành | `status_triggered(id)` | Giai đoạn 3 |
 
@@ -260,7 +263,7 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 
 | Nhân vật | Trạng thái |
 |---|---|
-| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Execution, Rest, Dead |
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Dead |
 | Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Bound, Return, Dead |
 | Quái tinh anh | Như quái thường, thêm Stagger |
 | Boss | Idle, Roar, Chase, Attack, Recover, Bound, Stagger, Dead |
@@ -348,13 +351,15 @@ Code: `autoload/time_scale.gd`.
 | `RealmData` | Resource | `realms/` | `realms` | S8 |
 | `PaletteData` | Resource | `palettes/` | Tạo trong editor | S8 |
 | `RecipeData` | Resource | `recipes/` | `recipes` | S10 |
-| `LootTableData` | Resource | `loot/` | `loot` | S10 |
-| `VendorData` | Resource | `vendors/` | `vendors` | S10 |
+| `LootTableData`, gồm các `LootEntry` | Resource | `loot/` | `loot` | S10 |
+| `VendorData`, gồm các `VendorEntry` | Resource | `vendors/` | `vendors` | S10 |
 | `FactionData` | Resource | `factions/` | `factions` | S11 |
 | `QuestData` | Resource | `quests/` | Tạo trong editor | S11 |
 | `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S1; nhập từ bảng tính từ S7 |
 | `DataIndex` | Resource | `index.tres` | Importer tạo | S7 |
 | `StatModifier` | Resource | Nằm trong món đồ | Ô dạng modifier | S7 |
+
+`CraftCost` (`RefCounted`) là giá của một lần cường hóa, thăng phẩm, luyện: nguyên liệu và Linh Thạch. Màn hình dùng nó để hiện "có / cần", `GameState` dùng chính nó để trừ, nên hai bên không lệch nhau.
 
 `FactionData`, `QuestData` (kèm `QuestStage`, `QuestObjective`) có class từ S7, dùng ở S11. `StatNames` giữ mọi tên thuộc tính, hệ, ô trang bị, chỉ số hợp lệ; thêm tên mới thì thêm ở đó và ở [du-lieu.md](du-lieu.md), mục 6.
 
@@ -443,6 +448,8 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Menu mới kế thừa `GameMenu` (`ui/menus/game_menu.gd`): lo mở, đóng, đặt focus đầu tiên, nút quay lại, trả focus về chỗ cũ khi menu con đóng, và âm của nút. Menu con là node con của menu gọi nó, mở bằng `open_child()`.
 - Giao diện vẽ cho cửa sổ 1920×1080. `Settings` đặt `content_scale_factor` theo cửa sổ: từ 1080p trở lên thì phóng theo nấc 0,5 để font pixel còn nét, nhỏ hơn thì thu vừa khít.
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
+- **Màn dạng danh sách** (S10): Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục kế thừa `ListMenu` (`ui/menus/list_menu.gd`): danh sách bên trái, món đang xem ở giữa, việc làm với nó ở bên phải. Chọn một dòng thì con trỏ sang cột phải và danh sách khóa lại, nút quay lại lùi từng bước. Màn mới chỉ viết các hàm `_list_entries()`, `_paint_row()`, `_show_entry()`, `_act()`, `_why_nothing()`.
+- **Trạm** (`objects/station/`): tương tác thì `Station` gọi `player.open_station()`, người chơi phát `station_opened(station)`; node `CraftingMenus` trong level nghe, mở đúng màn và dừng game. Trạm không biết màn nào, nên level nào cũng đặt được. Màn hồ lô là menu con của menu Linh Đài, Vạn Thú Lục là menu con của menu tạm dừng.
 - **Món đồ trên màn hình** (`ui/inventory/`): `ItemSlot` là ô vuông có hình, số lượng, dấu đang mặc; `ItemRow` là một dòng trong danh sách; `ItemDetails` là phần xem kỹ. Chữ của món đồ (loại, phẩm, yêu cầu, bậc ăn theo) lấy từ `ItemText`, của chỉ số từ `StatText`; màn mới dùng lại chứ không tự viết.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 

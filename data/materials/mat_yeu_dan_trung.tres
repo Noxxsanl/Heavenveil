@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_yeu_dan.png" id="1_12svl"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_wd0fg"]
+
+[resource]
+script = ExtResource("2_wd0fg")
+id = &"mat_yeu_dan_trung"
+name = "Yêu Đan trung phẩm"
+description = "Yêu vật trăm năm mới kết được một viên."
+icon = ExtResource("1_12svl")
+grade = 1

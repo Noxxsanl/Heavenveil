@@ -1,0 +1,16 @@
+level,material,material_count,linh_thach
+1,mat_cuong_hoa_thach_ha,1,100
+2,mat_cuong_hoa_thach_ha,2,300
+3,mat_cuong_hoa_thach_ha,2,600
+4,mat_cuong_hoa_thach_ha,3,1000
+5,mat_cuong_hoa_thach_ha,3,1500
+6,mat_cuong_hoa_thach_trung,1,2100
+7,mat_cuong_hoa_thach_trung,2,2800
+8,mat_cuong_hoa_thach_trung,2,3600
+9,mat_cuong_hoa_thach_trung,3,4500
+10,mat_cuong_hoa_thach_trung,3,5500
+11,mat_cuong_hoa_thach_thuong,1,6600
+12,mat_cuong_hoa_thach_thuong,2,7800
+13,mat_cuong_hoa_thach_thuong,2,9100
+14,mat_cuong_hoa_thach_thuong,3,10500
+15,mat_cuong_hoa_thach_thuong,3,12000

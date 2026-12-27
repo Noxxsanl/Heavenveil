@@ -88,6 +88,15 @@ func first(id: StringName) -> ItemInstance:
 	return null
 
 
+## Chồng phẩm thấp nhất có ID này, là chồng take_id() lấy trước; null là không có.
+func lowest(id: StringName) -> ItemInstance:
+	var found: ItemInstance = null
+	for instance: ItemInstance in items:
+		if instance.data_id == id and (found == null or instance.grade < found.grade):
+			found = instance
+	return found
+
+
 func count_of(id: StringName) -> int:
 	var total := 0
 	for instance: ItemInstance in items:

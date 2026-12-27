@@ -35,7 +35,7 @@ Sửa thẳng CSV rồi muốn bảng tính theo kịp: `py -3.12 tools/data/she
 
 - Đặt Locale của bảng tính là **United States** (File → Settings → Locale). Locale Việt Nam dùng dấu phẩy thập phân, CSV sẽ ra `1,25` và importer đọc sai.
 - Dòng 1 là tên cột, **trùng tên biến `@export`** trong class Resource tương ứng, vì importer gán giá trị theo tên. Đổi tên biến thì đổi tên cột cùng lúc.
-- Cột đầu tiên là `id` (riêng `loot` và `vendors`: cột đầu là ID của bảng hoặc người bán).
+- Cột đầu tiên là `id`. Riêng `loot` và `vendors` thì cột đầu là ID của bảng hoặc người bán, nhiều dòng cùng ID ghép thành một bảng; `enhance_costs` bắt đầu bằng `level`, `grade_up_costs` bằng `to_grade`.
 - Cột có tên bắt đầu bằng `_` là ghi chú, importer bỏ qua (ví dụ `_ghi_chu`).
 - Không gộp ô; dòng có `id` trống thì bỏ qua. Được dùng công thức trong bảng tính — CSV chỉ chứa giá trị.
 - CSV là UTF-8, giữ nguyên chữ tiếng Việt có dấu, ngăn cột bằng dấu phẩy. Đừng dùng "Save as CSV" của Excel: nó chọn dấu ngăn và bảng mã theo máy, có khi ra `;`. Lưu `.xlsx` rồi dùng `sheet.py`. Gặp file ngăn bằng `;`, importer báo lỗi và không nhập tab đó.
@@ -200,11 +200,11 @@ Cột: `cooldown` (giây), `effect`, `magnitude`, `duration` (giây). `effect` l
 
 Cột: `kind` (`pill` đan, `throwable` phù ném, `oil` dầu bôi, `additive` dược dẫn, `bag` túi Linh Thạch), `effect`, `magnitude`, `duration`, `max_stack`.
 
-Thêm `modifiers` như phép. Class làm sớm từ S9 để vòng chọn có đan mà thử; đã có bốn món: `con_tui_linh_thach`, `con_tay_tuy_dan`, `con_hoi_xuan_dan`, `con_tu_linh_dan`. Các món còn lại của đặc tả nhập ở S10, `effect` đang có: `heal`, `mana`, `linh_thach`, `respec`.
+Thêm `modifiers` như phép. `effect` đang có: `heal`, `mana`, `buff` (đưa `modifiers` vào trong `duration` giây), `linh_thach`, `respec`. Độ lớn ghi ở mức hạ phẩm; đan trung, thượng phẩm nhân `magnitude` và `modifiers` với `quality_mult`, không nhân thời gian. Dược dẫn không có mức chất lượng.
 
 ### 4.10 `materials`, `key_items` → ItemData (`key_items` từ S8, `materials` từ S10)
 
-Cột: `grade` (phẩm của nguyên liệu, nếu có), `max_stack`, `use_effect` (chỉ vật phẩm nâng cấp, ví dụ `flask_charge` cho Linh Quả Tử, `flask_potency` cho Linh Lộ).
+Cột: `grade` (phẩm của nguyên liệu, nếu có), `price` (trống là không mua bán được), `max_stack`, `use_effect` (chỉ vật phẩm nâng cấp hồ lô: `flask_charge` cho Linh Quả Tử, `flask_potency` cho Linh Lộ).
 
 ### 4.11 `attacks` → AttackData: đòn của người chơi và kẻ địch (S7; S3–S6 tạo tay)
 
@@ -244,6 +244,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 
 | Cột | Ý nghĩa |
 |---|---|
+| `icon` | Hình trong Vạn Thú Lục (S10) |
 | `family`, `role`, `act` | Dòng, vai, Hồi (0 là Mở đầu) |
 | `health`, `defense`, `attack_power` | Khí Huyết, phòng ngự, sức công |
 | `poise` | Thế tối đa; 0 là không có thanh Thế (quái thường) |
@@ -257,7 +258,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `attacks` | Danh sách ID `AttackData` |
 | `loot_table` | ID bảng rơi đồ |
 | `linh_thach` | Trống là tự tính theo Hồi và vai (mục 5.9) |
-| `bestiary_text` | Lời trong Vạn Thú Lục |
+| `bestiary_text` | Lời trong Vạn Thú Lục. Trống là loài không có trang và không được đếm, như bù nhìn |
 
 ### 4.13 Các tab còn lại
 
@@ -266,30 +267,31 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `talents` | TalentData | `realm_min` (ID cảnh giới mà Thiên Phú này hiện ra để chọn), `modifiers`, `hook` (tên đoạn code chạy khi có sự kiện), `hook_value` (con số của hook). Trong `description`, `{value}` được thay bằng con số của modifier hoặc hook, nên đổi cân bằng không phải sửa lời | S8 |
 | `realms` | RealmData | `order`, `attribute_cap`, `spell_slots_bonus` và `talisman_slots_bonus` (cộng dồn từ Phàm Thai lên), `talent_choices` (số Thiên Phú bày ra để chọn lấy một), `required_item` | S8 |
 | `affinities` | AffinityData | `element` (hệ sát thương sau khi phú linh), `attribute` (thuộc tính được nâng), `raise` và `letter` (nâng chừng này nấc, và ít nhất là bậc này), `lower` (thuộc tính khác giảm chừng này nấc, dưới E thì mất), `poise_mult`, `attack_speed_mult`, `bane_family` và `bane_mult` (đánh dòng quái này thì sát thương nhân thêm) | S9 |
-| `recipes` | RecipeData | `station` (`forge`, `alchemy`), `output`, `output_count`, `inputs` (ID:số lượng), `linh_thach`, `quality` (0 hạ, 1 trung, 2 thượng phẩm), `unlock` (cờ hoặc vật phẩm; trống là có sẵn) | S10 |
+| `recipes` | RecipeData | `station` (`forge`, `alchemy`), `output`, `output_count`, `inputs` (ID:số lượng), `linh_thach`, `quality` (0 hạ, 1 trung, 2 thượng phẩm; các dòng cùng `output` hiện chung một mục trong Đan Phòng), `unlock` (cờ hoặc vật phẩm; trống là có sẵn) | S10 |
 | `enhance_costs` | BalanceConfig | `level` (1–15), `material`, `material_count`, `linh_thach` | S10 |
-| `grade_up_costs` | BalanceConfig | `to_grade` (1–5), `ore`, `ore_count`, `core`, `core_count`, `linh_thach` | S10 |
-| `loot` | LootTableData | `table_id`, `item`, `chance` (0–1), `min`, `max`, `group` — nhiều dòng cùng `table_id` thành một bảng; dòng không có `group` tung riêng, các dòng cùng `group` rơi tối đa 1 món ([dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 10) | S10 |
-| `vendors` | VendorData | `vendor_id`, `item`, `price` (trống là giá của vật phẩm), `stock` (−1 là không giới hạn), `restock` (`never`, `rest`) | S10 |
+| `grade_up_costs` | BalanceConfig | `to_grade` (1–4; Tiên phẩm lên theo truyện nên không có giá), `ore`, `ore_count`, `core`, `core_count`, `linh_thach` | S10 |
+| `loot` | LootTableData, gồm các `LootEntry` | `table_id`, `item`, `chance` (0–1), `min_count`, `max_count`, `group` — nhiều dòng cùng `table_id` thành một bảng; dòng không có `group` tung riêng, các dòng cùng `group` rơi tối đa 1 món ([dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 10) | S10 |
+| `vendors` | VendorData, gồm các `VendorEntry` | `vendor_id`, `item`, `price` (trống là giá của vật phẩm), `stock` (−1 là không giới hạn), `restock` (`never`, `rest`) | S10 |
 | `factions` | FactionData | `kind` (`phe`, `hoi`), `rank_names` (tên bậc 1–4, ví dụ `Học Đồ;Đan Sư;Đại Đan Sư;Đan Tông`) | S11 |
 
 **Nhiệm vụ không dùng CSV:** mỗi nhiệm vụ có nhiều bước lồng nhau, nên tạo `QuestData` trực tiếp trong editor ([dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md)).
 
 ### 4.14 Importer làm gì (S7-03)
 
-Code nằm trong `tools/data/`: `csv_importer.gd` (danh sách tab ở hằng `TABS`), `csv_table.gd` (đọc file), `cell_parser.gd` (đổi ô thành giá trị).
+Code nằm trong `tools/data/`: `csv_importer.gd`, `csv_table.gd` (đọc file), `cell_parser.gd` (đổi ô thành giá trị). Có ba kiểu tab: mỗi dòng một file (hằng `TABS`), nhiều dòng cùng ID ghép thành một file (`GROUPED`: `loot`, `vendors`), và bảng giá ghi vào `balance.tres` (`COSTS`: `enhance_costs`, `grade_up_costs`; các bậc phải liền nhau từ 1).
 
 1. Với mỗi file CSV: tìm class theo tên tab. Tab nào thiếu file thì giữ nguyên các `.tres` đang có và cảnh báo; file có tên không phải tên tab cũng bị cảnh báo.
 2. Với mỗi dòng: mở file `.tres` đã có (giữ UID, các tham chiếu không vỡ) hoặc tạo mới → gán từng cột vào biến cùng tên, đổi kiểu theo kiểu của biến → ghi file, chỉ khi có gì đổi.
 3. Không tự xóa `.tres` khi dòng bị xóa khỏi bảng tính; in danh sách "mồ côi" để xóa tay.
 4. Kiểm tra và **báo lỗi nhưng không dừng giữa chừng**; ô lỗi thì giữ giá trị cũ. Các lỗi bắt được: cột không có biến tương ứng, ID trùng hoặc sai tiền tố, giá trị ngoài khoảng hoặc ngoài danh sách lựa chọn đã khai báo ở biến, sai kiểu, tên chỉ số lạ trong modifier, ô bắt buộc bị trống, file hay scene không có, ID khác loại (chiêu trỏ tới vũ khí, giáp thân đặt vào ô mũ), công thức hỏng (`#REF!`).
    - Dòng có số ô khác dòng tên cột thì bỏ cả dòng, giữ file cũ: thừa hay thiếu một dấu phẩy là mọi ô phía sau lệch cột.
+   - Tab ghép (`loot`, `vendors`) có một dòng sai ID thì giữ nguyên mọi bảng của tab đó: ghi tiếp là mất dòng mà không ai để ý.
    - Không ghi được file thì báo lỗi, và lần nhập sau vẫn thấy là còn khác.
 5. ID vật phẩm, phép tham chiếu tới thứ chưa có dữ liệu (`default_art`, `start_spells`…) chỉ là **cảnh báo**, vì bảng tính được viết trước cho sprint sau. Riêng `attacks`, `attack`, `chain_next` là lỗi: game cần đòn đó ngay.
 6. Ghi `data/index.tres`, gồm cả nhiệm vụ tạo tay trong `data/quests/`.
 7. In tóm tắt: số file tạo mới, cập nhật, giữ nguyên, số lỗi. Chạy lại bao nhiêu lần cũng ra cùng kết quả, không tạo bản trùng.
 
-**Thêm một tab mới:** viết class trong `data/classes/` (có `@tool`, không dùng mảng Packed: [kien-truc.md](kien-truc.md), mục 10), thêm một dòng vào `TABS`, thêm tên tab vào `TABS` của `tools/data/sheet.py`, tạo file CSV.
+**Thêm một tab mới:** viết class trong `data/classes/` (có `@tool`, không dùng mảng Packed: [kien-truc.md](kien-truc.md), mục 10), thêm một dòng vào `TABS` (hoặc `GROUPED`), thêm tên tab vào `TABS` của `tools/data/sheet.py`, tạo file CSV.
 
 ## 5. Công thức
 
@@ -402,7 +404,7 @@ Thế mỗi đòn = `poise_damage` của đòn × modifier `poise_damage_mult` �
 
 ### 5.7 Cường hóa (v0)
 
-Mỗi cấp +8% công gốc (thiết kế). Luôn thành công, không vỡ đồ (thiết kế). Linh Thạch cho cấp n = 50 × n × (n + 1).
+Mỗi cấp +8% công gốc (thiết kế). Luôn thành công, không vỡ đồ (thiết kế). Linh Thạch cho cấp n = 50 × n × (n + 1). Từ S10 giá nằm ở tab `enhance_costs`; bảng dưới chép lại để đọc.
 
 | Lên cấp | Cường Hóa Thạch | Linh Thạch | Lên cấp | Cường Hóa Thạch | Linh Thạch |
 |---|---|---|---|---|---|
@@ -419,7 +421,7 @@ Từ +0 lên +5: 3.500 Linh Thạch và 11 Cường Hóa Thạch hạ phẩm.
 
 ### 5.8 Thăng phẩm (v0)
 
-Điều kiện (thiết kế): đã cường hóa tối đa của phẩm hiện tại; giữ nguyên cấp cường hóa sau khi thăng.
+Điều kiện (thiết kế): đã cường hóa tối đa của phẩm hiện tại; giữ nguyên cấp cường hóa sau khi thăng. Từ S10 giá nằm ở tab `grade_up_costs`; mỗi phẩm chỉ ghi được một loại lõi, nên lên Thiên phẩm tạm nhận Yêu Đan cực phẩm, chưa nhận Tinh Hạch.
 
 | Lên phẩm | Khoáng | Lõi | Linh Thạch |
 |---|---|---|---|
@@ -455,7 +457,7 @@ Lên cấp chiếm khoảng 64% thu nhập, còn 36% cho mua sắm và chế t�
 ### 5.10 Hồ lô (v0)
 
 - Lượt: 3 lúc đầu, tối đa 10 (thiết kế).
-- Mỗi lượt hồi 35% Khí Huyết tối đa trong 0,5 giây; mỗi Linh Lộ +5%, tối đa 60%.
+- Mỗi lượt hồi 35% Khí Huyết tối đa trong 0,5 giây; mỗi Linh Lộ +5%, tối đa 60%. `GameState.flask_heal()` trả về mức đang có.
 
 ### 5.11 Độ khó (thiết kế)
 
@@ -467,7 +469,7 @@ Lên cấp chiếm khoảng 64% thu nhập, còn 36% cho mua sắm và chế t�
 
 ### 5.12 Mua bán (v0)
 
-Giá bán lại = 1/4 giá mua, làm tròn xuống.
+Giá bán lại = 1/4 giá của vật phẩm (`sell_ratio`), làm tròn xuống; món giá 0 không bán được. Giá riêng của người bán chỉ đổi giá mua, không đổi giá bán lại.
 
 ## 6. Tên chỉ số dùng cho modifier
 
@@ -554,6 +556,7 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `enemy_active_range` | 30.0 | Quái cách người chơi xa hơn chừng này thì tắt AI (m) |
 | `flask_start`, `flask_cap` | 3, 10 | Lượt hồ lô (thiết kế) |
 | `flask_heal` | 0.35 | Phần Khí Huyết mỗi lượt |
+| `flask_potency_step`, `flask_heal_cap` | 0.05, 0.6 | Mỗi Linh Lộ cộng chừng này vào `flask_heal`; nhiều nhất tới mức này (thiết kế) |
 | `flask_heal_time` | 0.5 | Thời gian hồi |
 | `flask_commit_time`, `flask_duration` | 0.3, 0.9 | Uống tới mốc này thì trừ lượt và bắt đầu hồi, trước đó né được để hủy; cả động tác uống |
 | `flask_move_scale` | 0.4 | Tốc độ đi khi đang uống, so với `move_speed` |
@@ -594,10 +597,17 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |
 | `enhance_bonus` | 0.08 | Mỗi cấp cường hóa (thiết kế) |
 | `sell_ratio` | 0.25 | Giá bán lại |
+| `quality_mult` | 1;1.5;2 | Đan hạ, trung, thượng phẩm: độ lớn của hiệu ứng nhân chừng này |
+| `craft_batch_max` | 99 | Mỗi lần luyện, mua, bán nhiều nhất chừng này món |
+| `loot_pick_range`, `loot_pick_delay`, `loot_fly_delay` | 1, 0.35, 3 | Đồ rơi: tới gần chừng này mét thì nhặt; vừa rơi thì chờ chừng này giây; vật phẩm truyện sau chừng này giây tự bay về người chơi. Đề xuất (S10) |
+| `gather_commit_time`, `gather_duration` | 0.4, 0.6 | Hái, đào: tới mốc này thì có đồ, né hoặc trúng đòn trước đó thì điểm còn nguyên; cả động tác. 0,4 là đề xuất (S10) |
+| `bestiary_marks` | 1;10;30 | Vạn Thú Lục: số con phải hạ để mở mốc 1; 2; 3 (thiết kế) |
+| `bestiary_bonus` | 0.05 | Mở mốc 3 thì sát thương lên loài đó thêm chừng này phần (thiết kế) |
 | `linh_thach_by_act` | 40;40;90;170;210;230 | Hồi 0–5 |
 | `role_mult` | thuong:1;tinh_anh:5;thu_vuong:15;boss:40 | (thiết kế) |
 | `grade_mult` | 1.0;1.3;1.7;2.2;2.9;3.8 | (thiết kế) |
 | `max_enhance` | 5;7;9;12;15;15 | (thiết kế) |
+| `enhance_material`…, `grade_ore`… | tab `enhance_costs`, `grade_up_costs` | Giá cường hóa, thăng phẩm (mục 5.7, 5.8); lấy qua `CraftCost.enhance()`, `CraftCost.grade_up()` |
 | `can_cot_soft_caps` | 25;45 | Mốc giảm hiệu quả của Căn Cốt |
 | `attr_soft_caps` | 20;40 | Mốc giảm hiệu quả của thuộc tính khác |
 
@@ -608,7 +618,7 @@ Nằm trong [bang-can-bang.xlsx](bang-can-bang.xlsx), do `tools/data/sheet.py` d
 - `thong_so`: tách các ô dạng danh sách của `balance` ra từng số, cho các tab dưới dùng.
 - `duong_cong`: chỉ số dẫn xuất và đường cong ăn theo từ 0 tới 99 điểm, kèm biểu đồ.
 - `cong_vu_khi`: công của mọi vũ khí với sáu xuất thân, chọn được mức cường hóa và số phẩm đã thăng; ô đỏ là thiếu yêu cầu thuộc tính.
-- `kiem_tra_kinh_te`: thu và chi Linh Thạch của Hồi 1 đến 5 (mục 5.9).
+- `kiem_tra_kinh_te`: thu và chi Linh Thạch của Hồi 1 đến 5 (mục 5.9). Giá cường hóa, thăng phẩm lấy thẳng từ hai tab giá.
 - `thoi_gian_don`: thời lượng, sát thương, số nhát để hạ của từng đòn, cho cả người chơi và kẻ địch.
 
 Ngày 26/12/2026, `cong_vu_khi` tính bằng Excel khớp `StatScaling.weapon_power()` ở cả 360 phép so: 10 vũ khí, 6 xuất thân, 6 mức nâng cấp.

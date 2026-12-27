@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/crafting/crafting_menus.gd" id="1_menus"]
+[ext_resource type="PackedScene" path="res://ui/crafting/forge_menu.tscn" id="2_forge"]
+[ext_resource type="PackedScene" path="res://ui/crafting/alchemy_menu.tscn" id="3_alchemy"]
+[ext_resource type="PackedScene" path="res://ui/crafting/shop_menu.tscn" id="4_shop"]
+
+[node name="CraftingMenus" type="Node"]
+script = ExtResource("1_menus")
+
+[node name="ForgeMenu" parent="." instance=ExtResource("2_forge")]
+unique_name_in_owner = true
+
+[node name="AlchemyMenu" parent="." instance=ExtResource("3_alchemy")]
+unique_name_in_owner = true
+
+[node name="ShopMenu" parent="." instance=ExtResource("4_shop")]
+unique_name_in_owner = true

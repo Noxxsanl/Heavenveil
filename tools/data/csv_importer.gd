@@ -73,9 +73,45 @@ const TABS := {
 		"script": preload("res://data/classes/consumable_data.gd"), "prefixes": ["con_", "add_"],
 		"required": ["name", "kind"],
 	},
+	"materials": {
+		"script": preload("res://data/classes/item_data.gd"), "prefixes": ["mat_"],
+		"required": ["name"],
+	},
+	"recipes": {
+		"script": preload("res://data/classes/recipe_data.gd"), "prefixes": ["rcp_"],
+		"required": ["station", "output", "inputs"],
+	},
 	"factions": {
 		"script": preload("res://data/classes/faction_data.gd"), "prefixes": ["fac_"],
 		"required": ["name", "kind", "rank_names"],
+	},
+}
+## Tab mà nhiều dòng cùng ID gộp thành một Resource: mỗi dòng là một phần tử của entries.
+const GROUPED := {
+	"loot": {
+		"script": preload("res://data/classes/loot_table_data.gd"), "prefixes": ["loot_"], "key": "table_id",
+		"entry": preload("res://data/classes/loot_entry.gd"), "required": ["item", "chance"],
+	},
+	"vendors": {
+		"script": preload("res://data/classes/vendor_data.gd"), "prefixes": ["vnd_"], "key": "vendor_id",
+		"entry": preload("res://data/classes/vendor_entry.gd"), "required": ["item", "stock"],
+	},
+}
+## Bảng giá nhập vào BalanceConfig: mỗi cột thành một mảng, dòng thứ n ứng với cấp n (cột key).
+const COSTS := {
+	"enhance_costs": {
+		"key": "level", "size": 15,
+		"columns": {
+			"material": "enhance_material", "material_count": "enhance_material_count",
+			"linh_thach": "enhance_linh_thach",
+		},
+	},
+	"grade_up_costs": {
+		"key": "to_grade", "size": 4,
+		"columns": {
+			"ore": "grade_ore", "ore_count": "grade_ore_count", "core": "grade_core",
+			"core_count": "grade_core_count", "linh_thach": "grade_linh_thach",
+		},
 	},
 }
 ## Thư mục có dữ liệu tạo tay trong editor, chỉ ghi vào chỉ mục.
@@ -84,7 +120,8 @@ const HAND_MADE: Array[String] = ["palettes", "quests"]
 ## báo, vì vật phẩm được thêm dần qua các sprint.
 const ID_COLUMNS := {
 	"default_art": "art_", "loot_table": "loot_", "start_equipment": "", "start_items": "", "start_spells": "spl_",
-	"realm_min": "rlm_", "required_item": "key_",
+	"realm_min": "rlm_", "required_item": "key_", "output": "", "inputs": "mat_", "item": "",
+	"material": "mat_", "ore": "mat_", "core": "mat_",
 }
 ## Ô mang đồ → tiền tố của món vừa ô đó; các ô còn lại là giáp.
 const SLOT_PREFIXES := {
@@ -96,7 +133,8 @@ const BALANCE_SIZES := {
 	"level_cost": 3, "can_cot_soft_caps": 2, "attr_soft_caps": 2, "scaling_curve": 3, "scaling_letters": 6,
 	"health_growth": 4, "mana_growth": 4, "stamina_growth": 4, "equip_load_growth": 4,
 	"dodge_load_limits": 3, "dodge_fast": 5, "dodge_heavy": 5,
-	"grade_mult": 6, "max_enhance": 6, "linh_thach_by_act": 6, "role_mult": 4,
+	"grade_mult": 6, "max_enhance": 6, "linh_thach_by_act": 6, "role_mult": 4, "quality_mult": 3,
+	"bestiary_marks": 3,
 }
 const ID_PATTERN := "^[a-z][a-z0-9_]*$"
 
@@ -128,8 +166,10 @@ func run(csv_dir := "res://data/csv", out_dir := "res://data", dry := false) -> 
 	_out_dir = out_dir
 	_dry = dry
 	_check_files()
-	var balance := _import_balance()
+	var balance := _load_balance()
+	var balance_changed := _import_balance(balance)
 	var tables: Dictionary[String, RefCounted] = {}
+	var groups: Dictionary[String, Dictionary] = {}
 	# Lượt 1: có đủ Resource của mọi ID rồi mới gán, vì đòn này có thể trỏ tới đòn ở dòng dưới
 	for tab: String in TABS:
 		var table := _read(tab)
@@ -138,9 +178,20 @@ func run(csv_dir := "res://data/csv", out_dir := "res://data", dry := false) -> 
 			_open_rows(tab, table)
 		else:
 			_register_folder(tab)
+	for tab: String in GROUPED:
+		var table := _read(tab)
+		if table != null:
+			groups[tab] = _open_groups(tab, table)
+		else:
+			_register_folder(tab)
 	_parser.resources = _registry
 	for tab: String in tables:
 		_import_rows(tab, tables[tab])
+	for tab: String in groups:
+		_import_groups(tab, groups[tab])
+	for tab: String in COSTS:
+		balance_changed = _import_costs(tab, balance) or balance_changed
+	_store_balance(balance, balance_changed)
 	for tab: String in HAND_MADE:
 		_register_folder(tab)
 	if not dry:
@@ -173,15 +224,16 @@ func summary() -> String:
 
 ## File sai tên thì không tab nào nhận, và tab đúng ra phải nhận nó giữ dữ liệu cũ, nên phải báo cả hai.
 func _check_files() -> void:
-	var expected: Array = ["balance"] + TABS.keys()
+	var expected: Array = ["balance"] + TABS.keys() + GROUPED.keys() + COSTS.keys()
 	for file: String in DirAccess.get_files_at(_csv_dir):
 		if file.get_extension() == "csv" and not expected.has(file.get_basename()):
 			warnings.append("%s: không nhập, tên file phải là một trong %s" % [
 				file, ", ".join(PackedStringArray(expected)),
 			])
 	for tab: String in expected:
+		# Bảng giá rèn nằm chung file với hằng số
 		var has_data := not _files_in(tab).is_empty() or (
-				tab == "balance" and FileAccess.file_exists(_out_dir.path_join("balance.tres")))
+				(tab == "balance" or COSTS.has(tab)) and FileAccess.file_exists(_out_dir.path_join("balance.tres")))
 		if has_data and not FileAccess.file_exists(_csv_dir.path_join(tab + ".csv")):
 			warnings.append("không có %s.csv, dữ liệu của tab này giữ nguyên" % tab)
 
@@ -192,6 +244,8 @@ func _read(tab: String) -> CsvTable:
 		return null
 	var table: CsvTable = CsvTable.read(path)
 	var first := "key" if tab == "balance" else "id"
+	if GROUPED.has(tab) or COSTS.has(tab):
+		first = GROUPED[tab]["key"] if GROUPED.has(tab) else COSTS[tab]["key"]
 	if table.error.is_empty() and table.columns[0] != first:
 		table.error = "cột đầu tiên phải là %s" % first
 	if not table.error.is_empty():
@@ -200,18 +254,31 @@ func _read(tab: String) -> CsvTable:
 	return table
 
 
-func _import_balance() -> Resource:
+func _load_balance() -> Resource:
 	var path := _out_dir.path_join("balance.tres")
-	var exists := ResourceLoader.exists(path)
-	var balance: Resource = load(path) if exists else BalanceScript.new()
+	return load(path) if ResourceLoader.exists(path) else BalanceScript.new()
+
+
+## Bảng giá rèn nằm chung file với hằng số, nên nhập xong cả hai mới ghi. Chưa có balance.csv thì thôi.
+func _store_balance(balance: Resource, changed: bool) -> void:
+	if changed or FileAccess.file_exists(_csv_dir.path_join("balance.csv")):
+		var path := _out_dir.path_join("balance.tres")
+		_store(balance, path, ResourceLoader.exists(path), changed)
+
+
+## Trả về true nếu có hằng số nào đổi.
+func _import_balance(balance: Resource) -> bool:
 	var table := _read("balance")
 	if table == null:
-		return balance
+		return false
 	if not table.columns.has("value"):
 		errors.append("balance.csv: thiếu cột value")
-		return balance
+		return false
 	_parser.tab = "balance"
 	var properties := _properties(BalanceScript)
+	for tab: String in COSTS:
+		for column: String in COSTS[tab]["columns"]:
+			properties.erase(COSTS[tab]["columns"][column])
 	var sample: Resource = BalanceScript.new()
 	var seen: Dictionary[String, bool] = {}
 	var changed := false
@@ -244,8 +311,61 @@ func _import_balance() -> Resource:
 	for key: String in properties:
 		if not seen.has(key):
 			errors.append("balance.csv: thiếu dòng %s" % key)
-	_store(balance, path, exists, changed)
-	return balance
+	return changed
+
+
+## Một bảng giá vào các mảng của BalanceConfig. Sai một ô thì giữ nguyên cả bảng cũ, vì giá lệch một dòng
+## là lệch mọi dòng sau. Trả về true nếu có gì đổi.
+func _import_costs(tab: String, balance: Resource) -> bool:
+	var table := _read(tab)
+	if table == null:
+		return false
+	_parser.tab = tab
+	var info: Dictionary = COSTS[tab]
+	var columns: Dictionary = info["columns"]
+	var values: Dictionary[String, Array] = {}
+	var failed := errors.size()
+	for column: String in columns:
+		if not table.columns.has(column):
+			errors.append("%s.csv: thiếu cột %s" % [tab, column])
+		values[column] = (balance.get(columns[column]) as Array).duplicate()
+		values[column].clear()
+	if table.rows.size() != info["size"]:
+		errors.append("%s.csv: có %d dòng, phải đúng %d" % [tab, table.rows.size(), info["size"]])
+	for i: int in table.rows.size():
+		var row: Dictionary = table.rows[i]
+		var cells: Dictionary = row["cells"]
+		var where := "%s.csv dòng %d" % [tab, row["line"]]
+		if not row["problem"].is_empty():
+			errors.append("%s: %s" % [where, row["problem"]])
+		elif cells[info["key"]] != str(i + 1):
+			errors.append("%s: cột %s phải là %d" % [where, info["key"], i + 1])
+		else:
+			for column: String in columns:
+				_add_cost(values[column], cells.get(column, ""), column, "%s, cột %s" % [where, column])
+	if errors.size() > failed:
+		return false
+	var changed := false
+	for column: String in columns:
+		changed = _assign(balance, columns[column], values[column]) or changed
+	return changed
+
+
+func _add_cost(values: Array, text: String, column: String, where: String) -> void:
+	var property := {
+		"name": column, "type": values.get_typed_builtin(), "hint": PROPERTY_HINT_NONE, "hint_string": "",
+	}
+	var value: Variant = _parser.parse(text, property, null)
+	if text.is_empty():
+		_parser.error = "không được để trống"
+	if _parser.error.is_empty() and value is int and value < 1:
+		_parser.error = "phải từ 1 trở lên: %s" % text
+	if _parser.error.is_empty() and ID_COLUMNS.has(column):
+		_parser.error = _check_ids(value, column, where)
+	if _parser.error.is_empty():
+		values.append(value)
+	else:
+		errors.append("%s: %s" % [where, _parser.error])
 
 
 ## Mở hoặc tạo Resource cho từng dòng, bỏ dòng có ID sai.
@@ -324,6 +444,113 @@ func _import_rows(tab: String, table: CsvTable) -> void:
 		_store(resource, path, ResourceLoader.exists(path) and FileAccess.file_exists(path), changed)
 
 
+## Gom các dòng cùng ID, mở hoặc tạo Resource cho từng ID. Trả về ID → các dòng của nó.
+func _open_groups(tab: String, table: CsvTable) -> Dictionary:
+	var info: Dictionary = GROUPED[tab]
+	var script: Script = info["script"]
+	var known := _properties(info["entry"])
+	# Sai cột, dòng trống ID hay sai ID thì giữ nguyên mọi bảng của tab: nhập tiếp là cả bảng về giá trị mặc
+	# định, hoặc thiếu dòng mà không biết thiếu ở bảng nào
+	var failed := errors.size()
+	for column: String in table.columns:
+		if column != info["key"] and not known.has(column):
+			errors.append("%s.csv: cột %s không có biến cùng tên trong %s" % [
+				tab, column, info["entry"].get_global_name(),
+			])
+	for column: String in known:
+		if not table.columns.has(column):
+			errors.append("%s.csv: thiếu cột %s" % [tab, column])
+	for line: int in table.unnamed_lines:
+		errors.append("%s.csv dòng %d: trống %s; dòng nào cũng phải ghi" % [tab, line, info["key"]])
+	var groups: Dictionary[StringName, Array] = {}
+	for row: Dictionary in table.rows:
+		var id := StringName(row["cells"][info["key"]])
+		if not groups.has(id):
+			groups[id] = []
+		groups[id].append(row)
+	var expected: PackedStringArray = []
+	for id: StringName in groups.keys():
+		var problem := _id_problem(id, info["prefixes"])
+		if not problem.is_empty():
+			errors.append("%s.csv dòng %d, %s: %s" % [tab, groups[id][0]["line"], id, problem])
+			groups.erase(id)
+			continue
+		var path := _path_of(tab, id)
+		var resource: Resource = load(path) if ResourceLoader.exists(path) else script.new()
+		if not _dry and not ResourceLoader.exists(path):
+			resource.take_over_path(path)
+		expected.append(path.get_file())
+		_registry[id] = resource
+		_paths[id] = path
+	for file: String in _files_in(tab):
+		if not expected.has(file):
+			orphans.append(_out_dir.path_join(tab).path_join(file))
+	if errors.size() > failed:
+		for id: StringName in groups:
+			if not FileAccess.file_exists(_paths[id]):
+				_paths.erase(id)
+		groups.clear()
+	return groups
+
+
+## Sai một ô thì giữ nguyên cả bảng cũ của ID đó: thiếu một dòng là tỉ lệ rơi, số hàng đã khác đi.
+func _import_groups(tab: String, groups: Dictionary) -> void:
+	_parser.tab = tab
+	var script: Script = GROUPED[tab]["entry"]
+	for id: StringName in groups:
+		var resource := _registry[id]
+		var entries: Array = resource.get(&"entries").duplicate()
+		entries.clear()
+		var failed := errors.size()
+		for row: Dictionary in groups[id]:
+			var where := "%s.csv dòng %d, %s" % [tab, row["line"], id]
+			if not row["problem"].is_empty():
+				errors.append("%s: %s" % [where, row["problem"]])
+				continue
+			var entry := _read_entry(tab, script, row["cells"], where)
+			var problem := _entry_problem(tab, entry, entries)
+			if not problem.is_empty():
+				errors.append("%s: %s" % [where, problem])
+			entries.append(entry)
+		if errors.size() > failed:
+			if not FileAccess.file_exists(_paths[id]):
+				_paths.erase(id)
+			continue
+		var changed := _assign(resource, &"id", id)
+		changed = _assign(resource, &"entries", entries) or changed
+		_store(resource, _paths[id], FileAccess.file_exists(_paths[id]), changed)
+
+
+## Dòng đọc được từng ô mà ghép lại thì vô lý; before là các dòng đứng trước trong cùng bảng.
+func _entry_problem(tab: String, entry: Resource, before: Array) -> String:
+	if tab == "loot" and entry.get(&"min_count") > entry.get(&"max_count"):
+		return "min_count lớn hơn max_count"
+	if tab == "vendors":
+		for other: Resource in before:
+			if other.get(&"item") == entry.get(&"item"):
+				return "%s đã có ở dòng trên" % entry.get(&"item")
+	return ""
+
+
+func _read_entry(tab: String, script: Script, cells: Dictionary, where: String) -> Resource:
+	var entry: Resource = script.new()
+	var properties := _properties(script)
+	for column: String in properties:
+		if not cells.has(column):
+			continue
+		var text: String = cells[column]
+		var value: Variant = _parser.parse(text, properties[column], entry.get(column))
+		if text.is_empty() and GROUPED[tab]["required"].has(column):
+			_parser.error = "không được để trống"
+		if _parser.error.is_empty() and ID_COLUMNS.has(column) and not text.is_empty():
+			_parser.error = _check_ids(value, column, where)
+		if _parser.error.is_empty():
+			entry.set(column, value)
+		else:
+			errors.append("%s, cột %s: %s" % [where, column, _parser.error])
+	return entry
+
+
 ## Tab chưa có file CSV, hoặc dữ liệu tạo tay: lấy các file .tres đang có, theo thứ tự tên.
 func _register_folder(tab: String) -> void:
 	for file: String in _files_in(tab):
@@ -387,17 +614,24 @@ func _assign(resource: Resource, property: StringName, value: Variant) -> bool:
 	return true
 
 
-## Modifier là Resource nằm bên trong món đồ, nên so theo nội dung; còn lại so thẳng.
+## Modifier, dòng của bảng rơi, món hàng là Resource nằm bên trong Resource khác, nên so theo nội dung; còn
+## lại so thẳng.
 func _is_same(a: Variant, b: Variant) -> bool:
-	if a is not Array or b is not Array or b.get_typed_script() != CellParser.StatModifierScript:
+	if a is not Array or b is not Array or not _is_inline(b.get_typed_script()):
 		return typeof(a) == typeof(b) and a == b
 	if a.size() != b.size():
 		return false
+	var properties := _properties(b.get_typed_script())
 	for i: int in a.size():
-		for property: StringName in [&"stat", &"kind", &"value"]:
+		for property: String in properties:
 			if a[i].get(property) != b[i].get(property):
 				return false
 	return true
+
+
+func _is_inline(script: Variant) -> bool:
+	return script == CellParser.StatModifierScript or GROUPED.values().any(
+			func(info: Dictionary) -> bool: return script == info["entry"])
 
 
 func _store(resource: Resource, path: String, exists: bool, changed: bool) -> void:

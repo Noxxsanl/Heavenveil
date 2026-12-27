@@ -12,3 +12,4 @@ id = &"tool_ho_tam_kinh"
 name = "Hộ Tâm Kính"
 description = "Trong 20 giây, đòn chí mạng đầu tiên để lại 1 Khí Huyết."
 icon = ExtResource("1_pn3ct")
+price = 4000

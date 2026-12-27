@@ -1,3 +1,3 @@
 id,name,description,icon,price,grade,cooldown,effect,magnitude,duration
-tool_dinh_than_phu,Định Thân Phù,"Giữ một kẻ trước mặt đứng yên 3 giây. Boss chỉ bị giữ một lúc, và mỗi lần dùng lại càng ngắn.",art/ui/icon_dinh_than_phu.png,,,30,bind,12,3
-tool_ho_tam_kinh,Hộ Tâm Kính,"Trong 20 giây, đòn chí mạng đầu tiên để lại 1 Khí Huyết.",art/ui/icon_ho_tam_kinh.png,,,120,death_ward,,20
+tool_dinh_than_phu,Định Thân Phù,"Giữ một kẻ trước mặt đứng yên 3 giây. Boss chỉ bị giữ một lúc, và mỗi lần dùng lại càng ngắn.",art/ui/icon_dinh_than_phu.png,3000,,30,bind,12,3
+tool_ho_tam_kinh,Hộ Tâm Kính,"Trong 20 giây, đòn chí mạng đầu tiên để lại 1 Khí Huyết.",art/ui/icon_ho_tam_kinh.png,4000,,120,death_ward,,20

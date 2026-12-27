@@ -24,7 +24,7 @@
 | Pháp khí | `catalyst` | 1 | Đeo sau lưng, không phải đổi vũ khí khi niệm (thiết kế) |
 | Giáp | `head`, `body`, `arms`, `legs` | 4 | Giáp không cường hóa (thiết kế) |
 | Ngọc bội | `talisman_1` … `talisman_4` | 1 lúc đầu, tối đa 4 | Mở thêm theo cảnh giới và vật phẩm |
-| Hồ lô | `additive_1`, `additive_2` | 2 ô dược dẫn | Mục 8 |
+| Hồ lô | — | 2 ô dược dẫn, ghi theo ID trong `GameState.additives`, không phải ô trang bị (S10) | Mục 8 |
 | Tâm Khiếu | danh sách phép | 2 khiếu lúc đầu | Tổng số khiếu các phép chiếm không vượt số Tâm Khiếu |
 
 - Mặc đồ → đăng ký modifier với nguồn `equip:<ô>` → `StatsComponent` tính lại. Tháo hoặc thay → gỡ modifier theo nguồn.
@@ -130,7 +130,8 @@ HUD góc dưới trái hiện món đang chọn kèm số lượng hoặc hồi 
 - **Thăng phẩm:** cần đã cường hóa tối đa của phẩm hiện tại; nguyên liệu theo [du-lieu.md](../du-lieu.md), mục 5.8. Kết quả: hệ số phẩm mới, giữ cấp cường hóa, mọi bậc ăn theo +1 nấc.
 - Giai đoạn 2 chưa có cấp Lò Rèn (thiết kế: "Lò Rèn đủ cấp"); pháp khí và pháp bảo chưa cường hóa. Cả hai làm ở Giai đoạn 3.
 - **Rèn theo công thức** (`station = forge`): mở khi có cờ `f_hd_thiet_ty`, tức sau nhiệm vụ chiêu mộ Thiết Tý ([nhiem-vu-va-hoi-thoai.md](nhiem-vu-va-hoi-thoai.md), mục 11).
-- **UI:** chọn vũ khí → hai cột "hiện tại" và "sau khi nâng" (công, bậc ăn theo) → danh sách nguyên liệu dạng "có / cần" → xác nhận.
+- **UI:** chọn vũ khí → công và bậc ăn theo dạng "hiện tại → sau khi nâng" → danh sách nguyên liệu "có / cần", món thiếu ghi còn thiếu bao nhiêu → xác nhận. Con trỏ ở lại nút để cường hóa liền nhiều cấp; hết việc cường hóa mà chuyển sang thăng phẩm thì con trỏ về danh sách, để bấm nhanh không lỡ tay tốn Tinh Thiết. Bấm đúp chuột cũng vậy: khi món đang xem vừa tự đổi, cú bấm đầu tiên vào nút chỉ báo "Bấm lần nữa để làm" (đúng cho mọi màn ở mục 7 đến 9).
+- Dữ liệu hiện chỉ có bốn bậc giá thăng phẩm; lên Thiên phẩm nhận Yêu Đan cực phẩm, chưa nhận Tinh Hạch thay (đề xuất, S10).
 
 **Ví dụ để kiểm tra** (Thanh Phong Kiếm, Thân Pháp 16, Lực Đạo 11):
 
@@ -146,8 +147,8 @@ Từ +0 lên +5 tốn 3.500 Linh Thạch và 11 Cường Hóa Thạch hạ phẩ
 
 **Luyện đan**
 
-- Công thức (`RecipeData`, `station = alchemy`) có sẵn hoặc mở theo cột `unlock`.
-- Ba mức chất lượng là ba dòng công thức: `rcp_<đan>_0`, `_1`, `_2` (hạ, trung, thượng phẩm). Mức trung cần gấp đôi nguyên liệu, mức thượng gấp ba.
+- Công thức (`RecipeData`, `station = alchemy`) có sẵn hoặc mở theo cột `unlock`. Công thức chưa mở thì không hiện.
+- Ba mức chất lượng là ba dòng công thức: `rcp_<đan>_0`, `_1`, `_2` (hạ, trung, thượng phẩm). Mức trung cần gấp đôi nguyên liệu, mức thượng gấp ba; Linh Thạch cũng vậy (đề xuất, S10). Tẩy Tủy Đan và dược dẫn chỉ có một mức.
 - Đan ra có `grade` = chất lượng. Độ mạnh: hạ × 1,0; trung × 1,5; thượng × 2,0 (nhân vào độ lớn của hiệu ứng, không nhân thời gian).
 - UI: chọn công thức → chọn chất lượng → chọn số lượng → hiện nguyên liệu "có / cần" → luyện.
 
@@ -156,28 +157,30 @@ Từ +0 lên +5 tốn 3.500 Linh Thạch và 11 Cường Hóa Thạch hạ phẩ
 **Hồ lô**
 
 - Thêm lượt bằng Linh Quả Tử, tăng độ hồi bằng Linh Lộ (mỗi Linh Lộ +5%, tối đa 60%): [du-lieu.md](../du-lieu.md), mục 5.10.
-- **Dược dẫn:** 2 ô, gắn hoặc tháo ở Linh Đài; không mất khi dùng. Đề xuất: chỉ **lượt uống đầu tiên sau mỗi lần nghỉ** áp buff của dược dẫn, như bình pha của Elden Ring. Buff áp tại mốc trừ lượt ([chien-dau.md](chien-dau.md), mục 9).
+- **Dược dẫn:** 2 ô, gắn hoặc tháo ở Linh Đài; không mất khi dùng. Đề xuất: chỉ **lượt uống đầu tiên sau mỗi lần nghỉ** áp buff của dược dẫn, như bình pha của Elden Ring. Buff áp tại mốc trừ lượt ([chien-dau.md](chien-dau.md), mục 9). Hai ô không pha cùng một loại; `GameState.additives` giữ ID, `additives_ready` cho biết lượt đầu còn hay không, và đang pha thì không bán được (S10).
+- **UI:** nút "Hồ lô" trong menu Linh Đài: Linh Quả Tử, Linh Lộ, hai ô dược dẫn. Danh sách chọn của mỗi ô không có món đang pha ở ô kia.
 - Dược dẫn cùng danh vọng phe là thứ cắt đầu tiên nếu Giai đoạn 2 trễ (kế hoạch sprint).
 
 ## 9. Cửa hàng (S10-03)
 
 - Hàng theo từng người bán (`VendorData`): giá (trống là giá của vật phẩm), số lượng (`stock`, −1 là không giới hạn), bổ sung hàng (`never` hoặc `rest`). Số còn lại của từng món được lưu.
-- **Mua:** chọn số lượng, hiện tổng giá; xác nhận.
-- **Bán:** mọi thứ trừ vật phẩm truyện và đồ đang mặc; giá bán = 1/4 giá, làm tròn xuống ([du-lieu.md](../du-lieu.md), mục 5.12). Vật phẩm giá 0 không bán được. Bán đồ đã cường hóa hoặc trên Phàm phẩm thì hỏi xác nhận lần nữa.
+- **Mua:** chọn số lượng (nhiều nhất tới mức đủ tiền, còn hàng), hiện tổng giá; xác nhận. Phép, Bí Kỹ đã học thì không bán lần nữa.
+- **Bán:** mọi thứ trừ vật phẩm truyện và đồ đang mặc; giá bán = 1/4 giá, làm tròn xuống ([du-lieu.md](../du-lieu.md), mục 5.12). Vật phẩm giá 0 không bán được; phép đang ở Tâm Khiếu, Bí Kỹ đang gắn vào vũ khí, dược dẫn đang pha cũng vậy. Bán đồ đã cường hóa hoặc trên Phàm phẩm thì hỏi xác nhận lần nữa.
 - Đồ đã bán không mua lại được (chưa có mục mua lại).
+- **UI:** hai tab Mua, Bán, đổi bằng Q, E hoặc LB, RB; 0,3 giây đầu chưa nhận, vì E và RB cũng là nút tương tác vừa bấm để mở màn. Giữ → hoặc ← thì số lượng tự chạy. Món trên bậc thấp nhất có ghi phẩm hoặc chất lượng ở cuối dòng.
 
 ## 10. Rơi đồ (S10-04)
 
 - **Linh Thạch:** khi nhận `enemy_killed`, cộng theo [du-lieu.md](../du-lieu.md), mục 5.9.
 - **Bảng rơi đồ:** mỗi dòng không có `group` tung riêng theo `chance`. Các dòng cùng `group` rơi **tối đa 1 món**: tung một số ngẫu nhiên r trong [0, 1), trừ dần `chance` của từng dòng, dòng nào làm r âm thì rơi; tổng `chance` của nhóm dưới 1 thì phần còn lại là không rơi gì.
-- Modifier `item_drop_mult` (Cơ Duyên, ngọc bội) nhân vào `chance`, tối đa 1.
+- Modifier `item_drop_mult` (Cơ Duyên, ngọc bội) nhân vào `chance`, tối đa 1. Điểm thu thập cũng tính.
 - Dùng một `RandomNumberGenerator` truyền vào, để test tự động đặt được `seed`.
-- **Đồ rơi** hiện thành đốm sáng tại chỗ quái chết; vật phẩm truyện sáng hơn. Đề xuất: chạm là nhặt. HUD hiện thông báo nhặt ở bên phải, dưới số Linh Thạch, tối đa 3 dòng, mỗi dòng 2,5 giây.
+- **Đồ rơi** hiện thành đốm sáng tại chỗ quái chết, giữ mọi món của lần rơi đó; vật phẩm truyện sáng hơn. Đề xuất: chạm là nhặt (tới gần 1 m, sau khi rơi 0,35 giây). Vật phẩm truyện không nhặt thì 3 giây sau tự bay về người chơi, để không ai lỡ món cần cho đột phá (đề xuất, S10). HUD hiện thông báo nhặt ở bên phải, dưới số Linh Thạch, tối đa 3 dòng, mỗi dòng 2,5 giây.
 
 ## 11. Điểm thu thập (S10-05)
 
 - Node `GatherPoint` trong `objects/`: `uid` dạng `gather_<khu>_<số>`, bảng rơi đồ, cờ `rare`.
-- Tương tác → động tác 0,6 giây → nhận đồ theo bảng rơi.
+- Tương tác → động tác 0,6 giây → nhận đồ theo bảng rơi. Tới 0,4 giây mới có đồ: né hoặc trúng đòn trước đó thì chưa được gì và điểm còn nguyên (đề xuất, S10).
 - **Điểm thường:** ghi vào `GameState.gathered_temp`; danh sách này xóa khi nghỉ Linh Đài, nên điểm hồi lại.
 - **Điểm hiếm:** ghi vào cờ `GameState.flags[uid]`, không bao giờ hồi (thiết kế).
 
@@ -192,7 +195,8 @@ Từ +0 lên +5 tốn 3.500 Linh Thạch và 11 Cường Hóa Thạch hạ phẩ
 | 30 | Sát thương lên loài đó × 1,05 |
 
 - Mốc 30 không phải modifier chung: `DamageCalculator` kiểm tra số con đã hạ của đúng loài mục tiêu.
-- Loài chưa gặp hiện "???".
+- Loài chưa gặp hiện "???"; danh sách xếp theo Hồi, trong một Hồi thì theo thứ tự trong tab `enemies`, boss sau cùng.
+- **UI:** nút "Vạn Thú Lục" trong menu tạm dừng. Tới mốc nào thì HUD báo tên loài; mốc chưa tới ghi còn phải hạ bao nhiêu con.
 
 ## 13. Dữ liệu thử (S9-08, S10-08)
 
@@ -314,15 +318,18 @@ Mỗi ô ghi "phòng ngự / nặng". Kháng: Áo Ngư Phủ `thuy:0.05`, Giáp 
 | `rcp_add_ho_the` | `alchemy` | `add_ho_the` ×1 | `mat_yeu_dan_ha:1;mat_hac_thiet:2` | 300 | Có sẵn |
 | `rcp_cuong_hoa_thach_ha` | `forge` | `mat_cuong_hoa_thach_ha` ×1 | `mat_hac_thiet:2` | 50 | `f_hd_thiet_ty` |
 
-Năm đan đầu có thêm dòng `_1` và `_2` (nguyên liệu × 2 và × 3).
+Năm đan đầu có thêm dòng `_1` và `_2` (nguyên liệu và Linh Thạch × 2 và × 3).
 
 **Bảng rơi đồ**
 
-| `table_id` | `item` | `chance` | `min`–`max` | `group` |
+| `table_id` | `item` | `chance` | `min_count`–`max_count` | `group` |
 |---|---|---|---|---|
 | `loot_thuy_tac` | `mat_hac_thiet` | 0.30 | 1–1 | |
 | `loot_thuy_tac` | `mat_cuong_hoa_thach_ha` | 0.15 | 1–1 | |
 | `loot_thuy_tac` | `con_hoi_xuan_dan` | 0.05 | 1–1 | |
+| `loot_thuy_tac_tinh_anh` (đề xuất, S10) | `mat_cuong_hoa_thach_ha` | 1.00 | 1–2 | |
+| `loot_thuy_tac_tinh_anh` | `mat_hac_thiet` | 0.60 | 1–2 | |
+| `loot_thuy_tac_tinh_anh` | `con_hoi_xuan_dan` | 0.25 | 1–1 | |
 | `loot_linh_chap_phap` | `mat_cuong_hoa_thach_ha` | 0.20 | 1–1 | |
 | `loot_linh_chap_phap` | 4 món bộ Chấp Pháp | 0.03 mỗi món (giáp thân 0.02) | 1–1 | `giap` |
 | `loot_thuy_quy` | `mat_yeu_dan_ha` | 0.50 | 1–1 | |
@@ -351,20 +358,22 @@ Hạ Hà Bá cho vừa đủ nguyên liệu thăng Linh phẩm, để vòng chơ
 | `tsm_kim_thiem` | 2.500 | 1 | `never` |
 | 4 món bộ Ngư Phủ | 600–900 | 1 | `never` |
 
+**Giá trang bị** (đề xuất, S10; quyết định giá bán lại = 1/4): vũ khí Phàm 200–1.800, Lam Thủy Kiếm 3.000; bộ Ngư Phủ 2.800, Chấp Pháp 4.500, Thiết Giáp 7.700 cả bộ; ngọc bội 2.000–3.200; pháp khí 1.500; pháp bảo 3.000–4.000. Đồ khởi đầu của Tử Tù và Đoạn Kiếm không có giá nên không bán được. Số từng món ở `data/csv/`.
+
 ## 14. Chỉ tiêu chấp nhận
 
 Ngoài checklist cuối S9 và S10 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
 
-- [ ] Công của Thanh Phong Kiếm khớp bảng ở mục 7 (sai số dưới 0,1).
+- [x] Công của Thanh Phong Kiếm khớp bảng ở mục 7 (sai số dưới 0,1) (`test_crafting`).
 - [x] Kiếm Khách cầm Khai Sơn Đao (thiếu Lực Đạo 16): có cảnh báo; công 130 × 0,6 = 78; tốc độ đánh × 0,85 (`test_gear`).
 - [x] Kiểu né theo tải trọng của Kiếm Khách (tối đa 54): Thanh Phong Kiếm + Áo Tử Tù = 8 → nhanh; + bộ Chấp Pháp thay áo = 21,5 → thường; + bộ Thiết Giáp = 37 → thường; thêm Khai Sơn Đao làm vũ khí 2 = 47 → nặng (`test_gear`).
 - [x] Đạo Sĩ (tối đa 48) mặc bộ Thiết Giáp, cầm Khai Sơn Đao và Hoàng Thổ Côn, đeo Phất Trần = 52,5 → quá tải: không né, đi bộ (`test_gear`).
 - [ ] Đánh lại Hà Bá với né nhanh, thường và nặng: thắng được cả ba (máy đã thắng cả ba, `test_duel`); né nặng khó hơn rõ (chờ người chơi thử).
 - [x] Hoàng Thổ Côn đánh Hà Bá: sát thương × 1,25 so với vũ khí vật lý cùng sức công (`test_gear`).
-- [ ] Bán Hồi Xuân Đan (giá 300) được 75 Linh Thạch.
-- [ ] Bảng rơi có `group`: thử 10.000 lần với `seed` cố định, không lần nào rơi 2 món giáp Chấp Pháp.
-- [ ] Hạ 30 Thủy tặc: sát thương lên Thủy tặc × 1,05, lên lính Chấp Pháp không đổi.
-- [ ] Điểm thu thập thường hồi lại sau khi nghỉ; điểm hiếm không.
+- [x] Bán Hồi Xuân Đan (giá 300) được 75 Linh Thạch (`test_crafting`).
+- [x] Bảng rơi có `group`: thử 10.000 lần với `seed` cố định, không lần nào rơi 2 món giáp Chấp Pháp (`test_crafting`).
+- [x] Hạ 30 Thủy tặc: sát thương lên Thủy tặc × 1,05, lên lính Chấp Pháp không đổi (`test_crafting`).
+- [x] Điểm thu thập thường hồi lại sau khi nghỉ; điểm hiếm không (`test_crafting`).
 
 ## 15. Câu hỏi mở
 

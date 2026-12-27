@@ -111,6 +111,8 @@
 
 **Đạo cụ của S5:** hồ lô (`art/props/ho_lo.tscn`) và linh phù (`linh_phu.tscn`) nằm sẵn trong tay trái người chơi, animation bật tắt; Linh Đài (`objects/linh_dai/`) là trụ đá có bốn bia nhỏ và một ngọn lửa xanh ngọc, chưa thắp thì không có lửa; Tàn Niệm (`objects/tan_niem/`) là đốm lửa bay bồng bềnh trên một vòng sáng; cửa sương (`objects/fog_gate/`) là hai lớp màn sương, đóng thì dày lên.
 
+**Đạo cụ của S10** (đề xuất): Lò Rèn (lò đá có ống khói và than hồng, đe trên gốc cây), Đan Phòng (đỉnh ba chân trên bếp lửa, bàn bày hũ thuốc), sạp hàng có mái, đèn và người bán; điểm hái Linh Chi, Huyết Sâm, Tẩy Tủy Thảo và mỏ sắt, hái rồi thì phần cây hoặc quặng biến mất, gốc còn lại; đồ rơi là một đốm sáng, có vật phẩm truyện thì thêm cột sáng vàng. Đều dựng bằng khối trong scene của nó.
+
 ## 4. Animation
 
 | Animation | Cách làm | Ghi chú |
@@ -219,6 +221,7 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
   - Icon 16×16 (`icon_<thuộc tính>.png`), nền 960×540 và tinh bàn, mọi màu lấy từ bảng màu; dựng lại: `<godot> --headless --path . --script tools/art/build_star_chart.gd`.
   - Hình của tám icon: khúc xương (Căn Cốt), mắt mở (Thần Thức), ngọn núi (Nại Lực), nắm đấm (Lực Đạo), lông vũ (Thân Pháp), sách mở (Ngộ Tính), hoa sen (Tín Niệm), đồng tiền (Cơ Duyên).
 - **Icon món đồ** (S9, đề xuất): 36 icon 16×16 vẽ bằng `tools/art/build_items.gd`, màu lấy từ bảng màu. Phép, Bí Kỹ, pháp bảo, đan mỗi món một hình; vũ khí theo loại, giáp theo ô, ngọc bội và pháp khí dùng chung một hình. Vẽ riêng từng món ở Giai đoạn 3.
+  - S10 thêm 17 icon: nguyên liệu, các đan mới, dược dẫn, vật phẩm nâng cấp hồ lô, bốn loài quái cho Vạn Thú Lục; nguyên liệu cùng loại khác phẩm dùng chung một hình.
 - **Vũ khí trên tay** (S9, đề xuất): năm mô hình theo loại (kiếm, đại đao, côn, thương, song đoản đao) trong `art/weapons/`; tay không thì không cầm gì. Bản tạm bằng khối đơn giản.
 - **HUD** (S5, S9, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 

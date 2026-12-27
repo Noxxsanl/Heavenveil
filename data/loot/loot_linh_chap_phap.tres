@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_n5ovu"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_fuyr1"]
+
+[sub_resource type="Resource" id="Resource_i2007"]
+script = ExtResource("1_n5ovu")
+item = &"mat_cuong_hoa_thach_ha"
+chance = 0.2
+
+[sub_resource type="Resource" id="Resource_t4ju6"]
+script = ExtResource("1_n5ovu")
+item = &"arm_chap_phap_dau"
+chance = 0.03
+group = &"giap"
+
+[sub_resource type="Resource" id="Resource_2akmv"]
+script = ExtResource("1_n5ovu")
+item = &"arm_chap_phap_than"
+chance = 0.02
+group = &"giap"
+
+[sub_resource type="Resource" id="Resource_pwi6g"]
+script = ExtResource("1_n5ovu")
+item = &"arm_chap_phap_tay"
+chance = 0.03
+group = &"giap"
+
+[sub_resource type="Resource" id="Resource_nj4yu"]
+script = ExtResource("1_n5ovu")
+item = &"arm_chap_phap_chan"
+chance = 0.03
+group = &"giap"
+
+[resource]
+script = ExtResource("2_fuyr1")
+id = &"loot_linh_chap_phap"
+entries = Array[ExtResource("1_n5ovu")]([SubResource("Resource_i2007"), SubResource("Resource_t4ju6"), SubResource("Resource_2akmv"), SubResource("Resource_pwi6g"), SubResource("Resource_nj4yu")])

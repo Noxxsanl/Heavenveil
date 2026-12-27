@@ -37,9 +37,9 @@ static func apply_element(
 
 ## Nhân hệ số của kẻ ra đòn (bonus, null là không có) và phần sát thương mục tiêu nhận vào.
 static func apply_multipliers(
-		info: DamageInfo, bonus: StrikeBonus, family: StringName, damage_taken_mult: float
+		info: DamageInfo, bonus: StrikeBonus, family: StringName, species: StringName, damage_taken_mult: float
 ) -> void:
 	info.amount *= maxf(damage_taken_mult, 0.0)
 	if bonus != null:
-		info.amount *= bonus.damage_against(family)
+		info.amount *= bonus.damage_against(family, species)
 		info.poise_damage *= bonus.poise_mult

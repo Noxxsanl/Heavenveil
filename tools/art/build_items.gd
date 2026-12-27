@@ -1,7 +1,7 @@
 extends SceneTree
-## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép và kiểu né (S9-06, S9-07) thành PNG trong art/ui/. Cách vẽ và bảng
-## ký hiệu giống tools/art/build_star_chart.gd. Muốn sửa tay thì sửa thẳng file PNG và đừng chạy lại script
-## này. Từ thư mục gốc dự án:
+## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép, kiểu né (S9-06, S9-07), nguyên liệu và mặt kẻ địch (S10-07)
+## thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd. Muốn sửa tay thì
+## sửa thẳng file PNG và đừng chạy lại script này. Từ thư mục gốc dự án:
 ##   <godot> --headless --path . --script tools/art/build_items.gd
 
 const ArtPalette := preload("res://tools/art/art_palette.gd")
@@ -177,6 +177,75 @@ const ICONS: Dictionary[StringName, Array] = {
 		"..............", ".yy........yy.", ".yOwwwwwwwwOy.", "..wwwwwwwwww..", "..wuuuuwuuww..",
 		"..wwwwwwwwww..", "..wuuwuuuuww..", "..wwwwwwwwww..", "..wuuuuuwRRw..", "..wwwwwwwRRw..",
 		"..wwwwwwwwww..", ".yOwwwwwwwwOy.", ".yy........yy.", "..............",
+	],
+	&"dan_kim_cuong": [
+		".......", ".......", "....YYY", "..YYYYY", "..YWWYY", ".YYWYYY", ".YYYYYY",
+		".YYYYYy", ".YYYYyy", "..YYyyy", "..yyyyy", "....yyy", ".......", ".......",
+	],
+	&"dan_khinh_than": [
+		".......", ".......", "....WWW", "..WWWWW", "..WSSWW", ".WWSWWW", ".WWWWWW",
+		".WWWWWw", ".WWWWww", "..WWwww", "..wwwww", "....vvv", ".......", ".......",
+	],
+	&"dan_khang_hoa": [
+		".......", ".......", "....RRR", "..RRRRR", "..RWWRR", ".RRWRRR", ".RRRRRR",
+		".RRRRRr", ".RRRRrr", "..RRrrr", "..rrrrr", "....rrr", ".......", ".......",
+	],
+	&"duoc_dan": [
+		".......", "......G", "...G.GG", "...GGGG", "....GGg", "..wwwww", "..wWWWW",
+		"..wWWWW", "..wWWRR", "..wWWRR", "..wWWWW", "..wvvvv", "..uuuuu", ".......",
+	],
+	&"cuong_hoa_thach": [
+		".......", "......S", "....sSS", "...sSSS", "..sSSYY", "..sSYYS", "..sSYSS",
+		"..dSYYY", "..dsssY", "..dssYY", "...dsss", "....dds", "......k", ".......",
+	],
+	&"yeu_dan": [
+		".......", "......P", ".....PP", "...p.PP", "...pPPP", "..ppPPP", "..pPPWW",
+		"..pPWWP", "..pPWPP", "..pPPPP", "..ppPPP", "...pppp", ".....pp", ".......",
+	],
+	&"linh_chi": [
+		".......", ".......", "....RRR", "..RRRRY", ".RRRYYR", "RRRYRRR", "RRYRRRR",
+		"rrrrrrr", ".ooyyyy", ".....oo", ".....oo", ".....oO", "....ooO", ".......",
+	],
+	&"huyet_sam": [
+		".....G.", "....GGG", ".....GG", "......G", ".....RR", "...RRRR", "..RRRrR",
+		".RR.RRR", ".R..RrR", "....RRR", "...RRrR", "...RR.R", "..RR...", "..R....",
+	],
+	&"tay_tuy_thao": [
+		"......P", "....PPP", "....PPY", "..P..PP", ".PPP..G", "..PG..G", "...GG.G",
+		"....GGG", "..G..GG", "...GGGG", "....GGG", ".....GG", "......g", "......g",
+	],
+	&"hon_thach": [
+		".......", "......B", ".....BB", "....BBW", "...BBWW", "..BBWBB", "..BbBBB",
+		"..bbBbb", "..nbbbb", "...nbbn", "....nnb", ".....nm", "......m", ".......",
+	],
+	&"linh_lo": [
+		"......B", "......B", ".....BB", ".....BW", "....BBW", "...BBWB", "...BBWB",
+		"..BBBBB", "..BBBbb", "..BBbbb", "..bbbbb", "...bbbn", "....nnn", ".......",
+	],
+	&"linh_qua_tu": [
+		"......g", "...GG.g", "..GGGgg", "......o", "....yyY", "...yYYY", "..yYYWW",
+		"..yYWWY", "..yYWYY", "..yYYYY", "..oyYYY", "...oyyy", "....ooo", ".......",
+	],
+	&"tinh_hach": [
+		".......", "....mmm", "..mmnnn", ".mnnbbb", ".mnbbBB", "mnbbBWW", "mnbBWYY",
+		"mnbBWYY", "mnbbBWW", ".mnbbBB", ".mnnbbb", "..mmnnn", "....mmm", ".......",
+	],
+	# --- Mặt kẻ địch trong Vạn Thú Lục (S10-06)
+	&"thuy_tac": [
+		".......", "...RRRR", "..RRRRR", ".RRRRRR", ".rrrrrr", ".FFFFFF", ".FkkkFF",
+		".FFkWFF", ".FFFFFh", ".fFFFFh", "..fFrrr", "...fFFF", "..nnnnn", ".nnbbbb",
+	],
+	&"thuy_tac_tinh_anh": [
+		"......Y", "...YYYY", "..YYYYY", ".YYYYYY", ".yyyyyy", ".FFFFFF", ".FkkkFF",
+		".rFkWFF", ".FrFFFh", ".fkFFFh", "..kkrrr", "..kkkkk", "..ppkkk", ".ppPPPP",
+	],
+	&"linh_chap_phap": [
+		"......R", ".....RR", "....SSS", "..sSSSS", ".sSSSSS", ".sSSSyy", ".ddddyy",
+		".dFFFFF", ".dFkkFF", ".dFFWFF", ".dfFFFh", "..dfFFr", "...ssss", ".SSWWWW",
+	],
+	&"ha_ba": [
+		"S......", "SS...nn", ".SSnnnn", "..nnbbb", ".nnbbbb", ".nbYYbb", ".nbYRbb",
+		"nnbbbbb", "nnbbbbn", ".nbrrrr", ".nbrWrW", "..nbrrr", "...nnbb", "....nnn",
 	],
 	# --- Kiểu né theo tải trọng
 	&"ne_nhanh": [

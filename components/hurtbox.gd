@@ -27,6 +27,8 @@ var weakness: StringName = &""
 var resists: Dictionary[StringName, float] = {}
 ## Dòng kẻ địch (EnemyData.family); trống là người chơi, vật thể.
 var family: StringName
+## Loài của nó, là EnemyData.id, để xét Vạn Thú Lục; trống như trên.
+var species: StringName
 ## Sát thương nhận vào nhân chừng này: buff, trang bị của người chơi.
 var damage_taken_mult := 1.0
 ## Khung bất tử của cú né, do trạng thái Dodge bật tắt. Boss bật lúc gầm, lúc lặn: vẫn khóa mục tiêu

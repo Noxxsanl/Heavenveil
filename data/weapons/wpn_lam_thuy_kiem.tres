@@ -18,5 +18,6 @@ default_art = &"art_luu_van_kiem_y"
 id = &"wpn_lam_thuy_kiem"
 name = "Lam Thủy Kiếm"
 icon = ExtResource("1_uegj8")
+price = 3000
 grade = 1
 weight = 4.0

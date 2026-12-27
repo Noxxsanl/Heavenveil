@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_duoc_dan.png" id="1_cckbe"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_axdny"]
+[ext_resource type="Script" path="res://data/classes/consumable_data.gd" id="3_sxk74"]
+
+[sub_resource type="Resource" id="Resource_q2bxd"]
+script = ExtResource("2_axdny")
+stat = &"damage_mult"
+kind = 1
+value = 0.1
+
+[resource]
+script = ExtResource("3_sxk74")
+kind = &"additive"
+effect = &"buff"
+duration = 30.0
+modifiers = Array[ExtResource("2_axdny")]([SubResource("Resource_q2bxd")])
+id = &"add_cuong_luc"
+name = "Cường Lực Dẫn"
+description = "Dược dẫn pha vào hồ lô. Ngụm đầu sau mỗi lần nghỉ làm gân cốt nóng ran."
+icon = ExtResource("1_cckbe")
+price = 1200

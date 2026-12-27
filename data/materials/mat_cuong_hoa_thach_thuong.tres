@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_cuong_hoa_thach.png" id="1_a1heg"]
+[ext_resource type="Script" path="res://data/classes/item_data.gd" id="2_nepcl"]
+
+[resource]
+script = ExtResource("2_nepcl")
+id = &"mat_cuong_hoa_thach_thuong"
+name = "Cường Hóa Thạch thượng phẩm"
+description = "Trong lòng đá có vệt sáng chạy theo đường gân của thép."
+icon = ExtResource("1_a1heg")
+grade = 2

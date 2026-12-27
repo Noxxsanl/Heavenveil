@@ -18,6 +18,8 @@ extends Resource
 @export_range(0.0, 100.0, 0.1) var weight := 0.0
 ## Mỗi chồng nhiều nhất chừng này món, với loại gộp chồng được.
 @export_range(1, 9999, 1) var max_stack := 99
+## Vật phẩm nâng hồ lô, dùng ở Linh Đài: flask_charge thêm lượt, flask_potency tăng độ hồi.
+@export_custom(PROPERTY_HINT_ENUM, ",flask_charge,flask_potency") var use_effect: StringName
 
 
 ## Các modifier khi mặc món này. Đồ không mặc được thì không có gì; lớp kế thừa viết lại.

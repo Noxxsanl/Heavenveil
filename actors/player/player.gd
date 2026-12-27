@@ -16,6 +16,8 @@ signal refused(text: String)
 signal rest_started(place_name: String)
 @warning_ignore("unused_signal")
 signal rest_ended
+## Tới Lò Rèn, Đan Phòng hoặc người bán: CraftingMenus mở màn của nó.
+signal station_opened(station: Station)
 
 ## Nhóm để quái tìm ra người chơi.
 const GROUP := &"player"
@@ -393,12 +395,16 @@ func feel_tremor(amount: float) -> void:
 	shaken.emit(amount)
 
 
-## Uống tới lúc trừ lượt: từ đây chắc chắn hồi đủ, dù bị đánh trúng (docs/dac-ta/chien-dau.md, mục 9).
+## Uống tới lúc trừ lượt: từ đây chắc chắn hồi đủ, dù bị đánh trúng (docs/dac-ta/chien-dau.md, mục 9). Lượt
+## đầu sau mỗi lần nghỉ thì dược dẫn pha trong hồ lô cũng có tác dụng.
 func drink_flask() -> void:
 	if not GameState.use_flask():
 		return
-	_heal_left = health.max_health * balance.flask_heal * stats.value(&"flask_heal_mult")
+	_heal_left = health.max_health * GameState.flask_heal() * stats.value(&"flask_heal_mult")
 	_heal_rate = _heal_left / balance.flask_heal_time
+	for additive: ConsumableData in GameState.take_additives():
+		effects.apply(
+				additive, additive.effect, additive.magnitude, additive.duration, additive.modifiers)
 	hit_flash.flash(HEAL_COLOR)
 
 
@@ -431,15 +437,16 @@ func end_spell() -> void:
 
 
 ## Món trong vòng chọn có tác dụng. Mục tiêu vừa chạy mất, vừa chết thì thôi, không chớp, không kêu.
-func use_item(item: ItemData) -> void:
-	if not skills.use(item):
+func use_item(item: ItemData, uid := 0) -> void:
+	if not skills.use(item, uid):
 		return
 	hit_flash.flash(ITEM_COLOR)
 	_item_sound.play()
 
 
-## Dùng món này từ túi đồ: chạy động tác như dùng ở vòng chọn. Trả về false khi không dùng được lúc này.
-func use_from_bag(item: ItemData) -> bool:
+## Dùng đúng chồng này từ túi đồ: chạy động tác như dùng ở vòng chọn. Trả về false khi không dùng được lúc
+## này.
+func use_from_bag(item: ItemData, uid := 0) -> bool:
 	if machine.current.name not in RadialSelector.FREE_STATES:
 		refuse(tr("Đang bận tay"))
 		return false
@@ -447,8 +454,17 @@ func use_from_bag(item: ItemData) -> bool:
 	if reason != "":
 		refuse(reason)
 		return false
-	machine.transition_to(&"UseItem", {"item": item})
+	machine.transition_to(&"UseItem", {"item": item, "uid": uid})
 	return true
+
+
+## Cúi xuống hái, đào ở điểm thu thập này.
+func start_gather(point: GatherPoint) -> void:
+	machine.transition_to(&"Gather", {"point": point})
+
+
+func open_station(station: Station) -> void:
+	station_opened.emit(station)
 
 
 func swap_weapon() -> void:

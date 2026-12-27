@@ -13,3 +13,4 @@ id = &"tool_dinh_than_phu"
 name = "Định Thân Phù"
 description = "Giữ một kẻ trước mặt đứng yên 3 giây. Boss chỉ bị giữ một lúc, và mỗi lần dùng lại càng ngắn."
 icon = ExtResource("1_hpe3g")
+price = 3000

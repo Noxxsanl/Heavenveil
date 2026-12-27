@@ -4,7 +4,7 @@ extends GameMenu
 ## kỹ. Bấm vào một món thì hiện các việc làm được với nó: mặc, cởi, gán vào vòng chọn, dùng.
 
 ## Món phải uống, phải ném bằng động tác của nhân vật: menu Tạm dừng đóng lại rồi cho dùng.
-signal used(item: ItemData)
+signal used(item: ItemInstance)
 
 const EQUIP_SOUND := preload("res://audio/sfx/ui_trang_bi.wav")
 
@@ -210,9 +210,9 @@ func _use() -> void:
 		AudioManager.play_ui.call_deferred(UiSound.REFUSED)
 		return
 	if (item as ConsumableData).kind != &"bag":
-		used.emit(item)
+		used.emit(_chosen)
 		return
-	player.skills.use(item)
+	player.skills.use(item, _chosen.uid)
 	_fill_grid()
 	_focus_chosen()
 	_message.text = tr("Linh Thạch: %s") % StatText.number(GameState.linh_thach)

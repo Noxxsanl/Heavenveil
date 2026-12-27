@@ -10,6 +10,9 @@ var target: Interactable
 ## Tắt thì không tương tác được với gì, chữ nhắc cũng ẩn: lúc đã chết.
 var enabled := true
 
+# So bằng số của node chứ không so node: node đã bị xóa so với null thì vẫn ra bằng nhau
+var _target_id := 0
+
 
 func _physics_process(_delta: float) -> void:
 	var nearest: Interactable = null
@@ -22,6 +25,8 @@ func _physics_process(_delta: float) -> void:
 		if distance < nearest_distance:
 			nearest_distance = distance
 			nearest = other
-	if nearest != target:
+	var nearest_id := 0 if nearest == null else nearest.get_instance_id()
+	if nearest_id != _target_id:
+		_target_id = nearest_id
 		target = nearest
 		target_changed.emit(target)

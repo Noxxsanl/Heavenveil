@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ne.tres" id="3_7e4bk"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ho_lo_uong.wav" id="4_7e4bk"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_nhat_thiem.wav" id="4_kv0ph"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_thu_thap.wav" id="6_3q5ve"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_gam.tres" id="7_3q5ve"]
 
 [sub_resource type="Animation" id="Animation_pjj1y"]
@@ -2379,6 +2380,130 @@ tracks/16/keys = {
 }
 tracks/16/use_blend = true
 
+[sub_resource type="Animation" id="Animation_7h21r"]
+length = 0.6
+step = 0.016666668
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Hips")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, -1.6, 0, 0.86, 0, 0.2, -1.6, 0, 0.5, 0.02, 0.32, -1.6, 0, 0.5, 0.02, 0.4, -1.6, 0, 0.52, 0.02, 0.6, 1, 0, 0.86, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Hips")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, -1.6, 0, 0, 0, 1, 0.2, -1.6, 0, 0, 0, 1, 0.32, -1.6, 0, 0, 0, 1, 0.4, -1.6, 0, 0, 0, 1, 0.6, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Hips/Spine")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, -1.6, -0.052335955, 0, 0, 0.9986295, 0.2, -1.6, -0.3986093, 0, 0, 0.9171208, 0.32, -1.6, -0.3986093, 0, 0, 0.9171208, 0.4, -1.6, -0.30505863, 0, 0, 0.95233357, 0.6, 1, -0.052335955, 0, 0, 0.9986295)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Hips/Spine/Neck/Head")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, -1.6, -0.052335955, 0, 0, 0.9986295, 0.2, -1.6, 0.059964005, 0, 0, 0.99820054, 0.32, -1.6, 0.059964005, 0, 0, 0.99820054, 0.4, -1.6, 0.059964005, 0, 0, 0.99820054, 0.6, 1, -0.052335955, 0, 0, 0.9986295)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Hips/Spine/ShoulderL")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, -1.6, -0.22628403, -0.21261525, -0.20140086, 0.928993, 0.2, -1.6, 0.55535984, -0.049826533, 0.033361636, 0.8294455, 0.32, -1.6, 0.55535984, -0.049826533, 0.033361636, 0.8294455, 0.4, -1.6, 0.602163, -0.07947577, 0.06041783, 0.7921067, 0.6, 1, -0.22628403, -0.21261525, -0.20140086, 0.928993)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Hips/Spine/ShoulderL/ElbowL")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, -1.6, 0.665417, 0, 0, 0.7464718, 0.2, -1.6, 0.06994285, 0, 0, 0.997551, 0.32, -1.6, 0.06994285, 0, 0, 0.997551, 0.4, -1.6, 0.36627254, 0, 0, 0.9305076, 0.6, 1, 0.665417, 0, 0, 0.7464718)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Hips/Spine/ShoulderR")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, -1.6, -0.23024549, 0.236464, 0.192124, 0.92420787, 0.2, -1.6, 0.13841698, 0.14566438, 0.2675981, 0.9423449, 0.32, -1.6, 0.13841698, 0.14566438, 0.2675981, 0.9423449, 0.4, -1.6, 0.13841698, 0.14566438, 0.2675981, 0.9423449, 0.6, 1, -0.23024549, 0.236464, 0.192124, 0.92420787)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Hips/Spine/ShoulderR/ElbowR")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, -1.6, 0.62682223, 0, 0, 0.77916235, 0.2, -1.6, 0.62682223, 0, 0, 0.77916235, 0.32, -1.6, 0.62682223, 0, 0, 0.77916235, 0.4, -1.6, 0.62682223, 0, 0, 0.77916235, 0.6, 1, 0.62682223, 0, 0, 0.77916235)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Hips/Spine/ShoulderR/ElbowR/WristR")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, -1.6, -0.6044126, -0.40229735, -0.07886331, 0.68309796, 0.2, -1.6, -0.6044126, -0.40229735, -0.07886331, 0.68309796, 0.32, -1.6, -0.6044126, -0.40229735, -0.07886331, 0.68309796, 0.4, -1.6, -0.6044126, -0.40229735, -0.07886331, 0.68309796, 0.6, 1, -0.6044126, -0.40229735, -0.07886331, 0.68309796)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Hips/ThighL")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, -1.6, 0.13861926, -0.0004331812, -0.0030947865, 0.9903408, 0.2, -1.6, 0.6190245, 0, 0, 0.78537166, 0.32, -1.6, 0.6190245, 0, 0, 0.78537166, 0.4, -1.6, 0.6190245, 0, 0, 0.78537166, 0.6, 1, 0.13861926, -0.0004331812, -0.0030947865, 0.9903408)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Model/Hips/ThighL/KneeL")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, -1.6, -0.20692979, 0, 0, 0.9783558, 0.2, -1.6, -0.8084419, 0, 0, 0.588576, 0.32, -1.6, -0.8084419, 0, 0, 0.588576, 0.4, -1.6, -0.8084419, 0, 0, 0.588576, 0.6, 1, -0.20692979, 0, 0, 0.9783558)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Model/Hips/ThighL/KneeL/AnkleL")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, -1.6, 0.069312066, -0.00021659819, 0.0031174403, 0.9975901, 0.2, -1.6, 0.27058437, 0, 0, 0.96269625, 0.32, -1.6, 0.27058437, 0, 0, 0.96269625, 0.4, -1.6, 0.27058437, 0, 0, 0.96269625, 0.6, 1, 0.069312066, -0.00021659819, 0.0031174403, 0.9975901)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Model/Hips/ThighR")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, -1.6, 0.046650816, 0.00014578245, 0.0031215535, 0.9989064, 0.2, -1.6, 0.119712204, 0, 0, 0.99280864, 0.32, -1.6, 0.119712204, 0, 0, 0.99280864, 0.4, -1.6, 0.119712204, 0, 0, 0.99280864, 0.6, 1, 0.046650816, 0.00014578245, 0.0031215535, 0.9989064)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Model/Hips/ThighR/KneeR")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, -1.6, -0.19660422, 0, 0, 0.98048294, 0.2, -1.6, -0.7770717, 0, 0, 0.62941206, 0.32, -1.6, -0.7770717, 0, 0, 0.62941206, 0.4, -1.6, -0.7770717, 0, 0, 0.62941206, 0.6, 1, -0.19660422, 0, 0, 0.98048294)
+tracks/14/type = "rotation_3d"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Model/Hips/ThighR/KneeR/AnkleR")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, -1.6, 0.15064889, 0.00047077338, -0.0030892913, 0.9885824, 0.2, -1.6, 0.30505863, 0, 0, 0.95233357, 0.32, -1.6, 0.30505863, 0, 0, 0.95233357, 0.4, -1.6, 0.30505863, 0, 0, 0.95233357, 0.6, 1, 0.15064889, 0.00047077338, -0.0030892913, 0.9885824)
+tracks/15/type = "audio"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("ActionSound")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("6_3q5ve")
+}],
+"times": PackedFloat32Array(0.16)
+}
+tracks/15/use_blend = true
+
 [sub_resource type="Animation" id="Animation_jh7sn"]
 length = 0.3
 step = 0.016666668
@@ -3679,6 +3804,7 @@ _data = {
 &"fist1": SubResource("Animation_en6ft"),
 &"fist2": SubResource("Animation_0v811"),
 &"fist3": SubResource("Animation_lycbf"),
+&"gather": SubResource("Animation_7h21r"),
 &"hurt": SubResource("Animation_jh7sn"),
 &"huyet_anh": SubResource("Animation_dtrd7"),
 &"kiem_khi": SubResource("Animation_l5xio"),

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_a7nk0"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_oe4nf"]
+
+[sub_resource type="Resource" id="Resource_8ln4u"]
+script = ExtResource("1_a7nk0")
+item = &"mat_linh_chi"
+max_count = 2
+
+[resource]
+script = ExtResource("2_oe4nf")
+id = &"loot_gather_linh_chi"
+entries = Array[ExtResource("1_a7nk0")]([SubResource("Resource_8ln4u")])

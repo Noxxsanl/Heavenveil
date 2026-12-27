@@ -11,4 +11,5 @@ defense = 6.0
 id = &"arm_thiet_giap_tay"
 name = "Hộ Uyển Thiết Giáp"
 icon = ExtResource("1_s3rma")
+price = 1400
 weight = 5.0

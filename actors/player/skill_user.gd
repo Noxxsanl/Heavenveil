@@ -83,21 +83,16 @@ func release_spell(spell: SkillData) -> void:
 # --- Đan, pháp bảo ---
 
 
-## Món có tác dụng ngay lúc này: đan mất một viên, pháp bảo bắt đầu hồi chiêu. Không dùng được thì báo vì
-## sao, không tốn gì, và trả về false.
-func use(item: ItemData) -> bool:
+## Món có tác dụng ngay lúc này: đan mất một viên, pháp bảo bắt đầu hồi chiêu. uid: đúng chồng đan này, 0 là
+## chồng phẩm thấp nhất; phẩm càng cao đan càng mạnh. Không dùng được thì báo vì sao, không tốn gì, và trả về
+## false.
+func use(item: ItemData, uid := 0) -> bool:
 	var reason := refusal(item)
 	if reason != "":
 		_player.refuse(reason)
 		return false
 	if item is ConsumableData:
-		var consumable := item as ConsumableData
-		GameState.remove_item(item.id)
-		if consumable.effect == &"linh_thach":
-			GameState.add_linh_thach(roundi(consumable.magnitude))
-		else:
-			_player.effects.apply(
-					item, consumable.effect, consumable.magnitude, consumable.duration, consumable.modifiers)
+		_consume(item as ConsumableData, uid)
 	elif item is ToolData:
 		var tool_item := item as ToolData
 		if tool_item.effect == &"bind":
@@ -108,6 +103,19 @@ func use(item: ItemData) -> bool:
 			_player.effects.apply(item, tool_item.effect, tool_item.magnitude, tool_item.duration)
 		_cooldowns[item.id] = tool_item.cooldown
 	return true
+
+
+func _consume(item: ConsumableData, uid: int) -> void:
+	var stack := GameState.inventory.find(uid)
+	if stack == null or stack.data_id != item.id:
+		stack = GameState.inventory.lowest(item.id)
+	var strength := item.strength_at(stack.grade, balance)
+	GameState.remove_item(stack.uid)
+	if item.effect == &"linh_thach":
+		GameState.add_linh_thach(roundi(item.magnitude * strength))
+	else:
+		_player.effects.apply(
+				item, item.effect, item.magnitude * strength, item.duration, item.modifiers_at(strength))
 
 
 func _health_cost(spell: SkillData) -> float:

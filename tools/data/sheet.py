@@ -32,7 +32,10 @@ OUTPUT = ROOT / "docs" / "bang-can-bang.xlsx"
 
 # Tab nhập vào game, theo thứ tự hiện trong bảng tính. Trùng tên file trong data/csv/.
 TABS = ["balance", "origins", "weapons", "armors", "talismans", "catalysts", "tools", "affinities", "skills",
-        "attacks", "enemies", "realms", "talents", "key_items", "consumables"]
+        "attacks", "enemies", "realms", "talents", "key_items", "consumables", "materials", "recipes", "loot",
+        "vendors", "enhance_costs", "grade_up_costs"]
+# Tab mà nhiều dòng chung một ID: phải ghép thêm cột thứ hai mới phân biệt được dòng
+GROUPED_TABS = ["loot", "vendors"]
 HELPER_TABS = ["huong_dan", "thong_so", "duong_cong", "cong_vu_khi", "kiem_tra_kinh_te", "thoi_gian_don"]
 ATTRIBUTES = ["can_cot", "than_thuc", "nai_luc", "luc_dao", "than_phap", "ngo_tinh", "tin_niem", "co_duyen"]
 LETTERS = ["E", "D", "C", "B", "A", "S"]
@@ -94,11 +97,26 @@ def rows_of(sheet, formulas):
     return rows
 
 
+def keyed(tab, rows):
+    """Khóa của dòng → ô của nó. Tab ghép (loot, vendors) thì khóa gồm cả món; món lặp lại thì đánh số thêm."""
+    result = {}
+    for row in rows[1:]:
+        if not row or not row[0]:
+            continue
+        name = f"{row[0]} {row[1]}" if tab in GROUPED_TABS else row[0]
+        key, count = name, 1
+        while tab in GROUPED_TABS and key in result:
+            count += 1
+            key = f"{name} ({count})"
+        result[key] = dict(zip(rows[0], row))
+    return result
+
+
 def compare(tab, old, new):
     """Hai danh sách: dòng, cột sẽ mất so với CSV đang có, và từng ô đổi giá trị hay dòng mới."""
     lost = [f"{tab}: cột {name}" for name in old[0] if name and name not in new[0]]
-    before = {row[0]: dict(zip(old[0], row)) for row in old[1:] if row and row[0]}
-    after = {row[0]: dict(zip(new[0], row)) for row in new[1:] if row[0]}
+    before = keyed(tab, old)
+    after = keyed(tab, new)
     lost += [f"{tab}: dòng {key}" for key in before if key not in after]
     changed = []
     for key, cells in after.items():
@@ -210,6 +228,13 @@ def field(tab, row, name):
 
 def lookup(tab, id_ref, name):
     return field(tab, f"MATCH({id_ref},{tab}!$A$1:$A$500,0)", name)
+
+
+def price_column(tab):
+    """Vùng cột linh_thach của một bảng giá rèn."""
+    rows = read_csv(tab)
+    column = letter(rows[0].index("linh_thach") + 1)
+    return f"{tab}!${column}$2:${column}${len(rows)}"
 
 
 def item(text, n):
@@ -436,8 +461,6 @@ def add_economy(book, k):
         ("Rương và nhiệm vụ, so với tiền rơi", [0.25] * 5, "0%"),
         ("Cấp đầu Hồi", [8, 20, 32, 44, 54], None), ("Cấp cuối Hồi", [20, 32, 44, 54, 62], None),
         ("Cường hóa từ", [0, 5, 7, 9, 12], None), ("Cường hóa tới", [5, 7, 9, 12, 15], None),
-        ("Giá thăng phẩm", [1000, 4000, 10000, 20000, 0], "#,##0;-#,##0;-"),
-        ("Linh Thạch mỗi cấp cường hóa: chừng này × n × (n + 1)", [50] * 5, None),
     ]
     put(sheet, "A5", "Giả định", BOLD)
     at = {}
@@ -477,11 +500,12 @@ def add_economy(book, k):
     # Tổng C(L) từ cấp đầu tới trước cấp cuối, viết gọn bằng công thức tổng bình phương
     upto = lambda n: f"({square}*({n}-1)*{n}*(2*{n}-1)/6+{linear}*({n}-1)*{n}/2+{constant}*({n}-1))"
     line("Lên cấp", lambda c, i: f"{upto(cell(c, 'Cấp cuối Hồi'))}-{upto(cell(c, 'Cấp đầu Hồi'))}")
-    steps = lambda n: f"{n}*({n}+1)*({n}+2)/3"
+    levels = "enhance_costs!$A$2:$A$16"
     line("Cường hóa một vũ khí", lambda c, i:
-         f"{cell(c, 'Linh Thạch mỗi cấp cường hóa: chừng này × n × (n + 1)')}"
-         f"*({steps(cell(c, 'Cường hóa tới'))}-{steps(cell(c, 'Cường hóa từ'))})")
-    line("Thăng phẩm", lambda c, i: cell(c, "Giá thăng phẩm"))
+         f"SUMIFS({price_column('enhance_costs')},{levels},\">\"&{cell(c, 'Cường hóa từ')},"
+         f"{levels},\"<=\"&{cell(c, 'Cường hóa tới')})", LINK)
+    # Hồi thứ n nâng lên phẩm n; Hồi 5 lên Tiên theo truyện, không tốn Linh Thạch
+    line("Thăng phẩm", lambda c, i: f"SUMIFS({price_column('grade_up_costs')},grade_up_costs!$A$2:$A$5,{i + 1})", LINK)
     line("Còn lại: mua đồ, luyện đan", lambda c, i:
          f"{cell(c, 'Tổng thu')}-SUM({cell(c, 'Lên cấp')}:{cell(c, 'Thăng phẩm')})", BOLD)
     row += 1

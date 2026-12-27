@@ -32,6 +32,8 @@ const SCHOOLS: Dictionary[StringName, String] = {
 	&"di_thuat": "Dị Thuật", &"bach_gia": "Bách Gia",
 }
 const GRADES: Array[String] = ["Phàm", "Linh", "Huyền", "Địa", "Thiên", "Tiên"]
+## Chất lượng của đan, là phẩm của chồng đan đó.
+const QUALITIES: Array[String] = ["Hạ phẩm", "Trung phẩm", "Thượng phẩm"]
 ## Kiểu né theo tải trọng (StatScaling.LOAD_KINDS).
 const LOADS: Dictionary[StringName, String] = {
 	&"nhanh": "Né nhanh", &"thuong": "Né thường", &"nang": "Né nặng", &"qua_tai": "Quá tải",
@@ -54,6 +56,14 @@ class Fact:
 	var bad := false
 
 
+static func fact(fact_title: String, text: String, bad := false) -> Fact:
+	var line := Fact.new()
+	line.title = fact_title
+	line.text = text
+	line.bad = bad
+	return line
+
+
 ## "Thanh Phong Kiếm +3".
 static func title(item: ItemInstance) -> String:
 	var text := _tr(item.data().name)
@@ -74,13 +84,28 @@ static func kind(item: ItemData, grade: int) -> String:
 			parts.append(_tr(SCHOOLS[skill.school]))
 	else:
 		parts.append(_tr(CATEGORIES[Inventory.category_of(item)]))
-	if item is WeaponData or item is ArmorData or item is CatalystData or grade > 0:
-		parts.append(_tr("%s phẩm") % _tr(GRADES[grade]))
+	if item is WeaponData or item is ArmorData or item is CatalystData or grade > 0 or (
+			item is ConsumableData and (item as ConsumableData).has_quality()):
+		parts.append(_rank_name(item, grade))
 	return SEPARATOR.join(parts)
 
 
-## Các dòng số liệu của món này, tính cho người đang chơi. item null là bản gốc trong dữ liệu.
-static func facts(data: ItemData, item: ItemInstance, player: Player) -> Array[Fact]:
+## Phẩm hoặc chất lượng của món này, để phân biệt hai dòng cùng tên trong danh sách; bậc thấp nhất thì không
+## ghi. Trang bị chỉ ghi "Thiên", không ghi "Thiên phẩm", cho vừa dòng.
+static func rank(item: ItemInstance) -> String:
+	if item.grade == 0:
+		return ""
+	return _tr(QUALITIES[item.grade] if item.data() is ConsumableData else GRADES[item.grade])
+
+
+## Ghép các phần có chữ thành một dòng.
+static func join(parts: Array[String]) -> String:
+	return SEPARATOR.join(parts.filter(func(part: String) -> bool: return part != ""))
+
+
+## Các dòng số liệu của món này, tính cho người đang chơi. item null là bản gốc trong dữ liệu; quality: chất
+## lượng của đan khi chưa có viên nào.
+static func facts(data: ItemData, item: ItemInstance, player: Player, quality := 0) -> Array[Fact]:
 	var result: Array[Fact] = []
 	if data is WeaponData:
 		_weapon_facts(result, data as WeaponData, item, player)
@@ -100,6 +125,8 @@ static func facts(data: ItemData, item: ItemInstance, player: Player) -> Array[F
 		_skill_facts(result, data as SkillData, player)
 	elif data is ToolData:
 		_add(result, "Hồi chiêu", _tr("%s giây") % StatText.decimal((data as ToolData).cooldown))
+	elif data is ConsumableData:
+		_consumable_facts(result, data as ConsumableData, quality if item == null else item.grade)
 	if data.weight > 0.0:
 		_add(result, "Trọng lượng", StatText.decimal(data.weight))
 	return result
@@ -141,6 +168,10 @@ static func fitting(art: SkillData) -> String:
 	return SEPARATOR.join(parts)
 
 
+static func _rank_name(item: ItemData, grade: int) -> String:
+	return _tr(QUALITIES[grade]) if item is ConsumableData else _tr("%s phẩm") % _tr(GRADES[grade])
+
+
 static func _weapon_facts(
 		result: Array[Fact], weapon: WeaponData, item: ItemInstance, player: Player) -> void:
 	var affinity := null if item == null else item.affinity_data()
@@ -158,6 +189,24 @@ static func _weapon_facts(
 	elif weapon.default_art != &"":
 		art = Database.get_data(weapon.default_art) as SkillData
 	_add(result, "Bí Kỹ", _tr("Không có") if art == null else _tr(art.name))
+
+
+static func _consumable_facts(result: Array[Fact], item: ConsumableData, quality: int) -> void:
+	var strength := item.strength_at(quality, GameState.BALANCE)
+	match item.effect:
+		&"heal":
+			_add(result, "Hồi Khí Huyết", StatText.percent(item.magnitude * strength))
+		&"mana":
+			_add(result, "Hồi Linh Lực", StatText.decimal(item.magnitude * strength))
+		&"linh_thach":
+			_add(result, "Linh Thạch", StatText.number(roundi(item.magnitude * strength)))
+	for modifier: StatModifier in item.modifiers_at(strength):
+		var is_part := modifier.kind == StatModifier.Kind.PERCENT or StatText.RESISTS.has(modifier.stat)
+		_add(result, StatText.title_of(modifier.stat), "%s%s" % [
+				"+" if modifier.value > 0.0 else "",
+				StatText.percent(modifier.value) if is_part else StatText.decimal(modifier.value)])
+	if item.duration > 0.0:
+		_add(result, "Trong", _tr("%s giây") % StatText.decimal(item.duration))
 
 
 static func _skill_facts(result: Array[Fact], skill: SkillData, player: Player) -> void:
@@ -191,11 +240,7 @@ static func _add_requirements(
 
 
 static func _add(result: Array[Fact], fact_title: String, text: String, bad := false) -> void:
-	var fact := Fact.new()
-	fact.title = _tr(fact_title)
-	fact.text = text
-	fact.bad = bad
-	result.append(fact)
+	result.append(fact(_tr(fact_title), text, bad))
 
 
 static func _tr(text: String) -> String:

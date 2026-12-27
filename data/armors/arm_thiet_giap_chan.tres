@@ -11,4 +11,5 @@ defense = 9.0
 id = &"arm_thiet_giap_chan"
 name = "Hài Thiết Giáp"
 icon = ExtResource("1_jwp4c")
+price = 1800
 weight = 7.0

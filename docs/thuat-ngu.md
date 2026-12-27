@@ -180,16 +180,22 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Ngọc bội | Hiệu ứng bị động | Talisman | `TalismanData` |
 | Pháp bảo | Đồ dùng trong vòng chọn, có hồi chiêu | Tool | `ToolData` |
 | Đan dược, phù ném, dầu bôi | Đồ tiêu hao | Consumable | `ConsumableData` |
-| Dược Dẫn | Pha vào hồ lô để có buff | Flask Additive | `flask_additive` |
+| Dược Dẫn | Pha vào hồ lô để có buff | Flask Additive | `additives`; ID `add_`, `kind` là `additive` |
 | Nguyên liệu | Khoáng, thảo dược, yêu tài… | Material | `material` |
 | Vật phẩm truyện, vật phẩm nâng cấp | Tinh Hạch, Linh Quả Tử, chìa khóa… | Key Item | `key_item` |
 | Túi Càn Khôn | Túi đồ, không giới hạn trọng lượng | Inventory | `Inventory`; một món là `ItemInstance` |
 | Thần binh | Vũ khí có Bí Kỹ cố định | Divine Weapon | cờ `fixed_art` |
 | Đoạn Kiếm | Vũ khí bản mệnh, ăn theo thuộc tính cao nhất | Broken Blade | `wpn_doan_kiem` |
 | Đoản Kiếm | Kiếm ngắn khởi đầu của Đạo Sĩ | Short Sword | `wpn_kiem_ngan` |
-| Lò Rèn | Cường hóa, thăng phẩm, phú linh | Forge | `forge` |
-| Đan Phòng | Luyện đan, dược dẫn | Alchemy | `alchemy` |
-| Cửa hàng, người bán | | Shop, Vendor | `shop`, `VendorData` |
+| Lò Rèn | Cường hóa, thăng phẩm, phú linh | Forge | `forge`; `ForgeMenu` |
+| Đan Phòng | Luyện đan, dược dẫn | Alchemy | `alchemy`; `AlchemyMenu` |
+| Cửa hàng, người bán | | Shop, Vendor | `shop`, `VendorData`; `ShopMenu` |
+| Trạm | Chỗ đứng để mở Lò Rèn, Đan Phòng, cửa hàng | Station | `Station`, `station_opened` |
+| Công thức | Nguyên liệu và Linh Thạch để làm ra một món | Recipe | `RecipeData`, `rcp_` |
+| Hạ, trung, thượng phẩm (đan) | Chất lượng của đan, nhân vào độ mạnh | Quality | `quality` = 0…2, `quality_mult`; lưu ở `grade` của món |
+| Linh Quả Tử, Linh Lộ | Thêm lượt hồ lô; tăng độ hồi của hồ lô | Spirit Fruit, Spirit Dew | `flask_charge`, `flask_potency` |
+| Đồ rơi | Đốm sáng ở chỗ quái chết, chạm là nhặt | Loot | `LootDrop`, `LootTableData` |
+| Điểm thu thập | Mỏ, cây thuốc; điểm hiếm chỉ hái một lần | Gathering point | `GatherPoint`, `gather_<khu>_<số>` |
 
 **Phú Linh:** Cương `cuong`, Linh `linh`, Kim `kim`, Mộc `moc`, Thủy `thuy`, Hỏa `hoa`, Thổ `tho`, Thánh `thanh`, Huyết `huyet`.
 
@@ -220,7 +226,8 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Huynh đệ | 12 đồng đội ở trại | Sworn Brothers | `huynh_de` |
 | Tiền Trang | Gửi Linh Thạch để không mất khi chết | Bank | `bank` |
 | Đấu Giá Hội | | Auction | `auction` |
-| Vạn Thú Lục | Sổ ghi chép các loài | Bestiary | `bestiary` |
+| Vạn Thú Lục | Sổ ghi chép các loài | Bestiary | `bestiary`, `BestiaryMenu` |
+| Mốc (Vạn Thú Lục) | Hạ 1, 10, 30 con thì biết thêm về loài đó | Rank | `bestiary_marks`, `bestiary_rank()` |
 | Cổ vật, Cổ Vật Các | | Relic, Relic Hall | `relic`, `relic_hall` |
 | Tinh Phách | 108 mảnh sưu tầm | Star Shard | `tinh_phach` |
 | Đạo Tâm | Thanh chính – ma, từ −100 đến +100 | Dao Heart | `dao_tam` |

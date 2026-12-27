@@ -23,6 +23,8 @@ const HELP: Dictionary[String, String] = {
 	"equip": "xem đồ đang mặc, mặc món khác, hoặc cởi ra: equip weapon_1 wpn_khai_son_dao, equip body none",
 	"affinity": "phú linh vũ khí đang cầm, hoặc gỡ ra: affinity aff_cuong, affinity none",
 	"dao_tam": "đặt Đạo Tâm, từ -100 tới 100: dao_tam -50",
+	"flag": "bật tắt một cờ: flag f_hd_thiet_ty mở công thức rèn đá",
+	"kills": "xem Vạn Thú Lục, hoặc cộng số con đã hạ: kills enm_thuy_tac 10",
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
 ## ID quái → scene của nó. Boss không có ở đây vì cần đấu trường riêng.
@@ -34,9 +36,11 @@ const SPAWNABLE: Dictionary[StringName, String] = {
 ## Quái tạo bằng lệnh spawn đứng cách người chơi chừng này mét.
 const SPAWN_DISTANCE := 3.0
 const KILLING_BLOW := 1000000.0
-## Lệnh give all: các loại đồ cho vào túi, và mỗi món đồ tiêu hao được chừng này.
-const GIVE_PREFIXES: Array[String] = ["wpn_", "arm_", "tsm_", "cat_", "tool_", "art_", "spl_", "con_"]
-const GIVE_STACK := 5
+## Lệnh give all: các loại đồ cho vào túi; loại nào có trong GIVE_STACKS thì mỗi món được chừng đó.
+const GIVE_PREFIXES: Array[String] = [
+	"wpn_", "arm_", "tsm_", "cat_", "tool_", "art_", "spl_", "con_", "add_", "mat_",
+]
+const GIVE_STACKS: Dictionary[String, int] = {"con_": 5, "mat_": 20}
 const HOLD_ID := &"console"
 ## Màn mở bằng lệnh giữ game dừng bằng tên này, vì console đã đóng.
 const MENU_HOLD_ID := &"console_menu"
@@ -143,6 +147,10 @@ func _run(command: String, argument: String, second: String) -> String:
 			return _set_affinity(StringName(argument))
 		"dao_tam":
 			return _set_dao_tam(argument)
+		"flag":
+			return _toggle_flag(StringName(argument))
+		"kills":
+			return _add_kills(StringName(argument), second)
 	return "Không có lệnh \"%s\". Gõ help để xem lệnh." % command
 
 
@@ -304,8 +312,9 @@ func _give(id: StringName, amount: String) -> String:
 	if id == &"all":
 		for prefix: String in GIVE_PREFIXES:
 			for each: StringName in Database.ids(prefix):
-				GameState.give_item(each, GIVE_STACK if prefix == "con_" else 1)
-		return "Đã cho mỗi thứ một món, đồ tiêu hao %d món" % GIVE_STACK
+				GameState.give_item(each, GIVE_STACKS.get(prefix, 1))
+		return "Đã cho mỗi thứ một món, đồ tiêu hao %d món, nguyên liệu %d món" % [
+				GIVE_STACKS["con_"], GIVE_STACKS["mat_"]]
 	if not Database.has_data(id) or Database.get_data(id) is not ItemData:
 		return "Cần ID vật phẩm, ví dụ: give wpn_khai_son_dao, give con_hoi_xuan_dan 5"
 	if not GameState.give_item(id, count):
@@ -327,6 +336,25 @@ func _set_dao_tam(argument: String) -> String:
 	if argument.is_valid_int():
 		GameState.change_dao_tam(argument.to_int() - GameState.dao_tam)
 	return "Đạo Tâm: %d" % GameState.dao_tam
+
+
+func _toggle_flag(id: StringName) -> String:
+	if id == &"":
+		return "Cần tên cờ, ví dụ: flag f_hd_thiet_ty"
+	GameState.set_flag(id, not GameState.has_flag(id))
+	return "%s: %s" % [id, "bật" if GameState.has_flag(id) else "tắt"]
+
+
+func _add_kills(id: StringName, amount: String) -> String:
+	if id != &"" and not GameState.has_page(id):
+		return "%s không có trang trong Vạn Thú Lục" % id
+	if id != &"":
+		GameState.add_kills(id, amount.to_int() if amount.is_valid_int() else 1)
+	var lines: PackedStringArray = []
+	for known: StringName in Database.ids("enm_") + Database.ids("boss_"):
+		if GameState.has_page(known):
+			lines.append("%s: %d con, mốc %d" % [known, GameState.kills_of(known), GameState.bestiary_rank(known)])
+	return "\n".join(lines)
 
 
 func _set_speed(argument: String) -> String:
