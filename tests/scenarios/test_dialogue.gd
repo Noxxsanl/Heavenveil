@@ -187,14 +187,15 @@ func _test_hud() -> void:
 	var hud := arena.get_node("HUD")
 	var status := hud.get_node("Status") as Control
 	var tracker := hud.get_node("Status/Side/QuestTracker") as QuestTracker
-	await ticks(200)
+	# Các phép thử trước còn để lại vài dòng báo, mỗi dòng 3 giây: đợi báo hết
+	var notice := hud.get_node("%Notice") as Label
+	check(await wait_until(func() -> bool: return hud._notices.is_empty() and notice.modulate.a == 0.0), "các dòng báo cũ đã hết")
 	check(not tracker.visible, "chưa nhận gì thì không có dòng nhiệm vụ")
 	EventBus.area_entered.emit(&"test_systems")
 	await ticks(2)
 	var title := tracker.get_node("%QuestTitle") as Label
 	var goal := tracker.get_node("%QuestGoal") as Label
 	check(tracker.visible and title.text == "Gò Hoang" and goal.text == "Nói chuyện với Lão Ngư", "nhận xong: %s — %s" % [title.text, goal.text])
-	var notice := hud.get_node("%Notice") as Label
 	check(notice.text == "Nhiệm vụ mới: Gò Hoang" and notice.modulate.a > 0.9, "báo \"%s\"" % notice.text)
 	await ticks(260)
 	await _talk(_npc("DanChai"))

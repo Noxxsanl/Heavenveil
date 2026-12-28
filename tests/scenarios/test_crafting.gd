@@ -19,6 +19,7 @@ func run() -> void:
 	_check_enhance()
 	_check_grade_up()
 	_check_forge_recipe()
+	_check_worn_input()
 	_check_alchemy()
 	await _check_pill_quality()
 	_check_buying()
@@ -95,6 +96,26 @@ func _check_forge_recipe() -> void:
 
 
 # --- Đan Phòng ---
+
+
+## Chưa công thức nào dùng trang bị làm nguyên liệu, nên bài này tự đặt ra một công thức như vậy.
+func _check_worn_input() -> void:
+	print("Nguyên liệu là món đang mặc")
+	_start()
+	var recipe := RecipeData.new()
+	recipe.id = &"rcp_thu_do_dang_mac"
+	recipe.inputs = {&"wpn_thanh_phong_kiem": 1}
+	recipe.linh_thach = 10
+	GameState.add_linh_thach(100)
+	var cost := CraftCost.of(recipe)
+	var worn := GameState.equipped(&"weapon_1")
+	check(not GameState.can_afford(cost) and not GameState._pay(cost), "chỉ có thanh đang cầm thì chưa đủ")
+	check(GameState.linh_thach == 100 and GameState.equipped(&"weapon_1") == worn, "không mất Linh Thạch, kiếm vẫn cầm")
+	check(ListMenu.lacking(cost).contains("Thanh Phong Kiếm ×1"), "màn chế tạo ghi còn thiếu: %s" % ListMenu.lacking(cost))
+	GameState.give_item(&"wpn_thanh_phong_kiem", 2)
+	check(ListMenu.affordable_times(cost) == 2, "thêm hai thanh trong túi: làm được %d lần" % ListMenu.affordable_times(cost))
+	check(GameState._pay(cost) and GameState.count_of(&"wpn_thanh_phong_kiem") == 2 and GameState.linh_thach == 90, "mất đúng một thanh trong túi và 10 Linh Thạch")
+	check(GameState.equipped(&"weapon_1") == worn, "thanh đang cầm không bị lấy")
 
 
 func _check_alchemy() -> void:

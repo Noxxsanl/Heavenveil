@@ -26,6 +26,8 @@ func run() -> void:
 	_check_restart()
 	await _check_talents()
 	await _check_star_chart()
+	await _check_draft_kept()
+	await _check_notice_queue()
 	await _check_breakthrough_menu()
 	await _check_console_while_resting()
 	await _check_respec_menu()
@@ -274,6 +276,65 @@ func _check_star_chart() -> void:
 	player.end_rest()
 	await ticks(2)
 	check(not menu.visible and not chart.visible, "đứng dậy từ ngoài: Tinh Đồ cũng đóng")
+
+
+func _check_draft_kept() -> void:
+	print("Buff hết giờ trong lúc mở Tinh Đồ")
+	await _drain_notices()
+	GameState.reset()
+	GameState.add_linh_thach(100000)
+	await reset_player(QUIET)
+	var pill := Database.get_data(&"con_kim_cuong_dan") as ConsumableData
+	var chart := arena.get_node("RestMenu/%StarChart") as StarChart
+	player.effects.apply(pill, pill.effect, pill.magnitude, 1.0, pill.modifiers)
+	_rest()
+	await ticks(3)
+	await _pad(JOY_BUTTON_A)
+	for i: int in 3:
+		await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(_line(chart, "Cấp") == "8 → 11 ↑" and player.effects.has(&"buff"), "dồn ba điểm khi buff còn chạy: %s" % _line(chart, "Cấp"))
+	check(await wait_until(func() -> bool: return not player.effects.has(&"buff")), "buff hết giờ")
+	await ticks(2)
+	check(chart.visible and _line(chart, "Cấp") == "8 → 11 ↑", "ba điểm vẫn còn: %s" % _line(chart, "Cấp"))
+	GameState.set_attribute(&"can_cot", 15)
+	await ticks(2)
+	check(_line(chart, "Cấp") == str(GameState.level()), "thuộc tính thật đổi thì bản nháp mới dựng lại: %s" % _line(chart, "Cấp"))
+	player.end_rest()
+	await ticks(2)
+	# Tẩy tủy: ba điểm vừa có là điểm tự do
+	player.effects.apply(pill, pill.effect, pill.magnitude, 1.0, pill.modifiers)
+	_rest()
+	await ticks(3)
+	(arena.get_node("RestMenu") as RestMenu)._open_star_chart(StarChart.Mode.RESPEC)
+	await ticks(2)
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(chart.free_points() == 1 and player.effects.has(&"buff"), "tẩy tủy: chia hai trong ba điểm")
+	await wait_until(func() -> bool: return not player.effects.has(&"buff"))
+	await ticks(2)
+	check(chart.free_points() == 1, "buff hết giờ: vẫn còn %d điểm chưa chia" % chart.free_points())
+	player.end_rest()
+	await ticks(2)
+
+
+func _check_notice_queue() -> void:
+	print("Nghỉ rồi đứng dậy khi HUD còn đang báo")
+	await _drain_notices()
+	var notice := arena.get_node("HUD/%Notice") as Label
+	EventBus.level_up.emit(8)
+	GameState.change_dao_tam(5)
+	await ticks(90)
+	_rest()
+	await ticks(5)
+	player.end_rest()
+	await ticks(2)
+	check(notice.text == "Cấp 8" and notice.modulate.a > 0.9, "dòng đầu báo nốt: %s" % notice.text)
+	check(await wait_until(func() -> bool: return notice.text == "Đạo Tâm +5"), "rồi tới dòng sau")
+	var clear := 0
+	while notice.modulate.a > 0.9 and clear < 600:
+		clear += 1
+		await physics_frame
+	check(clear >= 140, "dòng sau hiện rõ đủ lâu: %.2f giây" % (clear / 60.0))
 
 
 func _check_breakthrough_menu() -> void:

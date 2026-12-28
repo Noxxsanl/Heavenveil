@@ -339,7 +339,7 @@ func count_of(id: StringName) -> int:
 	return inventory.count_of(id)
 
 
-## Số món đang nằm trong túi, không kể món đang mặc: đem giao được chừng này.
+## Số món đang nằm trong túi, không kể món đang mặc: đem giao, đem chế tạo được chừng này.
 func spare_count_of(id: StringName) -> int:
 	var worn := 0
 	for uid: int in equipment.values():
@@ -557,12 +557,12 @@ func spend_linh_thach(amount: int) -> bool:
 # --- Lò Rèn, Đan Phòng ---
 
 
-## Đủ cả nguyên liệu lẫn Linh Thạch.
+## Đủ cả nguyên liệu lẫn Linh Thạch. Món đang mặc không tính là nguyên liệu, vì không lấy đi được.
 func can_afford(cost: CraftCost) -> bool:
 	if linh_thach < cost.linh_thach:
 		return false
 	for id: StringName in cost.inputs:
-		if not has_item(id, cost.inputs[id]):
+		if spare_count_of(id) < cost.inputs[id]:
 			return false
 	return true
 

@@ -131,4 +131,5 @@ Tự tìm ra khi kiểm:
 
 - Ngày 28/12/2026: S11-01 đến S11-09 code xong, "Chờ test". Bối cảnh cho S12: [context.md](../context.md).
 - Việc kế tiếp của bạn: mục 3 ở trên; mục 3 của [sprint-S10.md](sprint-S10.md), [sprint-S09.md](sprint-S09.md), [sprint-S08.md](sprint-S08.md), [sprint-S07.md](sprint-S07.md) và [sprint-S06.md](sprint-S06.md) nếu chưa làm.
+- Ngày 28/12/2026, rà soát lại S1–S11 rồi sửa bốn lỗi, chưa commit: buff hết giờ làm mất điểm đang dồn ở Tinh Đồ; tín vật Túi Linh Thạch bị ghi là chưa dùng được; dòng báo trên HUD tắt sớm khi vừa đứng dậy hay nói chuyện xong; món đang mặc bị tính là nguyên liệu. Ca thử nằm trong `test_progress`, `test_character`, `test_crafting`; `test_dialogue` giờ đợi HUD báo hết thay vì chờ cứng 200 nhịp.
 - Muốn sang S12 thì gõ `/next-sprint`.

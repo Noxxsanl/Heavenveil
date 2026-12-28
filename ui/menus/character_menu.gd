@@ -13,7 +13,9 @@ const TITLES: Array[String] = ["Xuất thân", "Tín vật", "Ngoại hình", "T
 const KEEPSAKES: Array[StringName] = [
 	&"key_linh_qua_tu", &"tsm_huyet_ngoc", &"con_tui_linh_thach", &"key_lenh_bai_tan_tu", &"key_chia_da_co",
 ]
-const WORKING_KEEPSAKES: Array[StringName] = [&"key_linh_qua_tu", &"tsm_huyet_ngoc"]
+const WORKING_KEEPSAKES: Array[StringName] = [
+	&"key_linh_qua_tu", &"tsm_huyet_ngoc", &"con_tui_linh_thach",
+]
 ## Tên để chọn khi dùng tay cầm, hoặc khi bộ gõ tiếng Việt trục trặc.
 const NAMES: Array[String] = [
 	"Vô Danh", "Lý Thanh Vân", "Trần Tiểu Vũ", "Hàn Mặc", "Cố Dạ Vũ", "Diệp Vô Ưu", "Mộ Dung Tuyết",

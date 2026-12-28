@@ -279,7 +279,7 @@ func _show_cost(cost: CraftCost, title: String) -> void:
 	_cost_title.text = title
 	_offered.append(_cost_title)
 	for id: StringName in cost.inputs:
-		_add_cost(tr((Database.get_data(id) as ItemData).name), GameState.count_of(id), cost.inputs[id])
+		_add_cost(tr((Database.get_data(id) as ItemData).name), GameState.spare_count_of(id), cost.inputs[id])
 	if cost.linh_thach > 0:
 		_add_cost(tr("Linh Thạch"), GameState.linh_thach, cost.linh_thach)
 
@@ -318,7 +318,7 @@ func _add_line(grid: GridContainer, title: String, text: String, color := Color.
 static func lacking(cost: CraftCost) -> String:
 	var parts: PackedStringArray = []
 	for id: StringName in cost.inputs:
-		var short := cost.inputs[id] - GameState.count_of(id)
+		var short := cost.inputs[id] - GameState.spare_count_of(id)
 		if short > 0:
 			var item := Database.get_data(id) as ItemData
 			parts.append("%s ×%d" % [TranslationServer.translate(item.name), short])
@@ -334,7 +334,7 @@ static func lacking(cost: CraftCost) -> String:
 static func affordable_times(cost: CraftCost) -> int:
 	var most := GameState.BALANCE.craft_batch_max
 	for id: StringName in cost.inputs:
-		most = mini(most, floori(float(GameState.count_of(id)) / cost.inputs[id]))
+		most = mini(most, floori(float(GameState.spare_count_of(id)) / cost.inputs[id]))
 	if cost.linh_thach > 0:
 		most = mini(most, floori(float(GameState.linh_thach) / cost.linh_thach))
 	return maxi(most, 1)

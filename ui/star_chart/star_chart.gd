@@ -16,6 +16,8 @@ var mode := Mode.RAISE
 # Điểm thấp nhất mỗi thuộc tính lùi về được, và điểm trong bản nháp
 var _floor: Dictionary[StringName, int] = {}
 var _draft: Dictionary[StringName, int] = {}
+# Thuộc tính thật lúc dựng bản nháp
+var _base: Dictionary[StringName, int] = {}
 var _rows: Dictionary[StringName, AttributeRow] = {}
 # Dòng đứng gần nhất
 var _chosen: StringName
@@ -76,6 +78,7 @@ func why_not_raise(attribute: StringName) -> String:
 
 
 func _start_draft() -> void:
+	_base = GameState.attributes.duplicate()
 	_floor = GameState.origin().attributes() if mode == Mode.RESPEC else GameState.attributes.duplicate()
 	_draft = _floor.duplicate()
 	_title.text = tr("Tẩy tủy") if mode == Mode.RESPEC else tr("Tinh Đồ")
@@ -88,9 +91,14 @@ func _on_linh_thach_changed(_total: int) -> void:
 		_refresh()
 
 
-## Nhân vật đổi trong lúc màn này đang mở: bản nháp cũ hết đúng nên dựng lại.
+## Chỉ số đổi trong lúc màn này đang mở. Thuộc tính thật đổi thì bản nháp cũ hết đúng nên dựng lại; chỉ là
+## buff hết giờ thì giữ các điểm đang dồn, tính lại phần xem trước.
 func _on_stats_changed() -> void:
-	if visible:
+	if not visible:
+		return
+	if GameState.attributes == _base:
+		_refresh()
+	else:
 		_start_draft()
 
 

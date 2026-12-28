@@ -52,6 +52,10 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Sửa
 
+- 28/12/2026: buff hết giờ trong lúc mở Tinh Đồ không còn làm mất các điểm đang dồn, cả khi thắp sao lẫn khi tẩy tủy.
+- 28/12/2026: màn tạo nhân vật không còn ghi Túi Linh Thạch là chưa dùng được.
+- 28/12/2026: các dòng báo giữa màn hình luôn hiện đủ 3 giây, kể cả khi vừa đứng dậy ở Linh Đài hay vừa nói chuyện xong.
+- 28/12/2026: món đang mặc không còn bị tính là nguyên liệu chế tạo.
 - 28/12/2026: lính đứng trên gò bắn qua đầu người đứng dưới.
 - 27/12/2026: vật tương tác biến mất khi đang đứng cạnh thì chữ nhắc phím không còn kẹt lại trên màn hình.
 

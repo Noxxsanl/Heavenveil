@@ -36,7 +36,7 @@
 | Lệnh Bài Tán Tu | `key_lenh_bai_tan_tu` | Gọi một tán tu giúp đánh 3 lần | Giai đoạn 3; tới đó chỉ là vật phẩm truyện |
 | Chìa Đá Cổ | `key_chia_da_co` | Mở sớm một cửa bí cảnh | Giai đoạn 3; tới đó chỉ là vật phẩm truyện |
 
-S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ thống; ba món còn lại, màn chọn ghi rõ là chưa dùng được trong bản này. Lưu game có từ S12, nên không phải lo save cũ thiếu vật phẩm.
+S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ thống; Túi Linh Thạch dùng được từ S10. Hai món còn lại, Lệnh Bài Tán Tu và Chìa Đá Cổ, màn chọn ghi rõ là chưa dùng được trong bản này. Lưu game có từ S12, nên không phải lo save cũ thiếu vật phẩm.
 
 **Tên**
 

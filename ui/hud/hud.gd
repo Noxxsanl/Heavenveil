@@ -259,7 +259,7 @@ func _on_rest_started(_place_name: String) -> void:
 
 func _on_rest_ended() -> void:
 	_status.show()
-	_show_next_notice()
+	_resume_notices()
 
 
 ## Khung thoại chiếm nửa dưới màn hình. Đồ được cho và các dòng báo trong lúc đó đợi nói xong mới hiện.
@@ -271,7 +271,7 @@ func _on_talk_started(_npc: Npc) -> void:
 func _on_talk_ended() -> void:
 	_status.show()
 	_pickups.wait(false)
-	_show_next_notice()
+	_resume_notices()
 
 
 func _on_quest_started(id: StringName) -> void:
@@ -317,6 +317,11 @@ func _on_bestiary_advanced(enemy_id: StringName, _rank: int) -> void:
 
 func _add_notice(kind: StringName, text: String) -> void:
 	_notices[kind] = text
+	_resume_notices()
+
+
+## Báo dòng kế, trừ khi còn dòng đang hiện: dòng đó tan xong thì tự gọi dòng kế.
+func _resume_notices() -> void:
 	if _notice_tween == null or not _notice_tween.is_running():
 		_show_next_notice()
 
