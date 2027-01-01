@@ -720,7 +720,7 @@ Mọi màn hình dùng được hoàn toàn bằng tay cầm hoặc bàn phím. 
 
 - Tạo nhân vật: xuất thân, tín vật, ngoại hình (đổi bảng màu), tên.
 - Tinh Đồ: lên cấp bằng cách thắp sao; xem trước chỉ số thay đổi trước khi xác nhận.
-- Menu chính; Cài đặt (đồ họa, âm thanh, phím, độ khó, trợ năng, ngôn ngữ); Lưu / Tải (3 ô lưu + tự lưu ở Linh Đài).
+- Menu chính; Cài đặt (đồ họa, âm thanh, phím, độ khó, trợ năng, ngôn ngữ); Lưu / Tải (3 ô lưu, game tự lưu ở Linh Đài và các mốc quan trọng, không có nút lưu tay; độ khó theo từng ô lưu).
 - Túi Càn Khôn; Trang bị (hiện yêu cầu và bậc ăn theo thuộc tính); vòng chọn 8 ô của nút Pháp.
 - Chế tạo (rèn, đan, phù); Thương Minh (mua bán, Tiền Trang, Đấu Giá Hội); Danh vọng các phe.
 - Nhật ký nhiệm vụ (chủ tuyến, đạo lộ); Bản đồ từng Hồi; Bảng Thiên Cương (huynh đệ + Tinh Phách); Vạn Thú Lục; Cổ Vật Các.

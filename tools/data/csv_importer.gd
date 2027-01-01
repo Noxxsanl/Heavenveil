@@ -138,7 +138,8 @@ const BALANCE_SIZES := {
 	"health_growth": 4, "mana_growth": 4, "stamina_growth": 4, "equip_load_growth": 4,
 	"dodge_load_limits": 3, "dodge_fast": 5, "dodge_heavy": 5,
 	"grade_mult": 6, "max_enhance": 6, "linh_thach_by_act": 6, "role_mult": 4, "quality_mult": 3,
-	"bestiary_marks": 3,
+	"bestiary_marks": 3, "difficulty_enemy_damage": 3, "difficulty_enemy_health": 3,
+	"difficulty_perfect_window": 3, "difficulty_flask_cap": 3, "difficulty_death_loss": 3,
 }
 const ID_PATTERN := "^[a-z][a-z0-9_]*$"
 

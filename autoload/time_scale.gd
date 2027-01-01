@@ -38,6 +38,8 @@ var _pause_holders: Dictionary[StringName, bool] = {}
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_last_tick = Time.get_ticks_usec()
+	_read_game_speed()
+	EventBus.settings_changed.connect(_on_settings_changed)
 
 
 func _process(_delta: float) -> void:
@@ -81,6 +83,15 @@ func hold_pause(id: StringName, on: bool) -> void:
 	else:
 		_pause_holders.erase(id)
 	get_tree().paused = not _pause_holders.is_empty()
+
+
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == "gameplay" and key == "game_speed":
+		_read_game_speed()
+
+
+func _read_game_speed() -> void:
+	base_time_scale = Settings.value("gameplay", "game_speed") / 100.0
 
 
 func _apply() -> void:

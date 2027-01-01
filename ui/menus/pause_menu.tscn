@@ -92,6 +92,13 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 text = "Thoát game"
 
+[node name="Message" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="Hint" type="Label" parent="Center/Panel/Box"]
 layout_mode = 2
 theme_type_variation = &"NoteLabel"

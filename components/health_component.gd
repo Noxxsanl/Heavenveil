@@ -29,6 +29,14 @@ func set_maximum(maximum: float) -> void:
 	changed.emit(current, max_health)
 
 
+## Đổi Khí Huyết tối đa mà giữ nguyên phần trăm đang có, khi độ khó đổi giữa trận.
+func rescale(maximum: float) -> void:
+	var part := current / max_health
+	max_health = maxf(maximum, 1.0)
+	current = max_health * part
+	changed.emit(current, max_health)
+
+
 func apply_damage(info: DamageInfo) -> void:
 	if is_dead():
 		return

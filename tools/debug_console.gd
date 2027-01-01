@@ -29,6 +29,8 @@ const HELP: Dictionary[String, String] = {
 	"rep": "xem danh vọng, hoặc đặt bậc 0 tới 4: rep fac_tan_tu 2",
 	"tp": "xem các Linh Đài đã thắp, hoặc tới một nơi: tp ld_test_01",
 	"kills": "xem Vạn Thú Lục, hoặc cộng số con đã hạ: kills enm_thuy_tac 10",
+	"save": "lưu nhanh vào file riêng, như F5; không đụng tới ba ô lưu",
+	"load": "tải lại bản lưu nhanh, như F9",
 	"speed": "tốc độ thời gian từ 0.1 tới 2: speed 0.5",
 }
 ## ID quái → scene của nó. Boss không có ở đây vì cần đấu trường riêng.
@@ -165,6 +167,14 @@ func _run(command: String, argument: String, second: String) -> String:
 			return _travel(StringName(argument))
 		"kills":
 			return _add_kills(StringName(argument), second)
+		"save":
+			return "Đã lưu nhanh" if SaveManager.quick_save() else "Lúc này không lưu được"
+		"load":
+			if not SaveManager.quick_load():
+				return "Chưa có bản lưu nhanh nào đọc được"
+			# Cảnh cũ vừa bị gỡ, console đi theo nó
+			visible = false
+			return "Đã tải lại"
 	return "Không có lệnh \"%s\". Gõ help để xem lệnh." % command
 
 

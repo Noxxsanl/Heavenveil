@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://tools/debug_keys.gd" id="3_debug"]
 [ext_resource type="Texture2D" path="res://art/ui/nen_man_hinh_chinh.png" id="4_back"]
 [ext_resource type="PackedScene" path="res://ui/menus/character_menu.tscn" id="5_character"]
+[ext_resource type="PackedScene" path="res://ui/menus/slot_menu.tscn" id="6_slots"]
+[ext_resource type="PackedScene" path="res://ui/menus/credits_menu.tscn" id="7_credits"]
 
 [sub_resource type="Gradient" id="Gradient_shade"]
 offsets = PackedFloat32Array(0, 0.38, 0.75)
@@ -53,11 +55,11 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 140.0
-offset_top = -290.0
+offset_top = -380.0
 offset_right = 620.0
-offset_bottom = 290.0
+offset_bottom = 380.0
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 alignment = 1
 
 [node name="Title" type="Label" parent="Panel"]
@@ -73,6 +75,21 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 mouse_filter = 2
 
+[node name="Continue" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tiếp tục"
+
+[node name="NewGame" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Chơi mới"
+
+[node name="Load" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tải"
+
 [node name="Arena" type="Button" parent="Panel"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -83,15 +100,15 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Đánh Hà Bá"
 
-[node name="Create" type="Button" parent="Panel"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Tạo nhân vật"
-
 [node name="Settings" type="Button" parent="Panel"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Cài đặt"
+
+[node name="Credits" type="Button" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ghi công"
 
 [node name="Quit" type="Button" parent="Panel"]
 unique_name_in_owner = true
@@ -149,6 +166,12 @@ text = "F8: báo lỗi, góp ý"
 unique_name_in_owner = true
 
 [node name="CharacterMenu" parent="." instance=ExtResource("5_character")]
+unique_name_in_owner = true
+
+[node name="SlotMenu" parent="." instance=ExtResource("6_slots")]
+unique_name_in_owner = true
+
+[node name="CreditsMenu" parent="." instance=ExtResource("7_credits")]
 unique_name_in_owner = true
 
 [node name="DebugKeys" type="Node" parent="."]

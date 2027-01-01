@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
 > **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
-> **Cập nhật:** 28/12/2026. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+> **Cập nhật:** 01/01/2027. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
 
 ## 1. Nguyên tắc
 
@@ -159,7 +159,7 @@ TestSystems (Node3D)          level.gd — export: area_id, start, look, âm n�
 | 1 | `EventBus` | `autoload/event_bus.gd` | Chỉ khai báo signal (mục 5) | S5 |
 | 2 | `Database` | `autoload/database.gd` | Tra dữ liệu theo ID (mục 10) | S7 |
 | 3 | `Settings` | `autoload/settings.gd` | Đọc, ghi, áp dụng `user://settings.cfg` | S6 |
-| 4 | `TimeScale` | `autoload/time_scale.gd` | Mọi thay đổi tốc độ thời gian (mục 9) | S3 |
+| 4 | `TimeScale` | `autoload/time_scale.gd` | Mọi thay đổi tốc độ thời gian (mục 9); tốc độ game trong Cài đặt từ S12 | S3 |
 | 5 | `GameState` | `autoload/game_state.gd` | Toàn bộ trạng thái cần lưu | S5 |
 | 6 | `QuestManager` | `autoload/quest_manager.gd` | Tiến độ nhiệm vụ | S11 |
 | 7 | `SaveManager` | `autoload/save_manager.gd` | `GameState` ↔ JSON | S12 |
@@ -209,7 +209,9 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `quest_tracked(quest_id)`; rỗng là không theo dõi gì | QuestManager (`track()`) | `QuestTracker` | S11 |
 | `reputation_changed(faction_id, rank)` | GameState (`change_reputation()`) | Màn danh vọng (Giai đoạn 4a) | S11 |
 | `dao_tam_changed(value)` | GameState (`change_dao_tam()`) | HUD (phép có ngưỡng Đạo Tâm) | S9 |
-| `game_saved(slot)`, `game_loaded(slot)` | SaveManager | HUD (biểu tượng đang lưu) | S12 |
+| `game_saved(slot)`, `save_failed(slot)`; ô 0 là bản lưu nhanh của phím F5 | SaveManager | HUD (biểu tượng lưu; báo không lưu được) | S12 |
+| `game_loaded(slot)`: đã nạp xong vào `GameState`, khu chưa mở | SaveManager | Chưa ai nghe | S12 |
+| `difficulty_changed(difficulty)` | GameState (`set_difficulty()`) | Player, EnemyBase (tính lại Khí Huyết tối đa, sát thương nhận vào) | S12 |
 | `settings_changed(section, key)`; `section` là `input` thì `key` là tên hành động, rỗng khi khôi phục cả bộ | Settings | Player, CameraRig, LevelLook, AudioManager, HUD | S6 |
 | `input_device_changed(with_pad)` | Settings | HUD, bảng gợi ý phím: đổi tên phím | S6 |
 
@@ -445,7 +447,11 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 
 ## 14. Lưu game
 
-- `SaveManager` chuyển `GameState` thành JSON và ngược lại; file `user://save_<ô>.json`, có `save_version`.
+- `SaveManager` chuyển `GameState` và `QuestManager` thành JSON và ngược lại (`to_dict()`, `from_dict()` của từng cái); file `user://save_<ô>.json`, có `save_version`.
+- Đọc file qua `SaveReader` (`data/classes/save_reader.gd`), không gọi `.get()` thẳng trên từ điển: nó ép kiểu và bù mặc định.
+- **Thêm một biến cần lưu:** thêm vào `to_dict()` và `from_dict()` của `GameState`, thêm vào bảng ở đặc tả mục 2, rồi thêm vào `test_save`.
+- Tự lưu dựa vào signal của `EventBus` (`linh_dai_rested`, `area_entered`, `player_died`, `tan_niem_recovered`, `boss_defeated`, `quest_completed`). `SaveManager.slot` là `NO_SLOT` (chơi thử, mở thẳng một cảnh) thì không ghi gì.
+- Tải xong thì `SceneManager.resume()` mở khu có Linh Đài nghỉ gần nhất và nghỉ ở đó.
 - Scene không tự lưu: rương, lối tắt, Tinh Phách đọc cờ trong `GameState` khi vào khu.
 - Chi tiết cấu trúc file, cách chuyển đổi phiên bản, ghi an toàn: [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md).
 
@@ -459,6 +465,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Menu mở khi game vẫn chạy (Linh Đài) thì người chơi ở trạng thái `Rest`; menu gọi `player.end_rest()` khi đóng. Menu dừng game (tạm dừng, console) thì đặt `process_mode` là Always.
 - Menu mới kế thừa `GameMenu` (`ui/menus/game_menu.gd`): lo mở, đóng, đặt focus đầu tiên, nút quay lại, trả focus về chỗ cũ khi menu con đóng, và âm của nút. Menu con là node con của menu gọi nó, mở bằng `open_child()`.
 - Giao diện vẽ cho cửa sổ 1920×1080. `Settings` đặt `content_scale_factor` theo cửa sổ: từ 1080p trở lên thì phóng theo nấc 0,5 để font pixel còn nét, nhỏ hơn thì thu vừa khít.
+- **Hỏi lại trước khi làm việc không lùi được** (S12): `ConfirmMenu` (`ui/menus/confirm_menu.tscn`), gọi `ask(tiêu đề, các câu hỏi, chữ trên nút)`, nghe `confirmed`. Mỗi câu hỏi là một lần bấm, con trỏ luôn đặt sẵn ở "Thôi".
 - Chữ hiển thị đi qua `tr()` ngay từ đầu, để sau này thêm tiếng Anh không phải sửa từng màn.
 - **Màn dạng danh sách** (S10): Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục kế thừa `ListMenu` (`ui/menus/list_menu.gd`): danh sách bên trái, món đang xem ở giữa, việc làm với nó ở bên phải. Chọn một dòng thì con trỏ sang cột phải và danh sách khóa lại, nút quay lại lùi từng bước. Nhật ký nhiệm vụ (S11) cũng vậy. Màn mới chỉ viết các hàm `_list_entries()`, `_paint_row()`, `_show_entry()`, `_act()`, `_why_nothing()`.
 - **Trạm** (`objects/station/`): tương tác thì `Station` gọi `player.open_station()`, người chơi phát `station_opened(station)`; node `CraftingMenus` trong level nghe, mở đúng màn và dừng game. Trạm không biết màn nào, nên level nào cũng đặt được. Màn hồ lô là menu con của menu Linh Đài, Vạn Thú Lục là menu con của menu tạm dừng.

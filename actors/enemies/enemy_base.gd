@@ -106,6 +106,7 @@ func _ready() -> void:
 	hurtbox.hit_received.connect(_on_hit_received)
 	poise.broken.connect(_on_poise_broken)
 	model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))
+	EventBus.difficulty_changed.connect(_on_difficulty_changed)
 	if OS.is_debug_build():
 		for attack: AttackData in data.attacks:
 			_check_attack(attack)
@@ -385,9 +386,14 @@ func move(flat_velocity: Vector3, delta: float) -> void:
 # --- Trúng đòn, chết ---
 
 
+## Khí Huyết tối đa, đã tính độ khó.
+func full_health() -> float:
+	return data.health * GameState.BALANCE.difficulty_enemy_health[GameState.difficulty]
+
+
 ## Hồi đầy Khí Huyết, Thế về 0: lúc vào cảnh và khi về tới chỗ đứng.
 func restore() -> void:
-	health.setup(data.health)
+	health.setup(full_health())
 	poise.setup(data.poise, balance.stagger_time_elite)
 
 
@@ -437,6 +443,11 @@ func die() -> void:
 		var item_mult := player.stats.value(&"item_drop_mult") if player != null else 1.0
 		LootDrop.spill(LOOT_DROP, table.roll(LootDrop.rng, item_mult), self)
 	EventBus.enemy_killed.emit(data.id, data.role)
+
+
+## Đổi độ khó giữa trận: con đang đánh dở vẫn còn đúng phần trăm Khí Huyết cũ.
+func _on_difficulty_changed(_difficulty: StringName) -> void:
+	health.rescale(full_health())
 
 
 func _on_hit_received(info: DamageInfo) -> void:

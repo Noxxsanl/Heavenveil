@@ -12,6 +12,7 @@
 |---|---|
 | [thiet-ke.md](thiet-ke.md) | Tài liệu thiết kế game: tầm nhìn, thế giới, các Hồi, chiến đấu, xây dựng nhân vật, vật phẩm, kỹ thuật; kế hoạch tới hết Hồi 2 |
 | [sprint-gd0-gd2.md](sprint-gd0-gd2.md) | Kế hoạch 12 sprint S1–S12 (14/12/2026 – 13/06/2027), cổng M0, M1, M2; phụ lục quy ước, định nghĩa "xong", mẫu review, thứ tự cắt giảm |
+| [sprint-gd3-gd4.md](sprint-gd3-gd4.md) | Kế hoạch 37 sprint S13–S49 (25/01/2027 – 09/01/2028), từ Demo tới hết Hồi 5, cổng M3 tới M7; câu hỏi CQ-12 tới CQ-22; thứ tự cắt giảm. Đề xuất, chờ duyệt |
 
 **Nền tảng**
 

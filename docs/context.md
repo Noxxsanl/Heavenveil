@@ -1,16 +1,16 @@
-# Bối cảnh dự án sau S11
+# Bối cảnh dự án sau S12
 
 > **Mục đích:** những gì một phiên mới cần biết để làm sprint kế tiếp mà không phải đọc lại nhật ký cũ hay mở hết code. Đọc cùng kế hoạch của sprint là đủ để bắt đầu.
-> **Dùng khi:** mở phiên làm S12, hoặc làm nốt S6 khi có kết quả chơi thử. Lệnh `sprint S12` của `context.gd` in sẵn file này.
-> **Viết lại:** mỗi khi xong một sprint, theo `.agents/skills/next-sprint/references/context-template.md`. Bản cũ ở lịch sử Git.
-> **Cập nhật:** 28/12/2026
+> **Dùng khi:** làm nốt S6 khi có kết quả chơi thử, hoặc mở sprint sau S12.
+> **Viết lại:** mỗi khi xong một sprint, theo `.agents/skills/next-sprint/references/context-template.md`.
+> **Cập nhật:** 01/01/2027
 
 ## 1. Đang ở đâu
 
-- Phiên bản `0.1.0`, đã qua cổng M0. Code S1–S11 xong; việc của S3–S11 đều "Chờ test". **Cổng M1 chưa quyết:** cần 3–5 người chơi thử (S6-02, S6-03, S6-08), rồi mới chỉnh số đòn, né, boss (S6-04).
-- Mở game là tới `ui/menus/main_menu.tscn`. "Tạo nhân vật" vào `main.tscn`, khu Gò Hoang (`levels/test/test_systems.tscn`); Thí Luyện và Đánh Hà Bá mở riêng như cũ.
-- Vòng chơi đã khép: nhận việc → đánh, nhặt, hái → rèn, luyện, mua → thắp sao → truyền tống.
-- **Chưa có:** `SaveManager` (S12: tắt game là mất nhân vật), độ khó, tốc độ game trong Cài đặt, build tự động.
+- Phiên bản `0.2.0`, ứng viên cổng M2, chưa gắn tag. Code S1–S12 xong; việc của S3–S12 đều "Chờ test". **Cổng M1, M2 chưa quyết:** cần người chơi thử ([playtest.md](playtest.md)); M1 dùng bản 0.1.0 đã đóng gói.
+- Mở game là tới `ui/menus/main_menu.tscn`. Chơi mới, Tiếp tục, Tải vào `main.tscn`, khu Gò Hoang (`levels/test/test_systems.tscn`); Thí Luyện và Đánh Hà Bá mở riêng, không lưu.
+- Vòng chơi đã khép và có lưu: nhận việc → đánh, nhặt, hái → rèn, luyện, mua → thắp sao → thoát → tiếp tục. `test_loop` đi trọn vòng này.
+- **Chưa có:** nội dung thật của Hồi 1, minimap và bản đồ, tiếng Anh, Steam Cloud. GitHub Actions viết xong nhưng chưa chạy thật lần nào.
 
 ## 2. Đã có gì, nằm ở đâu
 
@@ -19,6 +19,8 @@
 | Khung game | `main.gd`, `autoload/scene_manager.gd` | `Main` giữ người chơi, camera, HUD, menu; đổi khu chỉ thay con của `LevelRoot`. `load_level()`, `travel_to()` |
 | Người chơi | `actors/player/player.gd`, `states/` | Node con: `Loadout` (đang dùng gì), `SkillUser` (phép, đan, pháp bảo), `RadialSelector` (nút Pháp) |
 | Trạng thái cần lưu | `autoload/game_state.gd` | Đổi qua hàm, hàm tự phát signal: túi, mặc đồ, rèn, mua bán, cờ, lựa chọn, danh vọng, Đạo Tâm. Thiếu gì thì trả về `false` và không mất gì |
+| Lưu game | `autoload/save_manager.gd`, `data/classes/save_reader.gd` | Ba ô, tự lưu theo signal; `slot` là `NO_SLOT` thì không ghi. `to_dict()`, `from_dict()` nằm ở `GameState`, `QuestManager` |
+| Độ khó | `GameState.difficulty`, khóa `difficulty_*` của `balance.csv` | Lưu theo ô; số tra bằng `balance.difficulty_…[GameState.difficulty]` |
 | Nhiệm vụ | `autoload/quest_manager.gd`, `data/quests/` | Tự nghe `EventBus`; `start`, `deliver`, `is_at`, `track`. Bước đọc cờ và lựa chọn đã có sẵn khi mới vào |
 | Hội thoại | `dialogue/`, `ui/dialogue/dialogue_box.gd`, `actors/npcs/npc.gd` | Lệnh trong thoại viết `$> GameState.…`. Trạng thái `Talk` giữ người chơi đứng yên, không nhận đòn |
 | Theo truyện | `levels/world_condition.gd`, `area_trigger.gd` | `WorldCondition` hỏi cờ, nhiệm vụ, bước; NPC, chỗ quái, cột cờ dùng chung |
@@ -30,14 +32,17 @@
 | Kẻ địch, boss | `actors/enemies/enemy_base.gd`, `boss_base.gd` | Thủy tặc, tinh anh, lính Chấp Pháp, thủy quỷ (tạm), Hà Bá. `EnemyDirector` chia vé tấn công |
 | Rơi đồ, hái, trạm | `objects/loot_drop/`, `gather_point/`, `station/`, `ui/crafting/` | `Station` → `player.station_opened` → `CraftingMenus` |
 | Khu và cái chết | `levels/level.gd`, `boss_arena.gd` | Màn tối, Tàn Niệm, hồi sinh. Gốc không phải `Level` thì sống lại tại chỗ |
-| Menu | `ui/menus/` (`game_menu.gd`, `list_menu.gd`), `ui/inventory/`, `ui/quest/` | Linh Đài: `rest_menu.gd`, có Truyền tống. Tạm dừng: `pause_menu.gd` |
+| Menu | `ui/menus/` (`game_menu.gd`, `list_menu.gd`), `ui/inventory/`, `ui/quest/` | Linh Đài: `rest_menu.gd`. Tạm dừng: `pause_menu.gd`. Ô lưu: `slot_menu.gd`. Hỏi lại: `confirm_menu.gd` |
 | HUD, cài đặt | `ui/hud/hud.gd`, `autoload/settings.gd` | `Notice` báo giữa màn hình, chờ nói xong mới hiện |
 | Hình, âm | `actors/human_model/`, `tools/art/`, `tools/audio/` | 48 px = 1 m; mô hình khối; icon, chân dung, âm tạm dựng bằng script |
+| Build | `export_presets.cfg`, `.github/workflows/build.yml` | Windows và Linux; gắn tag `v*` trùng `config/version` thì GitHub xuất |
 | Debug, báo lỗi | `tools/debug_keys.gd`, `debug_console.gd`, `bug_report.gd` | Lệnh ở [kiem-thu.md](kiem-thu.md), mục 4 |
 
 ## 3. Muốn thêm thì làm thế nào
 
 - **Một con số, món đồ, công thức:** sửa `data/csv/`, chạy `run_import.gd`, rồi `test_gear_layout` nếu tên dài. Bảng mới: class có `@tool`, một dòng trong `TABS` của `csv_importer.gd` và `sheet.py`.
+- **Một biến cần lưu:** thêm vào `to_dict()`, `from_dict()` và `test_save`; đổi cấu trúc cũ thì tăng `SAVE_VERSION`, thêm hàm vào `MIGRATIONS` và file mẫu ([luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 6).
+- **Một cài đặt:** giá trị mặc định trong `settings.gd`, một dòng trong `settings_menu.gd`.
 - **Một nhiệm vụ:** `.tres` trong `data/quests/`, chạy importer để vào index; mẫu `qst_hd_thiet_ty.tres`. Cách viết: [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 1, 2.
 - **Một người nói chuyện:** dòng trong `npcs.csv`, scene kế thừa `npc.tscn`, file `.dialogue`, chân dung 48×48. `test_dialogue` tự soát mọi file thoại.
 - **Một rương, lối tắt, biển chỉ đường, vùng:** đặt scene trong `objects/` hoặc `AreaTrigger`, cho `uid` riêng.
@@ -49,13 +54,15 @@
 ## 4. Dễ vấp
 
 - **Đừng mở cửa sổ game bằng lệnh khi chưa hỏi:** 26/12 máy màn hình xanh đúng lúc đó. Dùng `--headless`.
-- Sửa `.dialogue` hay ảnh từ ngoài thì `--import` trước khi chạy bài thử. Font thiếu vài ký tự lạ (như ✓): `test_dialogue` soát chữ trong thoại và nhiệm vụ.
+- Sau `await` phải hỏi `is_inside_tree()`: người chơi có thể về màn hình chính giữa lúc chờ.
+- Dưới `--fixed-fps`, thời gian chơi vẫn đếm theo giờ thực. Bài thử dùng thư mục lưu riêng, đừng ghi vào `user://save_*` thật.
+- Hồ lô đầy khi tải phải rót **sau** khi Thiên Phú và ngọc bội đã tính lại lượt tối đa.
+- Sửa `.dialogue` hay ảnh từ ngoài thì `--import` trước khi chạy bài thử. Font thiếu vài ký tự lạ (như ✓): `test_dialogue` soát.
 - Đổi khu gọi từ nhịp vật lý (chạm biển, bấm tương tác) thì đóng băng người chơi bằng `call_deferred`.
 - Người chơi sống qua các khu: vật trong khu đã đổi gì trên họ (tốc độ, camera, nhạc) thì phải trả lại ở `_exit_tree()`. Khu vừa bỏ còn nghe signal thêm một nhịp, nên hỏi `is_inside_tree()`.
 - `kit.gd` giữ người chơi ở né thường; cần tải trọng thật thì `load_part()` trả về −1.
 - **Class dữ liệu mà importer nạp không được dính tới autoload**, kể cả gián tiếp. Thiếu `@tool` hoặc dùng mảng Packed thì bản xuất mất dữ liệu ([kien-truc.md](kien-truc.md), mục 10).
-- So với node đã bị xóa: `null != node` trả về `false`; nhớ `get_instance_id()`.
-- Thêm nút vào menu Tạm dừng hay Linh Đài thì sửa số lần bấm trong `test_menus`.
+- Thêm nút vào một menu thì sửa số lần bấm trong `test_menus`, `test_title`, `test_loop`.
 - Chỉ `TimeScale` được dừng game (QĐ-037). Chỗ nhận phím lúc game dừng phải bỏ qua khi `BugReport.is_open()`.
 - Hỏi phím bằng `Settings.pressed(event, action)`, đừng hỏi `event.is_action_pressed()`.
 - Đổi vách, khối, vật trong nhóm `navmesh_source` thì nướng lại navmesh.
@@ -63,17 +70,16 @@
 
 ## 5. Còn treo
 
-- **Chờ người dùng:** mục 3 của nhật ký [S6](nhat-ky/sprint-S06.md) (tự chơi, mời người chơi, cổng M1), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md), [S11](nhat-ky/sprint-S11.md).
-- **Có kết quả chơi thử:** chỉnh số theo [can-bang.md](can-bang.md), mục 6.3, xuất bản 0.1.1.
-- **Chờ duyệt:** QĐ-031 đến QĐ-041, QĐ-043 đến QĐ-045 và các dòng "(S4)" đến "(S11)" ở [quyet-dinh.md](quyet-dinh.md), mục 4.
-- **Còn trống:** mô tả vũ khí, giáp, pháp khí; `family` của Hà Bá. Phú Linh chưa tốn Hồn Thạch; hook của các Thiên Phú sau Liên Tú chưa nối.
+- **Chờ người dùng:** mục 3 của nhật ký [S6](nhat-ky/sprint-S06.md) (tự chơi, mời người chơi, cổng M1), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md), [S11](nhat-ky/sprint-S11.md), [S12](nhat-ky/sprint-S12.md) (có cổng M2).
+- **Có kết quả chơi thử:** chỉnh số theo [can-bang.md](can-bang.md), mục 6.3, xuất bản 0.2.1.
+- **Chờ duyệt:** QĐ-031 đến QĐ-041, QĐ-043 đến QĐ-047 và các dòng "(S4)" đến "(S12)" ở [quyet-dinh.md](quyet-dinh.md), mục 4; kế hoạch [sprint-gd3-gd4.md](sprint-gd3-gd4.md).
+- **Còn trống:** mô tả vũ khí, giáp, pháp khí; `family` của Hà Bá; tên người làm game ở màn Ghi công. Phú Linh chưa tốn Hồn Thạch; hook của các Thiên Phú sau Liên Tú chưa nối.
 - `test_shake_pixels` chưa chạy từ S7, vì cần cửa sổ game.
 
-## 6. Dành cho S12
+## 6. Dành cho sprint kế
 
-- **S12-01, lưu:** `QuestManager.to_dict()`, `from_dict()`, `ItemInstance.to_dict()`, `Inventory.load_array()` có sẵn; `GameState` chưa có cặp này, các biến cần ghi nằm ở đầu file. Cấu trúc file: [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 3. Tải xong thì `SceneManager.load_level(level, last_linh_dai)`. JSON trả số thực: `flags` có thể là số, `progress` phải đổi về `int`. Trước khi lưu thì gọi `LootDrop.claim_story()`: cờ boss đã bật mà Tinh Hạch còn nằm dưới đất thì mất hẳn.
-- **S12-02, cài đặt:** `settings.gd` đã có âm lượng, đồ họa, đổi phím, tắt rung; thiếu độ khó (theo ô lưu) và tốc độ game (qua `TimeScale`). Có thể thêm tốc độ chữ thoại.
-- **S12-03, menu:** luồng tạo nhân vật đã vào `main.tscn`; thêm "Tiếp tục", chọn ô lưu.
-- **S12-04, build:** cần remote và Actions trên GitHub, LFS tốn băng thông; hỏi trước khi bật. Bộ lọc xuất đã kèm giấy phép font và addon.
-- **S12-05, bản đồ:** `test_systems.tscn` đã đủ yêu cầu (2 Linh Đài, 7 chỗ quái, ba trạm, 3 nhiệm vụ); `test_sample_quests` đi trọn. Còn lại là đi vòng có lưu và tải.
-- Điểm hái hiếm và hàng bán có hạn đang đầy lại mỗi lần "Đánh lại Hà Bá"; có lưu game thì bỏ.
+- **Trước S13:** hai đợt chơi thử M1, M2 và S6-04 ([sprint-gd3-gd4.md](sprint-gd3-gd4.md), mục 2). Kế hoạch đó còn là đề xuất.
+- **Lệnh `sprint S13` chưa in được gì:** `context.gd` chỉ đọc `sprint-gd0-gd2.md`. Duyệt kế hoạch mới xong thì cho nó đọc thêm file kia, và thêm hàng S13 vào bảng ở `docs/README.md`, mục 3.
+- **S13-03, công cụ dựng khu:** mẫu khu là `test_systems.tscn`; sửa khối xong phải nướng lại navmesh.
+- **S13-04, nối khu:** `objects/` có sẵn biển chỉ đường; `SceneManager.load_level()` lo chuyển khu và tự lưu. Đổi tên hay dời file khu đã có trong save thì phải viết hàm chuyển đổi.
+- **Khu thật đầu tiên** thay `MainMenu.WORLD_SCENE` và cho nhân vật mới bắt đầu ở Trảm Tiên Đài.

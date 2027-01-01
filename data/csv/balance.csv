@@ -131,3 +131,8 @@ gather_commit_time,0.4,"Hái, đào: tới mốc này thì có đồ; né trư�
 gather_duration,0.6,"Cả động tác hái, đào"
 bestiary_marks,1;10;30,Vạn Thú Lục: số con phải hạ để mở mốc 1; 2; 3 (thiết kế)
 bestiary_bonus,0.05,Mở mốc 3 thì sát thương lên loài đó thêm chừng này phần (thiết kế)
+difficulty_enemy_damage,pham_nhan:0.7;tu_si:1;nghich_thien:1.4,"Độ khó: sát thương người chơi nhận vào, mọi nguồn, nhân chừng này (thiết kế)"
+difficulty_enemy_health,pham_nhan:1;tu_si:1;nghich_thien:1.4,Độ khó: Khí Huyết của địch nhân chừng này (thiết kế)
+difficulty_perfect_window,pham_nhan:2;tu_si:1;nghich_thien:1,Độ khó: cửa sổ Né Chuẩn nhân chừng này (thiết kế)
+difficulty_flask_cap,pham_nhan:10;tu_si:10;nghich_thien:6,Độ khó: lượt hồ lô nhiều nhất (thiết kế)
+difficulty_death_loss,pham_nhan:0;tu_si:1;nghich_thien:1,"Độ khó: chết thì rơi chừng này phần Linh Thạch đang mang; 0 là không rơi, Tàn Niệm cũ cũng còn (thiết kế)"

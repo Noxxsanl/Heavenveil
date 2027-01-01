@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi một chỗ mọi quyết định kỹ thuật và thiết kế đã chốt hoặc đang đề xuất, kèm lý do; danh sách câu hỏi cần chốt và hạn chốt.
 > **Dùng khi:** trước khi đổi một cách làm đã có; khi đặc tả có chỗ ghi "(đề xuất)"; đầu mỗi sprint, xem câu hỏi nào sắp tới hạn.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 **Trạng thái**
 
@@ -59,6 +59,8 @@
 | QĐ-043 | Nhân vật (tên, xuất thân, tín vật, bộ màu, thuộc tính, cảnh giới, Thiên Phú) nằm trong `GameState` và sống tới lúc tắt game. Chơi lại trận thì giữ nhân vật và Linh Thạch, chỉ khu và boss về như cũ. "Thí Luyện", "Đánh Hà Bá" luôn dùng Kiếm Khách mặc định, và nhân vật này về cấp 8 ở mỗi trận mới | S12 mới có lưu game; làm lại nhân vật sau mỗi lần thua thì không thử được lên cấp. Hai mục chơi thử của cổng M1 cần mọi người cùng một nhân vật thì số đo mới so được | Đề xuất (27/12/2026), đã làm ở S8 | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 |
 | QĐ-044 | Đột phá: chọn Thiên Phú xong mới đổi cảnh giới, cả hai trong một lượt. Đặc tả cũ đổi cảnh giới trước rồi mới mở màn chọn | Lùi lại giữa chừng thì chưa mất gì; không có lúc nào đã đột phá mà thiếu Thiên Phú, nên S12 không phải lưu trạng thái dở dang | Đề xuất (27/12/2026), đã làm ở S8 | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 6 |
 | QĐ-045 | Từ S9, Kiếm Khách mặc định của "Thí Luyện", "Đánh Hà Bá" né theo tải trọng thật, tức né nhanh (nặng 8 trên 54), và mang phép Phi Tiêu Phù thay Hỏa Phù. Người chơi thử của cổng M1 vẫn dùng bản 0.1.0: né thường, có Hỏa Phù | Đặc tả tính kiểu né theo đồ đang mặc, và Hỏa Phù cần Ngộ Tính 12 mà Kiếm Khách chỉ có 9. Số đo của cổng M1 vì thế chỉ so được trong bản 0.1.0; muốn đo trên bản mới thì cho nhân vật mặc định mặc thêm giáp để về né thường | Đề xuất (27/12/2026), đã làm ở S9 | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 2, 3 |
+| QĐ-046 | Ba ô lưu, mỗi ô một nhân vật, game tự lưu, không có nút lưu tay. Chỉ ván chơi bắt đầu từ một ô mới được ghi: Thí Luyện, Đánh Hà Bá và cảnh mở thẳng từ Godot không lưu gì | Cho lưu tay thì tải lại là xóa được cái chết, luật Tàn Niệm mất nghĩa. Hai mục chơi thử phải cho mọi người cùng một nhân vật (QĐ-043), ghi vào ô thì lẫn với nhân vật thật | Đề xuất (01/01/2027), đã làm ở S12 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 1 |
+| QĐ-047 | GitHub Actions chỉ chạy khi gắn tag `v*` hoặc bấm tay; tag phải trùng `config/version`; file build nằm ở artifact 14 ngày, không tự tạo trang phát hành công khai | Mỗi lượt tải hết file LFS, tính vào hạn mức của tài khoản. Đưa game ra công khai là việc bạn tự quyết từng lần | Đề xuất (01/01/2027), đã làm ở S12, chưa chạy thật trên GitHub | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 9 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -121,6 +123,8 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S8-04 | Menu Linh Đài có mục "Đột phá" | Mục này cần Tinh Hạch trong túi đồ nên vào menu ở S9; S8 thử bằng lệnh console `breakthrough` |
 | S9-02, S9-04 | Ô trang bị; đổi vũ khí | Thêm: ô vũ khí đang cầm để trống thì đánh tay không, có bộ đòn `tay` (QĐ-042) |
 | S10-02 | Đan, túi Linh Thạch làm ở S10 | Class `ConsumableData` và bốn món đầu làm từ S9, để vòng chọn có đan mà thử |
+| S12-01 | Tự lưu khi nghỉ Linh Đài | Lưu cả khi sang khu, chết, nhặt Tàn Niệm, hạ boss, xong nhiệm vụ, rời game (QĐ-046) |
+| S12-02 | Độ khó nằm trong cài đặt | Độ khó theo từng nhân vật, lưu trong ô lưu; chọn lúc tạo nhân vật, đổi trong màn Cài đặt |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -275,7 +279,15 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 10, 15 | Đồ rơi chạm là nhặt; bảng rơi có cột `group`, mỗi nhóm rơi tối đa một món | Bấm Tương tác để nhặt |
 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 9 | Truyền tống chỉ từ Linh Đài, đến nơi tính như đã nghỉ | Không tính là nghỉ |
 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 13 | Không bỏ được nhiệm vụ chủ tuyến; HUD theo dõi một nhiệm vụ | Theo dõi nhiều nhiệm vụ |
-| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 1, 11 | Mỗi ô lưu một nhân vật, chỉ tự lưu; độ khó theo ô lưu | Lưu tay nhiều bản; độ khó chung |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 1, 11 (S12) | Mỗi ô lưu một nhân vật, chỉ tự lưu (QĐ-046); độ khó theo ô lưu, chọn ở trang Xem lại, mặc định Tu Sĩ | Lưu tay nhiều bản; độ khó chung |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 1 (S12) | Tắt game lúc đang ngã thì Linh Thạch rơi luôn; vật phẩm truyện còn nằm dưới đất thì tải lại là có sẵn trong túi | Tắt kịp thì giữ được Linh Thạch; món rơi nằm lại đúng chỗ |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (S12) | Tốc độ game 70–100% chỉ làm chậm trận đánh, menu và âm thanh giữ nguyên; màn Cài đặt chia hai cột | Làm chậm cả menu |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 7 (S12) | Không có thanh tốc độ chữ thoại: bấm một lần đã hiện hết câu | Thêm một dòng trong Cài đặt |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 8 (S12) | Thí Luyện, Đánh Hà Bá ở lại màn hình chính tới khi xong đợt chơi thử M1 | Bỏ khỏi bản 0.2.x; chỉ để trong bản debug |
+| [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 8 (S12) | Màn Ghi công chưa ghi tên người làm game: bạn cho biết muốn ghi tên gì | Để trống; dùng tên nhóm |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 14 (S12) | Tay cầm rung cùng lúc và cùng độ mạnh với màn hình, chỉ khi đang chơi bằng tay cầm | Mỗi sự kiện một kiểu rung riêng |
+| [du-lieu.md](du-lieu.md), mục 5.11 (S12) | Đổi độ khó giữa trận thì Khí Huyết của địch đổi theo, giữ nguyên tỉ lệ máu còn lại; "sát thương địch gây" tính cả nước dâng của Hà Bá | Chỉ áp cho quái sinh ra sau đó |
+| [phong-cach-art.md](phong-cach-art.md) (S12) | Biểu tượng lưu là một thẻ ngọc giản 48×48 vẽ bằng script, là bản tạm | Vẽ tay (Giai đoạn 3) |
 | [du-lieu.md](du-lieu.md), mục 5 và 7 | Mọi con số không có trong tài liệu thiết kế là bản v0, chỉnh qua playtest | — |
 
 ## 5. Thêm một quyết định

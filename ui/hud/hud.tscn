@@ -14,6 +14,8 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_dot_pha.wav" id="12_realm"]
 [ext_resource type="Script" path="res://ui/hud/pickup_list.gd" id="13_pickups"]
 [ext_resource type="Script" path="res://ui/quest/quest_tracker.gd" id="14_tracker"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_luu.png" id="15_save"]
+[ext_resource type="Script" path="res://ui/hud/fps_label.gd" id="16_fps"]
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
 offsets = PackedFloat32Array(0.45, 0.72, 1)
@@ -405,9 +407,9 @@ modulate = Color(1, 1, 1, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -400.0
+offset_left = -640.0
 offset_top = 168.0
-offset_right = 400.0
+offset_right = 640.0
 offset_bottom = 232.0
 grow_horizontal = 2
 mouse_filter = 2
@@ -416,6 +418,41 @@ theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
 theme_override_constants/outline_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SaveIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -196.0
+offset_right = -32.0
+offset_bottom = -148.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("15_save")
+expand_mode = 1
+
+[node name="Fps" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 2.0
+offset_right = -32.0
+offset_bottom = 28.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.122, 0.094, 0.114, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 2
+script = ExtResource("16_fps")
 
 [node name="LevelUpSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true

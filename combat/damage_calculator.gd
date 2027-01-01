@@ -9,8 +9,8 @@ static func after_defense(raw: float, defense: float) -> float:
 	return raw * raw / (raw + maxf(defense, 0.0))
 
 
-## Hệ tính riêng ở apply_element(), hệ số của trang bị và Thiên Phú ở apply_multipliers(). Độ khó thêm vào
-## khi có cài đặt độ khó (S12).
+## Hệ tính riêng ở apply_element(), hệ số của trang bị và Thiên Phú ở apply_multipliers(). Độ khó nằm sẵn trong
+## phần sát thương người chơi nhận vào (Hurtbox.damage_taken_mult).
 ## charge: phần tụ lực 0..1, chỉ có tác dụng với đòn tụ lực được.
 static func compute(
 		attack: AttackData, attack_power: float, defense: float, charge := 0.0

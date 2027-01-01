@@ -29,17 +29,21 @@ func _ready() -> void:
 	# File riêng của lượt chạy này: không đọc, không ghi vào cài đặt thật trên máy
 	DirAccess.remove_absolute(settings_path())
 	Settings.use_file(settings_path())
+	# TimeScale đã đọc cài đặt thật lúc khởi động
+	TimeScale.base_time_scale = 1.0
+	SaveManager.use_folder(save_folder())
 	Trial.folder = "user://playtest_thu_%d" % OS.get_process_id()
 	_go.call_deferred()
 
 
 ## Cảnh đang thử rời cây trước node này, nên tới đây sổ ghi của nó đã viết xong.
 func _exit_tree() -> void:
-	if not DirAccess.dir_exists_absolute(Trial.folder):
-		return
-	for file: String in DirAccess.get_files_at(Trial.folder):
-		DirAccess.remove_absolute(Trial.folder.path_join(file))
-	DirAccess.remove_absolute(Trial.folder)
+	for folder: String in [Trial.folder, save_folder()]:
+		if not DirAccess.dir_exists_absolute(folder):
+			continue
+		for file: String in DirAccess.get_files_at(folder):
+			DirAccess.remove_absolute(folder.path_join(file))
+		DirAccess.remove_absolute(folder)
 
 
 func _process(_delta: float) -> void:
@@ -60,6 +64,11 @@ func quit(code: int) -> void:
 
 func settings_path() -> String:
 	return "user://settings_thu_%d.cfg" % OS.get_process_id()
+
+
+## Nơi để ô lưu của lượt chạy này.
+func save_folder() -> String:
+	return "user://save_thu_%d" % OS.get_process_id()
 
 
 func _go() -> void:
@@ -167,6 +176,25 @@ func wait_until(condition: Callable, limit := 1200) -> bool:
 		await physics_frame
 	print("  (chờ quá %d nhịp, trạng thái %s)" % [limit, state()])
 	return false
+
+
+## Như wait_until() nhưng đếm theo khung hình, và dùng được cả lúc cảnh đang đổi, chưa có người chơi.
+func wait_scene(condition: Callable) -> void:
+	for i: int in 900:
+		if condition.call():
+			return
+		await process_frame
+	check(false, "chờ cảnh mới mãi không được")
+
+
+## Chờ main.tscn mới mở xong, rồi lấy lại arena và player.
+func wait_main() -> void:
+	var old := arena.get_instance_id() if is_instance_valid(arena) else 0
+	await wait_scene(func() -> bool:
+		return SceneManager.in_main() and not is_instance_id_valid(old) and get_tree().current_scene is Main)
+	arena = get_tree().current_scene
+	player = (arena as Main).player
+	await ticks(5)
 
 
 func reset_player(at := Vector3.ZERO, facing := Vector3.ZERO) -> void:

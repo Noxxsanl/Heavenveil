@@ -2,30 +2,33 @@
 
 > **Phạm vi:** S12 (SaveManager, cài đặt, menu chính và tạm dừng, GitHub Actions). Phần đổi phím bắt đầu từ S6.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "UI / UX" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S6 và S12; [kien-truc.md](../kien-truc.md), mục 4 và 14.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Ô lưu và thời điểm lưu
 
-- **3 ô lưu, mỗi ô một nhân vật** (đề xuất). Không có nút lưu tay: game tự lưu vào ô đang chơi, như các game cùng thể loại.
-- **Tự lưu khi:** nghỉ ở Linh Đài hoặc truyền tống tới; chuyển khu; chết (sau khi đã tạo Tàn Niệm); nhặt Tàn Niệm; hạ boss; xong một nhiệm vụ; về menu chính hoặc thoát game từ menu tạm dừng.
-- Lưu ngay sau khi chết để không lách được luật Tàn Niệm bằng cách tắt game rồi tải lại.
-- **Tải lại** luôn đặt người chơi ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (hồi đầy, quái hồi sinh). Không lưu vị trí, máu hiện tại hay trạng thái quái. Thoát giữa trận boss thì boss đánh lại từ đầu.
-- Khi đang ghi file, HUD hiện biểu tượng lưu (phát `game_saved(slot)` khi xong).
-- **Bản debug:** F5 lưu nhanh và F9 tải nhanh dùng file riêng `user://save_debug.json`, không đụng tới 3 ô thật ([kiem-thu.md](../kiem-thu.md), mục 4).
+- **3 ô lưu, mỗi ô một nhân vật** (đề xuất (S12)). Không có nút lưu tay: game tự lưu vào ô đang chơi, như các game cùng thể loại.
+- **Tự lưu khi:** nghỉ ở Linh Đài hoặc truyền tống tới; chuyển khu; chết (sau khi đã tạo Tàn Niệm); nhặt Tàn Niệm; hạ boss; xong một nhiệm vụ; vừa tạo xong nhân vật; về menu chính hoặc thoát game từ menu tạm dừng; đóng cửa sổ bằng nút X hay Alt+F4.
+- Nhiều mốc trùng một khung hình thì chỉ ghi một lần, ở cuối khung hình, khi mọi hệ thống đã phản ứng xong.
+- **Chỉ ván chơi từ một ô lưu mới được ghi.** Thí Luyện, Đánh Hà Bá và các cảnh mở thẳng từ Godot không thuộc ô nào, nên không lưu gì; menu tạm dừng nói rõ điều này.
+- Lưu ngay sau khi chết để không lách được luật Tàn Niệm bằng cách tắt game rồi tải lại. Tắt game giữa lúc đang ngã thì Linh Thạch rơi luôn trước khi ghi.
+- **Tải lại** luôn đặt người chơi ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (hồi đầy, quái hồi sinh). Không lưu vị trí, máu hiện tại hay trạng thái quái. Thoát giữa trận boss thì boss đánh lại từ đầu. Chưa nghỉ ở đâu thì về đầu khu.
+- Vật phẩm truyện còn nằm dưới đất lúc lưu (`pending_items`) thì tải lại là có sẵn trong túi, vì boss đã hạ không rơi lại lần nữa (đề xuất (S12)).
+- Ghi xong thì phát `game_saved(slot)`, HUD hiện biểu tượng ngọc giản ở góc phải dưới trong 0,8 giây rồi tan. Không ghi được thì phát `save_failed(slot)`, HUD báo "Không lưu được game"; rời game từ menu tạm dừng mà lưu hỏng thì menu báo và chờ bấm thêm lần nữa mới rời.
+- **Bản debug:** F5 lưu nhanh và F9 tải nhanh dùng file riêng `user://save_debug.json`, không đụng tới 3 ô thật: chơi tiếp trên bản tải nhanh thì không tự lưu ([kiem-thu.md](../kiem-thu.md), mục 4).
 
 ## 2. Những gì được lưu
 
 | Nhóm | Nội dung |
 |---|---|
 | Nhân vật | Tên, xuất thân, tín vật, bộ màu, 8 thuộc tính (không lưu cấp, vì cấp tính từ thuộc tính), cảnh giới, Thiên Phú đã chọn |
-| Trang bị | Ô trang bị (theo `uid`), vũ khí đang cầm, phép trong Tâm Khiếu, 8 ô vòng chọn (theo ID), hồ lô (lượt tối đa, số Linh Lộ đã dùng, 2 dược dẫn) |
+| Trang bị | Ô trang bị (theo `uid`), vũ khí đang cầm, phép trong Tâm Khiếu, 8 ô vòng chọn (theo ID) và ô đang chọn, hồ lô (lượt tối đa, số Linh Lộ đã dùng, 2 dược dẫn) |
 | Tài sản | Linh Thạch đang mang, túi đồ, `next_item_uid` |
-| Thế giới | Linh Đài đã thắp và Linh Đài nghỉ gần nhất, Tàn Niệm (level, vị trí, số Linh Thạch), cờ (rương, lối tắt, boss, huynh đệ, cờ truyện), điểm thu thập tạm, hàng còn lại của người bán, Vạn Thú Lục |
+| Thế giới | Linh Đài đã thắp và Linh Đài nghỉ gần nhất, Tàn Niệm (level, vị trí, số Linh Thạch), cờ (rương, lối tắt, boss, huynh đệ, cờ truyện), điểm thu thập tạm, hàng còn lại của người bán, Vạn Thú Lục, vật phẩm truyện còn nằm dưới đất |
 | Con đường | Đạo Tâm, Dị Hóa, danh vọng, các lựa chọn đã chọn |
 | Nhiệm vụ | Trạng thái, bước, tiến độ từng mục tiêu; nhiệm vụ đang theo dõi |
 | Khác | Độ khó, thời gian chơi, phiên bản game lúc lưu, thời điểm lưu |
 
-Độ khó lưu theo ô lưu, không nằm trong cài đặt chung: mỗi nhân vật một độ khó, đổi được trong menu Cài đặt khi đang chơi.
+Độ khó lưu theo ô lưu, không nằm trong cài đặt chung: mỗi nhân vật một độ khó, chọn ở trang Xem lại lúc tạo nhân vật, đổi được trong menu Cài đặt khi đang chơi (đề xuất (S12)). Ba mức và các số của chúng: [chien-dau.md](chien-dau.md) và [du-lieu.md](../du-lieu.md), các khóa `difficulty_*`.
 
 ## 3. Cấu trúc file
 
@@ -51,6 +54,7 @@
 		"active_weapon": 1,
 		"spells": ["spl_hoa_phu"],
 		"radial": ["spl_hoa_phu", "tool_dinh_than_phu", "con_hoi_xuan_dan", "", "", "", "", ""],
+		"radial_index": 0,
 		"flask": {"fruits": 1, "potency": 0, "additives": ["add_cuong_luc", ""]}
 	},
 	"inventory": [
@@ -76,12 +80,14 @@
 		"qst_chinh_h1_go_hoang": {"state": "completed", "stage": "", "progress": []},
 		"qst_hd_thiet_ty": {"state": "active", "stage": "s2", "progress": [2]}
 	},
-	"tracked_quest": "qst_hd_thiet_ty"
+	"tracked_quest": "qst_hd_thiet_ty",
+	"pending_items": {}
 }
 ```
 
 - `-1` là ô trống. Không có Tàn Niệm thì `"tan_niem": null`.
 - `flask.fruits` là số Linh Quả Tử đã dùng. Số lượt tối đa không lưu: nó bằng `flask_start` cộng số quả, cộng Thiên Phú và ngọc bội, tính lại khi tải (S8).
+- `pending_items` là ID → số lượng của vật phẩm truyện đang nằm dưới đất.
 - Dược dẫn còn hay hết tác dụng trong lần nghỉ này (`GameState.additives_ready`) không lưu, vì tải lại tính như một lần nghỉ (S10).
 - Món không gộp chồng ghi đủ trường; món gộp chồng chỉ cần `uid`, `id`, `count` (và `grade` nếu là đan có chất lượng).
 
@@ -89,36 +95,27 @@
 
 - Ghi bằng `JSON.stringify(data, "\t")` để mở ra đọc được khi debug; file chỉ vài chục KB.
 - `JSON.parse_string()` trả mọi số về kiểu `float`: số nguyên (thuộc tính, số lượng, `uid`) phải đổi lại bằng `int()`.
+- Ghi không sắp lại khóa (`sort_keys` là `false`), vì nhật ký xếp nhiệm vụ theo thứ tự nhận.
 - `StringName` ghi thành chuỗi, đọc lại thì đổi `StringName(...)`. `Vector3` ghi thành mảng `[x, y, z]`.
-- Đọc mọi trường bằng `.get(khóa, mặc_định)`, để thêm trường mới không làm vỡ save cũ.
+- Đọc mọi trường qua `SaveReader` (`data/classes/save_reader.gd`): thiếu khóa, sai kiểu, NaN hay số quá lớn đều thành giá trị mặc định, để thêm trường mới không làm vỡ save cũ và file sửa tay không làm văng game.
+- ID không còn trong game (vật phẩm, phép, nhiệm vụ, Thiên Phú) thì bỏ qua món đó, không bỏ cả file.
 - Đường dẫn level ghi dạng `res://…`. Đổi tên hay chuyển file level đã có trong save thì phải viết chuyển đổi (mục 6).
 
 ## 5. Ghi an toàn và đọc lại
 
-Ghi qua file tạm để mất điện hay game treo giữa lúc ghi không làm hỏng save:
+Ghi qua file tạm để mất điện hay game treo giữa lúc ghi không làm hỏng save. `SaveManager._write_file()` làm theo thứ tự:
 
-```gdscript
-# autoload/save_manager.gd (rút gọn)
-func _write_slot(path: String, data: Dictionary) -> Error:
-	var tmp := path + ".tmp"
-	var bak := path + ".bak"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return FileAccess.get_open_error()
-	f.store_string(JSON.stringify(data, "\t"))
-	f.close()
-	# Đọc lại file tạm; hỏng thì giữ nguyên save cũ
-	if JSON.parse_string(FileAccess.get_file_as_string(tmp)) == null:
-		return ERR_FILE_CORRUPT
-	var dir := DirAccess.open("user://")
-	if dir.file_exists(bak.get_file()):
-		dir.remove(bak.get_file())
-	if dir.file_exists(path.get_file()):
-		dir.rename(path.get_file(), bak.get_file())
-	return dir.rename(tmp.get_file(), path.get_file())
-```
+1. Còn file `.tmp` nguyên vẹn từ lần ghi trước (bị ngắt ngay trước bước đổi tên) thì đổi tên nốt cho nó.
+2. Ghi `save_N.json.tmp`, đóng, đọc lại. Hỏng thì xóa file tạm, giữ nguyên save cũ, báo lỗi.
+3. Xóa `.bak` cũ, đổi `save_N.json` thành `.bak`.
+4. Đổi `.tmp` thành `save_N.json`.
 
-**Thứ tự khi tải một ô:** `save_N.json` → nếu thiếu hoặc hỏng thì `save_N.json.tmp` → rồi `save_N.json.bak`. Cả ba đều hỏng thì báo "Không đọc được ô lưu N", đổi tên file hỏng thành `.corrupt` và **không** ghi đè.
+Dừng ở bước nào thì trên đĩa vẫn còn ít nhất một file tốt.
+
+**Thứ tự khi đọc một ô:** `save_N.json.tmp` nếu còn nguyên vẹn (chỉ có khi lần ghi cuối bị ngắt trước bước 4, nên nó mới nhất) → `save_N.json` → `save_N.json.bak`.
+
+- Phải dùng `.bak` thì file chính hỏng được đổi tên thành `save_N.json.corruptM`, và HUD báo "Bản lưu mới nhất bị hỏng, đã dùng bản trước đó".
+- Cả ba đều hỏng thì ô ghi "Không đọc được", không tải được; các file hỏng được giữ lại với đuôi `.corruptM`, không bao giờ bị ghi đè.
 
 Trên Windows, `user://` là `%APPDATA%\Heavenveil\` nhờ cài đặt Custom User Dir ([SETUP.md](../SETUP.md), mục 10.5).
 
@@ -127,25 +124,13 @@ Trên Windows, `user://` là `%APPDATA%\Heavenveil\` nhờ cài đặt Custom Us
 - Mỗi lần đổi cấu trúc save (đổi tên, đổi kiểu, đổi nghĩa hoặc xóa một trường; đổi ID đã có trong save) thì tăng `SAVE_VERSION` và viết hàm chuyển đổi **trong cùng commit** (định nghĩa "xong" của kế hoạch sprint).
 - Chỉ thêm trường mới có giá trị mặc định thì không cần tăng.
 - Không bao giờ xóa hàm chuyển đổi cũ. Mỗi phiên bản save giữ một file mẫu trong `tests/fixtures/save_v<N>.json`; test tự động tải từng file mẫu, chuyển lên bản mới nhất rồi kiểm tra ([kiem-thu.md](../kiem-thu.md), mục 2).
-- Save mới hơn game (người chơi mở bằng bản cũ hơn) thì từ chối tải, báo cần cập nhật game.
+- Save mới hơn game (người chơi mở bằng bản cũ hơn) thì từ chối tải, báo cần cập nhật game. Xóa hay ghi đè ô đó thì file chỉ bị đổi tên thành `.corruptM`, vì nhân vật bên trong vẫn còn nguyên vẹn.
+
+Hàm chuyển đổi khai trong bảng `SaveManager.MIGRATIONS` (số bản → tên hàm nhận và trả về từ điển). Bản 1 chưa có hàm nào. Khi có bản 2:
 
 ```gdscript
-# Ví dụ khi đã có bản 2
 const SAVE_VERSION := 2
-
-
-func migrate(data: Dictionary) -> Dictionary:
-	var v := int(data.get("save_version", 1))
-	while v < SAVE_VERSION:
-		match v:
-			1:
-				data = _migrate_1_to_2(data)
-			_:
-				push_error("Thiếu hàm chuyển đổi save từ bản %d" % v)
-				return {}
-		v += 1
-		data["save_version"] = v
-	return data
+const MIGRATIONS: Dictionary[int, StringName] = {1: &"_migrate_1_to_2"}
 
 
 # Ví dụ: bản 2 tách Linh Thạch đang mang khỏi Linh Thạch gửi Tiền Trang (Giai đoạn 4a)
@@ -177,11 +162,13 @@ func _migrate_1_to_2(data: Dictionary) -> Dictionary:
 | `gameplay` | `language` | `vi` | `vi` |
 | `input` | tên hành động | danh sách phím (dạng từ điển, xem dưới) | không có khóa = phím mặc định |
 
-- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`; `radial_toggle` làm ở S9. **Để S12-02:** `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `language`.
+- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`; `radial_toggle` làm ở S9; `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `language` làm ở S12. `language` chỉ có một giá trị nên chưa có dòng nào trong menu.
+- **Màn Cài đặt** chia hai cột: trái là âm thanh và hình ảnh, phải là lối chơi. Dòng Độ khó chỉ hiện khi đang chơi một nhân vật.
+- `show_fps` hiện số FPS ở góc phải trên. `button_prompts` tắt thì HUD bỏ chữ nhắc phím ở các ô hành động và dòng gợi ý điều khiển; chữ nhắc cạnh vật ("Nói chuyện", "Mở") vẫn còn vì đó là nội dung, không phải gợi ý.
 - `window_mode` là `windowed` thì cửa sổ bằng 85% màn hình, đặt ở giữa. Chạy bản build với `-- --windowed` thì giữ nguyên cửa sổ, để thử và đo FPS; chạy từ Godot cũng vậy.
 - Giao diện tự phóng theo cửa sổ: từ 1080p trở lên theo nấc nửa lần, vì font pixel chỉ nét ở bội số của 12; nhỏ hơn thì thu vừa khít, không dưới 0,5 lần.
 - Âm lượng: `AudioServer.set_bus_volume_db(bus, linear_to_db(v / 100.0))`; 0 thì tắt tiếng bus.
-- Tốc độ game: `TimeScale.base_time_scale = game_speed / 100.0` ([kien-truc.md](../kien-truc.md), mục 9).
+- Tốc độ game: `TimeScale.base_time_scale = game_speed / 100.0`, chỉ làm chậm trận đánh; menu và âm thanh giữ tốc độ thường ([kien-truc.md](../kien-truc.md), mục 9).
 - **Thứ tự áp:** `Settings` (autoload thứ 3) chỉ đọc file và áp phần của nó (Input Map, cửa sổ). `TimeScale` và `AudioManager` đứng sau nên tự đọc `Settings` trong `_ready()` và nghe `settings_changed`.
 
 **Đổi phím** (bắt đầu từ S6-05): giữ cách làm trong ghi chú S6 (chỉ xóa phím cùng loại thiết bị). Lưu từng phím dạng từ điển, chỉ lưu hành động đã đổi:
@@ -214,16 +201,17 @@ func _event_to_dict(e: InputEvent) -> Dictionary:
 |---|---|
 | Tiếp tục | Tải ô chơi gần nhất; ẩn nếu chưa có ô nào |
 | Chơi mới | Chọn ô trống → màn tạo nhân vật. Hết ô thì hỏi ghi đè ô nào, xác nhận 2 lần |
-| Tải | 3 ô: tên, xuất thân, cấp, cảnh giới, thời gian chơi, ngày lưu; có nút xóa ô (xác nhận 2 lần) |
+| Tải | 3 ô: tên, xuất thân, cấp, cảnh giới, độ khó, thời gian chơi, ngày lưu; có nút xóa ô (xác nhận 2 lần). Ẩn nếu chưa có ô nào |
+| Thí Luyện, Đánh Hà Bá | Hai cảnh chơi thử từ S6, dùng nhân vật mặc định, không lưu (đề xuất (S12)) |
 | Cài đặt | Mục 7 |
-| Ghi công | Nội dung [CREDITS.md](../../CREDITS.md), kèm giấy phép của Godot (bắt buộc) |
+| Ghi công | Các mục đã dùng trong [CREDITS.md](../../CREDITS.md), văn bản giấy phép của font, âm thanh và addon, giấy phép của Godot cùng các thư viện của nó (bắt buộc) |
 | Thoát | |
 
 Góc màn hình hiện phiên bản game (`application/config/version`).
 
-**Bản S6** (`ui/menus/main_menu.tscn`, là cảnh chính của dự án tới khi có `main.tscn`): Thí Luyện, Đánh Hà Bá, Cài đặt, Thoát game; vào cảnh nào cũng như người chơi mới. S12 thay bằng bảng trên.
+**Luồng chơi mới:** chọn ô → (ô đang có người thì hỏi hai lần) → tạo nhân vật → bấm Bắt đầu mới ghi vào ô. Bỏ ngang lúc đang tạo thì nhân vật cũ trong ô còn nguyên. Câu hỏi nào cũng đặt con trỏ sẵn ở "Thôi".
 
-**Menu tạm dừng** — `pause` mở, dừng game bằng `TimeScale.hold_pause()`; các menu kế thừa `GameMenu`, chạy cả khi game dừng. Không mở được lúc đang nghỉ ở Linh Đài hoặc đã chết. S6 đã có Tiếp tục, Cài đặt, Về màn hình chính, Thoát game, chưa tự lưu.
+**Menu tạm dừng** — `pause` mở, dừng game bằng `TimeScale.hold_pause()`; các menu kế thừa `GameMenu`, chạy cả khi game dừng. Không mở được lúc đang nghỉ ở Linh Đài hoặc đã chết. Dòng cuối menu nói game có tự lưu khi rời đi hay không.
 
 | Mục | Từ sprint |
 |---|---|
@@ -239,70 +227,33 @@ Góc màn hình hiện phiên bản game (`application/config/version`).
 
 Gắn tag `v*` (ví dụ `v0.2.0`, [kiem-thu.md](../kiem-thu.md), mục 9) thì GitHub Actions xuất bản Windows và Linux.
 
-```yaml
-# .github/workflows/build.yml
-name: build
-on:
-  push:
-    tags: ["v*"]
-  workflow_dispatch:
+File: [.github/workflows/build.yml](../../.github/workflows/build.yml). Các bước:
 
-env:
-  GODOT_VERSION: "4.x.y"   # đúng phiên bản ở SETUP.md, mục 15
-  GODOT_CHANNEL: "stable"
-
-jobs:
-  export:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      - name: Tải Godot và export templates
-        run: |
-          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-${GODOT_CHANNEL}"
-          name="Godot_v${GODOT_VERSION}-${GODOT_CHANNEL}"
-          wget -q "$base/${name}_linux.x86_64.zip" "$base/${name}_export_templates.tpz"
-          unzip -q "${name}_linux.x86_64.zip"
-          mv "${name}_linux.x86_64" godot
-          tpl="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_CHANNEL}"
-          mkdir -p "$tpl"
-          unzip -q "${name}_export_templates.tpz"
-          mv templates/* "$tpl/"
-
-      - name: Nhập asset
-        run: ./godot --headless --import
-
-      - name: Xuất Windows và Linux
-        run: |
-          mkdir -p build/windows build/linux
-          ./godot --headless --export-release "Windows Desktop" build/windows/Heavenveil.exe
-          ./godot --headless --export-release "Linux" build/linux/Heavenveil.x86_64
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: build-${{ github.ref_name }}
-          path: build/
-```
+1. Lấy mã nguồn kèm file LFS (`actions/checkout@v7`).
+2. Gắn tag mà tag khác `v` + `config/version` trong `project.godot` thì dừng, để số phiên bản trong game luôn đúng với tên bản phát hành.
+3. Tải Godot và export templates đúng bản 4.8-stable từ trang phát hành chính thức, so SHA512 rồi mới dùng.
+4. Nhập asset hai lần: lần đầu theme nạp trước font nên có vài dòng lỗi, lần hai thì sạch.
+5. Xuất Windows và Linux.
+6. Chạy thử bản Linux 300 khung hình bằng `--headless`; văng hoặc có lỗi script thì cả lượt hỏng.
+7. Gửi hai artifact (Windows, Linux), giữ 14 ngày.
 
 - Tên preset (`"Windows Desktop"`, `"Linux"`) phải trùng tên trong `export_presets.cfg`, và file này phải được commit ([SETUP.md](../SETUP.md), mục 10.3).
 - `--import` có từ Godot 4.3. Phiên bản Godot trong workflow phải đúng bản dùng trên máy.
 - Mỗi lần chạy, workflow tải file LFS về, tính vào hạn mức băng thông LFS của GitHub: chỉ chạy khi gắn tag hoặc bấm tay, không chạy mỗi lần push.
-- Đổi icon file `.exe` khi xuất từ Linux cần công cụ rcedit; để Giai đoạn 3. Bản macOS cũng để Giai đoạn 3.
+- Đổi icon file `.exe`: để Giai đoạn 3. Bản macOS cũng để Giai đoạn 3.
 - Chạy test trong CI là tùy chọn: mỗi bài là một lệnh Godot `--headless`, mã thoát 0 là đạt ([kiem-thu.md](../kiem-thu.md), mục 2).
 
 ## 10. Chỉ tiêu chấp nhận
 
-Ngoài checklist cổng M2 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
+Ngoài checklist cổng M2 trong [kế hoạch sprint](../sprint-gd0-gd2.md). Trong ngoặc là bài thử tự động kiểm ý đó:
 
-- [ ] Lưu, thoát, tải lại: mọi thứ ở bảng mục 2 giữ đúng; người chơi ở Linh Đài nghỉ gần nhất.
-- [ ] Chết rồi tắt game ngay, mở lại: Tàn Niệm vẫn nằm đúng chỗ, Linh Thạch đang mang là 0.
-- [ ] Giả lập treo giữa lúc ghi (dừng sau bước ghi file tạm): lần mở sau vẫn tải được bản mới nhất còn nguyên vẹn.
-- [ ] Sửa hỏng `save_1.json` bằng tay: game tải được từ `.bak` và báo cho người chơi.
-- [ ] File mẫu `tests/fixtures/save_v1.json` tải được.
-- [ ] Đổi phím, âm lượng, tốc độ game rồi khởi động lại: giữ nguyên.
-- [ ] Gắn tag mới → GitHub Actions có artifact Windows và Linux chạy được.
+- [x] Lưu, thoát, tải lại: mọi thứ ở bảng mục 2 giữ đúng; người chơi ở Linh Đài nghỉ gần nhất (`test_save`, `test_loop`).
+- [x] Chết rồi tắt game ngay, mở lại: Tàn Niệm vẫn nằm đúng chỗ, Linh Thạch đang mang là 0 (`test_save`, `test_loop`).
+- [x] Giả lập treo giữa lúc ghi, ở từng bước: lần mở sau vẫn tải được bản mới nhất còn nguyên vẹn (`test_save`).
+- [x] Làm hỏng `save_1.json`: game tải được từ `.bak` và báo cho người chơi (`test_save`).
+- [x] File mẫu `tests/fixtures/save_v1.json` tải được (`test_save`).
+- [x] Đổi phím, âm lượng, tốc độ game rồi khởi động lại: giữ nguyên (`test_settings`, `test_difficulty`).
+- [ ] Gắn tag mới → GitHub Actions có artifact Windows và Linux chạy được. Chưa chạy thật: cần push và gắn tag.
 
 ## 11. Câu hỏi mở
 

@@ -95,7 +95,7 @@ func _act(entry: Variant) -> String:
 
 ## Công, cấp, phẩm, bậc ăn theo: trước và sau khi nâng.
 func _preview(item: ItemInstance, enhance: int, grade: int) -> void:
-	var after := ItemInstance.from_dict(item.to_dict())
+	var after := ItemInstance.from_dict(SaveReader.new(item.to_dict()))
 	after.enhance = enhance
 	after.grade = grade
 	var weapon := item.data() as WeaponData

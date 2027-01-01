@@ -30,7 +30,7 @@ func add(item: ItemData, amount := 1, grade := -1) -> int:
 	if item.is_stackable():
 		for stack: ItemInstance in items:
 			if stack.data_id == item.id and stack.grade == final_grade:
-				var moved := mini(left, item.max_stack - stack.count)
+				var moved := clampi(item.max_stack - stack.count, 0, left)
 				stack.count += moved
 				left -= moved
 	while left > 0:
@@ -144,9 +144,9 @@ func to_array() -> Array[Dictionary]:
 ## Đọc lại từ file lưu; món không còn dữ liệu thì bỏ qua.
 func load_array(saved: Array, saved_next_uid: int) -> void:
 	clear()
-	for entry: Dictionary in saved:
-		var instance := ItemInstance.from_dict(entry)
-		if instance != null:
+	for entry: Variant in saved:
+		var instance := ItemInstance.from_dict(SaveReader.new(entry))
+		if instance != null and find(instance.uid) == null:
 			items.append(instance)
 			next_uid = maxi(next_uid, instance.uid + 1)
 	next_uid = maxi(next_uid, saved_next_uid)

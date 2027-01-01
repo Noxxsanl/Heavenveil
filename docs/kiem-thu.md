@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
 > **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Các tầng kiểm thử
 
@@ -73,6 +73,10 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_quests` (nhanh) | `QuestManager`, cờ, lựa chọn, danh vọng trong `GameState`, không cần đi lại: bảy loại mục tiêu, rẽ nhánh, thưởng, tự nhận khi vào khu, giao đồ, ghi ra rồi đọc lại |
 | `test_dialogue` (nhanh) | Bắt chuyện, chữ hiện dần, chọn câu trả lời bằng phím, tay cầm, chuột; bị đánh lúc đang nói; mọi file thoại: câu vừa khung, font đủ ký tự, tên người nói có trong bảng `npcs`, lối nào cũng tới được chỗ hết lời |
 | `test_world` (nhanh) | Khu Gò Hoang trong `main.tscn`: rương, lối tắt, cột cờ giữ nguyên sau khi nghỉ và sau khi đổi khu; truyền tống hai chiều; biển chỉ đường; chết ở khu khác, cả giữa trận boss; quái lên xuống gò, tên bay chếch |
+| `test_save` (nhanh) | Ghi ra rồi đọc lại đủ mọi nhóm của đặc tả; từng mốc tự lưu; ngắt giữa lúc ghi, file cụt, sai kiểu, rỗng, từ bản mới hơn; `.bak`, `.corrupt`; file mẫu `save_v1.json`; chết rồi tắt ngay; F5, F9 |
+| `test_difficulty` (nhanh) | Ba độ khó: sát thương nhận vào, Khí Huyết địch, cửa sổ Né Chuẩn, lượt hồ lô, Linh Thạch khi chết; đổi giữa trận. Kèm tốc độ game, hiện FPS, ẩn gợi ý nút |
+| `test_title` (nhanh) | Màn hình chính chỉ bằng tay cầm: Tiếp tục, Chơi mới, ghi đè, Tải, Xóa, ô hỏng, lưu không được, Ghi công |
+| `test_loop` (nhanh) | Trọn một vòng của cổng M2 bằng nút bấm: tạo nhân vật, nhận việc, đánh, dựng cờ, báo tin, lên cấp, mua đá, cường hóa, thoát, Tiếp tục, chết, tắt ngang, mở lại, nhặt Tàn Niệm |
 | `test_quest_log` (nhanh) | Nhật ký nhiệm vụ, màn truyền tống bấm bằng tay cầm và chuột; bố cục ở 1600×1080 và 1920×1080, cả khung thoại dài nhất |
 | `test_sample_quests` (nhanh) | Ba nhiệm vụ mẫu chơi trọn như người chơi: đi bộ bằng phím, nói chuyện, chọn, hái mỏ, dựng cờ; làm theo thứ tự khác cũng xong. Quái thì hạ bằng một đòn cho sẵn |
 | `test_radial` (nhanh) | Vòng chọn bằng tay cầm và chuột: chạm, giữ, chế độ nhấn, thời gian chậm, trúng đòn, né, bấm Đánh, đang khóa mục tiêu; ô Pháp trên HUD |
@@ -111,6 +115,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 - Điều hướng menu của Godot chỉ nhận phím tới ngoài nhịp vật lý: `await process_frame` trước khi gửi phím cho menu.
 - Dòng `resources still in use at exit` ở cuối là do thoát lúc tiếng còn đang ngân, không phải bài thử hỏng.
 - Bài mới: kế thừa `kit.gd`, viết lại `run()`, đặt tên `test_<hệ thống>.gd`. `kit.gd` có sẵn hàm gửi phím, đặt quái (`spawn_enemy()`), giữ quái đứng yên (`freeze()`), nhấn phím và nút tay cầm cho menu (`press_key()`, `press_pad()`), chờ có hạn (`wait_until()`). Chờ tới khi thấy điều cần thấy, đừng chờ đúng một số nhịp; đo thời gian bằng `game_time()`, vì khựng hình tính theo giờ thực nên dưới `--fixed-fps` kéo dài nhiều nhịp.
+- Từ S12 mỗi bài dùng một thư mục lưu riêng (`user://save_thu_<số tiến trình>`, tự dọn khi thoát), không đụng tới ô lưu thật. `kit.gd` có thêm `wait_scene()` và `wait_main()` để chờ đổi cảnh.
 - Từ S11 `kit.gd` có thêm `walk_to()` (đi bộ bằng phím theo navmesh, né người chắn đường), `hold_move()`, `kill()`. Bài chạy trong `main.tscn` thì sửa `scene_path()`, xem `test_world.gd`.
 - Sửa file `.dialogue` thì nhập lại asset (`<godot> --headless --path . --import`) trước khi chạy bài thử.
 - Từ S9, `kit.gd` giữ người chơi ở mức né thường (`load_part()` trả về 0,5), để số đo của các bài cũ còn so được. Bài cần tải trọng thật thì viết lại hàm đó, trả về −1. Mặc đồ, dạy phép trong bài thử: `wear(ô, id)`, `teach(id)`.

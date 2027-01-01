@@ -30,6 +30,8 @@ var tan_niem_marker: Node3D
 
 var _start_position := Vector3.ZERO
 var _tan_niem: TanNiem
+# Linh Thạch của lần chết này đã rơi
+var _death_settled := false
 
 
 func _enter_tree() -> void:
@@ -45,6 +47,7 @@ func _ready() -> void:
 		return
 	_start_position = player.global_position if start == null else start.global_position
 	EventBus.player_died.connect(_on_player_died)
+	player.health.died.connect(func() -> void: _death_settled = false)
 	if ambient != null:
 		AudioManager.play_ambient(ambient)
 	_place_tan_niem()
@@ -83,26 +86,40 @@ func place_player(spawn_id: StringName) -> void:
 	camera_rig.snap_to_target()
 
 
-## Đưa người chơi tới Linh Đài này và nghỉ ở đó: hồi đầy, quái đứng dậy. Vừa chết thì sống lại ở đó.
-func rest_player_at(linh_dai_id: StringName) -> void:
+## Đưa người chơi tới Linh Đài này và nghỉ ở đó: hồi đầy, quái đứng dậy. Vừa chết thì sống lại ở đó. Trả về
+## false khi khu không có Linh Đài đó.
+func rest_player_at(linh_dai_id: StringName) -> bool:
 	var linh_dai := _find_linh_dai(linh_dai_id)
 	if linh_dai == null:
 		push_error("%s: không có Linh Đài %s" % [area_id, linh_dai_id])
-		return
+		return false
 	if player.health.is_dead():
 		player.respawn(linh_dai.spawn_point(), linh_dai.spawn_direction())
 	else:
 		player.place(linh_dai.spawn_point(), linh_dai.spawn_direction())
 	GameState.rest_at(linh_dai_id)
 	camera_rig.snap_to_target()
+	return true
+
+
+## Người chơi đã gục thì Linh Thạch rơi thành Tàn Niệm. Gọi lúc ngã xong, hoặc sớm hơn khi game bị tắt giữa
+## chừng; mỗi lần chết chỉ rơi một lần. Còn sống thì không làm gì.
+func settle_death() -> void:
+	if _death_settled or player == null or not player.health.is_dead():
+		return
+	_death_settled = true
+	var at := tan_niem_marker.global_position if tan_niem_marker != null else player.safe_spot
+	GameState.drop_tan_niem(scene_file_path, at)
 
 
 func _on_player_died() -> void:
-	var at := tan_niem_marker.global_position if tan_niem_marker != null else player.safe_spot
-	GameState.drop_tan_niem(scene_file_path, at)
+	settle_death()
 	AudioManager.play_sting(DEATH_STING)
 	var fade := player.balance.death_fade_time
 	await fader.cover(fade)
+	# Khu đã bị dỡ trong lúc màn hình tối dần: về màn hình chính, hoặc tải lại ô lưu
+	if not is_inside_tree():
+		return
 	if SceneManager.revive_elsewhere(GameState.last_linh_dai):
 		return
 	_respawn()

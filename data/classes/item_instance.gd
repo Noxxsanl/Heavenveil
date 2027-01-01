@@ -50,22 +50,20 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Đọc lại từ file lưu. JSON trả số nguyên về dạng số thực nên phải đổi kiểu. Món không còn dữ liệu thì trả
-## về null để nơi đọc bỏ qua.
-static func from_dict(saved: Dictionary) -> ItemInstance:
-	var id := StringName(saved.get("id", ""))
-	if not Database.has_data(id) or Database.get_data(id) is not ItemData:
+## Đọc lại từ file lưu. Món không còn dữ liệu thì trả về null để nơi đọc bỏ qua. Không ghi phẩm, Bí Kỹ thì
+## lấy theo dữ liệu gốc.
+static func from_dict(saved: SaveReader) -> ItemInstance:
+	var id := saved.id("id")
+	var item := Database.get_data(id) as ItemData if Database.has_data(id) else null
+	if item == null or saved.whole("uid") <= 0:
 		return null
-	var instance := ItemInstance.new()
-	instance.uid = int(saved.get("uid", 0))
-	instance.data_id = id
-	instance.count = maxi(int(saved.get("count", 1)), 1)
-	instance.grade = clampi(int(saved.get("grade", 0)), 0, 5)
-	instance.enhance = maxi(int(saved.get("enhance", 0)), 0)
-	instance.affinity = _known(saved.get("affinity", ""))
-	instance.art_id = _known(saved.get("art", ""))
+	var instance := create(saved.whole("uid"), item, maxi(saved.whole("count", 1), 1) if item.is_stackable() else 1)
+	instance.grade = clampi(saved.whole("grade", item.grade), 0, 5)
+	instance.enhance = maxi(saved.whole("enhance"), 0)
+	var wanted := saved.id("affinity")
+	if Database.has_data(wanted) and Database.get_data(wanted) is AffinityData:
+		instance.affinity = wanted
+	if saved.has("art"):
+		wanted = saved.id("art")
+		instance.art_id = wanted if Database.has_data(wanted) and Database.get_data(wanted) is SkillData else &""
 	return instance
-
-
-static func _known(id: String) -> StringName:
-	return StringName(id) if Database.has_data(StringName(id)) else &""

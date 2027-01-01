@@ -2,7 +2,7 @@
 
 > **Dành cho:** người làm dự án trên Windows 10/11, khi dựng máy lần đầu hoặc clone repo về máy mới.
 > **Phạm vi:** công cụ cần cho Giai đoạn 0–2 và phần dựng dự án của sprint S1 (việc S1-01 → S1-04).
-> **Cập nhật:** 28/12/2026.
+> **Cập nhật:** 01/01/2027.
 
 ## Mục lục
 
@@ -101,7 +101,7 @@ gh auth status     # kiểm tra đã đăng nhập
 2. Giải nén vào `E:\Tools\Godot\<phiên bản>\` (ví dụ `E:\Tools\Godot\4.x-stable\`). Godot không cần cài; trong thư mục có 2 file:
    - `Godot_v..._win64.exe` — dùng hằng ngày.
    - `Godot_v..._win64_console.exe` — mở kèm cửa sổ log, dùng khi cần xem lỗi lúc khởi động.
-3. Mở Godot → **Editor → Manage Export Templates → Download and Install**. Cần export templates để xuất build, và một việc chỉ tính là "xong" khi chạy được trong bản build.
+3. Mở Godot → **Editor → Manage Export Templates → Download and Install**. Cần export templates để xuất build, và một việc chỉ tính là "xong" khi chạy được trong bản build. Muốn tự xuất bản Linux trên máy thì cần `linux_release.x86_64` trong `%APPDATA%\Godot\export_templates\4.8.stable\` (có sẵn khi tải cả gói; máy hiện tại đã thêm riêng file này, 01/01/2027). Bản phát hành thì GitHub Actions xuất, không cần template ở máy.
 4. Ghi phiên bản vào bảng ở [mục 15](#15-phiên-bản-đã-chốt).
 
 Cách khác: `winget install --id GodotEngine.GodotEngine -e`.

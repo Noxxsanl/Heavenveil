@@ -19,6 +19,8 @@ const EQUIP_SLOTS: Array[StringName] = [
 	&"weapon_1", &"weapon_2", &"catalyst", &"head", &"body", &"arms", &"legs",
 	&"talisman_1", &"talisman_2", &"talisman_3", &"talisman_4",
 ]
+## Độ khó, từ dễ tới khó (docs/du-lieu.md, mục 5.11).
+const DIFFICULTIES: Array[StringName] = [&"pham_nhan", &"tu_si", &"nghich_thien"]
 ## Kháng theo hệ: tên chỉ số là resist_ cộng tên hệ. Gốc bằng 0, nên modifier phải là cộng phẳng.
 const RESISTS: Array[StringName] = [
 	&"resist_kim", &"resist_moc", &"resist_thuy", &"resist_hoa", &"resist_tho", &"resist_huyet",

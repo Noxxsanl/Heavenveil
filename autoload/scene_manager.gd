@@ -16,6 +16,8 @@ var _main: Main
 # Khu và chỗ đứng chờ main.tscn mở xong
 var _next_level := ""
 var _next_spawn: StringName = &""
+# Nạp ô lưu: nghỉ ở Linh Đài này ngay khi khu mở xong
+var _next_rest: StringName = &""
 
 
 ## Vào khu này, đứng ở spawn_id: một Linh Đài, hoặc một Marker3D trong khu. Rỗng thì đứng ở đầu khu.
@@ -32,6 +34,16 @@ func load_level(level_path: String, spawn_id: StringName = &"") -> void:
 	_open(level_path)
 	_place(spawn_id)
 	await _arrive()
+
+
+## Chơi tiếp với nhân vật mà SaveManager vừa nạp: mở main.tscn mới tinh, đứng dậy ở Linh Đài nghỉ gần nhất,
+## tính như một lần nghỉ. Chưa nghỉ ở đâu thì về đầu khu mở đầu.
+func resume() -> void:
+	var place := GameState.last_linh_dai
+	_next_rest = place
+	_next_spawn = &""
+	_next_level = GameState.discovered_linh_dai[place]["level"] if place != &"" else ""
+	get_tree().change_scene_to_file(MAIN_SCENE)
 
 
 ## Truyền tống tới một Linh Đài đã thắp, cùng khu hay khác khu. Tới nơi tính như nghỉ ở đó. Trả về false và
@@ -72,8 +84,13 @@ func enter_main(main: Main) -> void:
 	var level_path := _next_level if _next_level != "" else main.first_level
 	_next_level = ""
 	_open(level_path)
-	_place(_next_spawn)
+	if _next_rest == &"" or not main.level.rest_player_at(_next_rest):
+		_place(_next_spawn)
+	_freeze(false)
+	# Người chơi vừa tính lượt mà Thiên Phú, ngọc bội cộng thêm
+	GameState.refill_flask()
 	_next_spawn = &""
+	_next_rest = &""
 
 
 func leave_main(main: Main) -> void:

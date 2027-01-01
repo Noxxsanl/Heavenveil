@@ -2,13 +2,16 @@ class_name PauseMenu
 extends GameMenu
 ## Menu Tạm dừng: phím pause mở và đóng; từ đây vào Trang bị, Túi Càn Khôn, Nhiệm vụ, Vạn Thú Lục, Cài đặt.
 ## Đang nghỉ ở Linh Đài, đang nói chuyện, đang đổi khu, đã chết, hoặc game đang dừng vì việc khác (console, báo
-## lỗi) thì không mở.
+## lỗi) thì không mở. Về màn hình chính và Thoát game đều tự lưu trước; lưu hỏng thì báo, bấm lần nữa mới đi.
 
 const MAIN_MENU := "res://ui/menus/main_menu.tscn"
 ## Tên của menu này khi xin dừng game, xin làm nghẹt nhạc.
 const HOLD_ID := &"pause"
 
 @export var player: Player
+
+# Đã báo là không lưu được, kể từ lần mở menu này
+var _warned := false
 
 @onready var _resume: Button = %Resume
 @onready var _equipment: Button = %Equipment
@@ -18,6 +21,7 @@ const HOLD_ID := &"pause"
 @onready var _settings: Button = %Settings
 @onready var _main_menu: Button = %MainMenu
 @onready var _quit: Button = %Quit
+@onready var _message: Label = %Message
 @onready var _settings_menu: SettingsMenu = %SettingsMenu
 @onready var _equipment_menu: EquipmentMenu = %EquipmentMenu
 @onready var _inventory_menu: InventoryMenu = %InventoryMenu
@@ -36,8 +40,8 @@ func _setup() -> void:
 	_quests.pressed.connect(open_child.bind(_quest_log))
 	_bestiary.pressed.connect(open_child.bind(_bestiary_menu))
 	_settings.pressed.connect(open_child.bind(_settings_menu))
-	_main_menu.pressed.connect(_leave)
-	_quit.pressed.connect(func() -> void: get_tree().quit())
+	_main_menu.pressed.connect(_save_then.bind(_leave))
+	_quit.pressed.connect(_save_then.bind(func() -> void: get_tree().quit()))
 
 
 func _exit_tree() -> void:
@@ -63,6 +67,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func open() -> void:
 	TimeScale.hold_pause(HOLD_ID, true)
 	AudioManager.muffle(HOLD_ID, true)
+	_warned = false
+	_message.text = (
+			tr("Game tự lưu khi bạn rời đi.") if SaveManager.slot != SaveManager.NO_SLOT
+			else tr("Đang chơi thử: không lưu lại gì."))
 	super()
 
 
@@ -94,6 +102,15 @@ func _on_item_used(item: ItemInstance) -> void:
 	_inventory_menu.close()
 	close()
 	player.use_from_bag(item.data(), item.uid)
+
+
+func _save_then(leave: Callable) -> void:
+	# Lần bấm nào cũng thử lưu lại: biết đâu vừa dọn được chỗ trống trên đĩa
+	if not SaveManager.save_now() and not _warned:
+		_warned = true
+		_message.text = tr("Không lưu được game. Bấm lần nữa thì rời đi mà không lưu.")
+		return
+	leave.call()
 
 
 func _leave() -> void:

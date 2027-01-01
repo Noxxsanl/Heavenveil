@@ -1,6 +1,6 @@
 class_name StatText
-## Tên và cách viết chỉ số trên giao diện, dùng chung cho màn tạo nhân vật và Tinh Đồ. Số viết theo kiểu
-## Việt Nam: 2.000 và 1,25 (docs/thuat-ngu.md, mục 11). Nơi dùng tự gọi tr() cho các tên ở đây.
+## Tên và cách viết chỉ số, độ khó trên giao diện, dùng chung cho màn tạo nhân vật, Tinh Đồ, Cài đặt. Số viết
+## theo kiểu Việt Nam: 2.000 và 1,25 (docs/thuat-ngu.md, mục 11). Nơi dùng tự gọi tr() cho các tên ở đây.
 
 const ATTRIBUTES: Dictionary[StringName, String] = {
 	&"can_cot": "Căn Cốt", &"than_thuc": "Thần Thức", &"nai_luc": "Nại Lực", &"luc_dao": "Lực Đạo",
@@ -53,6 +53,9 @@ const ELEMENTS: Dictionary[StringName, String] = {
 	&"vat_ly": "Vật lý", &"kim": "Kim", &"moc": "Mộc", &"thuy": "Thủy", &"hoa": "Hỏa", &"tho": "Thổ",
 	&"thanh": "Thánh", &"huyet": "Huyết",
 }
+const DIFFICULTIES: Dictionary[StringName, String] = {
+	&"pham_nhan": "Phàm Nhân", &"tu_si": "Tu Sĩ", &"nghich_thien": "Nghịch Thiên",
+}
 ## Chỉ số tăng là xanh, giảm là đỏ, trên nền giấy; bao giờ cũng kèm mũi tên.
 const UP_COLOR := Color(0.208, 0.322, 0.227)
 const DOWN_COLOR := Color(0.525, 0.188, 0.169)
@@ -64,6 +67,51 @@ static func title_of(stat: StringName) -> String:
 		if names.has(stat):
 			return names[stat]
 	return stat
+
+
+## Tên các độ khó đã dịch, cùng thứ tự với StatNames.DIFFICULTIES, để đưa vào ChoiceButton.
+static func difficulty_names() -> Array[String]:
+	var result: Array[String] = []
+	for id: StringName in StatNames.DIFFICULTIES:
+		result.append(TranslationServer.translate(DIFFICULTIES[id]))
+	return result
+
+
+## Độ khó này khác mức chuẩn ở chỗ nào.
+static func difficulty_note(id: StringName) -> String:
+	var balance := GameState.BALANCE
+	var parts: PackedStringArray = []
+	if balance.difficulty_enemy_health[id] != 1.0:
+		parts.append(TranslationServer.translate("Khí Huyết của địch %d%%") % roundi(balance.difficulty_enemy_health[id] * 100.0))
+	if balance.difficulty_enemy_damage[id] != 1.0:
+		parts.append(TranslationServer.translate("sát thương địch gây ra %d%%") % roundi(balance.difficulty_enemy_damage[id] * 100.0))
+	if balance.difficulty_perfect_window[id] != 1.0:
+		parts.append(TranslationServer.translate("cửa sổ Né Chuẩn rộng ×%s") % decimal(balance.difficulty_perfect_window[id]))
+	if balance.difficulty_flask_cap[id] < balance.flask_cap:
+		parts.append(TranslationServer.translate("hồ lô nhiều nhất %d lượt") % balance.difficulty_flask_cap[id])
+	if balance.difficulty_death_loss[id] <= 0.0:
+		parts.append(TranslationServer.translate("chết không rơi Linh Thạch"))
+	if parts.is_empty():
+		return TranslationServer.translate("Mức chuẩn, như game được thiết kế.")
+	var text := ", ".join(parts)
+	return text[0].to_upper() + text.substr(1) + "."
+
+
+## Thời gian chơi: 5423 giây → "1 giờ 30 phút".
+static func duration(seconds: float) -> String:
+	var minutes := floori(seconds / 60.0)
+	if minutes < 1:
+		return TranslationServer.translate("dưới 1 phút")
+	if minutes < 60:
+		return TranslationServer.translate("%d phút") % minutes
+	return TranslationServer.translate("%d giờ %d phút") % [floori(minutes / 60.0), minutes % 60]
+
+
+## "2027-01-01T21:15:00" → "01/01/2027 21:15"; không đọc được thì rỗng.
+static func date(text: String) -> String:
+	var at := Time.get_datetime_dict_from_datetime_string(text, false)
+	return "" if at.is_empty() else "%02d/%02d/%d %02d:%02d" % [
+			at["day"], at["month"], at["year"], at["hour"], at["minute"]]
 
 
 ## 12760 → "12.760".

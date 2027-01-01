@@ -4,8 +4,18 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
+## [0.2.0] — 01/01/2027
+
+Bản ứng viên của cổng M2, gồm việc của S7 đến S12. Chưa gắn tag.
+
 ### Thêm
 
+- 01/01/2027: lưu game (S12-01): ba ô, mỗi ô một nhân vật, tự lưu khi nghỉ, sang khu, chết, nhặt Tàn Niệm, hạ boss, xong nhiệm vụ và khi rời game. Mất điện giữa lúc ghi vẫn còn bản tốt; file hỏng thì lấy bản trước đó và báo cho người chơi.
+- 01/01/2027: ba độ khó Phàm Nhân, Tu Sĩ, Nghịch Thiên (S12-02): chọn lúc tạo nhân vật, đổi được giữa trận.
+- 01/01/2027: Cài đặt thêm tốc độ game 70–100%, đồng bộ dọc, hiện FPS, rung tay cầm, ẩn gợi ý nút (S12-02).
+- 01/01/2027: màn hình chính có Tiếp tục, Chơi mới, Tải, Ghi công (S12-03); ghi đè và xóa nhân vật thì hỏi hai lần.
+- 01/01/2027: GitHub Actions xuất bản Windows và Linux khi gắn tag (S12-04); preset xuất Linux.
+- 01/01/2027: bốn bài thử mới, trong đó `test_loop` đi trọn một vòng bằng nút bấm (S12-05); F5, F9, lệnh console `save`, `load`; báo lỗi F8 kèm trạng thái đang chơi.
 - 28/12/2026: khu Gò Hoang (`levels/test/test_systems.tscn`) và `main.tscn`: "Tạo nhân vật" giờ vào thẳng khu này; biển chỉ đường đi bộ sang trận Hà Bá và về.
 - 28/12/2026: nhiệm vụ (S11-01, S11-08): `QuestManager`, bảy loại mục tiêu, rẽ nhánh theo lựa chọn; ba nhiệm vụ mẫu "Gò Hoang", "Tiếng Sáo Trong Lau", "Bàn Tay Sắt".
 - 28/12/2026: nhật ký nhiệm vụ trong menu Tạm dừng, nhiệm vụ đang theo dõi hiện dưới số Linh Thạch (S11-02).
@@ -41,6 +51,8 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Đổi
 
+- 01/01/2027: màn hình chính có ô lưu thay cho "Tạo nhân vật"; Thí Luyện và Đánh Hà Bá không đổi.
+- 01/01/2027: màn Cài đặt chia hai cột.
 - 28/12/2026: chết ở khu không có Linh Đài đã nghỉ thì về khu có Linh Đài đó; Tàn Niệm nằm lại chỗ chết.
 - 28/12/2026: mũi tên và Hỏa Phù bay chếch khi người bắn và kẻ bị nhắm đứng cao thấp khác nhau.
 - 27/12/2026: Kiếm Khách mặc định né nhanh vì đồ nhẹ, và mang Phi Tiêu Phù thay Hỏa Phù vì chưa đủ Ngộ Tính.
@@ -52,6 +64,8 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ### Sửa
 
+- 01/01/2027: về màn hình chính đúng lúc màn hình đang tối dần sau khi chết không còn gây lỗi.
+- 01/01/2027: nhiệm vụ làm lại từ đầu sau khi đổi dữ liệu không còn kẹt ở bước đã thỏa sẵn.
 - 28/12/2026: buff hết giờ trong lúc mở Tinh Đồ không còn làm mất các điểm đang dồn, cả khi thắp sao lẫn khi tẩy tủy.
 - 28/12/2026: màn tạo nhân vật không còn ghi Túi Linh Thạch là chưa dùng được.
 - 28/12/2026: các dòng báo giữa màn hình luôn hiện đủ 3 giây, kể cả khi vừa đứng dậy ở Linh Đài hay vừa nói chuyện xong.

@@ -27,7 +27,7 @@ func run() -> void:
 func _test_scroll_theme() -> void:
 	print("Theme giấy cuộn")
 	var scroll := load("res://ui/theme/scroll_theme.tres") as Theme
-	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "ui/menus/breakthrough_menu", "ui/star_chart/star_chart", "ui/inventory/inventory_menu", "ui/inventory/equipment_menu", "ui/inventory/spell_menu", "ui/inventory/art_menu", "ui/menus/bestiary_menu", "ui/crafting/forge_menu", "ui/crafting/alchemy_menu", "ui/crafting/shop_menu", "ui/crafting/flask_menu", "ui/quest/quest_log", "ui/menus/travel_menu", "tools/bug_report"]:
+	for path: String in ["ui/menus/pause_menu", "ui/menus/settings_menu", "ui/menus/key_bind_menu", "ui/menus/result_menu", "ui/menus/rest_menu", "ui/menus/breakthrough_menu", "ui/star_chart/star_chart", "ui/inventory/inventory_menu", "ui/inventory/equipment_menu", "ui/inventory/spell_menu", "ui/inventory/art_menu", "ui/menus/bestiary_menu", "ui/crafting/forge_menu", "ui/crafting/alchemy_menu", "ui/crafting/shop_menu", "ui/crafting/flask_menu", "ui/quest/quest_log", "ui/menus/travel_menu", "ui/menus/slot_menu", "ui/menus/confirm_menu", "ui/menus/credits_menu", "tools/bug_report"]:
 		var menu := (load("res://%s.tscn" % path) as PackedScene).instantiate()
 		check((menu.find_child("Panel") as PanelContainer).theme == scroll, "%s dùng khung giấy cuộn" % path)
 		menu.free()
@@ -218,7 +218,7 @@ func _test_main_menu() -> void:
 	var menu := (load("res://ui/menus/main_menu.tscn") as PackedScene).instantiate()
 	root.add_child(menu)
 	await ticks(3)
-	check(focus_name() == "Arena", "focus ở Thí Luyện: %s" % focus_name())
+	check(focus_name() == "NewGame", "focus ở Chơi mới: %s" % focus_name())
 	for i: int in 3:
 		await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)

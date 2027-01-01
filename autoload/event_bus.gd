@@ -83,6 +83,17 @@ signal quest_completed(quest_id: StringName)
 signal quest_tracked(quest_id: StringName)
 @warning_ignore("unused_signal")
 signal reputation_changed(faction_id: StringName, rank: int)
+## Đã ghi xong ô lưu này; ô 0 là bản lưu nhanh của phím F5.
+@warning_ignore("unused_signal")
+signal game_saved(slot: int)
+## Không ghi được ô lưu này (đầy đĩa, không có quyền): tiến độ từ lần lưu trước còn ở trong máy.
+@warning_ignore("unused_signal")
+signal save_failed(slot: int)
+## Đã nạp xong ô lưu vào GameState và QuestManager; khu thì chưa mở.
+@warning_ignore("unused_signal")
+signal game_loaded(slot: int)
+@warning_ignore("unused_signal")
+signal difficulty_changed(difficulty: StringName)
 ## Người chơi vừa đổi một cài đặt. section là "input" thì key là tên hành động, hoặc rỗng khi khôi phục cả bộ.
 @warning_ignore("unused_signal")
 signal settings_changed(section: String, key: String)

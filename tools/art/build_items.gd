@@ -1,6 +1,6 @@
 extends SceneTree
 ## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép, kiểu né (S9-06, S9-07), nguyên liệu và mặt kẻ địch (S10-07),
-## loại nhiệm vụ (S11-02) thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
+## loại nhiệm vụ (S11-02), vừa lưu game (S12-01) thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
 ## Muốn sửa tay thì sửa thẳng file PNG và đừng chạy lại script này. Từ thư mục gốc dự án:
 ##   <godot> --headless --path . --script tools/art/build_items.gd
 
@@ -265,6 +265,11 @@ const ICONS: Dictionary[StringName, Array] = {
 		"..............", "..kkk....kkk..", ".kkkkk..kkkkk.", ".kFFFk..kFFFk.", ".FFFFF..FFFFF.",
 		".fFFFf..fFFFf.", "..fff....fff..", ".rRRRr..nbbbn.", "rRRRRRFFbbbbbn", "rRRRRFFFFbbbbn",
 		"rRRRRRFFbbbbbn", "rRyyyRrnbyyybn", "rRRRRRrnbbbbbn", ".rRRRr..nbbbn.",
+	],
+	# --- Vừa lưu game: ngọc giản
+	&"luu": [
+		".....yy", "...yyGG", "...yGGG", "...yGuu", "...yGGG", "...yGuu", "...yGGG", "...yGuu",
+		"...yGGG", "...yyGG", ".....yy", "......R", ".....RR", ".....R.",
 	],
 	# --- Kiểu né theo tải trọng
 	&"ne_nhanh": [

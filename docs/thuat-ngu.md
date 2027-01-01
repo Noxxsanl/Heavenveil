@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -252,6 +252,13 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Luân Hồi | Chơi lại sau khi phá đảo | New Game+ | `new_game_plus` |
 | Độ khó | Phàm Nhân, Tu Sĩ, Nghịch Thiên | Difficulty | `pham_nhan`, `tu_si`, `nghich_thien` |
 | Mức đồ họa | Thấp cho GPU tích hợp, Chuẩn cho GTX 1650 | Graphics preset | `GraphicsPreset`; `thap`, `chuan` |
+| Ô lưu | Một trong ba chỗ giữ nhân vật | Save slot | `SaveManager.slot`; `save_1.json`…`save_3.json` |
+| Tự lưu | Game ghi vào ô đang chơi, không có nút lưu | Autosave | `queue_save()`, `save_now()` |
+| Bản dự phòng | File lưu của lần ghi trước, dùng khi file chính hỏng | Backup | `.bak`; `Record.from_backup` |
+| Lưu nhanh, tải nhanh | Chỉ có trong bản debug, phím F5 và F9 | Quick save, quick load | `quick_save()`, `quick_load()`; `save_debug.json` |
+| Tốc độ game | 70–100%, chỉ làm chậm trận đánh | Game speed | `game_speed`, `base_time_scale` |
+| Gợi ý nút | Chữ nhắc phím trên HUD | Button prompts | `button_prompts`, `ControlHints` |
+| Ghi công | Màn ghi nguồn hình, âm, font, giấy phép | Credits | `CreditsMenu`, `CREDITS.md` |
 
 ## 9. Phe và hội
 

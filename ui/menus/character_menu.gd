@@ -1,7 +1,7 @@
 class_name CharacterMenu
 extends GameMenu
 ## Màn tạo nhân vật (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 1 và 2): xuất thân → tín vật → bộ màu →
-## tên → xem lại. Bước nào cũng lùi được, ở bước đầu thì là hủy. Đi hết mới ghi vào GameState.
+## tên → xem lại, kèm chọn độ khó. Bước nào cũng lùi được, ở bước đầu thì là hủy. Đi hết mới ghi vào GameState.
 
 ## Đã tạo xong nhân vật trong GameState; màn hình chính đưa vào cảnh chơi.
 signal created
@@ -25,6 +25,7 @@ var _step := Step.ORIGIN
 var _origin: OriginData
 var _keepsake: ItemData
 var _palette: PaletteData
+var _difficulty := GameState.DEFAULT_DIFFICULTY
 # Nút của từng lựa chọn, để lùi lại thì focus về đúng cái đã chọn
 var _buttons: Dictionary[Resource, Button] = {}
 
@@ -42,6 +43,8 @@ var _buttons: Dictionary[Resource, Button] = {}
 @onready var _suggestion: ChoiceButton = %Suggestion
 @onready var _name_done: Button = %NameDone
 @onready var _review: GridContainer = %Review
+@onready var _difficulty_choice: ChoiceButton = %Difficulty
+@onready var _difficulty_note: Label = %DifficultyNote
 @onready var _start: Button = %Start
 @onready var _back: Button = %Back
 @onready var _stage: ModelStage = %Stage
@@ -63,6 +66,7 @@ func _setup() -> void:
 	_name_edit.gui_input.connect(_on_name_input)
 	_suggestion.chosen.connect(func(suggested: String) -> void: _name_edit.text = suggested)
 	_name_done.pressed.connect(_go_to.bind(Step.REVIEW))
+	_difficulty_choice.chosen.connect(_pick_difficulty)
 	_start.pressed.connect(_create)
 	_back.pressed.connect(_go_back)
 
@@ -72,6 +76,8 @@ func open() -> void:
 	_origin = Database.get_data(GameState.DEFAULT_ORIGIN) as OriginData
 	_keepsake = Database.get_data(KEEPSAKES[0]) as ItemData
 	_palette = Database.get_data(GameState.DEFAULT_PALETTE) as PaletteData
+	_difficulty_choice.setup(StatNames.DIFFICULTIES, StatText.difficulty_names(), GameState.DEFAULT_DIFFICULTY)
+	_pick_difficulty(GameState.DEFAULT_DIFFICULTY)
 	_name_edit.text = ""
 	_offer_names("")
 	_stage.show_palette(_palette)
@@ -115,7 +121,7 @@ func _go_to(step: Step) -> void:
 
 
 func _create() -> void:
-	GameState.start_new(_origin.id, _keepsake.id, _palette.id, _name_edit.text)
+	GameState.start_new(_origin.id, _keepsake.id, _palette.id, _name_edit.text, _difficulty)
 	close()
 	created.emit()
 
@@ -156,6 +162,11 @@ func _pick_keepsake(item: ItemData) -> void:
 func _pick_palette(palette: PaletteData) -> void:
 	_palette = palette
 	_go_to(Step.NAME)
+
+
+func _pick_difficulty(id: StringName) -> void:
+	_difficulty = id
+	_difficulty_note.text = tr("%s Đổi lại được trong Cài đặt lúc đang chơi.") % StatText.difficulty_note(id)
 
 
 ## Tên vừa gõ đứng đầu các tên gợi ý, nên lỡ bấm sang tên khác thì vẫn quay lại được.

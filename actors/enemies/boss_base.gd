@@ -69,7 +69,7 @@ func reset_fight() -> void:
 
 func restore() -> void:
 	_breaks = 0
-	health.setup(data.health)
+	health.setup(full_health())
 	poise.setup(data.poise, balance.stagger_time_boss)
 
 

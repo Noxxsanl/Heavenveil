@@ -1,7 +1,7 @@
 extends Node
 ## Autoload GameState: toàn bộ trạng thái cần lưu (docs/kien-truc.md, mục 4). Nơi khác chỉ đọc các
-## biến; muốn đổi thì gọi hàm, và hàm tự phát signal tương ứng trên EventBus. Ghi ra file thì làm ở S12
-## (docs/dac-ta/luu-game-va-cai-dat.md, mục 2).
+## biến; muốn đổi thì gọi hàm, và hàm tự phát signal tương ứng trên EventBus. SaveManager gọi to_dict() và
+## from_dict() để ghi ra file (docs/dac-ta/luu-game-va-cai-dat.md, mục 2 và 3).
 
 const BALANCE: BalanceConfig = preload("res://data/balance.tres")
 ## Nhân vật khi chưa qua màn tạo: vào thẳng cảnh thử từ màn hình chính hay từ editor.
@@ -23,12 +23,19 @@ const REPUTATION_MAX := 4
 const WEAPON_SLOTS: Array[StringName] = [&"weapon_1", &"weapon_2"]
 ## Số ô dược dẫn của hồ lô.
 const ADDITIVE_SLOTS := 2
+const DEFAULT_DIFFICULTY := &"tu_si"
+## Trong file lưu, ô trang bị trống ghi số này.
+const NO_ITEM := -1
 
 ## Nhân vật: tên, và ID của xuất thân, tín vật (rỗng là không chọn), bộ màu.
 var player_name := DEFAULT_NAME
 var origin_id := DEFAULT_ORIGIN
 var keepsake: StringName = &""
 var palette_id := DEFAULT_PALETTE
+## Một trong StatNames.DIFFICULTIES; mỗi nhân vật một độ khó, đổi được lúc đang chơi.
+var difficulty := DEFAULT_DIFFICULTY
+## Đã chơi nhân vật này bao lâu, giây thực, không kể lúc tạm dừng.
+var play_time := 0.0
 ## Tám thuộc tính, chưa có modifier. Cấp tính từ đây, không lưu riêng.
 var attributes: Dictionary[StringName, int] = {}
 var realm_id := START_REALM
@@ -98,14 +105,20 @@ func reset() -> void:
 
 
 ## Chơi mới với nhân vật vừa tạo.
-func start_new(new_origin: StringName, new_keepsake: StringName, palette: StringName, text: String) -> void:
+func start_new(
+		new_origin: StringName, new_keepsake: StringName, palette: StringName, text: String,
+		new_difficulty := DEFAULT_DIFFICULTY
+) -> void:
 	var data := Database.get_data(new_origin) as OriginData
 	if data == null:
 		return
+	# Nhiệm vụ của nhân vật trước thôi nghe, không thì đồ khởi đầu làm nó tưởng vừa gom được
+	EventBus.world_reset.emit()
 	player_name = clean_name(text)
 	origin_id = new_origin
 	keepsake = new_keepsake
 	palette_id = palette
+	play_time = 0.0
 	attributes = data.attributes()
 	realm_id = START_REALM
 	talents.clear()
@@ -120,6 +133,7 @@ func start_new(new_origin: StringName, new_keepsake: StringName, palette: String
 	di_hoa = 0
 	_clear_tan_niem()
 	_pack_start_items(data)
+	set_difficulty(new_difficulty)
 	restart()
 	EventBus.character_changed.emit()
 	EventBus.equipment_changed.emit()
@@ -143,6 +157,26 @@ func restart() -> void:
 	_update_flask_max()
 	refill_flask()
 	EventBus.world_reset.emit()
+
+
+# --- Độ khó, thời gian chơi ---
+
+
+func set_difficulty(new_difficulty: StringName) -> void:
+	if new_difficulty == difficulty or not StatNames.DIFFICULTIES.has(new_difficulty):
+		return
+	difficulty = new_difficulty
+	_update_flask_max()
+	EventBus.difficulty_changed.emit(difficulty)
+
+
+## Lượt hồ lô nhiều nhất ở độ khó này.
+func flask_cap() -> int:
+	return mini(BALANCE.flask_cap, BALANCE.difficulty_flask_cap[difficulty])
+
+
+func add_play_time(seconds: float) -> void:
+	play_time += seconds
 
 
 # --- Nhân vật ---
@@ -503,9 +537,12 @@ func unequip_spell(id: StringName) -> void:
 
 ## Gán được món này vào vòng chọn: phép đang nằm trong Tâm Khiếu, pháp bảo, đồ dùng được giữa trận.
 func can_assign(id: StringName) -> bool:
-	if not has_item(id):
-		return false
-	var item := Database.get_data(id)
+	return has_item(id) and _belongs_in_radial(id)
+
+
+## Loại món này nằm được trong vòng chọn, dù lúc này trong túi còn hay đã hết.
+func _belongs_in_radial(id: StringName) -> bool:
+	var item := Database.get_data(id) if Database.has_data(id) else null
 	if item is SkillData:
 		return spells.has(id)
 	return item is ToolData or (item is ConsumableData and (item as ConsumableData).is_usable_in_fight())
@@ -754,7 +791,7 @@ func can_upgrade_flask(use_effect: StringName) -> bool:
 	match use_effect:
 		&"flask_charge":
 			# Tính cả lượt mà Thiên Phú, ngọc bội cộng thêm: đã chạm trần thì dùng quả nữa là phí
-			return BALANCE.flask_start + flask_fruits + _flask_bonus < BALANCE.flask_cap
+			return BALANCE.flask_start + flask_fruits + _flask_bonus < flask_cap()
 		&"flask_potency":
 			return flask_heal() < BALANCE.flask_heal_cap - 0.0001
 	return false
@@ -836,15 +873,20 @@ func rest_at(id: StringName) -> void:
 
 
 ## Người chơi chết: mọi Linh Thạch đang mang thành một Tàn Niệm. Tàn Niệm cũ chưa nhặt mất hẳn, kể cả
-## khi lần này không mang đồng nào (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 4).
+## khi lần này không mang đồng nào (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 4). Mức Phàm Nhân không rơi gì
+## nên cái cũ cũng còn.
 func drop_tan_niem(level_path: String, at: Vector3) -> void:
-	_clear_tan_niem()
-	if linh_thach <= 0:
+	var part := BALANCE.difficulty_death_loss[difficulty]
+	if part <= 0.0:
 		return
-	tan_niem_amount = linh_thach
+	_clear_tan_niem()
+	var lost := roundi(linh_thach * part)
+	if lost <= 0:
+		return
+	tan_niem_amount = lost
 	tan_niem_level = level_path
 	tan_niem_position = at
-	linh_thach = 0
+	linh_thach -= lost
 	EventBus.linh_thach_changed.emit(linh_thach)
 
 
@@ -921,6 +963,205 @@ func reputation_name(faction_id: StringName) -> String:
 			(Database.get_data(faction_id) as FactionData).rank_names[rank - 1])
 
 
+# --- Ghi ra file, đọc lại ---
+
+
+## Mọi thứ cần lưu, chỉ gồm kiểu mà JSON ghi được. Nhiệm vụ là phần của QuestManager.
+func to_dict() -> Dictionary:
+	var points := {}
+	for attribute: StringName in StatNames.ATTRIBUTES:
+		points[String(attribute)] = attributes[attribute]
+	var worn := {}
+	for slot: StringName in StatNames.EQUIP_SLOTS:
+		worn[String(slot)] = equipment.get(slot, NO_ITEM)
+	var tan_niem: Variant = null
+	if tan_niem_amount > 0:
+		var at := tan_niem_position
+		tan_niem = {"level": tan_niem_level, "position": [at.x, at.y, at.z], "amount": tan_niem_amount}
+	return {
+		"play_time": play_time,
+		"difficulty": String(difficulty),
+		"player": {
+			"name": player_name, "origin": String(origin_id), "keepsake": String(keepsake),
+			"palette": String(palette_id), "attributes": points, "realm": String(realm_id),
+			"talents": _as_texts(talents), "linh_thach": linh_thach, "equipment": worn,
+			"active_weapon": WEAPON_SLOTS.find(active_weapon) + 1, "spells": _as_texts(spells),
+			"radial": _as_texts(radial), "radial_index": radial_index,
+			"flask": {
+				"fruits": flask_fruits, "potency": flask_potency, "additives": _as_texts(additives),
+			},
+		},
+		"inventory": inventory.to_array(),
+		"next_item_uid": inventory.next_uid,
+		"world": {
+			"last_linh_dai": String(last_linh_dai),
+			"discovered_linh_dai": _with_text_keys(discovered_linh_dai), "tan_niem": tan_niem,
+			"flags": _with_text_keys(flags), "gathered_temp": _as_texts(gathered_temp),
+			"vendor_stock": _with_text_keys(vendor_stock), "bestiary": _with_text_keys(bestiary),
+			"dao_tam": dao_tam, "di_hoa": di_hoa, "reputation": _with_text_keys(reputation),
+			"choices": _as_texts(choices),
+		},
+	}
+
+
+## Nạp lại nhân vật từ to_dict() đã qua JSON, coi như vừa nghỉ xong: hồ lô đầy. Món, cờ, phép không còn trong
+## game thì bỏ qua. Trả về false và không đổi gì khi không có nhân vật nào đọc được. Gọi xong thì gọi
+## QuestManager.from_dict(), rồi mở lại khu.
+func from_dict(data: Dictionary) -> bool:
+	var saved := SaveReader.new(data)
+	var hero := saved.section("player")
+	if not _is_data(hero.id("origin"), OriginData):
+		return false
+	# Nhiệm vụ của lượt chơi trước thôi nghe, không thì đồ vừa nạp vào làm nó tưởng đã gom đủ
+	EventBus.world_reset.emit()
+	play_time = maxf(saved.decimal("play_time"), 0.0)
+	var wanted := saved.id("difficulty")
+	difficulty = wanted if StatNames.DIFFICULTIES.has(wanted) else DEFAULT_DIFFICULTY
+	_read_hero(hero)
+	inventory.load_array(saved.list("inventory"), saved.whole("next_item_uid"))
+	_read_gear(hero)
+	_read_flask(hero.section("flask"))
+	_read_world(saved.section("world"))
+	_flask_bonus = 0
+	_update_flask_max()
+	EventBus.difficulty_changed.emit(difficulty)
+	EventBus.character_changed.emit()
+	EventBus.equipment_changed.emit()
+	EventBus.radial_changed.emit()
+	EventBus.linh_thach_changed.emit(linh_thach)
+	refill_flask()
+	return true
+
+
+func _read_hero(hero: SaveReader) -> void:
+	player_name = clean_name(hero.text("name"))
+	origin_id = hero.id("origin")
+	keepsake = hero.id("keepsake")
+	palette_id = hero.id("palette") if _is_data(hero.id("palette"), PaletteData) else DEFAULT_PALETTE
+	realm_id = hero.id("realm") if _is_data(hero.id("realm"), RealmData) else START_REALM
+	linh_thach = maxi(hero.whole("linh_thach"), 0)
+	attributes = origin().attributes()
+	var points := hero.section("attributes")
+	for attribute: StringName in StatNames.ATTRIBUTES:
+		attributes[attribute] = clampi(points.whole(attribute, attributes[attribute]), 1, BALANCE.attribute_max)
+	talents.clear()
+	for id: StringName in hero.ids("talents"):
+		if _is_data(id, TalentData) and not talents.has(id):
+			talents.append(id)
+
+
+## Gọi sau khi có túi đồ và cảnh giới.
+func _read_gear(hero: SaveReader) -> void:
+	equipment.clear()
+	var worn := hero.section("equipment")
+	for slot: StringName in StatNames.EQUIP_SLOTS:
+		var instance := inventory.find(worn.whole(slot, NO_ITEM))
+		if instance != null and is_slot_open(slot) and instance.data().fits(slot) and slot_of(instance.uid) == &"":
+			equipment[slot] = instance.uid
+	active_weapon = WEAPON_SLOTS[clampi(hero.whole("active_weapon", 1), 1, WEAPON_SLOTS.size()) - 1]
+	spells.clear()
+	radial.clear()
+	radial.resize(RADIAL_SIZE)
+	for id: StringName in hero.ids("spells"):
+		equip_spell(id)
+	# Lắp phép thì nó tự vào vòng chọn; xếp lại đúng các ô đã lưu
+	radial.fill(&"")
+	var chosen := hero.ids("radial")
+	for i: int in mini(chosen.size(), RADIAL_SIZE):
+		if _belongs_in_radial(chosen[i]) and not radial.has(chosen[i]):
+			radial[i] = chosen[i]
+	radial_index = clampi(hero.whole("radial_index"), 0, RADIAL_SIZE - 1)
+
+
+func _read_flask(flask: SaveReader) -> void:
+	flask_fruits = maxi(flask.whole("fruits"), 0)
+	flask_potency = maxi(flask.whole("potency"), 0)
+	additives.clear()
+	additives.resize(ADDITIVE_SLOTS)
+	additives_ready = true
+	var mixed := flask.ids("additives")
+	for i: int in mini(mixed.size(), ADDITIVE_SLOTS):
+		if mixed[i] != &"" and not additives.has(mixed[i]):
+			set_additive(i, mixed[i])
+
+
+func _read_world(world: SaveReader) -> void:
+	dao_tam = clampi(world.whole("dao_tam"), -DAO_TAM_MAX, DAO_TAM_MAX)
+	di_hoa = clampi(world.whole("di_hoa"), 0, DI_HOA_MAX)
+	discovered_linh_dai.clear()
+	var places := world.section("discovered_linh_dai")
+	for id: String in places.keys():
+		var place := places.section(id)
+		if ResourceLoader.exists(place.text("level")):
+			discovered_linh_dai[StringName(id)] = {"name": place.text("name"), "level": place.text("level")}
+	last_linh_dai = world.id("last_linh_dai")
+	if not discovered_linh_dai.has(last_linh_dai):
+		last_linh_dai = &""
+	_read_tan_niem(world.section("tan_niem"))
+	flags.clear()
+	var marks := world.dictionary("flags")
+	for id: Variant in marks:
+		# JSON đọc số nguyên ra số thực
+		if marks[id] is bool:
+			flags[StringName(id)] = marks[id]
+		elif marks[id] is float or marks[id] is int:
+			flags[StringName(id)] = SaveReader.to_whole(marks[id])
+	gathered_temp = world.ids("gathered_temp")
+	choices = world.ids("choices")
+	vendor_stock.clear()
+	var stocks := world.section("vendor_stock")
+	for id: String in stocks.keys():
+		var vendor := Database.get_data(StringName(id)) as VendorData if Database.has_data(StringName(id)) else null
+		var stock := stocks.section(id)
+		for item_id: String in stock.keys():
+			if vendor != null and vendor.entry_of(StringName(item_id)) != null:
+				vendor_stock.get_or_add(vendor.id, {})[StringName(item_id)] = maxi(stock.whole(item_id), 0)
+	bestiary.clear()
+	var kills := world.section("bestiary")
+	for id: String in kills.keys():
+		if has_page(StringName(id)) and kills.whole(id) > 0:
+			bestiary[StringName(id)] = kills.whole(id)
+	reputation.clear()
+	var ranks := world.section("reputation")
+	for id: String in ranks.keys():
+		if _is_data(StringName(id), FactionData) and ranks.whole(id) > 0:
+			reputation[StringName(id)] = mini(ranks.whole(id), REPUTATION_MAX)
+
+
+func _read_tan_niem(saved: SaveReader) -> void:
+	_clear_tan_niem()
+	var amount := maxi(saved.whole("amount"), 0)
+	var at := saved.list("position")
+	if amount > 0 and at.size() == 3 and ResourceLoader.exists(saved.text("level")):
+		tan_niem_amount = amount
+		tan_niem_level = saved.text("level")
+		tan_niem_position = Vector3(
+				SaveReader.to_decimal(at[0]), SaveReader.to_decimal(at[1]), SaveReader.to_decimal(at[2]))
+	else:
+		# Khu đó không còn trong game: trả lại thẳng, vì không có chỗ nào để nhặt
+		linh_thach += amount
+
+
+## ID này có trong game và đúng loại dữ liệu.
+func _is_data(id: StringName, type: Script) -> bool:
+	return Database.has_data(id) and is_instance_of(Database.get_data(id), type)
+
+
+func _as_texts(ids: Array[StringName]) -> Array[String]:
+	var result: Array[String] = []
+	for id: StringName in ids:
+		result.append(String(id))
+	return result
+
+
+## Từ điển có khóa là ID thành khóa là chữ, kể cả từ điển nằm bên trong.
+func _with_text_keys(source: Dictionary) -> Dictionary:
+	var result := {}
+	for key: Variant in source:
+		result[String(key)] = _with_text_keys(source[key]) if source[key] is Dictionary else source[key]
+	return result
+
+
 ## Phép, Bí Kỹ học một lần là đủ: đã có thì không nhận thêm, và không nhận hai bản một lúc.
 func _is_learned(item: ItemData, count: int) -> bool:
 	return item.is_unique() and (has_item(item.id) or count > 1)
@@ -937,7 +1178,7 @@ func _pay(cost: CraftCost) -> bool:
 
 
 func _update_flask_max() -> void:
-	flask_max = clampi(BALANCE.flask_start + flask_fruits + _flask_bonus, 0, BALANCE.flask_cap)
+	flask_max = clampi(BALANCE.flask_start + flask_fruits + _flask_bonus, 0, flask_cap())
 	flask_charges = mini(flask_charges, flask_max)
 	EventBus.flask_changed.emit(flask_charges, flask_max)
 

@@ -351,6 +351,10 @@ func _test_saved() -> void:
 	saved["qst_khong_con"] = {"state": "active", "stage": "s1", "progress": []}
 	QuestManager.from_dict(saved)
 	check(QuestManager.is_at(MAIN, &"s1") and not QuestManager.is_active(&"qst_khong_con"), "bước không còn: làm lại từ đầu; nhiệm vụ không còn: bỏ qua")
+	_make_up([_stage(&"s1", [_objective(&"flag", &"f_thu_san")], &"s2"), _stage(&"s2", [_objective(&"kill", &"enm_thuy_tac")])])
+	GameState.set_flag(&"f_thu_san")
+	QuestManager.from_dict({String(MADE_UP): {"state": "active", "stage": "s99", "progress": []}})
+	check(QuestManager.is_at(MADE_UP, &"s2"), "làm lại từ đầu mà bước đầu đã thỏa sẵn: sang bước kế, không kẹt")
 
 
 func _test_restart() -> void:

@@ -1,7 +1,8 @@
 class_name ControlHints
 extends CanvasLayer
 ## Bảng gợi ý phím ở mép phải cho người chơi lần đầu. Làm một việc đủ USES lần thì dòng của nó mờ đi;
-## làm hết thì cả bảng biến mất. Đã học ở cảnh trước thì cảnh sau không nhắc lại, tới khi thoát game.
+## làm hết thì cả bảng biến mất. Đã học ở cảnh trước thì cảnh sau không nhắc lại, tới khi thoát game. Tắt "Gợi ý
+## nút" trong Cài đặt thì cả bảng ẩn đi.
 
 const USES := 3
 const FADE_TIME := 0.6
@@ -37,10 +38,10 @@ func _ready() -> void:
 		if row != &"swap_weapon" or _has_two_weapons():
 			_add_row(row)
 	_write()
-	_panel.visible = not _labels.is_empty()
+	_show_panel()
 	EventBus.equipment_changed.connect(_on_equipment_changed)
 	EventBus.input_device_changed.connect(func(_with_pad: bool) -> void: _write())
-	EventBus.settings_changed.connect(func(_section: String, _key: String) -> void: _write())
+	EventBus.settings_changed.connect(_on_settings_changed)
 	if not player.is_node_ready():
 		await player.ready
 	player.machine.state_changed.connect(_on_state_changed)
@@ -87,7 +88,7 @@ func _on_equipment_changed() -> void:
 	if _has_two_weapons():
 		_add_row(&"swap_weapon")
 		_write()
-		_panel.visible = _panel.visible or not _labels.is_empty()
+		_show_panel()
 
 
 ## Chưa mang vũ khí thứ hai thì chưa cần nhắc tới nút đổi.
@@ -110,7 +111,16 @@ func _count(row: StringName) -> void:
 	tween.tween_property(label, ^"modulate:a", 0.0, FADE_TIME)
 	tween.tween_callback(label.queue_free)
 	if _labels.is_empty():
-		tween.tween_callback(_panel.hide)
+		tween.tween_callback(_show_panel)
+
+
+func _on_settings_changed(_section: String, _key: String) -> void:
+	_write()
+	_show_panel()
+
+
+func _show_panel() -> void:
+	_panel.visible = not _labels.is_empty() and Settings.is_on("gameplay", "button_prompts")
 
 
 func _write() -> void:

@@ -1,0 +1,144 @@
+{
+	"save_version": 1,
+	"game_version": "0.2.0",
+	"saved_at": "2027-01-01T21:15:00",
+	"play_time": 5423.5,
+	"difficulty": "nghich_thien",
+	"player": {
+		"name": "Mộ Dung Tuyết",
+		"origin": "org_kiem_khach",
+		"keepsake": "key_linh_qua_tu",
+		"palette": "pal_khoi_lam",
+		"attributes": {
+			"can_cot": 14,
+			"than_thuc": 16,
+			"nai_luc": 12,
+			"luc_dao": 20,
+			"than_phap": 20,
+			"ngo_tinh": 16,
+			"tin_niem": 8,
+			"co_duyen": 9
+		},
+		"realm": "rlm_lien_tu",
+		"talents": [
+			"tln_ngo_dao_ne"
+		],
+		"linh_thach": 3250,
+		"equipment": {
+			"weapon_1": 1,
+			"weapon_2": 3,
+			"catalyst": -1,
+			"head": -1,
+			"body": 2,
+			"arms": -1,
+			"legs": -1,
+			"talisman_1": 4,
+			"talisman_2": -1,
+			"talisman_3": -1,
+			"talisman_4": -1
+		},
+		"active_weapon": 2,
+		"spells": [
+			"spl_hoa_phu"
+		],
+		"radial": [
+			"spl_hoa_phu",
+			"tool_dinh_than_phu",
+			"con_hoi_xuan_dan",
+			"",
+			"",
+			"",
+			"",
+			""
+		],
+		"radial_index": 2,
+		"flask": {
+			"fruits": 1,
+			"potency": 1,
+			"additives": [
+				"add_cuong_luc",
+				""
+			]
+		}
+	},
+	"inventory": [
+		{"uid": 1, "id": "wpn_thanh_phong_kiem", "count": 1, "grade": 0, "enhance": 0, "affinity": "", "art": "art_nhat_thiem"},
+		{"uid": 2, "id": "arm_tu_tu_than", "count": 1, "grade": 0, "enhance": 0, "affinity": "", "art": ""},
+		{"uid": 3, "id": "wpn_khai_son_dao", "count": 1, "grade": 1, "enhance": 3, "affinity": "aff_cuong", "art": "art_ba_dao_tram"},
+		{"uid": 4, "id": "tsm_huyet_ngoc", "count": 1, "grade": 0, "enhance": 0, "affinity": "", "art": ""},
+		{"uid": 5, "id": "spl_hoa_phu", "count": 1, "grade": 0, "enhance": 0, "affinity": "", "art": ""},
+		{"uid": 6, "id": "tool_dinh_than_phu", "count": 1, "grade": 0, "enhance": 0, "affinity": "", "art": ""},
+		{"uid": 7, "id": "mat_hac_thiet", "count": 5, "grade": 0, "enhance": 0, "affinity": "", "art": ""},
+		{"uid": 9, "id": "con_hoi_xuan_dan", "count": 3, "grade": 2, "enhance": 0, "affinity": "", "art": ""},
+		{"uid": 10, "id": "add_cuong_luc", "count": 1, "grade": 0, "enhance": 0, "affinity": "", "art": ""}
+	],
+	"next_item_uid": 12,
+	"world": {
+		"last_linh_dai": "ld_test_02",
+		"discovered_linh_dai": {
+			"ld_test_02": {
+				"name": "Linh Đài Bến Nước",
+				"level": "res://levels/test/test_systems.tscn"
+			}
+		},
+		"tan_niem": {
+			"level": "res://levels/test/test_systems.tscn",
+			"position": [
+				0.5,
+				0.0,
+				8.25
+			],
+			"amount": 1800
+		},
+		"flags": {
+			"chest_test_01": true,
+			"f_h1_gap_lao_ngu": true,
+			"boss_ha_ba": true,
+			"f_thu_so": 7
+		},
+		"gathered_temp": [
+			"gather_go_hoang_02"
+		],
+		"vendor_stock": {
+			"vnd_cho_trai": {
+				"con_hoi_xuan_dan": 3,
+				"tsm_kim_thiem": 0
+			}
+		},
+		"bestiary": {
+			"enm_thuy_tac": 34,
+			"enm_linh_chap_phap": 2
+		},
+		"dao_tam": 10,
+		"di_hoa": 3,
+		"reputation": {
+			"fac_tan_tu": 1
+		},
+		"choices": [
+			"tieng_sao_giai_thoat"
+		]
+	},
+	"quests": {
+		"qst_phu_h1_tieng_sao": {
+			"state": "completed",
+			"stage": "",
+			"progress": []
+		},
+		"qst_chinh_h1_go_hoang": {
+			"state": "active",
+			"stage": "s3",
+			"progress": [
+				2
+			]
+		},
+		"qst_hd_thiet_ty": {
+			"state": "active",
+			"stage": "s2",
+			"progress": [
+				5
+			]
+		}
+	},
+	"tracked_quest": "qst_chinh_h1_go_hoang",
+	"pending_items": {}
+}

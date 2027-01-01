@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức các buổi chơi thử để qua cổng M1 và M2: chuẩn bị, kịch bản buổi chơi, phiếu hỏi, cách ghi và tổng hợp kết quả.
 > **Dùng khi:** S6-02, S6-03 (cổng M1); S12 (cổng M2); mỗi lần tự chơi thử sau khi chỉnh số liệu.
 > **Nguồn:** [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S6 và S12.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Các đợt chơi thử
 
@@ -105,6 +105,19 @@ Loại: **bối rối** (không hiểu), **khó chịu**, **thích**, **lỗi**.
 3. Lên cấp và rèn đồ: bạn có hiểu mình được thêm gì không? (1–5)
 4. Chữ trong game có dễ đọc không? (1–5)
 5. Khi có nội dung thật, bạn có muốn chơi tiếp không, vì sao?
+
+**Chuẩn bị riêng cho M2**
+
+- [ ] Bản build `0.2.x` (`build/s12/windows/`, hoặc artifact của GitHub Actions).
+- [ ] Máy chưa có ô lưu nào: xóa các file `save_*` trong `%APPDATA%\Heavenveil\` trước mỗi người, không thì người sau thấy "Tiếp tục" của người trước.
+- [ ] Để độ khó Tu Sĩ như mặc định. Người chơi tự đổi thì ghi lại là lúc nào, vì sao.
+- [ ] Một vòng như nhiệm vụ trên mất khoảng 15–25 phút (ước lượng, chưa đo với người).
+
+**Soát sau khi người chơi tải lại.** `test_loop` đã kiểm phần này bằng máy; ở đây nhìn xem người chơi có *tin* là đồ của họ còn đủ không:
+
+- [ ] Họ có tìm ra "Tiếp tục" ngay không, hay đi tìm nút lưu?
+- [ ] Họ có nhận ra biểu tượng lưu ở góc dưới không? Hỏi: "Bạn nghĩ game lưu lúc nào?"
+- [ ] Cấp, kiếm đã cường hóa, nhiệm vụ đang theo dõi còn như lúc thoát.
 
 ## 9. Tổng hợp (S6-03)
 

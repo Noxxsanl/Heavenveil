@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Thiên Mạc"
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://ui/menus/main_menu.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Heavenveil"
@@ -25,6 +25,7 @@ Settings="*res://autoload/settings.gd"
 TimeScale="*res://autoload/time_scale.gd"
 GameState="*res://autoload/game_state.gd"
 QuestManager="*res://autoload/quest_manager.gd"
+SaveManager="*res://autoload/save_manager.gd"
 AudioManager="*res://autoload/audio_manager.gd"
 SceneManager="*res://autoload/scene_manager.gd"
 BugReport="*res://tools/bug_report.tscn"

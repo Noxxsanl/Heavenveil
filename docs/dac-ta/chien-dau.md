@@ -3,7 +3,7 @@
 > **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
 > **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Nguyên tắc
 
@@ -238,10 +238,10 @@ Dòng thời gian một cú né thường:
 
 ## 14. Độ khó và trợ năng
 
-- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Đổi được bất cứ lúc nào trong Cài đặt (thiết kế).
+- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Chọn ở trang Xem lại lúc tạo nhân vật, đổi được bất cứ lúc nào trong Cài đặt (thiết kế); có tác dụng ngay, kể cả giữa trận. Màn hình ghi rõ mỗi mức đổi những gì, lấy số từ `BalanceConfig`. Thí Luyện và Đánh Hà Bá luôn là Tu Sĩ.
 - **S6** (đã làm 26/12/2026): đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`, mặc định F và RT) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
 - **S9** (đã làm 27/12/2026): vòng chọn có chế độ nhấn: nhấn để mở, nhấn lần nữa để đóng và dùng, không phải giữ nút nào.
-- **S12:** tốc độ game 70–100%; tắt rung tay cầm; ẩn gợi ý nút.
+- **S12** (đã làm 01/01/2027): tốc độ game 70–100%; rung tay cầm và nút tắt; ẩn gợi ý nút. Tay cầm rung cùng lúc và cùng độ mạnh với màn hình, chỉ khi đang chơi bằng tay cầm (đề xuất (S12)).
 - Không QTE, không bắt bấm liên tục (thiết kế).
 
 ## 15. Chỉ tiêu chấp nhận

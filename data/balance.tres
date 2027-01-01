@@ -159,3 +159,28 @@ gather_commit_time = 0.4
 gather_duration = 0.6
 bestiary_marks = Array[int]([1, 10, 30])
 bestiary_bonus = 0.05
+difficulty_enemy_damage = Dictionary[StringName, float]({
+&"nghich_thien": 1.4,
+&"pham_nhan": 0.7,
+&"tu_si": 1.0
+})
+difficulty_enemy_health = Dictionary[StringName, float]({
+&"nghich_thien": 1.4,
+&"pham_nhan": 1.0,
+&"tu_si": 1.0
+})
+difficulty_perfect_window = Dictionary[StringName, float]({
+&"nghich_thien": 1.0,
+&"pham_nhan": 2.0,
+&"tu_si": 1.0
+})
+difficulty_flask_cap = Dictionary[StringName, int]({
+&"nghich_thien": 6,
+&"pham_nhan": 10,
+&"tu_si": 10
+})
+difficulty_death_loss = Dictionary[StringName, float]({
+&"nghich_thien": 1.0,
+&"pham_nhan": 0.0,
+&"tu_si": 1.0
+})

@@ -2,7 +2,7 @@
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
 > **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; sửa importer.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 **Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Từ S7, giá trị trong `data/csv/` là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
@@ -466,9 +466,13 @@ Lên cấp chiếm khoảng 64% thu nhập, còn 36% cho mua sắm và chế t�
 
 | Mức | ID | Thay đổi |
 |---|---|---|
-| Phàm Nhân | `pham_nhan` | Không rơi Linh Thạch khi chết; địch gây ×0,7 sát thương; cửa sổ Né Chuẩn ×2 |
+| Phàm Nhân | `pham_nhan` | Không rơi Linh Thạch khi chết, Tàn Niệm cũ cũng còn; địch gây ×0,7 sát thương; cửa sổ Né Chuẩn ×2 |
 | Tu Sĩ | `tu_si` | Chuẩn |
 | Nghịch Thiên | `nghich_thien` | Địch ×1,4 Khí Huyết và sát thương; hồ lô tối đa 6 lượt |
+
+- Năm số này nằm ở năm khóa `difficulty_*` của `balance.csv`, mỗi khóa ghi cả ba mức: `pham_nhan:0.7;tu_si:1;nghich_thien:1.4`.
+- "Sát thương địch gây" nhân vào mọi thứ người chơi phải chịu, kể cả nước dâng của Hà Bá.
+- Đổi độ khó giữa trận thì Khí Huyết của địch đang đứng đó đổi theo cùng tỉ lệ: còn nửa cây máu thì vẫn còn nửa cây.
 
 ### 5.12 Mua bán (v0)
 
@@ -599,6 +603,11 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `base_defense` | 20 | Phòng ngự gốc |
 | `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |
 | `enhance_bonus` | 0.08 | Mỗi cấp cường hóa (thiết kế) |
+| `difficulty_enemy_damage` | 0.7 / 1 / 1.4 | Theo độ khó, mục 5.11 (thiết kế) |
+| `difficulty_enemy_health` | 1 / 1 / 1.4 | Như trên |
+| `difficulty_perfect_window` | 2 / 1 / 1 | Nhân cửa sổ Né Chuẩn |
+| `difficulty_flask_cap` | 10 / 10 / 6 | Lượt hồ lô nhiều nhất |
+| `difficulty_death_loss` | 0 / 1 / 1 | Phần Linh Thạch rơi khi chết; 0 là không rơi |
 | `sell_ratio` | 0.25 | Giá bán lại |
 | `quality_mult` | 1;1.5;2 | Đan hạ, trung, thượng phẩm: độ lớn của hiệu ứng nhân chừng này |
 | `craft_batch_max` | 99 | Mỗi lần luyện, mua, bán nhiều nhất chừng này món |

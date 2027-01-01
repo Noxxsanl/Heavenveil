@@ -4,7 +4,8 @@ extends CanvasLayer
 ## đang có; hồ lô và món đang chọn ở góc trái dưới; vũ khí, Bí Kỹ ở góc phải dưới; Linh Thạch ở góc phải
 ## trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/chien-dau.md, mục 7, 9, 10 và 12;
 ## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá, Vạn Thú Lục, nhiệm vụ, Đạo
-## Tâm, danh vọng. Đồ vừa nhặt là PickupList, nhiệm vụ đang theo dõi là QuestTracker, thanh của boss là BossBar.
+## Tâm, danh vọng, không lưu được; biểu tượng vừa lưu game ở góc phải dưới. Đồ vừa nhặt là PickupList, nhiệm vụ
+## đang theo dõi là QuestTracker, thanh của boss là BossBar, số FPS là FpsLabel.
 
 ## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
@@ -21,6 +22,9 @@ const NOTICE_FADE := 0.6
 ## Câu báo việc vừa bấm không làm được.
 const REFUSAL_HOLD := 1.2
 const REFUSAL_FADE := 0.4
+## Vừa lưu game: biểu tượng đứng yên rồi tan trong chừng này giây.
+const SAVE_ICON_HOLD := 0.8
+const SAVE_ICON_FADE := 0.4
 const QUEST_STARTED_SOUND := preload("res://audio/sfx/ui_nhiem_vu_moi.wav")
 const QUEST_COMPLETED_SOUND := preload("res://audio/sfx/ui_nhiem_vu_xong.wav")
 
@@ -38,6 +42,7 @@ var _stone_tween: Tween
 var _notices: Dictionary[StringName, String] = {}
 var _notice_tween: Tween
 var _refusal_tween: Tween
+var _save_tween: Tween
 var _dao_tam := 0
 # Món đang chọn cho nút Pháp; null là ô trống
 var _item: ItemData
@@ -63,6 +68,7 @@ var _item: ItemData
 @onready var _stone_count: Label = %StoneCount
 @onready var _stone_gain: Label = %StoneGain
 @onready var _vignette: TextureRect = %Vignette
+@onready var _save_icon: TextureRect = %SaveIcon
 @onready var _refused_sound: AudioStreamPlayer = %RefusedSound
 @onready var _empty_sound: AudioStreamPlayer = %EmptySound
 @onready var _stone_sound: AudioStreamPlayer = %StoneSound
@@ -108,6 +114,8 @@ func _ready() -> void:
 	EventBus.quest_completed.connect(_on_quest_completed)
 	EventBus.reputation_changed.connect(_on_reputation_changed)
 	EventBus.linh_dai_discovered.connect(_on_linh_dai_discovered)
+	EventBus.game_saved.connect(_on_game_saved)
+	EventBus.save_failed.connect(func(_slot: int) -> void: _add_notice(&"save", tr("Không lưu được game")))
 	player.stats.stats_changed.connect(_show_loadout)
 	_buffs.setup(player.effects)
 	_radial_menu.setup(player)
@@ -119,6 +127,9 @@ func _ready() -> void:
 	_dao_tam = GameState.dao_tam
 	_stones = GameState.linh_thach
 	_show_stones(_stones)
+	if SaveManager.message != "":
+		_add_notice(&"save", SaveManager.message)
+		SaveManager.message = ""
 
 
 func _process(delta: float) -> void:
@@ -132,8 +143,8 @@ func _process(delta: float) -> void:
 		_vignette.modulate.a = _vignette_left / VIGNETTE_TIME
 
 
-func _on_settings_changed(section: String, _key: String) -> void:
-	if section == Settings.INPUT:
+func _on_settings_changed(section: String, key: String) -> void:
+	if section == Settings.INPUT or key == "button_prompts":
 		_name_keys()
 
 
@@ -298,6 +309,15 @@ func _on_reputation_changed(faction_id: StringName, _rank: int) -> void:
 
 func _on_linh_dai_discovered(id: StringName) -> void:
 	_add_notice(&"linh_dai", tr("Đã thắp %s") % tr(GameState.discovered_linh_dai[id]["name"]))
+
+
+func _on_game_saved(_slot: int) -> void:
+	_save_icon.modulate.a = 1.0
+	if _save_tween != null:
+		_save_tween.kill()
+	_save_tween = create_tween()
+	_save_tween.tween_interval(SAVE_ICON_HOLD)
+	_save_tween.tween_property(_save_icon, ^"modulate:a", 0.0, SAVE_ICON_FADE)
 
 
 func _on_level_up(new_level: int) -> void:

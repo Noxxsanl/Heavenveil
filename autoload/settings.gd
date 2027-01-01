@@ -8,12 +8,16 @@ const FILE := "user://settings.cfg"
 const INPUT := "input"
 const DEFAULTS: Dictionary[String, Dictionary] = {
 	"audio": {"master": 80, "music": 70, "sfx": 80, "ambient": 70, "ui": 70},
-	"video": {"preset": "chuan", "window_mode": "fullscreen"},
-	"gameplay": {"screen_shake": true, "heavy_attack_button": false, "radial_toggle": false},
+	"video": {"preset": "chuan", "window_mode": "fullscreen", "vsync": true, "show_fps": false},
+	"gameplay": {
+		"game_speed": 100, "screen_shake": true, "controller_rumble": true, "button_prompts": true,
+		"heavy_attack_button": false, "radial_toggle": false, "language": "vi",
+	},
 }
 ## Các khóa chỉ nhận một trong những giá trị này.
 const CHOICES: Dictionary[String, Array] = {
 	"preset": ["thap", "chuan"], "window_mode": ["fullscreen", "windowed"],
+	"game_speed": [70, 75, 80, 85, 90, 95, 100], "language": ["vi"],
 }
 ## Các hành động đổi phím được, theo thứ tự hiện trong màn Đổi phím.
 const ACTIONS: Array[StringName] = [
@@ -32,8 +36,9 @@ const FIT_TOLERANCE := 0.9
 ## Nhỏ hơn mức này thì chữ không đọc được nữa.
 const MIN_FACTOR := 0.5
 
-## Thao tác gần nhất là của tay cầm, để chữ nhắc hiện đúng tên phím.
+## Thao tác gần nhất là của tay cầm, để chữ nhắc hiện đúng tên phím; và đó là tay cầm số mấy.
 var with_pad := false
+var pad_device := 0
 
 var _path := FILE
 var _values: Dictionary[String, Dictionary] = {}
@@ -52,6 +57,7 @@ func _ready() -> void:
 	use_file(FILE)
 	get_window().size_changed.connect(_fit_interface)
 	_fit_interface()
+	_apply_vsync()
 	# Chạy từ Godot thì để cửa sổ như người làm game đang mở
 	if OS.has_feature("template") and not OS.get_cmdline_user_args().has(WINDOWED_ARGUMENT):
 		_apply_window()
@@ -59,6 +65,8 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	var device: Variant = InputPrompt.device_of(event)
+	if device == true:
+		pad_device = event.device
 	if device != null and device != with_pad:
 		with_pad = device
 		EventBus.input_device_changed.emit(with_pad)
@@ -113,6 +121,8 @@ func change(section: String, key: String, new_value: Variant) -> void:
 	_values[section][key] = new_value
 	if key == "window_mode":
 		_apply_window()
+	elif key == "vsync":
+		_apply_vsync()
 	_write()
 	EventBus.settings_changed.emit(section, key)
 
@@ -322,6 +332,13 @@ func _apply_window() -> void:
 	var room := DisplayServer.screen_get_usable_rect(window.current_screen).size
 	window.size = Vector2i(Vector2(room) * 0.85)
 	window.move_to_center()
+
+
+## Chạy kèm --disable-vsync để đo FPS thì giữ nguyên như vậy.
+func _apply_vsync() -> void:
+	if not OS.get_cmdline_args().has("--disable-vsync"):
+		DisplayServer.window_set_vsync_mode(
+				DisplayServer.VSYNC_ENABLED if is_on("video", "vsync") else DisplayServer.VSYNC_DISABLED)
 
 
 ## Cỡ giao diện theo cửa sổ. Từ 1080p trở lên thì phóng theo nấc nửa lần, vì font pixel chỉ nét ở bội số

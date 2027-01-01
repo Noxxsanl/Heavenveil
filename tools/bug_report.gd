@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Autoload BugReport: F8 chụp màn hình, hỏi một dòng ghi chú rồi lưu ra user://bug_reports/<ngày giờ>/
 ## (S6-01). Có trong mọi bản build, vì người chơi thử dùng bản phát hành. Mỗi báo cáo gồm ảnh, ghi chú,
-## thông tin lúc đó, nhật ký của Godot và sổ ghi buổi chơi.
+## thông tin lúc đó, bản lưu của nhân vật, nhật ký của Godot và sổ ghi buổi chơi.
 
 const FOLDER := "user://bug_reports"
 const GODOT_LOG := "user://logs/godot.log"
@@ -83,6 +83,8 @@ func save() -> void:
 		error = _write("note.txt", _note.text)
 	if error == OK:
 		error = _write("info.txt", _info)
+	if error == OK:
+		error = _write("save_snapshot.json", JSON.stringify(SaveManager.snapshot(), "\t"))
 	if error != OK:
 		_show_done(tr("Không lưu được báo lỗi"), error_string(error))
 		return
@@ -138,6 +140,9 @@ func _describe() -> String:
 		"Cảnh: %s" % (scene.scene_file_path if scene != null else "?"),
 		"Đang tạm dừng: %s" % ("có" if get_tree().paused else "không"),
 	]
+	lines.append("Nhân vật: %s · cấp %d · %s · độ khó %s · %s" % [
+			GameState.origin().name, GameState.level(), GameState.realm().name, GameState.difficulty,
+			"ô lưu %d" % SaveManager.slot if SaveManager.slot != SaveManager.NO_SLOT else "không lưu"])
 	if Level.active != null:
 		lines.append("Khu: %s" % Level.active.scene_file_path)
 	for id: StringName in QuestManager.list(QuestManager.ACTIVE):

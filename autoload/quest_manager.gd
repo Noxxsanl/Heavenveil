@@ -177,26 +177,33 @@ func to_dict() -> Dictionary:
 ## Gọi sau khi túi đồ, cờ và lựa chọn trong GameState đã đọc xong.
 func from_dict(data: Dictionary, tracked_id: StringName = &"") -> void:
 	clear()
-	for key: Variant in data:
+	var all := SaveReader.new(data)
+	var restarted: Array[StringName] = []
+	for key: String in all.keys():
 		var id := StringName(key)
-		if not Database.has_data(id):
+		if not Database.has_data(id) or Database.get_data(id) is not QuestData:
 			push_warning("File lưu có nhiệm vụ %s mà game không còn" % id)
 			continue
-		var saved: Dictionary = data[key]
+		var saved := all.section(key)
 		var entry := Entry.new()
-		entry.state = StringName(saved.get("state", ACTIVE))
-		entry.stage = StringName(saved.get("stage", ""))
+		entry.state = saved.id("state")
+		if entry.state not in [ACTIVE, COMPLETED, FAILED]:
+			entry.state = ACTIVE
+		entry.stage = saved.id("stage")
 		_entries[id] = entry
 		if entry.state != ACTIVE:
 			continue
 		if quest(id).stage(entry.stage) == null:
 			_enter_stage(id, quest(id).stages[0])
+			restarted.append(id)
 			continue
-		var progress: Array = saved.get("progress", [])
+		var progress := saved.list("progress")
 		for i: int in stage_of(id).objectives.size():
-			# JSON đọc ra số thực
-			entry.progress.append(int(progress[i]) if i < progress.size() else 0)
+			entry.progress.append(SaveReader.to_whole(progress[i]) if i < progress.size() else 0)
 	track(tracked_id)
+	# Làm lại từ bước đầu mà bước ấy đã thỏa sẵn thì sang bước luôn, vì sẽ không có gì đổi để báo nữa
+	for id: StringName in restarted:
+		_settle(id, false)
 
 
 # --- Console ---

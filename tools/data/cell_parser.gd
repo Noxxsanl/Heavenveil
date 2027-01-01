@@ -16,6 +16,11 @@ const DICTIONARY_KEYS := {
 	"start_equipment": StatNames.EQUIP_SLOTS,
 	"scaling_letters": StatNames.LETTERS,
 	"role_mult": [&"thuong", &"tinh_anh", &"thu_vuong", &"boss"],
+	"difficulty_enemy_damage": StatNames.DIFFICULTIES,
+	"difficulty_enemy_health": StatNames.DIFFICULTIES,
+	"difficulty_perfect_window": StatNames.DIFFICULTIES,
+	"difficulty_flask_cap": StatNames.DIFFICULTIES,
+	"difficulty_death_loss": StatNames.DIFFICULTIES,
 }
 ## Giá trị được dùng: ô chữ, hoặc phần sau dấu hai chấm của ô từ điển.
 const ALLOWED_VALUES := {

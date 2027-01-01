@@ -213,11 +213,15 @@ func _check_from_main_menu() -> void:
 	root.add_child(main)
 	get_tree().current_scene = main
 	await ticks(3)
-	(main.get_node("%Create") as Button).pressed.emit()
 	_menu = main.get_node("%CharacterMenu") as CharacterMenu
-	check(_menu.visible and not (main.get_node("%Panel") as Control).visible, "nút Tạo nhân vật mở màn tạo")
+	await _pad(JOY_BUTTON_A)
+	check((main.get_node("%SlotMenu") as SlotMenu).visible, "Chơi mới: hỏi dùng ô nào")
+	await _pad(JOY_BUTTON_A)
+	check(_menu.visible and not (main.get_node("%Panel") as Control).visible, "chọn ô xong thì mở màn tạo")
 	await _pad(JOY_BUTTON_B)
-	check((main.get_node("%Panel") as Control).visible and _focus_name() == "Create", "Hủy: về đúng nút")
+	check((main.get_node("%Panel") as Control).visible and _focus_name() == "NewGame", "Hủy: về đúng nút")
+	check(SaveManager.read(1).state == SaveManager.State.EMPTY, "chưa tạo xong thì chưa ghi gì vào ô")
+	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_DPAD_RIGHT)
 	await _pad(JOY_BUTTON_A)

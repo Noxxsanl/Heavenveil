@@ -3,7 +3,7 @@
 > **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring" và "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S5 và S8.
 > **Số liệu:** công thức và chỉ số dẫn xuất ở [du-lieu.md](../du-lieu.md), mục 5. Tên Thiên Phú, tên NPC trong tài liệu này là tên tạm.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Tạo nhân vật (S8-01)
 
@@ -85,7 +85,9 @@ S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ
 4. Hồi sinh ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (mục 3). Chưa nghỉ ở đâu thì đứng dậy ở chỗ vào khu, quái vẫn hồi sinh.
 5. Chạm vào Tàn Niệm là nhặt: cộng lại Linh Thạch, phát `tan_niem_recovered(amount)`.
 
-Mức Phàm Nhân không rơi Linh Thạch: bỏ qua bước 2–3, Linh Thạch vẫn ở trên người. Phần này làm cùng độ khó.
+Mức Phàm Nhân không rơi Linh Thạch: bỏ qua bước 2–3, Linh Thạch vẫn ở trên người, Tàn Niệm cũ (rơi từ lúc chơi mức khó hơn) cũng còn. Làm ở S12, khóa `difficulty_death_loss`.
+
+Tắt game giữa lúc đang ngã thì bước 2–3 chạy luôn trước khi ghi file lưu ([luu-game-va-cai-dat.md](luu-game-va-cai-dat.md), mục 1).
 
 Code: `Level` (`levels/level.gd`) lo các bước này, trạng thái Tàn Niệm nằm trong `GameState` ([kien-truc.md](../kien-truc.md), mục 3).
 

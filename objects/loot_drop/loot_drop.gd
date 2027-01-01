@@ -51,6 +51,18 @@ static func claim_story(tree: SceneTree) -> void:
 		(node as LootDrop)._pick_up()
 
 
+## Vật phẩm truyện, và đồ đi kèm, đang nằm dưới đất: ID → số lượng. File lưu ghi kèm để không mất.
+static func waiting_story(tree: SceneTree) -> Dictionary[String, int]:
+	var result: Dictionary[String, int] = {}
+	for node: Node in tree.get_nodes_in_group(STORY_GROUP):
+		if node.is_queued_for_deletion():
+			continue
+		var drop := node as LootDrop
+		for id: StringName in drop.items:
+			result[String(id)] = result.get(String(id), 0) + drop.items[id]
+	return result
+
+
 func _ready() -> void:
 	for id: StringName in items:
 		_is_story = _is_story or id.begins_with("key_")

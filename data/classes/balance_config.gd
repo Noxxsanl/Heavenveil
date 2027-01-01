@@ -285,3 +285,14 @@ extends Resource
 @export var bestiary_marks: Array[int]
 ## Mở mốc 3 thì sát thương lên loài đó thêm chừng này phần.
 @export var bestiary_bonus: float
+
+@export_group("Độ khó")
+## Mỗi số ứng với một mức trong StatNames.DIFFICULTIES. Sát thương người chơi nhận vào, Khí Huyết của địch,
+## cửa sổ Né Chuẩn nhân chừng này.
+@export var difficulty_enemy_damage: Dictionary[StringName, float]
+@export var difficulty_enemy_health: Dictionary[StringName, float]
+@export var difficulty_perfect_window: Dictionary[StringName, float]
+## Lượt hồ lô nhiều nhất.
+@export var difficulty_flask_cap: Dictionary[StringName, int]
+## Chết thì rơi chừng này phần Linh Thạch đang mang.
+@export var difficulty_death_loss: Dictionary[StringName, float]

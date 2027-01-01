@@ -63,6 +63,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo or BugReport.is_open():
 		return
+	# F9 đổi cảnh ngay, sau đó node này không còn viewport
+	var viewport := get_viewport()
 	match key.physical_keycode:
 		KEY_F1:
 			_toggle_hitbox_view()
@@ -72,11 +74,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_toggle_enemy_view()
 		KEY_F4:
 			_toggle_invincible()
+		KEY_F5:
+			SaveManager.quick_save()
 		KEY_F6:
 			GameState.add_linh_thach(LINH_THACH_GIFT)
 		KEY_F7:
 			if camera_rig != null:
 				camera_rig.toggle_projection()
+		KEY_F9:
+			SaveManager.quick_load()
 		KEY_F10:
 			_toggle_overlay()
 		KEY_F11:
@@ -90,7 +96,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_open_console()
 		_:
 			return
-	get_viewport().set_input_as_handled()
+	viewport.set_input_as_handled()
 
 
 func _requested_scene() -> String:

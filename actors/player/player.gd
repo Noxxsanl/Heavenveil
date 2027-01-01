@@ -41,6 +41,8 @@ const HEAL_COLOR := Color(0.55, 0.85, 0.45, 0.55)
 const ITEM_COLOR := Color(0.93, 0.78, 0.4, 0.5)
 const FIRE_CAST_SOUND: AudioStream = preload("res://audio/sfx/sfx_hoa_phu_ban.wav")
 const CAST_SOUND: AudioStream = preload("res://audio/sfx/sfx_niem_chu.wav")
+## Mỗi cú rung của tay cầm dài chừng này giây.
+const RUMBLE_TIME := 0.16
 ## Bị xô (tiếng gầm của boss) thì trượt đi trong chừng này giây.
 const SHOVE_TIME := 0.3
 ## Lướt xuyên qua địch xong mà thân còn lồng vào nó thì trườn ra với tốc độ này, m/giây.
@@ -162,6 +164,8 @@ func _ready() -> void:
 	EventBus.equipment_changed.connect(loadout.refresh)
 	EventBus.linh_dai_rested.connect(_on_linh_dai_rested)
 	EventBus.settings_changed.connect(_on_settings_changed)
+	EventBus.difficulty_changed.connect(func(_difficulty: StringName) -> void: _apply_stats())
+	shaken.connect(_rumble)
 	separate_heavy_button = Settings.is_on("gameplay", "heavy_attack_button")
 	safe_spot = global_position
 	hurtbox.hit_received.connect(_on_hit_received)
@@ -327,7 +331,9 @@ func dodge_cost() -> float:
 
 ## Cửa sổ Né Chuẩn, giây tính từ lúc bắt đầu né.
 func perfect_window() -> float:
-	return balance.perfect_window * stats.value(&"perfect_window_mult")
+	return (
+			balance.perfect_window * stats.value(&"perfect_window_mult")
+			* balance.difficulty_perfect_window[GameState.difficulty])
 
 
 ## Giữ bao lâu thì tụ lực đầy.
@@ -557,7 +563,8 @@ func _apply_stats() -> void:
 	mana.set_maximum(stats.value(&"max_mana"))
 	stamina.regen_mult = stats.value(&"stamina_regen_mult")
 	hurtbox.defense = stats.value(&"defense")
-	hurtbox.damage_taken_mult = stats.value(&"damage_taken_mult")
+	hurtbox.damage_taken_mult = (
+			stats.value(&"damage_taken_mult") * balance.difficulty_enemy_damage[GameState.difficulty])
 	for resist: StringName in StatNames.RESISTS:
 		hurtbox.resists[StringName(resist.trim_prefix("resist_"))] = stats.value(resist)
 	GameState.set_flask_bonus(roundi(stats.value(StatNames.FLASK_MAX)))
@@ -737,6 +744,13 @@ func _feel_impact(info: DamageInfo) -> void:
 	var hitstop := balance.poise_break_hitstop if info.broke_poise else info.attack.hitstop
 	TimeScale.request(&"hitstop", balance.hitstop_scale, hitstop)
 	shaken.emit(balance.poise_break_shake if info.broke_poise else info.attack.shake)
+
+
+## Tay cầm rung cùng lúc với màn hình; tắt được trong Cài đặt, và chỉ rung khi đang chơi bằng tay cầm.
+func _rumble(amount: float) -> void:
+	if amount > 0.0 and Settings.with_pad and Settings.is_on("gameplay", "controller_rumble"):
+		var strong := clampf(amount, 0.0, 1.0)
+		Input.start_joy_vibration(Settings.pad_device, strong, strong * strong, RUMBLE_TIME)
 
 
 ## Vào cảnh thì quay mặt về phía camera (xuống dưới màn hình).
