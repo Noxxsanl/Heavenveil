@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_fhhcp"]
+
+[resource]
+script = ExtResource("1_fhhcp")
+id = &"atk_dao_phu_xoay"
+owner = &"boss_dao_phu"
+animation = &"dao_phu/xoay"
+startup_f = 76
+active_f = 16
+recovery_f = 66
+motion_value = 1.3
+hit_range = 3.6
+hit_arc = 360.0
+knockback = 2.5
+hitstop = 0.1
+shake = 0.6
+red = true
+flash_before_f = 24
+tracking_stop_f = 9
+range_max = 4.5
+weight = 2.0
+cooldown = 9.0

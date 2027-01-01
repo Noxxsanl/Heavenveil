@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách tổ chức code, scene và dữ liệu trên Godot 4. Chi tiết hóa mục "Kiến trúc kỹ thuật trên Godot 4" của [tài liệu thiết kế](thiet-ke.md).
 > **Dùng khi:** bắt đầu một hệ thống mới; trước khi thêm autoload, signal, physics layer hay hành động trong Input Map.
-> **Cập nhật:** 01/01/2027. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
+> **Cập nhật:** 02/01/2027. Đổi quyết định nào ở đây thì ghi vào [quyet-dinh.md](quyet-dinh.md).
 
 ## 1. Nguyên tắc
 
@@ -32,15 +32,16 @@ res://
 │  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
 │     skills/ books/ inner_arts/ affinities/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
-│     factions/ npcs/ quests/
-├─ dialogue/         # file .dialogue theo khu vực
+│     factions/ npcs/ quests/ story/ (cảnh truyện: StoryReel)
+├─ dialogue/         # file .dialogue theo khu vực: h0/ là Mở đầu, test/ là Gò Hoang
 ├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
 │  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019); outfits/: vẻ ngoài của từng xuất thân (Outfit)
 │  ├─ player/        # player.tscn, player.gd, Loadout (đồ đang dùng), SkillUser (phép, pháp bảo),
 │  │                 # RadialSelector (vòng chọn), ArtSelector (nút Bí Kỹ), SwordOrbit, states/,
 │  │                 # movesets/ (bộ đòn kiếm, đại đao, côn, tay không)
 │  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
-│  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1
+│  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1,
+│  │                 # dao_phu/ là boss Mở đầu
 │  └─ npcs/          # Npc: người nói chuyện được; mỗi người một scene kế thừa npc.tscn
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
@@ -50,19 +51,22 @@ res://
 │                    # là phép Hỏa Phù), TalismanMine (bùa chôn), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường), loot_drop/ (đồ rơi),
 │                    # gather_point/ (điểm hái, mỗi loại cây và mỏ một scene), station/ (Lò Rèn, Đan Phòng, sạp hàng);
-│                    # chest/ (rương), shortcut/ (cửa lối tắt), banner/ (cột cờ), signpost/ (biển sang khu khác)
+│                    # chest/ (rương), shortcut/ (cửa lối tắt), banner/ (cột cờ), signpost/ (biển sang khu khác);
+│                    # flag_gate/ (cổng mở theo cờ), story_item/ (đồ nhặt của truyện), story_note/ (chữ đọc được)
 ├─ levels/           # Level: gốc của một khu (âm nền, chết, hồi sinh); LevelLook: không khí và mức đồ họa;
 │                    # GroundBody, GroundSound: mặt đất dưới chân và tiếng bước; BossArena, ArenaFloor,
 │                    # DeepWater; AreaTrigger (vùng có tên), WorldCondition (có mặt theo truyện);
 │                    # WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
 │                    # (EnemyPost: chỗ đứng của quái trong sân thử, tự dựng lại không cần nghỉ; Trial: ghi
-│                    # lại một buổi chơi thử), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
+│                    # lại một buổi chơi thử), prologue/ (Mở đầu); StoryTrigger (vùng phát lời nói, bài học, cờ),
+│                    # Checkpoint (mốc đứng dậy); sau này ch1_lac_thuy/, hub_tu_nghia/
 ├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints, Minimap, GoalMarker, QuestGuide), menus/
 │                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); star_chart/ (Tinh Đồ),
 │                    # inventory/ (Túi Càn Khôn, Trang bị, Tâm Khiếu, Bí Kỹ, RadialRing); crafting/ (Lò Rèn, Đan Phòng,
-│                    # cửa hàng, hồ lô); dialogue/ (khung thoại); quest/ (nhật ký, dòng nhắc trên HUD)
+│                    # cửa hàng, hồ lô); dialogue/ (khung thoại); quest/ (nhật ký, dòng nhắc trên HUD);
+│                    # story/ (StoryPlayer: cảnh truyện, TitleCard: thẻ tên, Subtitle: lời nói dọc đường)
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
 │                    # HitImpact (sao, hạt, tiếng khi trúng đòn), SlashTrail (vệt chém),
 │                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss),
@@ -94,15 +98,19 @@ Main (Node)                   main.gd
 ├─ CameraRig                  bám theo Player
 ├─ HUD, ControlHints          thanh máu, bản đồ nhỏ, nhiệm vụ đang theo dõi, dấu chỉ đường; bảng gợi ý phím
 ├─ DialogueBox                khung thoại
+├─ Subtitle, TitleCard        lời nói dọc đường, thẻ tên: không chặn phím, không dừng game
 ├─ RestMenu, CraftingMenus,
 │  PauseMenu                  mỗi menu là một CanvasLayer riêng, nghe signal của Player
 ├─ Fader (CanvasLayer)        màn đen khi chuyển khu
+├─ StoryPlayer                cảnh truyện, nằm trên màn đen; dừng game trong lúc chiếu
 └─ DebugKeys                  chỉ có trong bản debug
 ```
 
 - Main scene của project là menu chính (`ui/menus/main_menu.tscn`). Tạo nhân vật xong → `SceneManager.load_level()` → mở `main.tscn` → gắn level. Thí Luyện và "Đánh Hà Bá" ở menu chính vẫn mở thẳng cảnh thử, không qua `main.tscn`.
 - Đổi khu vực chỉ thay con của `LevelRoot`; Player, camera, HUD giữ nguyên nên không mất trạng thái.
 - `SceneManager.load_level(level_path, spawn_id)`: làm tối → bỏ level cũ → tạo level mới → phát `EventBus.area_entered` → đặt Player tại `spawn_id` (một Linh Đài hoặc `Marker3D`; bỏ trống là `Level.start`) → làm sáng. Player đứng yên và không nhận đòn trong lúc đó; `SceneManager.is_busy` cho menu biết để khoan mở.
+- `load_level()` nhận thêm một `StoryReel`: màn tối xong thì chiếu cảnh truyện đó rồi mới mở khu mới (S12C).
+- `SceneManager.resume()` mở lại ở Linh Đài nghỉ gần nhất. Chưa nghỉ ở đâu thì mở khu ghi trong `GameState.wake_level`, rỗng thì là `Main.first_level` (S12C).
 - `SceneManager.travel_to(linh_dai_id)` là truyền tống: tới nơi thì nghỉ ở Linh Đài đó; đích ở ngay khu đang chơi thì không nạp lại.
 - **Một cảnh, hai cách mở.** Cảnh Hà Bá vẫn mở riêng được: người chơi, camera, HUD, menu của nó thuộc nhóm `solo` và là con trực tiếp của gốc. Vào `main.tscn` thì `Level.adopt()` bỏ các node đó, dùng bộ của `Main`. Khu mới (`test_systems.tscn`) không có bộ riêng: bấm F6 thì `Level` tự nhờ `SceneManager` mở `main.tscn`.
 
@@ -139,7 +147,13 @@ TestSystems (Node3D)          level.gd — export: area_id, start, look, âm n�
 - Vào vùng: đóng cửa, bật nhạc, `BossBase.start_fight()`, phát `boss_fight_started`. Người chơi hồi sinh: boss về như chưa đánh (`reset_fight()`), mở cửa, nước rút. Boss chết: mở cửa, nhạc thắng.
 - Boss không dùng navmesh: `BossBase` tự giữ mình trong vòng tròn của đấu trường. Đấu trường đặt vật cản ở giữa thì phải sửa chỗ này.
 - Mặt sàn cong là một mesh tròn xoay, không phải GridMap. `ArenaFloor.height_at()` cho độ cao ở mỗi bán kính; mesh, va chạm (`tools/art/build_arena_floor.gd`) và vòng báo đòn đều theo hàm đó. Đổi `PROFILE` thì chạy lại script dựng mesh.
+- Mặt sàn cong và nước là phần tùy chọn: đấu trường phẳng (`arena_dao_phu.tscn`) không có `ArenaFloor`, `DeepWater`, và lấy độ cao của chính node `BossArena` (S12C).
 - `GroundSound` tìm mặt đất dưới chân để chọn tiếng bước: tên khối của GridMap, hoặc hỏi `GroundBody.surface_at()` nếu mặt đất dựng riêng.
+
+**Khu có luật riêng** (S12C)
+
+- Trảm Tiên Đài và Phù Quan Trạch có script kế thừa `Level` (`levels/prologue/`), vì cái chết và lối ra ở đó khác mọi khu: chết thì đứng dậy ở `Checkpoint` có cờ mới nhất, thua boss thì sang khu sau. Phần còn lại vẫn theo quy ước: script level không viết gameplay, lời nói và bài học do `StoryTrigger` đặt trong cảnh phát ra.
+- `Level.settle_death()` viết lại được: khu không lấy Linh Thạch thì bỏ trống. `SaveManager` gọi nó khi game tắt giữa lúc gục, nên chỗ thức dậy tiếp theo cũng phải chốt ở đó.
 
 **Navmesh** (S4-07)
 
@@ -216,6 +230,9 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `difficulty_changed(difficulty)` | GameState (`set_difficulty()`) | Player, EnemyBase (tính lại Khí Huyết tối đa, sát thương nhận vào) | S12 |
 | `settings_changed(section, key)`; `section` là `input` thì `key` là tên hành động, rỗng khi khôi phục cả bộ | Settings | Player, CameraRig, LevelLook, AudioManager, HUD | S6 |
 | `input_device_changed(with_pad)` | Settings | HUD, bảng gợi ý phím: đổi tên phím | S6 |
+| `line_spoken(speaker, text)`; `speaker` rỗng là lời kể | `StoryTrigger`, `StoryNote`, khu Mở đầu, boss | `Subtitle` | S12C |
+| `lesson_started(row, times)`: dạy nút này tới khi làm đúng chừng đó lần; `row` là một dòng của `ControlHints`, rỗng là thôi dạy | `StoryTrigger`, khu Mở đầu | `ControlHints` | S12C |
+| `title_shown(title, text)` | Khu Mở đầu, `Ferry` | `TitleCard` | S12C |
 
 ```gdscript
 # autoload/event_bus.gd — chỉ chứa signal, không chứa logic
@@ -283,7 +300,7 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 
 | Nhân vật | Trạng thái |
 |---|---|
-| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Talk, Dead, Burrow |
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Talk, Held, Dead, Burrow |
 | Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Bound, Return, Dead |
 | Quái tinh anh | Như quái thường, thêm Stagger |
 | Boss | Idle, Roar, Chase, Attack, Recover, Bound, Stagger, Dead |
@@ -448,7 +465,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - Không có hành động nào bắt bấm nhiều nút cùng lúc (yêu cầu trợ năng của tài liệu thiết kế).
 - Gợi ý nút trên màn hình đọc từ Input Map, nên đổi phím thì gợi ý đổi theo.
 - Bảng trên là phím mặc định. `Settings` đọc phím người chơi đã đổi trong `user://settings.cfg` rồi sửa Input Map lúc mở game. Hành động đổi được nằm trong `Settings.ACTIONS`; thêm hành động mới thì thêm vào đó và vào `InputPrompt.ACTION_NAMES`.
-- Xét một phím vừa nhấn trong `_unhandled_input()` thì gọi `Settings.pressed(event, action)`, đừng gọi `event.is_action_pressed(action)`: hành động có thể gán vào cò hoặc cần tay cầm, mà bóp cò thì sự kiện tới liên tục và lần nào Godot cũng báo là nhấn. `Input.is_action_just_pressed_by_event()` không thay được: sự kiện tới trong nhịp vật lý thì nó báo "vừa nhấn" muộn một nhịp, và giao diện phóng to thì sự kiện chuột là bản sao nên nó không nhận ra.
+- Xét một phím vừa nhấn trong `_unhandled_input()` thì gọi `Settings.pressed(event, action)`, đừng gọi `event.is_action_pressed(action)`: hành động có thể gán vào cò hoặc cần tay cầm, mà bóp cò thì sự kiện tới liên tục và lần nào Godot cũng báo là nhấn. `Input.is_action_just_pressed_by_event()` không thay được: sự kiện tới trong nhịp vật lý thì nó báo "vừa nhấn" muộn một nhịp, và giao diện phóng to thì sự kiện chuột là bản sao nên nó không nhận ra. Chỗ nào phải chặn sự kiện ngay trong `_input()` (như `StoryPlayer`) thì gọi `Settings.read_device(event)` trước, vì autoload nhận sự kiện sau mọi cảnh.
 - Lăn chuột để đổi mục tiêu khi khóa: `Targeting` đọc thẳng `InputEventMouseButton`, không qua Input Map.
 - Phím debug (F1–F12) và console (phím `` ` ``) chỉ có trong bản debug, riêng F8 báo lỗi có trong mọi bản: [kiem-thu.md](kiem-thu.md), mục 4.
 

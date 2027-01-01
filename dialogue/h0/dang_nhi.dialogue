@@ -1,0 +1,40 @@
+# Đăng Nhi, ở Phù Quan Trạch (docs/dac-ta/mo-dau.md, mục 5). Không tự nói mình là ai, không giải thích hết.
+~ start
+if not GameState.get_flag("f_h0_gap_dang_nhi")
+	=> gap_lan_dau
+elif not GameState.get_flag("f_h0_ngoi_sao_dau")
+	Đăng Nhi: Linh Đài ở ngay kia. Sao của ngươi, ta không thắp thay được.
+	=> END
+elif not GameState.get_flag("f_h0_chia_tay")
+	=> chia_tay
+else
+	Đăng Nhi: Ta còn đợi chiếc thứ mười tám. Ngươi đi trước đi.
+	=> END
+
+~ gap_lan_dau
+Đăng Nhi: Ngươi là chiếc quan tài thứ mười bảy đêm nay.
+Đăng Nhi: Mười sáu chiếc trước không ai mở nắp.
+- Ta chưa chết?
+	Đăng Nhi: Chết rồi. Chỉ là chưa xong.
+- Ngươi là ai?
+	Đăng Nhi: Người cầm đèn. Gọi ta là Đăng Nhi.
+Đăng Nhi: Trong ngực ngươi có thứ đang cháy. Nó trúng ngươi trước cả lưỡi đao.
+- Là vì sao lúc nãy?
+	Đăng Nhi: Một mảnh thôi. Rơi trúng ai là do nó chọn.
+- Lấy nó ra được không?
+	Đăng Nhi: Được. Nhưng khi ấy thì ngươi chết cho xong.
+Đăng Nhi: Phía trước có Linh Đài. Ta soi đường, còn sao thì ngươi tự thắp.
+$> GameState.set_flag("f_h0_gap_dang_nhi", true)
+=> END
+
+~ chia_tay
+Đăng Nhi: Ngôi sao đầu tiên. Nhỏ thôi, mà từ trên kia nhìn xuống đã thấy.
+- Ai nhìn xuống?
+	Đăng Nhi: Kẻ giữ màn. Nó ít khi chớp mắt.
+- Ngươi muốn gì ở ta?
+	Đăng Nhi: Muốn ngươi đừng tắt. Chuyện khác, để lúc khác.
+Đăng Nhi: Mệt thì tìm Linh Đài mà nghỉ. Ngã xuống thì cũng đứng dậy ở đó.
+Đăng Nhi: Linh Thạch rơi lại chỗ ngã. Quay lại mà nhặt, đừng ngã thêm lần nữa trên đường.
+Đăng Nhi: Đi về phía có tiếng mái chèo.
+$> GameState.set_flag("f_h0_chia_tay", true)
+=> END

@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/npcs/npc.tscn" id="base"]
+[ext_resource type="Resource" path="res://dialogue/h0/dang_nhi.dialogue" id="dialogue"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="ArrayMesh" path="res://art/environment/marsh/den_long_01.tres" id="lantern"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pin"]
+resource_name = "pin"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.95, 0.86, 0.68, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hood"]
+resource_name = "hood"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.2, 0.21, 0.3, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stick"]
+resource_name = "stick"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.4, 0.28, 0.2, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_pin"]
+size = Vector3(0.24, 0.018, 0.018)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shawl"]
+top_radius = 0.12
+bottom_radius = 0.25
+height = 0.17
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stick"]
+top_radius = 0.014
+bottom_radius = 0.016
+height = 0.62
+radial_segments = 6
+rings = 1
+
+[node name="DangNhi" instance=ExtResource("base")]
+npc_id = &"npc_dang_nhi"
+dialogue = ExtResource("dialogue")
+colors = Dictionary[StringName, Color]({
+&"robe": Color(0.33, 0.35, 0.47, 1),
+&"robe_dark": Color(0.2, 0.21, 0.3, 1),
+&"pants": Color(0.23, 0.24, 0.33, 1),
+&"rope": Color(0.95, 0.66, 0.3, 1),
+&"hair": Color(0.09, 0.08, 0.12, 1),
+&"tie": Color(0.95, 0.66, 0.3, 1),
+&"skin": Color(0.93, 0.78, 0.68, 1),
+&"straw": Color(0.3, 0.27, 0.33, 1)
+})
+
+[node name="Shawl" type="MeshInstance3D" parent="Model/Hips/Spine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.82, 0, 0.37, 0)
+material_override = SubResource("ShaderMaterial_hood")
+mesh = SubResource("CylinderMesh_shawl")
+
+[node name="Pin" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(0.9397, -0.342, 0, 0.342, 0.9397, 0, 0, 0, 1, 0, 0.27, 0.08)
+material_override = SubResource("ShaderMaterial_pin")
+mesh = SubResource("BoxMesh_pin")
+
+[node name="Stick" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.342, 0.9397, 0, -0.9397, 0.342, 0.27, 0.93, -0.3)
+material_override = SubResource("ShaderMaterial_stick")
+mesh = SubResource("CylinderMesh_stick")
+
+[node name="Lantern" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0.27, 1.02, -0.57)
+cast_shadow = 0
+mesh = ExtResource("lantern")
+
+[node name="LampLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.75, -0.6)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 2.0
+omni_range = 7.0
+omni_attenuation = 1.1
+
+[editable path="Model"]

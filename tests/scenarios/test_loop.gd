@@ -28,17 +28,26 @@ func run() -> void:
 
 func _create_character() -> void:
 	print("Màn hình chính, tạo nhân vật")
+	# Ô 3 là một nhân vật đã đi hết Mở đầu, nên được chọn đi thẳng
+	GameState.reset()
+	GameState.set_flag(&"f_h0_xong")
+	SaveManager.begin(3)
+	SaveManager.close()
+	GameState.reset()
 	arena.queue_free()
 	await ticks(3)
 	var title := (load("res://ui/menus/main_menu.tscn") as PackedScene).instantiate()
 	root.add_child(title)
 	get_tree().current_scene = title
 	await ticks(3)
-	# Chơi mới, ô 1, Kiếm Khách, Linh Quả Tử, Vải Thô, tên gợi ý, Bắt đầu
-	for i: int in 5:
-		await _pad(JOY_BUTTON_A)
+	# Chơi mới, ô 1, đi thẳng tới Gò Hoang, Kiếm Khách, Bắt đầu. Trọn Mở đầu thì có test_prologue
+	(title.get_node("%NewGame") as Button).grab_focus()
+	await _pad(JOY_BUTTON_A)
+	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)
+	await _pad(JOY_BUTTON_A)
+	(title.get_node("%CharacterMenu/%Start") as Button).grab_focus()
 	await _pad(JOY_BUTTON_A)
 	await _enter()
 	check(SaveManager.slot == 1 and GameState.origin_id == &"org_kiem_khach" and GameState.level() == 8, "vào Gò Hoang: %s cấp %d, ô %d" % [GameState.origin().name, GameState.level(), SaveManager.slot])

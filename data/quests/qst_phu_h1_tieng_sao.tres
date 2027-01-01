@@ -64,5 +64,6 @@ id = &"qst_phu_h1_tieng_sao"
 title = "Tiếng Sáo Trong Lau"
 summary = "Đêm nào trong bãi lau phía tây cũng có tiếng sáo. Dân chài sợ là thủy quỷ."
 giver = &"npc_dan_chai"
+is_trial = true
 stages = Array[ExtResource("2_mb6kv")]([SubResource("Resource_3vgn6"), SubResource("Resource_kev0k"), SubResource("Resource_oe3tq"), SubResource("Resource_ktqp2")])
 reward_linh_thach = 300

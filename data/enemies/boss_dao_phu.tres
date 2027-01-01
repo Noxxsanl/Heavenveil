@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_05dal"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_quet.tres" id="2_tlfcj"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_bo.tres" id="3_v51m8"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_xoay.tres" id="4_mypwa"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_nhay.tres" id="5_rybat"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="6_t5wf3"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_dao_phu.png" id="6_tlfcj"]
+
+[resource]
+script = ExtResource("6_t5wf3")
+id = &"boss_dao_phu"
+name = "Đao Phủ Thiên Lao"
+icon = ExtResource("6_tlfcj")
+role = &"boss"
+act = 0
+linh_thach = 1600
+bestiary_text = "Ba mươi năm cầm đao trên Trảm Tiên Đài. Mỗi cái đầu rơi, hắn khắc một hạt gỗ rồi xâu lên cổ. Chưa ai dám hỏi hắn đếm để nhớ, hay đếm để quên."
+health = 4000.0
+defense = 60.0
+attack_power = 160.0
+poise = 300.0
+walk_speed = 2.5
+run_speed = 4.5
+detect_range = 40.0
+leash_range = 100.0
+attacks = Array[ExtResource("1_05dal")]([ExtResource("2_tlfcj"), ExtResource("3_v51m8"), ExtResource("4_mypwa"), ExtResource("5_rybat")])

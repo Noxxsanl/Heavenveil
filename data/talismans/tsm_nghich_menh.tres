@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ngoc_boi.png" id="1_ngn3h"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_nyavs"]
+[ext_resource type="Script" path="res://data/classes/talisman_data.gd" id="3_xoe04"]
+
+[sub_resource type="Resource" id="Resource_4ykyj"]
+script = ExtResource("2_nyavs")
+stat = &"max_health"
+kind = 1
+value = 0.05
+
+[sub_resource type="Resource" id="Resource_170hv"]
+script = ExtResource("2_nyavs")
+stat = &"physical_damage_mult"
+kind = 1
+value = 0.05
+
+[resource]
+script = ExtResource("3_xoe04")
+modifiers = Array[ExtResource("2_nyavs")]([SubResource("Resource_4ykyj"), SubResource("Resource_170hv")])
+id = &"tsm_nghich_menh"
+name = "Nghịch Mệnh Bội"
+description = "Hạt thứ mười bảy trong chuỗi đếm đầu của Đao Phủ. Đã khắc sẵn số, chưa kịp xâu."
+icon = ExtResource("1_ngn3h")
+weight = 0.5

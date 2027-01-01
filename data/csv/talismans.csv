@@ -5,3 +5,4 @@ tsm_phong_linh,Phong Linh Bội,Tải trọng tối đa tăng 15%.,art/ui/icon_n
 tsm_long_lan,Long Lân Bội,Kháng Hỏa tăng 15%.,art/ui/icon_ngoc_boi.png,2200,,0.5,resist_hoa:+0.15,
 tsm_tinh_tam,Tĩnh Tâm Bội,Thể Lực hồi nhanh hơn 15%.,art/ui/icon_ngoc_boi.png,2800,,0.5,stamina_regen_mult:+15%,
 tsm_kiem_y,Kiếm Ý Bội,Sát thương vật lý tăng 8%.,art/ui/icon_ngoc_boi.png,3200,,0.5,physical_damage_mult:+8%,
+tsm_nghich_menh,Nghịch Mệnh Bội,"Hạt thứ mười bảy trong chuỗi đếm đầu của Đao Phủ. Đã khắc sẵn số, chưa kịp xâu.",art/ui/icon_ngoc_boi.png,0,,0.5,max_health:+5%;physical_damage_mult:+5%,

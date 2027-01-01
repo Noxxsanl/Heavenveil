@@ -1,0 +1,17 @@
+# Lão Tù, bị xích cạnh bệ chém ở Trảm Tiên Đài (docs/dac-ta/mo-dau.md, mục 3).
+~ start
+if not GameState.get_flag("f_h0_lay_vu_khi")
+	=> dang_bi_xich
+else
+	Lão Tù: Cầm lại được đồ rồi à? Vậy thì đừng quay đầu nữa.
+	Lão Tù: Qua cầu có bàn rượu tiễn tử tù. Uống hộ lão một ngụm.
+	=> END
+
+~ dang_bi_xich
+Lão Tù: Còng của lão chưa đứt. Đừng đợi.
+- Lão phạm tội gì?
+	Lão Tù: Lão dạy cháu nội cách thở cho khỏi ho. Quan bảo thế là tu luyện.
+- Ta gỡ còng cho lão.
+	Lão Tù: Còng này khóa bằng phép. Đợi sao rơi thêm trận nữa thì may ra.
+Lão Tù: Đồ của ngươi chúng bày trên giá tang vật, phía trước kia. Lấy đã, rồi hãy đánh.
+=> END

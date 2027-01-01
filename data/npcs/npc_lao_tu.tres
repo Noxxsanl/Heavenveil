@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/portraits/chan_dung_lao_tu.png" id="1_kgsut"]
+[ext_resource type="Script" path="res://data/classes/npc_data.gd" id="2_qht06"]
+
+[resource]
+script = ExtResource("2_qht06")
+id = &"npc_lao_tu"
+name = "Lão Tù"
+description = "Dạy cháu nội cách thở cho khỏi ho, bị khép tội tu luyện không phép."
+icon = ExtResource("1_kgsut")

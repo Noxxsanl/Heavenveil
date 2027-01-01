@@ -5,6 +5,7 @@ extends BossState
 const ROAR_F := 26
 
 @export var voice: AudioStream
+@export var animation := &"roar"
 
 var _time := 0.0
 var _roared := false
@@ -16,7 +17,7 @@ func enter(_msg: Dictionary = {}) -> void:
 	boss.hurtbox.iframes = true
 	if boss.has_pending_phase():
 		boss.enter_next_phase()
-	boss.action.start(&"roar", 0.15)
+	boss.action.start(animation, 0.15)
 
 
 func exit() -> void:

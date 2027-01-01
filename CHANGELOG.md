@@ -4,10 +4,16 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
-Sửa nền sau buổi chơi thử 01/01/2027 (S12A) và thêm chiêu thức (S12B).
+Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B) và Mở đầu (S12C).
 
 ### Thêm
 
+- 02/01/2027: phim mở đầu sáu tranh, bỏ qua được ở mọi lúc (S12C-02, S12C-03).
+- 02/01/2027: Trảm Tiên Đài (S12C-04): học đi, đánh, né, uống hồ lô ngay trong lúc thoát lính canh; mỗi lúc một dòng gợi ý, đúng nút của thiết bị đang dùng. Quái mới: Ngục Tốt.
+- 02/01/2027: boss Đao Phủ Thiên Lao (S12C-05): thua hay thắng truyện đều đi tiếp; thắng thì được Nghịch Mệnh Bội.
+- 02/01/2027: Phù Quan Trạch (S12C-06): tỉnh trong quan tài, nhặt Đoạn Kiếm, gặp Đăng Nhi, thắp ngôi sao đầu tiên.
+- 02/01/2027: nhiệm vụ "Thoát Trảm Tiên Đài", thoại của Lão Tù và Đăng Nhi (S12C-07); thẻ tên khi sang chương, nhật ký ghi đang ở bước mấy (S12C-08).
+- 02/01/2027: bốn bài thử `test_story`, `test_prologue`, `test_prologue_ends`, `test_duel_headsman`.
 - 01/01/2027: mỗi xuất thân một vẻ ngoài riêng, có bản nam và bản nữ (S12A-03).
 - 01/01/2027: bản đồ nhỏ ở góc phải trên; dấu chỉ đường tới mục tiêu của nhiệm vụ đang theo dõi, kèm số mét (S12A-04).
 - 01/01/2027: bài thử `test_guide`.
@@ -21,6 +27,8 @@ Sửa nền sau buổi chơi thử 01/01/2027 (S12A) và thêm chiêu thức (S1
 
 ### Đổi
 
+- 02/01/2027: Chơi mới vào thẳng Mở đầu, nhân vật mới bắt đầu ở Phàm Thai, tay không. Đã qua Mở đầu một lần thì nhân vật sau được chọn đi thẳng tới Gò Hoang (S12C-09). Nhân vật cũ giữ nguyên.
+- 02/01/2027: nhật ký ghi ba nhiệm vụ ở Gò Hoang là "Bản đồ thử", không tính vào Hồi 1 (S12C-09).
 - 01/01/2027: file lưu lên bản 2; nhân vật cũ tự chuyển, ô Bí Kỹ thứ hai và tâm pháp để trống (S12B-02).
 - 01/01/2027: tạo nhân vật trên một trang, mọi thứ chọn sẵn nên bấm Bắt đầu lúc nào cũng được (S12A-02). Hai tín vật chưa có tác dụng không còn trong danh sách.
 - 01/01/2027: mọi người thêm 50 Linh Lực; ngừng dùng chiêu 2 giây thì tự hồi 4 mỗi giây (S12A-01).

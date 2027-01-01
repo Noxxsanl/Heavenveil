@@ -55,6 +55,7 @@
 		],
 		"radial_index": 2,
 		"flask": {
+			"owned": true,
 			"fruits": 1,
 			"potency": 1,
 			"additives": [
@@ -78,6 +79,7 @@
 	"next_item_uid": 12,
 	"world": {
 		"last_linh_dai": "ld_test_02",
+		"wake_level": "res://levels/prologue/phu_quan_trach.tscn",
 		"discovered_linh_dai": {
 			"ld_test_02": {
 				"name": "Linh Đài Bến Nước",

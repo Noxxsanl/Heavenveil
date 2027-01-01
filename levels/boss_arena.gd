@@ -2,7 +2,8 @@ class_name BossArena
 extends Node3D
 ## Đấu trường boss (docs/dac-ta/ke-dich-va-boss.md, mục 5): tạo boss, bước qua cửa sương thì đóng cửa và mở
 ## trận, sang phase 2 thì nước dâng và nhạc thêm lớp trống; người chơi chết thì mọi thứ về như cũ, boss
-## chết thì mở cửa. Boss đã hạ rồi thì không hiện lại. Đặt node này ở tâm đấu trường.
+## chết thì mở cửa. Boss đã hạ rồi thì không hiện lại. Đặt node này ở tâm đấu trường. Đấu trường phẳng, không nước
+## thì bỏ hai node ArenaFloor và DeepWater; boss một phase thì nhạc có lớp trống ngay từ đầu.
 
 const PHASE_WATER_TIME := 2.5
 const RESET_WATER_TIME := 0.2
@@ -22,8 +23,8 @@ var in_fight := false
 
 var _drum_tween: Tween
 
-@onready var _floor: ArenaFloor = %ArenaFloor
-@onready var _water: DeepWater = %DeepWater
+@onready var _floor := get_node_or_null(^"%ArenaFloor") as ArenaFloor
+@onready var _water := get_node_or_null(^"%DeepWater") as DeepWater
 @onready var _gate: FogGate = %FogGate
 ## Phủ gần kín đấu trường, nên vào từ hướng nào cũng chạm.
 @onready var _entry: Area3D = %Entry
@@ -57,13 +58,13 @@ func clamp_inside(point: Vector3, margin: float) -> Vector3:
 	var offset := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
 	offset = offset.limit_length(radius - margin)
 	var inside := global_position + offset
-	inside.y = global_position.y + ArenaFloor.height_at(offset.length())
+	inside.y = global_position.y + (ArenaFloor.height_at(offset.length()) if _floor != null else 0.0)
 	return inside
 
 
 ## Độ cao của mặt đất, hoặc của mặt nước nếu chỗ đó đang ngập.
 func surface_height(point: Vector3) -> float:
-	return _floor.top_at(point)
+	return _floor.top_at(point) if _floor != null else global_position.y
 
 
 func _spawn_boss() -> void:
@@ -88,14 +89,15 @@ func _on_entered(body: Node3D) -> void:
 	if Level.active != null:
 		Level.active.tan_niem_marker = _tan_niem_point
 		Level.active.camera_rig.partner = boss
-	_set_drums(SILENT_DB)
+	_set_drums(0.0 if boss.data.phase_thresholds.is_empty() else SILENT_DB)
 	AudioManager.play_music(music, 1.0)
 	boss.start_fight(player)
 	EventBus.boss_fight_started.emit(boss)
 
 
 func _on_phase_changed(_phase: int) -> void:
-	_water.rise(PHASE_WATER_TIME)
+	if _water != null:
+		_water.rise(PHASE_WATER_TIME)
 	_drum_tween = create_tween()
 	_drum_tween.tween_method(_set_drums, SILENT_DB, 0.0, PHASE_WATER_TIME).set_ease(
 			Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
@@ -104,7 +106,8 @@ func _on_phase_changed(_phase: int) -> void:
 func _on_boss_died() -> void:
 	in_fight = false
 	_gate.open()
-	_water.recede(WIN_WATER_TIME)
+	if _water != null:
+		_water.recede(WIN_WATER_TIME)
 	AudioManager.play_sting(victory)
 	_end_fight()
 	boss = null
@@ -119,7 +122,8 @@ func _on_player_respawned(_linh_dai_id: StringName) -> void:
 		_drum_tween.kill()
 	boss.reset_fight()
 	_gate.open()
-	_water.recede(RESET_WATER_TIME)
+	if _water != null:
+		_water.recede(RESET_WATER_TIME)
 	_end_fight()
 
 

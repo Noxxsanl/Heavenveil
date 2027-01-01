@@ -6,12 +6,21 @@ extends Control
 
 const ARENA_SCENE := "res://levels/test/test_thi_luyen.tscn"
 const BOSS_SCENE := "res://levels/test/test_boss_ha_ba.tscn"
-## Khu mở đầu của nhân vật mới.
+## Khu đầu tiên của nhân vật mới, sau phim mở đầu.
+const PROLOGUE_SCENE := "res://levels/prologue/tram_tien_dai.tscn"
+const PROLOGUE_REEL := preload("res://data/story/rel_mo_dau.tres")
+const PROLOGUE_INTRO := "Trong hàng tử tù đêm ấy, có một kẻ không khai tên."
+## Cờ của nhân vật đã đi hết Mở đầu.
+const PROLOGUE_DONE := "f_h0_xong"
+## Khu đầu tiên của nhân vật chọn bỏ qua Mở đầu.
 const WORLD_SCENE := "res://levels/test/test_systems.tscn"
 const AMBIENT := preload("res://audio/ambient/amb_dam_sang.ogg")
 
 # Ô dành cho nhân vật sắp tạo
 var _new_slot := SaveManager.NO_SLOT
+var _from_prologue := true
+# Hủy tạo nhân vật rồi chọn lại thì không chiếu phim lần nữa
+var _reel_seen := false
 
 @onready var _continue: Button = %Continue
 @onready var _new_game: Button = %NewGame
@@ -28,6 +37,8 @@ var _new_slot := SaveManager.NO_SLOT
 @onready var _character_menu: CharacterMenu = %CharacterMenu
 @onready var _slot_menu: SlotMenu = %SlotMenu
 @onready var _credits_menu: CreditsMenu = %CreditsMenu
+@onready var _start_menu: StartMenu = %StartMenu
+@onready var _story: StoryPlayer = %StoryPlayer
 
 
 func _ready() -> void:
@@ -37,6 +48,7 @@ func _ready() -> void:
 	_new_game.pressed.connect(_open_slots.bind(SlotMenu.Mode.NEW, _new_game))
 	_load.pressed.connect(_open_slots.bind(SlotMenu.Mode.LOAD, _load))
 	_slot_menu.chosen.connect(_on_slot_chosen)
+	_start_menu.chosen.connect(_on_start_chosen)
 	_character_menu.created.connect(_on_character_created)
 	_arena.pressed.connect(_start_default.bind(ARENA_SCENE))
 	_boss.pressed.connect(_start_default.bind(BOSS_SCENE))
@@ -92,12 +104,35 @@ func _on_slot_chosen(slot: int) -> void:
 		_start(SceneManager.resume)
 		return
 	_new_slot = slot
+	if _has_done_prologue():
+		_open_child(_start_menu, _new_game)
+	else:
+		_on_start_chosen(true)
+
+
+## Có ô lưu nào của một nhân vật đã đi hết Mở đầu không.
+func _has_done_prologue() -> bool:
+	return SaveManager.read_all().any(func(record: SaveManager.Record) -> bool:
+		return SaveReader.new(record.data).section("world").dictionary("flags").has(PROLOGUE_DONE))
+
+
+func _on_start_chosen(from_prologue: bool) -> void:
+	_from_prologue = from_prologue
+	_character_menu.intro = PROLOGUE_INTRO if from_prologue else ""
+	if from_prologue and not _reel_seen:
+		_reel_seen = true
+		_panel.hide()
+		await _story.play(PROLOGUE_REEL)
+		if not is_inside_tree():
+			return
 	_open_child(_character_menu, _new_game)
 
 
 func _on_character_created() -> void:
+	if _from_prologue:
+		GameState.start_prologue(PROLOGUE_SCENE)
 	SaveManager.begin(_new_slot)
-	_start(SceneManager.load_level.bind(WORLD_SCENE))
+	_start(SceneManager.load_level.bind(PROLOGUE_SCENE if _from_prologue else WORLD_SCENE))
 
 
 func _start_default(scene_path: String) -> void:

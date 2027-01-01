@@ -26,6 +26,11 @@ func _ready() -> void:
 	_show_lit(GameState.discovered_linh_dai.has(linh_dai_id))
 
 
+## Tắt thì đứng gần cũng chưa nghỉ được; khu bật lại khi truyện tới lúc.
+func set_open(open: bool) -> void:
+	_interactable.enabled = open
+
+
 ## Chỗ người chơi đứng dậy khi hồi sinh ở đây, và hướng nhìn lúc đó.
 func spawn_point() -> Vector3:
 	return _spawn_point.global_position

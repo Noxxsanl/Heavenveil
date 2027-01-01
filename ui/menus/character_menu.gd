@@ -19,6 +19,9 @@ const NAMES: Dictionary[StringName, Array] = {
 	&"nu": ["Mộ Dung Tuyết", "Diệp Vô Ưu", "Cố Dạ Vũ", "Trần Tiểu Vũ"],
 }
 
+## Câu dẫn truyện trên đầu hình nhân vật; rỗng thì không có. Gán trước khi open().
+var intro := ""
+
 var _origin: OriginData
 var _gender := GameState.GENDERS[0]
 var _keepsake := KEEPSAKES[0]
@@ -37,6 +40,7 @@ var _origin_buttons: Dictionary[StringName, Button] = {}
 @onready var _difficulty_choice: ChoiceButton = %Difficulty
 @onready var _difficulty_note: Label = %DifficultyNote
 @onready var _stage: ModelStage = %Stage
+@onready var _intro: Label = %Intro
 @onready var _name_edit: LineEdit = %NameEdit
 @onready var _other_name: Button = %OtherName
 @onready var _back: Button = %Back
@@ -75,6 +79,8 @@ func _setup() -> void:
 
 ## Mỗi lần mở là tạo lại từ đầu.
 func open() -> void:
+	_intro.text = tr(intro)
+	_intro.visible = intro != ""
 	var palettes := _sorted_palettes()
 	var palette_names: Array[String] = []
 	for palette: PaletteData in palettes:

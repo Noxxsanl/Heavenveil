@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/boss_arena.gd" id="1_boss_arena"]
+[ext_resource type="PackedScene" path="res://actors/enemies/dao_phu/dao_phu.tscn" id="2_dao_phu"]
+[ext_resource type="AudioStream" path="res://audio/music/mus_boss_ha_ba.tres" id="3_mus_boss_ha_ba"]
+[ext_resource type="AudioStream" path="res://audio/music/mus_sting_thang.ogg" id="4_mus_sting_thang"]
+[ext_resource type="PackedScene" path="res://objects/fog_gate/fog_gate.tscn" id="5_fog_gate"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 3
+radius = 8.7
+
+[node name="ArenaDaoPhu" type="Node3D"]
+script = ExtResource("1_boss_arena")
+boss_scene = ExtResource("2_dao_phu")
+radius = 10
+music = ExtResource("3_mus_boss_ha_ba")
+victory = ExtResource("4_mus_sting_thang")
+
+[node name="FogGate" parent="." instance=ExtResource("5_fog_gate")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.9)
+
+[node name="Entry" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entry"]
+shape = SubResource("CylinderShape3D_1")
+
+[node name="BossSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.02, -2.5)
+
+[node name="TanNiemPoint" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 12.6)

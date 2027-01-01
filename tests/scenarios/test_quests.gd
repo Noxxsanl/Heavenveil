@@ -33,16 +33,19 @@ func run() -> void:
 	await _test_console()
 
 
-## Mọi ID mà ba nhiệm vụ mẫu nhắc tới đều có thật, mọi bước đều tới được.
+## Mọi ID mà các nhiệm vụ nhắc tới đều có thật, mọi bước đều tới được.
 func _test_sample_data() -> void:
 	print("Dữ liệu nhiệm vụ")
-	check(Database.ids("qst_").size() == 3, "ba nhiệm vụ mẫu có trong Database")
+	check(Database.ids("qst_").size() == 4, "nhiệm vụ của Mở đầu và ba nhiệm vụ mẫu có trong Database")
 	for id: StringName in Database.ids("qst_"):
 		var quest := QuestManager.quest(id)
 		var wrong: PackedStringArray = []
 		if quest.id != id:
 			wrong.append("id khác tên file")
-		if not Database.has_data(quest.giver):
+		# Nhiệm vụ tự nhận khi vào khu thì không có người giao
+		if quest.giver == &"" and quest.start_area == &"":
+			wrong.append("không ai giao, không khu nào tự nhận")
+		elif quest.giver != &"" and not Database.has_data(quest.giver):
 			wrong.append("người giao %s" % quest.giver)
 		for item: StringName in quest.reward_items:
 			if not Database.has_data(item):

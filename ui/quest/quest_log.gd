@@ -54,7 +54,14 @@ func _empty_text() -> String:
 
 func _list_entries() -> Array:
 	var result: Array = []
-	result.append_array(QuestManager.list(QuestManager.COMPLETED if _finished else QuestManager.ACTIVE))
+	# Việc đang theo dõi, rồi việc của truyện, rồi mới tới việc ở bản đồ thử
+	var trials: Array[StringName] = []
+	for id: StringName in QuestManager.list(QuestManager.COMPLETED if _finished else QuestManager.ACTIVE):
+		if QuestManager.quest(id).is_trial and id != QuestManager.tracked:
+			trials.append(id)
+		else:
+			result.append(id)
+	result.append_array(trials)
 	return result
 
 
@@ -78,7 +85,8 @@ func _show_entry(entry: Variant) -> void:
 	var text := tr(quest.summary)
 	if stage != null:
 		text += "\n\n" + tr(stage.journal_text)
-	_details.show_facts(QuestText.icon(quest), tr(quest.title), tr(QuestText.KINDS[quest.kind]), text, facts)
+	_details.show_facts(QuestText.icon(quest), tr(quest.title),
+			"%s · %s" % [tr(QuestText.KINDS[quest.kind]), QuestText.progress(quest, stage)], text, facts)
 	for goal: QuestManager.Goal in QuestManager.goals(id):
 		_add_goal(goal)
 	if stage != null:

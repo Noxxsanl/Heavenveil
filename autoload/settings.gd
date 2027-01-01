@@ -64,6 +64,12 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	read_device(event)
+
+
+## Nhận ra người chơi đang dùng bàn phím hay tay cầm, và cò vừa bóp. Autoload nhận sự kiện sau mọi cảnh, nên ai chặn
+## sự kiện ngay trong _input() của mình thì phải gọi hàm này trước khi chặn, rồi mới hỏi pressed().
+func read_device(event: InputEvent) -> void:
 	var device: Variant = InputPrompt.device_of(event)
 	if device == true:
 		pad_device = event.device
@@ -76,7 +82,7 @@ func _input(event: InputEvent) -> void:
 
 ## Sự kiện này vừa nhấn hành động xuống. Bóp cò, đẩy cần thì tay cầm gửi sự kiện liên tục và
 ## event.is_action_pressed() báo nhấn ở mọi sự kiện; ở đây chỉ tính lần đầu. Gọi từ _unhandled_input()
-## hoặc _gui_input().
+## hoặc _gui_input(); gọi từ _input() thì read_device() trước.
 func pressed(event: InputEvent, action: StringName) -> bool:
 	if event is InputEventJoypadMotion:
 		return _axis_pressed.has(action)

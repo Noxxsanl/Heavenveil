@@ -88,7 +88,7 @@ Ghi lại đòn nào nhìn không ra đang làm gì, đòn nào thấy trễ tay
 
 ## 5. Số đo và kiểm tra
 
-- **Bài thử:** 52 bài, 3.239 mục đều đạt (01/01). Mới: `test_movesets` 66, `test_books` 57, `test_new_arts` 76, `test_new_spells` 30, `test_inner_arts` 46 mục. `test_shake_pixels` chưa chạy vì cần mở cửa sổ game; `test_duel`, `test_waves` chỉ để đo.
+- **Bài thử:** 51 bài đều đạt (01/01). Sửa ngày 02/01: bản trước ghi 52 bài là sai, `test_inventory` bị sót ở lần chạy cuối. Nó còn đếm 6 Bí Kỹ và 8 phép của S9 nên sẽ báo hỏng; game không sai, số đếm đã sửa ở S12C. Mới: `test_movesets` 66, `test_books` 57, `test_new_arts` 76, `test_new_spells` 30, `test_inner_arts` 46 mục. `test_shake_pixels` chưa chạy vì cần mở cửa sổ game; `test_duel`, `test_waves` chỉ để đo.
 - **`check-project`:** 319 script, 462 scene và resource, 0 lỗi, 0 cảnh báo.
 - **Importer:** 259 file khớp CSV, 0 lỗi, 9 cảnh báo cũ. Bảng tính dựng lại đủ 31 tab.
 - **Hạ Hà Bá, chỉ đánh thường:** Kiếm Khách 123 giây, Võ Phu 134, Tăng Nhân 130: ba bộ đòn ngang nhau. Từng chiêu: [can-bang.md](../can-bang.md), mục 4.4.

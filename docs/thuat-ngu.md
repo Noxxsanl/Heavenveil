@@ -275,6 +275,14 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Dấu chỉ đường | Viên thoi trên đích của nhiệm vụ, hoặc mũi tên kèm số mét | Goal marker | `GoalMarker`, `QuestGuide` |
 | Dấu trên bản đồ | Thứ giúp một vật hiện trên bản đồ nhỏ và làm đích được | Map mark | `MapMark`; nhóm `map_marks` |
 | Ghi công | Màn ghi nguồn hình, âm, font, giấy phép | Credits | `CreditsMenu`, `CREDITS.md` |
+| Cảnh truyện | Tranh kèm lời kể, bỏ qua được | Story reel | `StoryReel`, `StoryFrame`, `StoryPlayer`; `data/story/`, ID `rel_` |
+| Lời nói dọc đường | Câu nói hiện như phụ đề, không dừng game | Spoken line | `line_spoken`, `Subtitle` |
+| Thẻ tên | Chữ lớn giữa màn hình khi sang Hồi, tới nơi mới | Title card | `title_shown`, `TitleCard` |
+| Bài học | Gợi ý một nút, làm đúng thì tắt | Lesson | `lesson_started`, `StoryTrigger` |
+| Mốc | Chỗ đứng dậy khi khu chưa có Linh Đài | Checkpoint | `Checkpoint` |
+| Bản đồ thử | Nội dung chơi thử, không thuộc Hồi nào | Trial map | `QuestData.is_trial` |
+| Trảm Tiên Đài | Đài chém người tu luyện không phép; khu đầu của Mở đầu | Immortal Execution Platform | `tram_tien_dai`, khu `h0_tram_tien_dai` |
+| Phù Quan Trạch | Đầm quan tài nổi; khu sau của Mở đầu | Floating Coffin Marsh | `phu_quan_trach`, khu `h0_phu_quan_trach` |
 
 ## 9. Phe và hội
 
@@ -300,6 +308,8 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Thủy tặc (cướp sông, cận chiến); bản tinh anh | `enm_thuy_tac`, scene `thuy_tac.tscn`; `enm_thuy_tac_tinh_anh`, scene `thuy_tac_tinh_anh.tscn` |
 | Lính Chấp Pháp (quân của Thiên Đạo, bắn tên) | `enm_linh_chap_phap`; scene `linh_chap_phap.tscn` |
 | Boss | ID `boss_<tên>`; `BossBase` |
+| Ngục Tốt (lính canh thiên lao, cận chiến) | `enm_nguc_tot`; scene `nguc_tot.tscn` |
+| Đao Phủ Thiên Lao (boss Mở đầu, thua thì truyện vẫn đi tiếp) | `boss_dao_phu`; scene `dao_phu.tscn`; chiêu `atk_dao_phu_<tên>` |
 | Hà Bá (thủy thần hóa điên, boss Hồi 1) | `boss_ha_ba`; scene `ha_ba.tscn`; chiêu `atk_ha_ba_<tên>` |
 
 ## 11. Chữ hiển thị trong game

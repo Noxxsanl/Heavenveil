@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_quet_nguoc.tres" id="1_sufat"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_b2wup"]
+
+[resource]
+script = ExtResource("2_b2wup")
+id = &"atk_dao_phu_quet"
+owner = &"boss_dao_phu"
+animation = &"dao_phu/quet"
+startup_f = 42
+active_f = 8
+hit_range = 3.4
+hit_arc = 170.0
+lunge = 1.2
+lunge_stop = 1.6
+knockback = 0.8
+hitstop = 0.08
+shake = 0.4
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 4.0
+weight = 3.0
+cooldown = 2.0
+chain_next = ExtResource("1_sufat")

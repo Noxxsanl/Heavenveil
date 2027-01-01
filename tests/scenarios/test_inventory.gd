@@ -209,7 +209,7 @@ func _check_start_items() -> void:
 
 func _check_sample_data() -> void:
 	print("S9-08: dữ liệu thử")
-	for case: Array in [["wpn_", 10], ["art_", 6], ["spl_", 8], ["tsm_", 6], ["arm_", 13], ["aff_", 9]]:
+	for case: Array in [["wpn_", 10], ["art_", 12], ["spl_", 11], ["tsm_", 7], ["arm_", 13], ["aff_", 9]]:
 		check(Database.ids(case[0]).size() == case[1], "%s: %d món" % [case[0], Database.ids(case[0]).size()])
 	var blank := 0
 	for prefix: String in ["wpn_", "arm_", "tsm_", "cat_", "tool_", "art_", "spl_", "con_", "key_"]:

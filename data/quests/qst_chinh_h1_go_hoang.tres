@@ -76,6 +76,7 @@ kind = &"chinh"
 faction = &"fac_tan_tu"
 giver = &"npc_lao_ngu"
 start_area = &"test_systems"
+is_trial = true
 stages = Array[ExtResource("2_uads8")]([SubResource("Resource_bsn8o"), SubResource("Resource_jj2px"), SubResource("Resource_h4piw"), SubResource("Resource_iu1vu"), SubResource("Resource_dk5wo")])
 reward_linh_thach = 1000
 reward_reputation = Dictionary[StringName, int]({

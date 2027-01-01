@@ -60,3 +60,9 @@ atk_phi_tieu_phu,spl_phi_tieu_phu,throw,12,0,15,,16,1,,5,,,,0.03,0.1,0.1,,,,,,,,
 atk_ngu_kiem_thuat,spl_ngu_kiem_thuat,cast,21,0,18,,24,1,,10,,,,0.03,0.1,0.2,,,,,,,,,,,,1,,,,combat/phi_kiem.tscn,18,9,3,,,"Phép Ngự Kiếm Thuật: mỗi thanh một lần lao; tìm địch trong 8 m, bay thêm 1 m vì kiếm có thể ở bên kia người"
 atk_don_tho,spl_don_tho,don_tho,12,24,16,,42,0,,,,,,,,,,,,5,,,,,,,,1,,,,,,,,,,"Phép Độn Thổ: chìm 12 khung, dưới đất 24, lên 16; lunge là quãng khi không có mục tiêu"
 atk_phuc_dia_phu,spl_phuc_dia_phu,chon_bua,14,0,18,,16,1,,30,,,,0.06,0.35,1,2,360,,,,,,,,,,1,,,,combat/no_dat.tscn,,,,,,Phép Phục Địa Phù: hit_range là bán kính nổ
+atk_nguc_tot_bo,enm_nguc_tot,nguc_tot/bo,42,6,48,,,1,,,,,,0.06,0.35,0.5,2.2,80,,0.8,,,,15,9,,2.3,3,1.2,,,,,,,,,Bổ côn
+atk_dao_phu_quet,boss_dao_phu,dao_phu/quet,42,8,0,,,1,,,,,,0.08,0.4,0.8,3.4,170,,1.2,1.6,,,15,9,,4,3,2,,atk_dao_phu_quet_nguoc,,,,,,,Quét Ngang
+atk_dao_phu_quet_nguoc,boss_dao_phu,dao_phu/quet_nguoc,32,8,56,,,1,,,,,,0.08,0.4,1.2,3.4,170,,1.2,1.6,,,15,9,,4,,0,,,,,,,,,Quét Ngược: ra tiếp sau Quét Ngang
+atk_dao_phu_bo,boss_dao_phu,dao_phu/bo,50,8,84,,,1.15,,,,,,0.1,0.55,1.5,3.8,50,,1.6,1.8,,,15,12,,4.4,3,3,,,,,,,,,"Bổ Đầu: đao cắm xuống đất, hở lâu"
+atk_dao_phu_xoay,boss_dao_phu,dao_phu/xoay,76,16,66,,,1.3,,,,,,0.1,0.6,2.5,3.6,360,,,,,TRUE,24,9,,4.5,2,9,,,,,,,,,"Xoay Đao, quanh người"
+atk_dao_phu_nhay,boss_dao_phu,dao_phu/nhay,64,8,60,,,1.1,,,,,,0.1,0.6,2,2.4,360,,,,,,15,20,4.5,30,4,5,,,,,,,,,Nhảy Chém: rơi xuống chỗ người chơi

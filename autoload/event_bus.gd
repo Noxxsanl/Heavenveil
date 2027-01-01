@@ -103,3 +103,13 @@ signal settings_changed(section: String, key: String)
 ## Người chơi vừa chuyển giữa tay cầm và bàn phím, chuột: chữ nhắc phím vẽ lại.
 @warning_ignore("unused_signal")
 signal input_device_changed(with_pad: bool)
+## Ai đó vừa nói một câu dọc đường, không dừng game; speaker rỗng là lời kể.
+@warning_ignore("unused_signal")
+signal line_spoken(speaker: String, text: String)
+## Dạy nút này tới khi người chơi làm đúng times lần; times 0 là tới khi có lời gọi khác. row là một dòng của
+## ControlHints.LESSONS, rỗng là thôi dạy.
+@warning_ignore("unused_signal")
+signal lesson_started(row: StringName, times: int)
+## Hiện thẻ tên giữa màn hình: dòng lớn, dòng nhỏ (rỗng thì bỏ).
+@warning_ignore("unused_signal")
+signal title_shown(title: String, text: String)

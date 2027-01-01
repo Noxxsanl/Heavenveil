@@ -17,6 +17,23 @@ static func icon(quest: QuestData) -> Texture2D:
 	return ICONS.get(quest.kind, OTHER_ICON)
 
 
+## Nhiệm vụ thuộc phần nào của truyện.
+static func chapter(quest: QuestData) -> String:
+	if quest.is_trial:
+		return TranslationServer.translate("Bản đồ thử")
+	if quest.act == 0:
+		return TranslationServer.translate("Mở đầu")
+	return TranslationServer.translate("Hồi %d") % quest.act
+
+
+## Phần của truyện kèm chỗ đang làm tới: "Mở đầu · bước 2/6". Bước là null khi nhiệm vụ không còn làm.
+static func progress(quest: QuestData, stage: QuestStage) -> String:
+	if stage == null:
+		return chapter(quest)
+	return TranslationServer.translate("%s · bước %d/%d") % [
+			chapter(quest), quest.stages.find(stage) + 1, quest.stages.size()]
+
+
 ## Mục tiêu kèm tiến độ: "Hạ lính Chấp Pháp 1/3". Chỉ phải làm một lần thì không ghi số.
 static func goal(target: QuestManager.Goal) -> String:
 	var hint := TranslationServer.translate(target.objective.hint)

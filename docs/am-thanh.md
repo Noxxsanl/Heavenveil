@@ -3,7 +3,7 @@
 > **Mục đích:** cách tổ chức bus, cách phát âm thanh trong code, quy ước file, danh sách SFX và nhạc cần cho tới hết Giai đoạn 2. Mục 10–12 là sản phẩm của việc S2-09 (moodboard nhạc và danh sách SFX).
 > **Dùng khi:** S2-09; S3 (âm vung, âm trúng đòn tạm); S5 (`AudioManager`, S5-09); S6 (âm UI); S12 (cài đặt âm lượng).
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 02/01/2027
 
 ## 1. Hướng âm thanh
 
@@ -67,8 +67,9 @@ Mặc định Godot nghe âm 3D tại camera. Camera đặt xa và cao nên âm 
 | Trúng đòn | `AudioManager.play_hit(hurtbox.surface, vị trí trúng)`; Hurtbox có `@export var surface: StringName = &"thit"`. `vfx/hit_impact.tscn` trong scene của mục tiêu gọi hàm này |
 | Cầu lửa nổ, nhặt Tàn Niệm | `AudioManager.play_sfx_3d()`, vì node bị giải phóng sẽ cắt âm đang kêu. Địch chết, tên cắm vẫn phát từ chính node đó: xác nằm 2 giây rồi mới xóa, mũi tên dùng lại chứ không xóa, nên kịp kêu hết |
 | Âm báo (mục 9) | `AudioManager.play_alert()` |
+| Nhạc của cảnh truyện | `StoryReel.music`; hết cảnh hay bỏ qua thì `StoryPlayer` tắt (S12C) |
 | Nhạc boss | `BossArena` gọi `play_music()` khi vào trận, `play_sting()` khi thắng; sang phase 2 thì mở dần lớp trống (`AudioStreamSynchronized`, lớp thứ hai). Người chơi chết thì `Level` gọi `play_sting()` với `mus_sting_chet` |
-| Âm nền | Level gọi `play_ambient()` trong `_ready()`; từ S11 nghe `EventBus.area_entered` |
+| Âm nền | Level gọi `play_ambient()` trong `_ready()`; khu không có âm nền thì tắt âm nền của chỗ trước (S12C); từ S11 nghe `EventBus.area_entered` |
 
 Giá trị `surface`: `thit`, `kim_loai`, `go`, `da`, `nuoc`. Thủy tặc là `thit`; Lính Chấp Pháp mặc giáp là `kim_loai`; Hà Bá là `nuoc`.
 
@@ -198,10 +199,10 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 
 | ID | Dùng ở | Sprint | Ghi chú |
 |---|---|---|---|
-| `amb_dam_sang` | Bản đồ thử đầm lầy | S5 | Nước vỗ, gió qua lau, chim; lặp liền mạch |
+| `amb_dam_sang` | Bản đồ thử đầm lầy; Phù Quan Trạch (S12C). Trảm Tiên Đài chưa có âm nền (S15-08) | S5 | Nước vỗ, gió qua lau, chim; lặp liền mạch |
 | `amb_linh_dai` | Quanh Linh Đài (âm 3D) | S5 | Ngân nhẹ, chuông gió |
 | `amb_dau_truong_nuoc` | Đấu trường Hà Bá trước khi vào trận | S5 | Nước sâu, tiếng ục ục |
-| `mus_boss_ha_ba` | Trận Hà Bá | S5 | Hai lớp cùng nhịp 108, dài 16 ô nhịp: dây gảy (`mus_boss_ha_ba.ogg`) và trống (`mus_boss_ha_ba_trong.ogg`), gộp trong `mus_boss_ha_ba.tres`. Phase 1 lớp trống tắt, phase 2 vào dần trong 2,5 giây |
+| `mus_boss_ha_ba` | Trận Hà Bá; dùng tạm cho Đao Phủ Thiên Lao (S12C), bài riêng ở S15 | S5 | Hai lớp cùng nhịp 108, dài 16 ô nhịp: dây gảy (`mus_boss_ha_ba.ogg`) và trống (`mus_boss_ha_ba_trong.ogg`), gộp trong `mus_boss_ha_ba.tres`. Phase 1 lớp trống tắt, phase 2 vào dần trong 2,5 giây |
 | `mus_sting_chet` | Người chơi chết | S5 | Đoạn ngắn 2–3 giây |
 | `mus_sting_thang` | Hạ boss | S5 | Đoạn ngắn |
 | `mus_menu` | Menu chính | S12 | |

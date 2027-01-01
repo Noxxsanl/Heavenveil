@@ -1,9 +1,9 @@
 # Đặc tả: Kẻ địch và boss
 
-> **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh.
+> **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh; S12C (Ngục Tốt, Đao Phủ Thiên Lao: bảng số và chiêu ở [mo-dau.md](mo-dau.md), mục 3, 4).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu" và "Quái, yêu thú & ma thú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S4–S5.
 > **Số liệu:** v0 đề xuất. Cột dữ liệu: `EnemyData` và `AttackData` ở [du-lieu.md](../du-lieu.md), mục 4.11–4.12.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 02/01/2027
 
 ## 1. Nguyên tắc công bằng
 
@@ -94,6 +94,8 @@ Tên của `atk_chap_phap_ban` bay ngang ở độ cao 1,2 m nên qua được m
 
 **Ước lượng với Kiếm Khách cấp 8:** khoảng 5 đòn chém để hạ Thủy tặc; Thủy tặc cần khoảng 7 đòn chém ngang để hạ Kiếm Khách (Khí Huyết 510). Cách tính ở [du-lieu.md](../du-lieu.md), mục 5.5.
 
+**Ngục Tốt** `enm_nguc_tot` (S12C) là quái dễ nhất: một đòn bổ côn báo trước 0,7 giây, chỉ gặp ở Mở đầu, không có bảng rơi đồ.
+
 ## 4. Quái tinh anh (khung từ S4, nội dung ở Giai đoạn 3)
 
 - Dùng lại scene của quái thường; đổi màu bằng shader; thêm 1 chiêu và thanh Thế (thiết kế).
@@ -111,6 +113,8 @@ Kế thừa EnemyBase, thêm:
 - **Chuyển phase:** boss bất tử 2,0 giây, gầm (ai trong 8 m bị đẩy lùi 2 m, không gây sát thương), đấu trường đổi, xóa hồi chiêu.
 - **Đấu trường:** vào thì cửa sương đóng; thanh máu lớn ở đáy màn hình cùng thanh Thế (S5-03). Mở cửa khi boss chết. Khung hình lệch về phía boss ([chien-dau.md](chien-dau.md), mục 11).
 - **Người chơi chết:** boss đứng lại, rồi lúc người chơi hồi sinh thì về chỗ cũ, hồi đầy, nước rút. Tàn Niệm đặt trước cửa sương thay vì trong đấu trường, để nhặt lại không phải đánh nhau (đề xuất).
+
+**Boss đơn giản** (S12C): Đao Phủ Thiên Lao chỉ có một phase, không có ngưỡng đổi phase nên không gầm giữa trận, đấu trường phẳng không có nước. Chết trong trận này không theo luật trên: truyện đi tiếp ([mo-dau.md](mo-dau.md), mục 4).
 
 Code: `actors/enemies/boss_base.gd`, trạng thái ở `actors/enemies/states/boss_*.gd`, đấu trường ở `levels/boss_arena.gd` ([kien-truc.md](../kien-truc.md), mục 3, 7 và 8).
 
@@ -201,6 +205,7 @@ Ngoài checklist cuối S4 và S5 trong [kế hoạch sprint](../sprint-gd0-gd2.
 - [ ] Hà Bá: mỗi chiêu đều có cách né rõ ràng (không có đòn "không thể né") (`test_boss_attacks`); chuyển phase đúng ở 50% (`test_boss_flow`).
 - [ ] Sau mỗi chuỗi đòn của Hà Bá có khoảng thở đủ uống hồ lô (`test_boss_flow`).
 - [ ] Boss không dùng một chiêu quá hai lần liền; quái thường hồi sinh khi nghỉ, boss đã hạ thì không (`test_boss_flow`, `test_linh_dai`).
+- [ ] Đao Phủ: thua hay thắng đều sang Phù Quan Trạch (`test_prologue`, `test_prologue_ends`).
 
 ## 9. Câu hỏi mở
 

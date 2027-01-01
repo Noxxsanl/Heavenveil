@@ -2,7 +2,7 @@
 
 > **Mục đích:** mục lục mọi tài liệu; đọc gì trước; sprint nào cần mở tài liệu nào.
 > **Dùng khi:** mới vào dự án; đầu mỗi sprint; khi không nhớ một quy tắc nằm ở đâu.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## 1. Danh sách tài liệu
 
@@ -42,6 +42,7 @@
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md) | S4–S5 | EnemyBase, 2 quái đầu, quái tinh anh, BossBase, Hà Bá bản khối xám |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md) | S5, S8 | Tạo nhân vật, Linh Đài, Tàn Niệm, Tinh Đồ, cảnh giới, Thiên Phú, Tẩy Tủy Đan |
 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md) | S9–S10 | Túi đồ, ô trang bị, tải trọng, Bí Kỹ, Phú Linh, vòng chọn, Lò Rèn, Đan Phòng, cửa hàng, rơi đồ, Vạn Thú Lục, dữ liệu thử |
+| [mo-dau.md](dac-ta/mo-dau.md) | S12C | Kịch bản và cách chạy của Mở đầu: phim, Trảm Tiên Đài, Đao Phủ, Phù Quan Trạch, thoại, nhiệm vụ, cờ |
 | [cong-phap.md](dac-ta/cong-phap.md) | S12B | Sách công pháp, hai chiêu trên một vũ khí, chiêu và phép mới, tâm pháp, chỗ nhặt ở bản thử |
 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) | S11 | Nhiệm vụ, QuestManager, hội thoại, cờ thế giới, Đạo Tâm, danh vọng, truyền tống, 3 nhiệm vụ mẫu |
 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md) | S6, S12 | Ô lưu, cấu trúc save, ghi an toàn, chuyển đổi phiên bản, cài đặt, menu, build tự động |
@@ -55,7 +56,7 @@
 | [playtest.md](playtest.md) | Tổ chức chơi thử cho cổng M1 và M2: kịch bản, phiếu hỏi, tổng hợp |
 | [huong-dan-choi-thu.txt](huong-dan-choi-thu.txt) | Hướng dẫn cho người chơi thử, đi kèm bản build trong file zip |
 
-**Nhật ký** (`nhat-ky/`): mỗi sprint một file: [S1](nhat-ky/sprint-S01.md), [S2](nhat-ky/sprint-S02.md), [S3](nhat-ky/sprint-S03.md), [S4](nhat-ky/sprint-S04.md), [S5](nhat-ky/sprint-S05.md), [S6](nhat-ky/sprint-S06.md), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md), [S11](nhat-ky/sprint-S11.md); kết quả chơi thử ghi vào [playtest-M1.md](nhat-ky/playtest-M1.md) (đã có mẫu), `playtest-M2.md`.
+**Nhật ký** (`nhat-ky/`): mỗi sprint một file: [S1](nhat-ky/sprint-S01.md), [S2](nhat-ky/sprint-S02.md), [S3](nhat-ky/sprint-S03.md), [S4](nhat-ky/sprint-S04.md), [S5](nhat-ky/sprint-S05.md), [S6](nhat-ky/sprint-S06.md), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md), [S11](nhat-ky/sprint-S11.md), [S12](nhat-ky/sprint-S12.md), [S12A](nhat-ky/sprint-S12A.md), [S12B](nhat-ky/sprint-S12B.md), [S12C](nhat-ky/sprint-S12C.md); kết quả chơi thử ghi vào [playtest-M1.md](nhat-ky/playtest-M1.md) (đã có mẫu), `playtest-M2.md`.
 
 **Devlog** (`devlog/`): bài viết cho người theo dõi dự án, đăng ra ngoài; [devlog-00.md](devlog/devlog-00.md), [devlog-01.md](devlog/devlog-01.md). Ảnh dùng trong tài liệu nằm ở `anh/`.
 
@@ -101,7 +102,7 @@ Lệnh `spec` của `context.gd` đọc bảng này, nên ghi đúng số mục 
 | S12 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md); [kiem-thu.md](kiem-thu.md), mục 5–9; [playtest.md](playtest.md), mục 8 |
 | S12A | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12; [phong-cach-art.md](phong-cach-art.md), mục 3, 7 |
 | S12B | [cong-phap.md](dac-ta/cong-phap.md), mục 1–7; [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 4–6, 13; [chien-dau.md](dac-ta/chien-dau.md), mục 4, 7, 10; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 7 |
-| S12C | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1, 3–6; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 5–7, 10, 12; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1, 3, 5 |
+| S12C | [mo-dau.md](dac-ta/mo-dau.md); [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1, 3–6; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 5–7, 10, 12; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1, 3, 5 |
 
 ## 4. Viết và sửa tài liệu
 
@@ -116,11 +117,10 @@ Chưa viết, vì nội dung phụ thuộc kết quả cổng M1, M2:
 
 | Tài liệu | Cần từ | Nội dung |
 |---|---|---|
-| Kịch bản Mở đầu và Hồi 1 | Đầu Giai đoạn 3 | Cảnh truyện, thoại chính, nhân vật, nhiệm vụ chủ tuyến |
-| Thiết kế level | Giai đoạn 3 | Bản đồ Mở đầu, Hồi 1 (Lạc Thủy Đại Trạch), Tụ Nghĩa Trại: lối đi, lối tắt, vị trí Linh Đài, nhịp quái |
+| Kịch bản Hồi 1 | Đầu Giai đoạn 3 | Cảnh truyện, thoại chính, nhân vật, nhiệm vụ chủ tuyến |
+| Thiết kế level | Giai đoạn 3 | Bản đồ Hồi 1 (Lạc Thủy Đại Trạch), Tụ Nghĩa Trại: lối đi, lối tắt, vị trí Linh Đài, nhịp quái |
 | Đặc tả boss bản cuối | Giai đoạn 3 | Hà Bá bản cuối, 2 thú vương, Tàn Kỳ Tướng Quân |
 | Hiệu ứng ngũ hành | Giai đoạn 3 | `StatusEffectComponent`, thanh tích hiệu ứng, kháng |
-| Hướng dẫn trong trận | Giai đoạn 3 | Dạy cơ chế qua màn chơi, gợi ý nút |
 | Brief thuê ngoài | Trước tuần 27 | Brief cho nhạc và art, gửi kèm moodboard ([am-thanh.md](am-thanh.md), mục 12) và [phong-cach-art.md](phong-cach-art.md) |
 | Kế hoạch phát hành Demo | Giai đoạn 3 | Trang Steam, trailer, lịch devlog, danh sách kiểm tra trước khi phát hành |
 | Bản địa hóa | Khi quyết định làm bản tiếng Anh | Quy trình dịch, độ dài chuỗi, font |

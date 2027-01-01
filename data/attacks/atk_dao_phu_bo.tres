@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_wlahl"]
+
+[resource]
+script = ExtResource("1_wlahl")
+id = &"atk_dao_phu_bo"
+owner = &"boss_dao_phu"
+animation = &"dao_phu/bo"
+startup_f = 50
+active_f = 8
+recovery_f = 84
+motion_value = 1.15
+hit_range = 3.8
+hit_arc = 50.0
+lunge = 1.6
+lunge_stop = 1.8
+knockback = 1.5
+hitstop = 0.1
+shake = 0.55
+flash_before_f = 15
+tracking_stop_f = 12
+range_max = 4.4
+weight = 3.0
+cooldown = 3.0

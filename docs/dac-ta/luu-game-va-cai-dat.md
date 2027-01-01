@@ -2,7 +2,7 @@
 
 > **Phạm vi:** S12 (SaveManager, cài đặt, menu chính và tạm dừng, GitHub Actions). Phần đổi phím bắt đầu từ S6.
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "UI / UX" và "Kiến trúc kỹ thuật trên Godot 4"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S6 và S12; [kien-truc.md](../kien-truc.md), mục 4 và 14.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## 1. Ô lưu và thời điểm lưu
 
@@ -11,7 +11,7 @@
 - Nhiều mốc trùng một khung hình thì chỉ ghi một lần, ở cuối khung hình, khi mọi hệ thống đã phản ứng xong.
 - **Chỉ ván chơi từ một ô lưu mới được ghi.** Thí Luyện, Đánh Hà Bá và các cảnh mở thẳng từ Godot không thuộc ô nào, nên không lưu gì; menu tạm dừng nói rõ điều này.
 - Lưu ngay sau khi chết để không lách được luật Tàn Niệm bằng cách tắt game rồi tải lại. Tắt game giữa lúc đang ngã thì Linh Thạch rơi luôn trước khi ghi.
-- **Tải lại** luôn đặt người chơi ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (hồi đầy, quái hồi sinh). Không lưu vị trí, máu hiện tại hay trạng thái quái. Thoát giữa trận boss thì boss đánh lại từ đầu. Chưa nghỉ ở đâu thì về đầu khu.
+- **Tải lại** luôn đặt người chơi ở Linh Đài nghỉ gần nhất, tính như một lần nghỉ (hồi đầy, quái hồi sinh). Không lưu vị trí, máu hiện tại hay trạng thái quái. Thoát giữa trận boss thì boss đánh lại từ đầu. Chưa nghỉ ở đâu thì về khu ghi trong `wake_level`, đứng ở mốc gần nhất của khu đó; `wake_level` rỗng thì về đầu Gò Hoang (S12C).
 - Vật phẩm truyện còn nằm dưới đất lúc lưu (`pending_items`) thì tải lại là có sẵn trong túi, vì boss đã hạ không rơi lại lần nữa (đề xuất (S12)).
 - Ghi xong thì phát `game_saved(slot)`, HUD hiện biểu tượng ngọc giản ở góc phải dưới trong 0,8 giây rồi tan. Không ghi được thì phát `save_failed(slot)`, HUD báo "Không lưu được game"; rời game từ menu tạm dừng mà lưu hỏng thì menu báo và chờ bấm thêm lần nữa mới rời.
 - **Bản debug:** F5 lưu nhanh và F9 tải nhanh dùng file riêng `user://save_debug.json`, không đụng tới 3 ô thật: chơi tiếp trên bản tải nhanh thì không tự lưu ([kiem-thu.md](../kiem-thu.md), mục 4).
@@ -21,9 +21,9 @@
 | Nhóm | Nội dung |
 |---|---|
 | Nhân vật | Tên, xuất thân, giới tính, tín vật, bộ màu, 8 thuộc tính (không lưu cấp, vì cấp tính từ thuộc tính), cảnh giới, Thiên Phú đã chọn |
-| Trang bị | Ô trang bị (theo `uid`), vũ khí đang cầm, phép trong Tâm Khiếu, 8 ô vòng chọn (theo ID) và ô đang chọn, hồ lô (lượt tối đa, số Linh Lộ đã dùng, 2 dược dẫn) |
+| Trang bị | Ô trang bị (theo `uid`), vũ khí đang cầm, phép trong Tâm Khiếu, 8 ô vòng chọn (theo ID) và ô đang chọn, hồ lô (đã có chưa, số Linh Quả Tử, số Linh Lộ đã dùng, 2 dược dẫn) |
 | Tài sản | Linh Thạch đang mang, túi đồ, `next_item_uid` |
-| Thế giới | Linh Đài đã thắp và Linh Đài nghỉ gần nhất, Tàn Niệm (level, vị trí, số Linh Thạch), cờ (rương, lối tắt, boss, huynh đệ, cờ truyện), điểm thu thập tạm, hàng còn lại của người bán, Vạn Thú Lục, vật phẩm truyện còn nằm dưới đất |
+| Thế giới | Linh Đài đã thắp và Linh Đài nghỉ gần nhất, khu thức dậy khi chưa nghỉ ở đâu, Tàn Niệm (level, vị trí, số Linh Thạch), cờ (rương, lối tắt, boss, huynh đệ, cờ truyện), điểm thu thập tạm, hàng còn lại của người bán, Vạn Thú Lục, vật phẩm truyện còn nằm dưới đất |
 | Con đường | Đạo Tâm, Dị Hóa, danh vọng, các lựa chọn đã chọn |
 | Nhiệm vụ | Trạng thái, bước, tiến độ từng mục tiêu; nhiệm vụ đang theo dõi |
 | Khác | Độ khó, thời gian chơi, phiên bản game lúc lưu, thời điểm lưu |
@@ -87,6 +87,7 @@
 ```
 
 - `-1` là ô trống. Không có Tàn Niệm thì `"tan_niem": null`.
+- S12C thêm `flask.owned` và `world.wake_level`. File cũ không có hai khóa này thì hiểu là đã có hồ lô và dậy ở Gò Hoang, nên không phải tăng `save_version`.
 - `flask.fruits` là số Linh Quả Tử đã dùng. Số lượt tối đa không lưu: nó bằng `flask_start` cộng số quả, cộng Thiên Phú và ngọc bội, tính lại khi tải (S8).
 - `pending_items` là ID → số lượng của vật phẩm truyện đang nằm dưới đất.
 - Dược dẫn còn hay hết tác dụng trong lần nghỉ này (`GameState.additives_ready`) không lưu, vì tải lại tính như một lần nghỉ (S10).
@@ -202,7 +203,7 @@ func _event_to_dict(e: InputEvent) -> Dictionary:
 | Mục | Việc |
 |---|---|
 | Tiếp tục | Tải ô chơi gần nhất; ẩn nếu chưa có ô nào |
-| Chơi mới | Chọn ô trống → màn tạo nhân vật. Hết ô thì hỏi ghi đè ô nào, xác nhận 2 lần |
+| Chơi mới | Chọn ô trống → phim mở đầu → màn tạo nhân vật → Mở đầu. Hết ô thì hỏi ghi đè ô nào, xác nhận 2 lần |
 | Tải | 3 ô: tên, xuất thân, cấp, cảnh giới, độ khó, thời gian chơi, ngày lưu; có nút xóa ô (xác nhận 2 lần). Ẩn nếu chưa có ô nào |
 | Thí Luyện, Đánh Hà Bá | Hai cảnh chơi thử từ S6, dùng nhân vật mặc định, không lưu (đề xuất (S12)) |
 | Cài đặt | Mục 7 |
@@ -211,7 +212,7 @@ func _event_to_dict(e: InputEvent) -> Dictionary:
 
 Góc màn hình hiện phiên bản game (`application/config/version`).
 
-**Luồng chơi mới:** chọn ô → (ô đang có người thì hỏi hai lần) → tạo nhân vật → bấm Bắt đầu mới ghi vào ô. Bỏ ngang lúc đang tạo thì nhân vật cũ trong ô còn nguyên. Câu hỏi nào cũng đặt con trỏ sẵn ở "Thôi".
+**Luồng chơi mới** (S12C): chọn ô → (ô đang có người thì hỏi hai lần) → (đã có ô qua Mở đầu thì hỏi "Bắt đầu từ đâu": Mở đầu, hay thẳng tới Gò Hoang) → phim mở đầu, chỉ chiếu một lần mỗi lần mở màn hình chính và không chiếu khi đi thẳng → tạo nhân vật → bấm Bắt đầu mới ghi vào ô. Bỏ ngang lúc đang tạo thì nhân vật cũ trong ô còn nguyên. Câu hỏi nào cũng đặt con trỏ sẵn ở "Thôi".
 
 **Menu tạm dừng** — `pause` mở, dừng game bằng `TimeScale.hold_pause()`; các menu kế thừa `GameMenu`, chạy cả khi game dừng. Không mở được lúc đang nghỉ ở Linh Đài hoặc đã chết. Dòng cuối menu nói game có tự lưu khi rời đi hay không.
 

@@ -49,6 +49,11 @@ func decimal(key: String, default := 0.0) -> float:
 	return to_decimal(_data.get(key), default)
 
 
+func truth(key: String, default := false) -> bool:
+	var found: Variant = _data.get(key)
+	return found if found is bool else default
+
+
 func text(key: String, default := "") -> String:
 	var found: Variant = _data.get(key)
 	return String(found) if found is String or found is StringName else default

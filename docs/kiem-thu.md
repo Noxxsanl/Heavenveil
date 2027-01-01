@@ -2,7 +2,7 @@
 
 > **Mục đích:** cách kiểm tra game chạy đúng ở từng tầng, phím và lệnh debug, cách báo lỗi, cách xuất bản build và đánh số phiên bản.
 > **Dùng khi:** viết hệ thống mới; trước khi gộp vào `main`; trước khi xuất bản build cho người khác chơi; khi gặp hoặc nhận báo lỗi.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## 1. Các tầng kiểm thử
 
@@ -80,7 +80,10 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_world` (nhanh) | Khu Gò Hoang trong `main.tscn`: rương, lối tắt, cột cờ giữ nguyên sau khi nghỉ và sau khi đổi khu; truyền tống hai chiều; biển chỉ đường; chết ở khu khác, cả giữa trận boss; quái lên xuống gò, tên bay chếch |
 | `test_save` (nhanh) | Ghi ra rồi đọc lại đủ mọi nhóm của đặc tả; từng mốc tự lưu; ngắt giữa lúc ghi, file cụt, sai kiểu, rỗng, từ bản mới hơn; `.bak`, `.corrupt`; file mẫu `save_v1.json`; chết rồi tắt ngay; F5, F9 |
 | `test_difficulty` (nhanh) | Ba độ khó: sát thương nhận vào, Khí Huyết địch, cửa sổ Né Chuẩn, lượt hồ lô, Linh Thạch khi chết; đổi giữa trận. Kèm tốc độ game, hiện FPS, ẩn gợi ý nút |
-| `test_title` (nhanh) | Màn hình chính chỉ bằng tay cầm: Tiếp tục, Chơi mới, ghi đè, Tải, Xóa, ô hỏng, lưu không được, Ghi công |
+| `test_title` (nhanh) | Màn hình chính chỉ bằng tay cầm: Tiếp tục, Chơi mới (có phim mở đầu), ghi đè, Tải, Xóa, ô hỏng, lưu không được, Ghi công |
+| `test_story` (nhanh) | Cảnh truyện: bỏ qua ở mọi lúc, tự chạy hết, game dừng và nhả đúng; phụ đề, thẻ tên; hỏi "Bắt đầu từ đâu" rồi đi thẳng tới Gò Hoang |
+| `test_prologue` (nhanh) | Trọn Mở đầu như người chơi, đường thua: Trảm Tiên Đài, từng bài dạy nút, sáu Ngục Tốt, gục trước Đao Phủ, cảnh sao rơi, Phù Quan Trạch, Đăng Nhi, Linh Đài đầu tiên, lên đò tới Gò Hoang |
+| `test_prologue_ends` (nhanh) | Các ngả khác của Mở đầu: thắng Đao Phủ, tắt ngang lúc gục và lúc thắng, chết dọc đường, tải lại ở từng mốc, sáu xuất thân |
 | `test_loop` (nhanh) | Trọn một vòng của cổng M2 bằng nút bấm: tạo nhân vật, nhận việc, đánh, dựng cờ, báo tin, lên cấp, mua đá, cường hóa, thoát, Tiếp tục, chết, tắt ngang, mở lại, nhặt Tàn Niệm |
 | `test_quest_log` (nhanh) | Nhật ký nhiệm vụ, màn truyền tống bấm bằng tay cầm và chuột; bố cục ở 1600×1080 và 1920×1080, cả khung thoại dài nhất |
 | `test_guide` (nhanh) | Dấu chỉ đường và bản đồ nhỏ ở Gò Hoang: đích đúng cho từng loại mục tiêu, dấu đổi thành mũi tên khi ra ngoài khung hình, số mét, ký hiệu của người, Linh Đài, trạm, Tàn Niệm; sang khu khác thì đổi bản đồ |
@@ -104,6 +107,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh, "Ở lại" trên bảng kết quả |
 | `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
 | `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Bốn số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên, phần tải trọng (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Ví dụ `-- test_duel 0.4 1.5 1 0.9`. Số thứ năm là ID một chiêu thì máy chỉ dùng chiêu đó, để so các chiêu: `-- test_duel 0.6 2.5 1 0.5 art_xuat_phong` |
+| `test_duel_headsman` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Đao Phủ Thiên Lao, in gục lần đầu sau mấy giây, hạ trong bao lâu. Số sau tên bài như `test_duel`, số thứ năm là ID xuất thân. Ví dụ `-- test_duel_headsman 0.4 1.5 1 0.1 org_vo_phu` |
 | `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
 | `test_settings` (nhanh) | Ghi, đọc lại, file hỏng; đổi phím có hiệu lực ngay, đổi chỗ, khôi phục; đòn nặng ở nút riêng; cò tay cầm bóp một lần chỉ ra một nhát |
 | `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; độ tương phản của chữ trên khung giấy và Tinh Đồ; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |

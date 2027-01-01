@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/npcs/npc.tscn" id="base"]
+[ext_resource type="Resource" path="res://dialogue/h0/lao_tu.dialogue" id="dialogue"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Script" path="res://actors/npcs/npc_pose.gd" id="pose"]
+[ext_resource type="AnimationLibrary" path="res://actors/player/player_animations.tres" id="anims"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beard"]
+resource_name = "beard"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.72, 0.71, 0.67, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_board"]
+resource_name = "board"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.45, 0.32, 0.22, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_board_dark"]
+resource_name = "board_dark"
+render_priority = 0
+shader = ExtResource("toon")
+shader_parameter/albedo = Color(0.28, 0.2, 0.16, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="PrismMesh" id="PrismMesh_beard"]
+size = Vector3(0.15, 0.26, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_moustache"]
+size = Vector3(0.13, 0.024, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cangue"]
+size = Vector3(0.66, 0.05, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+size = Vector3(0.04, 0.062, 0.52)
+
+[node name="LaoTu" instance=ExtResource("base")]
+npc_id = &"npc_lao_tu"
+dialogue = ExtResource("dialogue")
+colors = Dictionary[StringName, Color]({
+&"robe": Color(0.66, 0.62, 0.53, 1),
+&"robe_dark": Color(0.47, 0.43, 0.37, 1),
+&"pants": Color(0.5, 0.47, 0.41, 1),
+&"rope": Color(0.36, 0.3, 0.25, 1),
+&"hair": Color(0.7, 0.7, 0.66, 1),
+&"tie": Color(0.36, 0.3, 0.25, 1),
+&"skin": Color(0.72, 0.53, 0.41, 1),
+&"straw": Color(0.47, 0.43, 0.37, 1)
+})
+
+[node name="Beard" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(-1, 0, 0, 0, -0.990268, -0.139173, 0, -0.139173, 0.990268, 0, -0.04, -0.105)
+material_override = SubResource("ShaderMaterial_beard")
+mesh = SubResource("PrismMesh_beard")
+
+[node name="Moustache" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, -0.118)
+material_override = SubResource("ShaderMaterial_beard")
+mesh = SubResource("BoxMesh_moustache")
+
+[node name="Cangue" type="MeshInstance3D" parent="Model/Hips/Spine/Neck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.02)
+material_override = SubResource("ShaderMaterial_board")
+mesh = SubResource("BoxMesh_cangue")
+
+[node name="BarL" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Cangue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0, 0)
+material_override = SubResource("ShaderMaterial_board_dark")
+mesh = SubResource("BoxMesh_bar")
+
+[node name="BarR" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Cangue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0, 0)
+material_override = SubResource("ShaderMaterial_board_dark")
+mesh = SubResource("BoxMesh_bar")
+
+[node name="Pose" type="AnimationPlayer" parent="." node_paths=PackedStringArray("model")]
+script = ExtResource("pose")
+source = ExtResource("anims")
+model = NodePath("../Model")
+
+[editable path="Model"]

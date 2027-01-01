@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/fallen_star.gd" id="1_star"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_set.wav" id="2_sound"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_star"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_color = Color(0.72, 0.9, 1, 0.9)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_streak"]
+top_radius = 0.0
+bottom_radius = 0.2
+height = 7.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[node name="FallenStar" type="Node3D"]
+script = ExtResource("1_star")
+
+[node name="Streak" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Trail" type="MeshInstance3D" parent="Streak"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 3.5)
+material_override = SubResource("StandardMaterial3D_star")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_streak")
+
+[node name="Light" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(0.66, 0.86, 1, 1)
+light_energy = 0.0
+omni_range = 16.0
+omni_attenuation = 0.8
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_star")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_flash")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_sound")
+max_distance = 60.0
+bus = &"SFX"

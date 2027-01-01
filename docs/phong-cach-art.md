@@ -3,7 +3,7 @@
 > **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số ở mục 1 đã chốt ngày 25/12/2026.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ![Góc đầm ở cổng M0](anh/ra-chat-m0.png)
 
@@ -194,6 +194,8 @@
   - Bông lau bay `vfx/bong_lau.tscn`: `GPUParticles3D` phủ khu 36×36 m quanh node, trong nhóm `ambient_particles`.
   - Sương mặt nước `vfx/suong_nuoc.tscn`: đặt `size` vừa vùng nước; trùm lên cỏ thì cỏ bạc màu.
 
+- **Vật của Mở đầu** (S12C, đề xuất; `art/environment/prologue/`): cổng sắt, lan can đá, cột lửa, bệ chém, giá tang vật, bàn rượu, cáo thị, sổ trảm, hòm gỗ, quan tài và nắp. Dựng bằng `tools/art/build_prologue.gd`. Hai khu dùng lại khối của đầm; khối và đồ vật bản cuối làm ở S15-01.
+
 ## 6. Ánh sáng và hậu kỳ
 
 Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, thay "sương sớm" của S2-01). Giá trị dưới đây là đề xuất, đang dùng trong `levels/test/test_marsh.tscn` ở mức đồ họa Chuẩn; mức Thấp bớt những gì: [kien-truc.md](kien-truc.md), mục 16.
@@ -230,10 +232,12 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - **Icon món đồ** (S9, đề xuất): 36 icon 16×16 vẽ bằng `tools/art/build_items.gd`, màu lấy từ bảng màu. Phép, Bí Kỹ, pháp bảo, đan mỗi món một hình; vũ khí theo loại, giáp theo ô, ngọc bội và pháp khí dùng chung một hình. Vẽ riêng từng món ở Giai đoạn 3.
   - S10 thêm 17 icon: nguyên liệu, các đan mới, dược dẫn, vật phẩm nâng cấp hồ lô, bốn loài quái cho Vạn Thú Lục; nguyên liệu cùng loại khác phẩm dùng chung một hình.
   - S11 thêm 4 icon: ba loại nhiệm vụ (chủ tuyến, huynh đệ, phụ tuyến) và thủy quỷ.
-- **Chân dung** (S11-09, đề xuất): bốn ảnh 48×48 trong `art/portraits/`, vẽ bằng `tools/art/build_portraits.gd`, màu lấy từ bảng màu; khung thoại phóng 4 lần. Bản tạm, chỉ để phân biệt người nói.
+- **Chân dung** (S11-09, đề xuất): sáu ảnh 48×48 trong `art/portraits/` (S12C thêm Đăng Nhi, Lão Tù), vẽ bằng `tools/art/build_portraits.gd`, màu lấy từ bảng màu; khung thoại phóng 4 lần. Bản tạm, chỉ để phân biệt người nói.
 - **Vũ khí trên tay** (S9, đề xuất): năm mô hình theo loại (kiếm, đại đao, côn, thương, song đoản đao) trong `art/weapons/`; tay không thì không cầm gì. Bản tạm bằng khối đơn giản.
 - **HUD** (S5, S9, S12A, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; bảng gợi ý phím ở mép trái; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; bản đồ nhỏ ở góc phải trên, rồi tới Linh Thạch, nhiệm vụ đang theo dõi, đồ vừa nhặt; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 - **Bản đồ nhỏ và dấu chỉ đường** (S12A, đề xuất): hình học đơn giản viền mực, vẽ bằng code. Vàng là việc phải làm, xanh ngọc là Linh Đài, cam là trạm, xanh da trời là lối đi, tím là Tàn Niệm; mỗi loại còn khác nhau ở hình, để không chỉ dựa vào màu. Nền lấy màu từ vật liệu của khối.
+
+- **Tranh truyện** (S12C, đề xuất): chín tranh 528×298 trong `art/story/` (sáu của phim mở đầu, ba của cảnh sao rơi), vẽ bằng `tools/art/build_story.gd`, màu lấy từ bảng màu, rộng hơn khung hình một chút để lia chậm. Bản tạm, thay bằng tranh vẽ ở S15-02.
 
 ## 8. Hiệu ứng
 

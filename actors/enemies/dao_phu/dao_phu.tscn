@@ -1,0 +1,380 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/boss_dao_phu.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="PackedScene" path="res://art/weapons/khai_son_dao.tscn" id="4_dao"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/enemy_animations.tres" id="5_common"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/dao_phu/dao_phu_animations.tres" id="6_anims"]
+[ext_resource type="Script" path="res://actors/enemies/boss_base.gd" id="7_boss"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_idle.gd" id="8_idle"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_roar.gd" id="9_roar"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_chase.gd" id="10_chase"]
+[ext_resource type="Script" path="res://actors/enemies/states/boss_attack.gd" id="11_attack"]
+[ext_resource type="Script" path="res://actors/enemies/dao_phu/ring_strike.gd" id="12_ring_strike"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="13_hitbox"]
+[ext_resource type="Script" path="res://vfx/warning_ring.gd" id="14_ring"]
+[ext_resource type="Shader" path="res://shaders/ground_ring.gdshader" id="15_ring"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_dich_phat_hien.tres" id="16_voice"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_ha_ba_dap.tres" id="17_slam"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_xoay.tres" id="18_xoay"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phu_nhay.tres" id="19_nhay"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_da.tres" id="20_step"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vest"]
+resource_name = "bare_chest"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.72, 0.49, 0.37, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vest_dark"]
+resource_name = "vest_dark"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.16, 0.12, 0.13, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sash"]
+resource_name = "sash"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.6, 0.16, 0.14, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skin"]
+resource_name = "skin_tan"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.72, 0.49, 0.37, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pants"]
+resource_name = "pants_black"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.2, 0.15, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bead"]
+resource_name = "bead"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.88, 0.78, 0.5, 1)
+shader_parameter/band_high = 0.45
+
+[sub_resource type="TorusMesh" id="TorusMesh_beads"]
+inner_radius = 0.125
+outer_radius = 0.17
+rings = 17
+ring_segments = 6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss"]
+radius = 0.5
+height = 2.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss_hurt"]
+radius = 0.62
+height = 2.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ring"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 1
+shader = ExtResource("15_ring")
+shader_parameter/line_color = Color(0.95, 0.86, 0.72, 0.9)
+shader_parameter/fill_color = Color(0.16, 0.05, 0.04, 0.5)
+shader_parameter/strike_color = Color(0.95, 0.86, 0.72, 0.9)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_upper"]
+top_radius = 0.068
+bottom_radius = 0.06
+height = 0.28
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_forearm"]
+top_radius = 0.058
+bottom_radius = 0.044
+height = 0.24
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+top_radius = 0.054
+bottom_radius = 0.052
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_torso"]
+top_radius = 0.19
+bottom_radius = 0.165
+height = 0.4
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sash"]
+top_radius = 0.17
+bottom_radius = 0.165
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_scarf"]
+radius = 0.13
+height = 0.13
+radial_segments = 10
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_scarf_band"]
+top_radius = 0.13
+bottom_radius = 0.128
+height = 0.05
+radial_segments = 10
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_scarf_tail"]
+size = Vector3(0.07, 0.2, 0.02)
+
+[sub_resource type="SphereMesh" id="SphereMesh_scarf_knot"]
+radius = 0.032
+height = 0.06
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_beard"]
+size = Vector3(0.09, 0.05, 0.03)
+
+[node name="DaoPhu" instance=ExtResource("1_base")]
+script = ExtResource("7_boss")
+data = ExtResource("2_data")
+turn_speed = 5.0
+extra_reach = 0.35
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_boss")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 1.35, 0, 0, 0, 1.4, 0, 0, 0)
+materials = Dictionary[StringName, Material]({
+&"hair": SubResource("ShaderMaterial_vest_dark"),
+&"pants": SubResource("ShaderMaterial_pants"),
+&"robe": SubResource("ShaderMaterial_vest"),
+&"robe_dark": SubResource("ShaderMaterial_vest_dark"),
+&"rope": SubResource("ShaderMaterial_sash"),
+&"skin": SubResource("ShaderMaterial_skin")
+})
+
+[node name="Sash" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.82, 0, 0.055, 0)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("CylinderMesh_sash")
+
+[node name="Panel" parent="Model/Hips/SkirtFront"]
+visible = false
+
+[node name="Panel" parent="Model/Hips/SkirtBack"]
+transform = Transform3D(0.8, 0, 0, 0, 0.45, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Torso" parent="Model/Hips/Spine"]
+mesh = SubResource("CylinderMesh_torso")
+
+[node name="Star" parent="Model/Hips/Spine"]
+visible = false
+
+[node name="Bangs" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsMid" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockL" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="HairTail" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="Scarf" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.97, -0.2784, 0, 0.24, 1.1252, 0, 0.176, 0.022)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("SphereMesh_scarf")
+
+[node name="ScarfBand" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.97, -0.2784, 0, 0.24, 1.1252, 0, 0.176, 0.022)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("CylinderMesh_scarf_band")
+
+[node name="ScarfKnot" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.14, 0.145)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("SphereMesh_scarf_knot")
+
+[node name="ScarfTailA" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(-0.866, 0.5, 0, -0.4698, -0.8138, 0.342, 0.171, 0.2962, 0.9397, 0.13, 0.065, 0.165)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("PrismMesh_scarf_tail")
+
+[node name="ScarfTailB" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(-0.9848, 0.1736, 0, -0.1504, -0.8529, 0.5, 0.0868, 0.4924, 0.866, 0.08, 0.035, 0.18)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("PrismMesh_scarf_tail")
+
+[node name="Beard" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 0.055, -0.09)
+material_override = SubResource("ShaderMaterial_vest_dark")
+mesh = SubResource("BoxMesh_beard")
+
+[node name="UpperSleeve" parent="Model/Hips/Spine/ShoulderL"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_upper")
+
+[node name="Sleeve" parent="Model/Hips/Spine/ShoulderL/ElbowL"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_forearm")
+
+[node name="Band" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+material_override = SubResource("ShaderMaterial_vest_dark")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="UpperSleeve" parent="Model/Hips/Spine/ShoulderR"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_upper")
+
+[node name="Sleeve" parent="Model/Hips/Spine/ShoulderR/ElbowR"]
+material_override = SubResource("ShaderMaterial_skin")
+mesh = SubResource("CylinderMesh_forearm")
+
+[node name="Band" type="MeshInstance3D" parent="Model/Hips/Spine/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+material_override = SubResource("ShaderMaterial_vest_dark")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="DaoTram" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR" instance=ExtResource("4_dao")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+
+[node name="ActionPlayer" parent="."]
+libraries/ = ExtResource("5_common")
+libraries/dao_phu = ExtResource("6_anims")
+
+[node name="ChuoiHat" type="MeshInstance3D" parent="Model/Hips/Spine"]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 0.385, -0.035)
+material_override = SubResource("ShaderMaterial_bead")
+mesh = SubResource("TorusMesh_beads")
+
+[node name="Hurtbox" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+impact_offset = 0.55
+
+[node name="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_boss_hurt")
+
+[node name="Hitbox" parent="HitboxPivot"]
+fan_height = 2.6
+fan_back = 0.45
+
+[node name="StepSound" parent="."]
+stream = ExtResource("20_step")
+volume_db = -2.0
+
+[node name="EnemyBars" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+only_lock_mark = true
+
+[node name="DamageNumbers" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="Moves" type="Node3D" parent="."]
+
+[node name="Xoay" type="Node3D" parent="Moves"]
+script = ExtResource("12_ring_strike")
+attack = ExtResource("18_xoay")
+
+[node name="Hitbox" type="Area3D" parent="Moves/Xoay" node_paths=PackedStringArray("shape_node", "source")]
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("13_hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../../..")
+blocked_by_walls = false
+fan_height = 2.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Moves/Xoay/Hitbox"]
+shape = SubResource("BoxShape3D_ring")
+disabled = true
+
+[node name="Ring" type="MeshInstance3D" parent="Moves/Xoay"]
+visible = false
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+script = ExtResource("14_ring")
+
+[node name="SlamSound" type="AudioStreamPlayer3D" parent="Moves/Xoay"]
+stream = ExtResource("17_slam")
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="Nhay" type="Node3D" parent="Moves"]
+script = ExtResource("12_ring_strike")
+warn_f = 38
+leap_from_f = 26
+trail_arc = 130.0
+warn_color = Color(0.98, 0.7, 0.28, 0.9)
+attack = ExtResource("19_nhay")
+
+[node name="Hitbox" type="Area3D" parent="Moves/Nhay" node_paths=PackedStringArray("shape_node", "source")]
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("13_hitbox")
+shape_node = NodePath("CollisionShape3D")
+source = NodePath("../../..")
+blocked_by_walls = false
+fan_height = 2.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Moves/Nhay/Hitbox"]
+shape = SubResource("BoxShape3D_ring")
+disabled = true
+
+[node name="Ring" type="MeshInstance3D" parent="Moves/Nhay"]
+visible = false
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+script = ExtResource("14_ring")
+
+[node name="SlamSound" type="AudioStreamPlayer3D" parent="Moves/Nhay"]
+stream = ExtResource("17_slam")
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="Idle" parent="StateMachine"]
+script = ExtResource("8_idle")
+
+[node name="Chase" parent="StateMachine"]
+script = ExtResource("10_chase")
+
+[node name="Attack" parent="StateMachine"]
+script = ExtResource("11_attack")
+
+[node name="Roar" type="Node" parent="StateMachine"]
+script = ExtResource("9_roar")
+voice = ExtResource("16_voice")
+animation = &"dao_phu/roar"
+
+[editable path="Model"]

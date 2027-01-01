@@ -143,6 +143,8 @@ static func facts(data: ItemData, item: ItemInstance, player: Player, quality :=
 		_book_facts(result, data as BookData, player)
 	elif data is InnerArtData:
 		_inner_facts(result, data as InnerArtData)
+	elif data is TalismanData:
+		_add_modifiers(result, (data as TalismanData).modifiers)
 	elif data is ToolData:
 		_add(result, "Hồi chiêu", _tr("%s giây") % StatText.decimal((data as ToolData).cooldown))
 	elif data is ConsumableData:

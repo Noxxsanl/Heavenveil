@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/story/story_player.gd" id="1_story"]
+
+[sub_resource type="Gradient" id="Gradient_low"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.05, 0.04, 0.08, 0, 0.05, 0.04, 0.08, 0.72, 0.05, 0.04, 0.08, 0.92)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_low"]
+gradient = SubResource("Gradient_low")
+fill_to = Vector2(0, 1)
+
+[node name="StoryPlayer" type="CanvasLayer"]
+layer = 55
+visible = false
+script = ExtResource("1_story")
+
+[node name="Black" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.04, 1)
+
+[node name="Picture" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Low" type="TextureRect" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -360.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_low")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.04, 1)
+
+[node name="Text" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -660.0
+offset_top = -214.0
+offset_right = 660.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.965, 0.918, 0.784, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.08, 0.95)
+theme_override_constants/line_spacing = 12
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -64.0
+offset_right = -40.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.08, 0.95)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 2
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"

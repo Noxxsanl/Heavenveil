@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_yys7m"]
+
+[resource]
+script = ExtResource("1_yys7m")
+id = &"atk_nguc_tot_bo"
+owner = &"enm_nguc_tot"
+animation = &"nguc_tot/bo"
+startup_f = 42
+active_f = 6
+recovery_f = 48
+hit_range = 2.2
+hit_arc = 80.0
+lunge = 0.8
+knockback = 0.5
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 2.3
+weight = 3.0
+cooldown = 1.2

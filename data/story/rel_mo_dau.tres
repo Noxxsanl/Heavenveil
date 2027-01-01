@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="StoryReel" format=3]
+
+[ext_resource type="Script" path="res://data/classes/story_frame.gd" id="1_frame"]
+[ext_resource type="Script" path="res://data/classes/story_reel.gd" id="2_reel"]
+[ext_resource type="Texture2D" path="res://art/story/tranh_mo_dau_1.png" id="3_tranh"]
+[ext_resource type="Texture2D" path="res://art/story/tranh_mo_dau_2.png" id="4_tranh"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_keo_co.wav" id="s2_tieng"]
+[ext_resource type="Texture2D" path="res://art/story/tranh_mo_dau_3.png" id="5_tranh"]
+[ext_resource type="Texture2D" path="res://art/story/tranh_mo_dau_4.png" id="6_tranh"]
+[ext_resource type="Texture2D" path="res://art/story/tranh_mo_dau_5.png" id="7_tranh"]
+[ext_resource type="Texture2D" path="res://art/story/tranh_mo_dau_6.png" id="8_tranh"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_dat_nut.wav" id="s6_tieng"]
+[ext_resource type="AudioStream" path="res://audio/ambient/amb_linh_dai.ogg" id="90_nhac"]
+
+[sub_resource type="Resource" id="Frame_1"]
+script = ExtResource("1_frame")
+image = ExtResource("3_tranh")
+lines = Array[String](["Huyền Châu nằm dưới một tấm màn. Người đời gọi nó là Thiên Mạc, gọi kẻ giữ màn là Thiên Đạo.", "Linh khí ở trên màn. Kẻ được trời ban thì thành tiên. Kẻ tự tu thì thành tội."])
+drift = Vector2(-40, 0)
+
+[sub_resource type="Resource" id="Frame_2"]
+script = ExtResource("1_frame")
+image = ExtResource("4_tranh")
+lines = Array[String](["Ba nghìn năm trước, có một trăm lẻ tám người không chịu.", "Mỗi người ứng một vì sao. Họ dựng cờ, đánh thẳng lên trời."])
+drift = Vector2(0, 24)
+sound = ExtResource("s2_tieng")
+
+[sub_resource type="Resource" id="Frame_3"]
+script = ExtResource("1_frame")
+image = ExtResource("5_tranh")
+lines = Array[String](["Trời không thắng được họ. Trời chỉ gửi xuống một tờ chiếu.", "Người cầm cờ đã quỳ xuống nhận."])
+drift = Vector2(24, -12)
+
+[sub_resource type="Resource" id="Frame_4"]
+script = ExtResource("1_frame")
+image = ExtResource("6_tranh")
+lines = Array[String](["Đêm ấy, một trăm lẻ bảy huynh đệ bị dìm dưới đáy Tinh Lạc Uyên.", "Trấn Tinh Bia khắc đủ tên từng người. Chỉ một cái tên bị đục bỏ."])
+drift = Vector2(0, -26)
+
+[sub_resource type="Resource" id="Frame_5"]
+script = ExtResource("1_frame")
+image = ExtResource("7_tranh")
+lines = Array[String](["Từ đó, ai tu luyện mà không xin phép trời thì lên Trảm Tiên Đài."])
+drift = Vector2(-36, 0)
+
+[sub_resource type="Resource" id="Frame_6"]
+script = ExtResource("1_frame")
+image = ExtResource("8_tranh")
+lines = Array[String](["Ba nghìn năm sau, bia nứt."])
+drift = Vector2(0, -20)
+sound = ExtResource("s6_tieng")
+
+[resource]
+script = ExtResource("2_reel")
+id = &"rel_mo_dau"
+frames = Array[ExtResource("1_frame")]([SubResource("Frame_1"), SubResource("Frame_2"), SubResource("Frame_3"), SubResource("Frame_4"), SubResource("Frame_5"), SubResource("Frame_6")])
+music = ExtResource("90_nhac")

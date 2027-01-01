@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_qtuo4"]
+[ext_resource type="Resource" path="res://data/attacks/atk_nguc_tot_bo.tres" id="2_tyoq4"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="3_mswdt"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_nguc_tot.png" id="3_tyoq4"]
+
+[resource]
+script = ExtResource("3_mswdt")
+id = &"enm_nguc_tot"
+name = "Ngục Tốt"
+icon = ExtResource("3_tyoq4")
+family = &"quai"
+act = 0
+linh_thach = 40
+bestiary_text = "Lính coi thiên lao, một cây côn, một chùm chìa khóa. Lương tính theo đầu người còn sống tới giờ chém."
+health = 250.0
+defense = 25.0
+attack_power = 70.0
+walk_speed = 2.2
+run_speed = 4.0
+detect_range = 7.0
+leash_range = 20.0
+attacks = Array[ExtResource("1_qtuo4")]([ExtResource("2_tyoq4")])

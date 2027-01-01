@@ -5,6 +5,7 @@ extends "test_gear_layout.gd"
 const MAIN := &"qst_chinh_h1_go_hoang"
 const FLUTE := &"qst_phu_h1_tieng_sao"
 const SMITH := &"qst_hd_thiet_ty"
+const ESCAPE := &"qst_chinh_h0_thoat_dai"
 
 var _log: QuestLog
 
@@ -78,6 +79,18 @@ func _use_log() -> void:
 	check(not get_tree().paused and not _log.visible, "đóng hết, chơi tiếp")
 	var goal := arena.get_node("HUD/Status/Side/QuestTracker/%QuestGoal") as Label
 	check(goal.text == "Vào bãi lau phía tây", "HUD theo việc vừa chọn: %s" % goal.text)
+	QuestManager.start(ESCAPE)
+	await _pad(JOY_BUTTON_START)
+	(_pause.get_node("%Quests") as Control).grab_focus()
+	await _pad(JOY_BUTTON_A)
+	check(rows.get_child_count() == 3 and _all_text().contains("Phụ tuyến · Bản đồ thử · bước 1/"), "việc đang theo dõi đứng đầu, ghi là bản đồ thử")
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	check(_all_text().contains("Chủ tuyến · Mở đầu · bước 1/6"), "rồi tới việc của truyện: Mở đầu, bước 1/6")
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	check(_all_text().contains("Chủ tuyến · Bản đồ thử · bước 3/"), "việc của bản đồ thử xếp cuối")
+	check(QuestText.chapter(QuestManager.quest(ESCAPE)) == "Mở đầu" and not _all_text().contains("Hồi 1"), "không chỗ nào ghi Gò Hoang là Hồi 1")
+	for i: int in 2:
+		await _pad(JOY_BUTTON_B)
 
 
 ## Mỗi nhiệm vụ ở mỗi bước, rồi cả ba khi đã xong.

@@ -3,7 +3,7 @@
 > **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan), S12A (màn tạo nhân vật một trang, vẻ ngoài theo xuất thân).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring" và "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S5 và S8.
 > **Số liệu:** công thức và chỉ số dẫn xuất ở [du-lieu.md](../du-lieu.md), mục 5. Tên Thiên Phú, tên NPC trong tài liệu này là tên tạm.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## 1. Tạo nhân vật (S8-01)
 
@@ -30,7 +30,8 @@ Tất cả nằm trên **một trang** (QĐ-048 trong [quyet-dinh.md](../quyet-d
 - Thuộc tính khởi đầu: bảng CSV trong tài liệu thiết kế. Khí Huyết, Linh Lực, Thể Lực, Tải trọng: [du-lieu.md](../du-lieu.md), mục 5.3.
 - Mọi xuất thân mặc **Áo Tử Tù** (`arm_tu_tu_than`, phòng ngự 6, nặng 4), vì Vô Danh mở đầu là tử tù. Giáp không đổi ngoại hình (thiết kế): người chơi trông thế nào là theo xuất thân, mục 2. Phòng ngự ở bảng trên = 20 + cấp + 6.
 - Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem`: đại đao, côn, song đoản tạm dùng animation kiếm với số liệu riêng ([du-lieu.md](../du-lieu.md), mục 4.3). Đại đao và côn có bộ đòn riêng từ S12B (QĐ-052). Sáu Bí Kỹ mỗi cái một animation (S9).
-- Chưa có Mở đầu (S12C), nên nhân vật mới bắt đầu ở cảnh giới **Điểm Tinh**, tại bản đồ thử Gò Hoang.
+- Nhân vật mới bắt đầu ở **Phàm Thai**, trong Mở đầu, tay không: vũ khí và pháp khí khởi đầu lấy lại ở giá tang vật, hồ lô nhặt dọc đường ([mo-dau.md](mo-dau.md), mục 3). Thắp ngôi sao đầu tiên thì lên Điểm Tinh (S12C).
+- Chọn đi thẳng tới Gò Hoang, mở Thí Luyện hay "Đánh Hà Bá" thì bắt đầu ở **Điểm Tinh** với đủ đồ khởi đầu, như trước S12C.
 - Vào game thì đồ khởi đầu mặc sẵn, phép khởi đầu lắp sẵn vào Tâm Khiếu và vòng chọn, Bí Kỹ theo vũ khí (S9).
 
 **Tín vật** (chọn 1):

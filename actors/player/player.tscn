@@ -59,6 +59,7 @@
 [ext_resource type="Script" path="res://actors/player/states/rest.gd" id="53_rest"]
 [ext_resource type="Script" path="res://actors/player/states/gather.gd" id="54_gather"]
 [ext_resource type="Script" path="res://actors/player/states/talk.gd" id="59_talk"]
+[ext_resource type="Script" path="res://actors/player/states/held.gd" id="61_held"]
 [ext_resource type="Script" path="res://actors/player/states/burrow.gd" id="60_burrow"]
 [ext_resource type="Script" path="res://components/inner_art_component.gd" id="61_inner"]
 [ext_resource type="Script" path="res://actors/player/sword_orbit.gd" id="62_orbit"]
@@ -395,6 +396,9 @@ script = ExtResource("53_rest")
 
 [node name="Talk" type="Node" parent="StateMachine"]
 script = ExtResource("59_talk")
+
+[node name="Held" type="Node" parent="StateMachine"]
+script = ExtResource("61_held")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("27_dead")

@@ -538,6 +538,16 @@ func end_talk() -> void:
 		machine.transition_to(&"Idle")
 
 
+## Giữ người chơi tại chỗ ở tư thế này, tới khi gọi release(): một đoạn truyện đang diễn ra.
+func hold(pose: StringName) -> void:
+	machine.transition_to(&"Held", {"pose": pose})
+
+
+func release() -> void:
+	if machine.current.name == &"Held":
+		machine.transition_to(&"Idle")
+
+
 ## Hồi đầy Khí Huyết, Thể Lực, Linh Lực, nhận đòn lại như thường.
 func revive() -> void:
 	_refill()

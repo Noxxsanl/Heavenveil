@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/environment/prologue/cot_lua_01.tres" id="1_mesh"]
+[ext_resource type="ArrayMesh" path="res://art/environment/prologue/lua_01.tres" id="2_lua"]
+[ext_resource type="Script" path="res://vfx/sway.gd" id="3_sway"]
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 1.6
+radius = 0.3
+
+[node name="CotLua01" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
+
+[node name="Fire" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("3_sway")
+roll_deg = 6.0
+pitch_deg = 7.0
+rate = 1.6
+
+[node name="Flame" type="MeshInstance3D" parent="Fire"]
+cast_shadow = 0
+mesh = ExtResource("2_lua")
+
+[node name="LampLight" type="OmniLight3D" parent="Fire" groups=["lamp_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.7
+omni_range = 7.0
+omni_attenuation = 1.1

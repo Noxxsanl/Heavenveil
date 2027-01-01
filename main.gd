@@ -9,6 +9,8 @@ extends Node
 @export var camera_rig: CameraRig
 @export var fader: Fader
 @export var debug_keys: DebugKeys
+## Chiếu cảnh truyện khi đổi khu.
+@export var story: StoryPlayer
 
 ## Khu đang chơi.
 var level: Level

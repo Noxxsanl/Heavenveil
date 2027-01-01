@@ -19,6 +19,8 @@ const SOLO := &"solo"
 @export var ambient: AudioStream
 ## Không khí của khu; F11 đổi mức đồ họa của nó.
 @export var look: LevelLook
+## Khu dạy từng nút bằng bài học (ControlHints): bảng gợi ý dài ở mép trái ẩn đi.
+@export var teaches_controls := false
 ## Chỗ đứng khi vào khu mà không chỉ rõ chỗ nào; bỏ trống thì là chỗ người chơi đang đứng.
 @export var start: Marker3D
 
@@ -48,8 +50,8 @@ func _ready() -> void:
 	_start_position = player.global_position if start == null else start.global_position
 	EventBus.player_died.connect(_on_player_died)
 	player.health.died.connect(func() -> void: _death_settled = false)
-	if ambient != null:
-		AudioManager.play_ambient(ambient)
+	# Khu không có âm nền thì im, không để âm nền của chỗ trước kêu tiếp
+	AudioManager.play_ambient(ambient)
 	_place_tan_niem()
 
 

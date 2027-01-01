@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/portraits/chan_dung_dang_nhi.png" id="1_ei310"]
+[ext_resource type="Script" path="res://data/classes/npc_data.gd" id="2_8y03q"]
+
+[resource]
+script = ExtResource("2_8y03q")
+id = &"npc_dang_nhi"
+name = "Đăng Nhi"
+description = "Người cầm đèn bên đầm quan tài nổi. Không nói mình từ đâu tới, chỉ nói mình đang đợi."
+icon = ExtResource("1_ei310")

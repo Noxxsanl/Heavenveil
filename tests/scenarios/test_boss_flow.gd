@@ -101,6 +101,8 @@ func _check_bind() -> void:
 
 func _check_choices(phase: int, seconds: float, close := false) -> void:
 	print("Phase %d: đánh thật %.0f giây, người chơi %s" % [phase, seconds, "áp sát suốt" if close else "lúc gần lúc xa"])
+	# Gieo lại ở mỗi lượt: phần trước lệch một lần bốc số thì chuỗi chiêu ở đây vẫn như cũ
+	seed(7 + phase)
 	player.set_invincible(true)
 	var used: Array[AttackData] = []
 	var rests: Array[float] = []

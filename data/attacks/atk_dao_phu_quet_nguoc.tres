@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_d7llu"]
+
+[resource]
+script = ExtResource("1_d7llu")
+id = &"atk_dao_phu_quet_nguoc"
+owner = &"boss_dao_phu"
+animation = &"dao_phu/quet_nguoc"
+startup_f = 32
+active_f = 8
+recovery_f = 56
+hit_range = 3.4
+hit_arc = 170.0
+lunge = 1.2
+lunge_stop = 1.6
+knockback = 1.2
+hitstop = 0.08
+shake = 0.4
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 4.0

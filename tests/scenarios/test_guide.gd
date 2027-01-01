@@ -34,6 +34,7 @@ func run() -> void:
 	await _test_others()
 	_test_every_quest()
 	await _test_boss_level()
+	await _test_prologue_goals()
 
 
 func _test_first_goal() -> void:
@@ -178,22 +179,43 @@ func _test_others() -> void:
 	player.talk_ended.emit()
 
 
-## Việc nào của nhiệm vụ nào cũng có chỗ để chỉ vào.
+## Việc nào của nhiệm vụ nào ở bản đồ thử cũng có chỗ để chỉ vào.
 func _test_every_quest() -> void:
 	print("Mục tiêu nào cũng chỉ được")
-	var known: Array[StringName] = []
-	for node: Node in get_tree().get_nodes_in_group(MapMark.GROUP):
-		known.append_array((node as MapMark).targets)
+	var known := _places()
 	for spawner: Node in _node("Spawns").get_children():
 		var enemy := (spawner as EnemySpawner).enemy_scene.instantiate() as EnemyBase
 		known.append(enemy.data.id)
 		enemy.free()
 	for id: StringName in Database.ids(QuestManager.PREFIX):
-		var data := QuestManager.quest(id)
-		for stage: QuestStage in data.stages:
-			for objective: QuestObjective in stage.objectives:
-				var place := QuestGuide.place_for(data, objective)
-				check(known.has(place), "%s %s: %s → %s" % [id, stage.id, objective.hint, place])
+		if QuestManager.quest(id).is_trial:
+			_check_places(id, known)
+
+
+## Mở đầu trải qua hai khu, mỗi việc có chỗ ở đúng một khu.
+func _test_prologue_goals() -> void:
+	print("Mục tiêu của Mở đầu")
+	var known: Array[StringName] = []
+	for path: String in [MainMenu.PROLOGUE_SCENE, TramTienDai.NEXT_LEVEL]:
+		await SceneManager.load_level(path)
+		await _settle()
+		known.append_array(_places())
+	_check_places(&"qst_chinh_h0_thoat_dai", known)
+
+
+func _places() -> Array[StringName]:
+	var known: Array[StringName] = []
+	for node: Node in get_tree().get_nodes_in_group(MapMark.GROUP):
+		known.append_array((node as MapMark).targets)
+	return known
+
+
+func _check_places(id: StringName, known: Array[StringName]) -> void:
+	var data := QuestManager.quest(id)
+	for stage: QuestStage in data.stages:
+		for objective: QuestObjective in stage.objectives:
+			var place := QuestGuide.place_for(data, objective)
+			check(known.has(place), "%s %s: %s → %s" % [id, stage.id, objective.hint, place])
 
 
 func _test_boss_level() -> void:

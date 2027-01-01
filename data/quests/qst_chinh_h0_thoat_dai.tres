@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/quest_data.gd" id="1_quest"]
+[ext_resource type="Script" path="res://data/classes/quest_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://data/classes/quest_objective.gd" id="3_objective"]
+
+[sub_resource type="Resource" id="Objective_s1"]
+script = ExtResource("3_objective")
+type = &"flag"
+target = &"f_h0_lay_vu_khi"
+hint = "Lấy lại đồ trên giá tang vật"
+
+[sub_resource type="Resource" id="Stage_s1"]
+script = ExtResource("2_stage")
+id = &"s1"
+journal_text = "Sao rơi đứt còng. Đồ của ngươi chúng còn bày trên giá tang vật, ngay cạnh pháp trường."
+objectives = Array[ExtResource("3_objective")]([SubResource("Objective_s1")])
+next_stage = &"s2"
+
+[sub_resource type="Resource" id="Objective_s2"]
+script = ExtResource("3_objective")
+type = &"reach"
+target = &"area_h0_dai_tren"
+hint = "Vượt sân canh và cầu đá"
+
+[sub_resource type="Resource" id="Stage_s2"]
+script = ExtResource("2_stage")
+id = &"s2"
+journal_text = "Lính canh đã thấy ngươi. Đường ra chỉ có một: qua sân canh, qua cầu đá."
+objectives = Array[ExtResource("3_objective")]([SubResource("Objective_s2")])
+next_stage = &"s3"
+
+[sub_resource type="Resource" id="Objective_s3"]
+script = ExtResource("3_objective")
+type = &"flag"
+target = &"f_h0_qua_dao_phu"
+hint = "Đối mặt Đao Phủ Thiên Lao"
+
+[sub_resource type="Resource" id="Stage_s3"]
+script = ExtResource("2_stage")
+id = &"s3"
+journal_text = "Cuối đài là chỗ chém đầu. Đao Phủ đang đợi ở đó."
+objectives = Array[ExtResource("3_objective")]([SubResource("Objective_s3")])
+next_stage = &"s4"
+
+[sub_resource type="Resource" id="Objective_s4"]
+script = ExtResource("3_objective")
+target = &"npc_dang_nhi"
+hint = "Tới chỗ người cầm đèn"
+
+[sub_resource type="Resource" id="Stage_s4"]
+script = ExtResource("2_stage")
+id = &"s4"
+journal_text = "Ngươi tỉnh dậy trong quan tài, giữa một đầm lau. Phía trước có ánh đèn."
+objectives = Array[ExtResource("3_objective")]([SubResource("Objective_s4")])
+next_stage = &"s5"
+
+[sub_resource type="Resource" id="Objective_s5"]
+script = ExtResource("3_objective")
+type = &"flag"
+target = &"f_h0_ngoi_sao_dau"
+hint = "Thắp ngôi sao đầu tiên"
+
+[sub_resource type="Resource" id="Stage_s5"]
+script = ExtResource("2_stage")
+id = &"s5"
+journal_text = "Người cầm đèn bảo trong ngực ngươi có một mảnh sao. Tới Linh Đài mà thắp nó lên."
+objectives = Array[ExtResource("3_objective")]([SubResource("Objective_s5")])
+next_stage = &"s6"
+
+[sub_resource type="Resource" id="Objective_s6"]
+script = ExtResource("3_objective")
+type = &"flag"
+target = &"f_h0_xong"
+hint = "Lên đò rời đầm"
+
+[sub_resource type="Resource" id="Stage_s6"]
+script = ExtResource("2_stage")
+id = &"s6"
+journal_text = "Sao đã sáng. Phía đông có tiếng mái chèo."
+objectives = Array[ExtResource("3_objective")]([SubResource("Objective_s6")])
+
+[resource]
+script = ExtResource("1_quest")
+id = &"qst_chinh_h0_thoat_dai"
+title = "Thoát Trảm Tiên Đài"
+summary = "Tử tù thứ mười bảy, không khai tên. Đêm hành hình, một vì sao rơi trúng pháp trường."
+kind = &"chinh"
+act = 0
+start_area = &"h0_tram_tien_dai"
+stages = Array[ExtResource("2_stage")]([SubResource("Stage_s1"), SubResource("Stage_s2"), SubResource("Stage_s3"), SubResource("Stage_s4"), SubResource("Stage_s5"), SubResource("Stage_s6")])

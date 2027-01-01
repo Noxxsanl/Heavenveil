@@ -36,7 +36,7 @@ func _test_first_time() -> void:
 	check(_focus_text() == "Ô 2 · Trống", "xuống: %s" % _focus_text())
 	await _pad(JOY_BUTTON_A)
 	var menu := _title.get_node("%CharacterMenu") as CharacterMenu
-	check(menu.visible and not slots.visible, "chọn ô 2: sang màn tạo nhân vật")
+	check(await _skip_reel() and menu.visible and not slots.visible, "chọn ô 2: phim mở đầu, bỏ qua thì sang màn tạo nhân vật")
 	check(_focus_text() == "Kiếm Khách", "đứng sẵn ở Kiếm Khách")
 	await ticks(2)
 	for column: String in ["Left", "Middle", "Right"]:
@@ -107,7 +107,7 @@ func _test_leave_and_continue() -> void:
 	await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_DPAD_DOWN)
 	await _pad(JOY_BUTTON_A)
-	check(_slot_menu().visible and _focus_text().begins_with("Ô 2 · Cố Dạ Vũ\nKiếm Khách · Cấp 8 · Điểm Tinh · Tu Sĩ · dưới 1 phút · "), "Tải: con trỏ ở ô có người: %s" % _focus_text().replace("\n", " / "))
+	check(_slot_menu().visible and _focus_text().begins_with("Ô 2 · Cố Dạ Vũ\nKiếm Khách · Cấp 8 · Phàm Thai · Tu Sĩ · dưới 1 phút · "), "Tải: con trỏ ở ô có người: %s" % _focus_text().replace("\n", " / "))
 	await _pad(JOY_BUTTON_DPAD_UP)
 	await _pad(JOY_BUTTON_A)
 	check(_slot_menu().visible and _message().contains("chưa có nhân vật"), "bấm ô trống: %s" % _message())
@@ -166,7 +166,7 @@ func _test_overwrite() -> void:
 	for i: int in 2:
 		await _pad(JOY_BUTTON_DPAD_RIGHT)
 		await _pad(JOY_BUTTON_A)
-	check((_title.get_node("%CharacterMenu") as CharacterMenu).visible, "đồng ý cả hai lần: sang màn tạo")
+	check(await _skip_reel() and (_title.get_node("%CharacterMenu") as CharacterMenu).visible, "đồng ý cả hai lần: phim rồi sang màn tạo")
 	await _pad(JOY_BUTTON_B)
 	check(SaveManager.read(2).state == SaveManager.State.READY, "hủy giữa chừng: nhân vật cũ còn nguyên")
 
@@ -250,6 +250,16 @@ func _test_trial_has_no_slot() -> void:
 
 
 # --- Hàm phụ ---
+
+
+## Phim đang chiếu thì bấm Start cho qua; trả về false nếu không có phim nào.
+func _skip_reel() -> bool:
+	var story := _title.get_node("%StoryPlayer") as StoryPlayer
+	await process_frame
+	var playing := story.is_playing()
+	await _pad(JOY_BUTTON_START)
+	await process_frame
+	return playing and not story.is_playing()
 
 
 func _open_title() -> void:

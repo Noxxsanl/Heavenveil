@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://ui/menus/character_menu.tscn" id="5_character"]
 [ext_resource type="PackedScene" path="res://ui/menus/slot_menu.tscn" id="6_slots"]
 [ext_resource type="PackedScene" path="res://ui/menus/credits_menu.tscn" id="7_credits"]
+[ext_resource type="PackedScene" path="res://ui/menus/start_menu.tscn" id="8_start"]
+[ext_resource type="PackedScene" path="res://ui/story/story_player.tscn" id="9_story"]
 
 [sub_resource type="Gradient" id="Gradient_shade"]
 offsets = PackedFloat32Array(0, 0.38, 0.75)
@@ -172,6 +174,12 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="CreditsMenu" parent="." instance=ExtResource("7_credits")]
+unique_name_in_owner = true
+
+[node name="StartMenu" parent="." instance=ExtResource("8_start")]
+unique_name_in_owner = true
+
+[node name="StoryPlayer" parent="." instance=ExtResource("9_story")]
 unique_name_in_owner = true
 
 [node name="DebugKeys" type="Node" parent="."]

@@ -6,7 +6,7 @@
 > **Lịch:** ba sprint sửa nền sau buổi chơi thử 01/01/2027, rồi chơi thử M1 và M2 (mục 2); nghỉ Tết 01/02 – 14/02/2027 như QĐ-025; S13 bắt đầu thứ Hai 15/02/2027. Bắt đầu ngày khác thì giữ thứ tự, chỉ dời ngày.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md); [quyet-dinh.md](quyet-dinh.md); lịch sử Git từ S1 tới S11; tài liệu Steamworks đọc ngày 31/12/2026.
 > **Trạng thái:** S12A–S12C và thứ tự mới: bạn đã duyệt (01/01/2027). Từ S13 trở đi: đề xuất (31/12/2026), chờ bạn duyệt.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## Mục lục
 
@@ -261,7 +261,7 @@ Tên riêng, hành vi quái và con số chưa có trong `docs/` thì trợ lý 
 | S12C-04 | Trảm Tiên Đài, khối bản đầu: học đi, đánh, né ngay trong lúc thoát lính canh; gợi ý nút theo thiết bị đang dùng (từ S15-03) | Code | 0,75 | S12C-01 | Người mới qua được mà không cần đọc hướng dẫn |
 | S12C-05 | Boss Đao Phủ Thiên Lao: thua là truyện đi tiếp, thắng thì có thưởng hiếm (từ S15-04) | Code | 1 | S12C-04 | Cả hai kết quả dẫn tới cùng một cảnh; không có màn "đã chết" |
 | S12C-06 | Tỉnh trong quan tài, gặp Đăng Nhi, Linh Đài đầu tiên: Phàm Thai lên Điểm Tinh, nhận Đoạn Kiếm (từ S15-05) | Code | 0,5 | S12C-05 | Lên được cấp đầu ngay tại đó |
-| S12C-07 | Thoại Mở đầu, khoảng 2.000 chữ; chân dung Đăng Nhi (từ S15-07) | Thiết kế | 0,75 | S12C-01 | Bạn đọc lại và sửa xong |
+| S12C-07 | Thoại Mở đầu, khoảng 2.000 chữ (làm xong khoảng 800 chữ, theo kịch bản đã duyệt); chân dung Đăng Nhi (từ S15-07) | Thiết kế | 0,75 | S12C-01 | Bạn đọc lại và sửa xong |
 | S12C-08 | Thẻ tên khi sang Hồi; nhật ký ghi Hồi mấy, chủ tuyến đang ở bước mấy trên mấy; câu báo hết Hồi | Code | 0,25 | — | Lúc nào cũng trả lời được "đang ở đâu, còn bao xa" |
 | S12C-09 | Chơi mới vào Mở đầu; xong thì sang Gò Hoang, ghi rõ là bản đồ thử | Code | 0,25 | S12C-06 | Không ai tưởng Gò Hoang là Hồi 1 |
 | S12C-10 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 1,5 | S12C-09 | Chơi từ phim mở đầu bằng 2 xuất thân |
@@ -382,11 +382,11 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 | ID | Việc | Loại | Bạn | Cần trước | Xong khi |
 |---|---|---|---|---|---|
-| S15-01 | Khối và đồ vật của Trảm Tiên Đài, bãi tha ma: đài đá, xiềng, quan tài, đèn lồng của Đăng Nhi | Art | 0,5 | S13-05 | Ảnh chụp "ra chất" ở cả hai khu |
+| S15-01 | Khối và đồ vật của Trảm Tiên Đài, bãi tha ma: đài đá, xiềng, quan tài, đèn lồng của Đăng Nhi; thay khối tạm của S12C | Art | 0,5 | S13-05 | Ảnh chụp "ra chất" ở cả hai khu |
 | S15-02 | Tranh phim mở đầu bản cuối | Art | 0,5 | S12C-03 | Bạn chịu cho vào trailer |
 | S15-03 | Sửa Mở đầu theo kết quả chơi thử M2 | Code | 0,5 | S12C-09 | Chỗ người chơi từng kẹt thì nay qua được |
 | S15-04, S15-05, S15-07 | Đao Phủ, Đăng Nhi và Linh Đài đầu tiên, thoại: đã kéo lên S12C | — | 0 | — | — |
-| S15-06 | Năm xuất thân của Demo, mỗi xuất thân chơi đúng vũ khí và phép khởi đầu; Thợ Săn Yêu hiện nhưng khóa | Code | 0,5 | S12B-08 | Cả năm qua được Trảm Tiên Đài |
+| S15-06 | Năm xuất thân của Demo (S12C đã cho sáu xuất thân đi hết Mở đầu bằng bài thử), mỗi xuất thân chơi đúng vũ khí và phép khởi đầu; Thợ Săn Yêu hiện nhưng khóa | Code | 0,5 | S12B-08 | Cả năm qua được Trảm Tiên Đài |
 | S15-08 | Âm nền, SFX của hai khu | Âm thanh | 0,25 | S15-01 | Nghe khác hẳn nhau |
 | S15-09 | Đo nhịp các sprint nội dung đầu tiên: giờ của bạn, giờ của trợ lý, số việc còn "Chờ test"; chốt CQ-12 | Thiết kế | 0,5 | — | Nhịp 1 tuần hay 2 tuần đã ghi vào `quyet-dinh.md` |
 | S15-10 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 1,5 | S15-03 | Chơi từ phim mở đầu bằng 2 xuất thân |

@@ -1,9 +1,9 @@
 # Đặc tả: Nhiệm vụ, hội thoại và thế giới
 
-> **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu), S12A (bản đồ nhỏ, dấu chỉ đường).
+> **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu), S12A (bản đồ nhỏ, dấu chỉ đường), S12C (số bước, "Bản đồ thử").
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Nhiệm vụ ngoài & đạo lộ sức mạnh" và "Đạo Tâm, Dị Hóa & các lựa chọn lớn"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S11.
 > **Số liệu:** tên NPC, lời thoại và phần thưởng trong tài liệu này là tạm, chỉ để thử cơ chế; nội dung thật viết ở Giai đoạn 3.
-> **Cập nhật:** 01/01/2027. Chỗ ghi "đề xuất (S11)", "đề xuất (S12A)" là mình tự chọn lúc làm, chờ bạn duyệt; danh sách gom ở [quyet-dinh.md](../quyet-dinh.md), mục 4.
+> **Cập nhật:** 02/01/2027. Chỗ ghi "đề xuất (S11)", "đề xuất (S12A)" là mình tự chọn lúc làm, chờ bạn duyệt; danh sách gom ở [quyet-dinh.md](../quyet-dinh.md), mục 4.
 
 ## 1. Mô hình nhiệm vụ
 
@@ -20,7 +20,8 @@ extends Resource
 @export_enum("chinh", "dao_lo", "huynh_de", "phu", "lap", "di_tich") var kind: String = "phu"
 @export var faction: StringName                 # fac_…; trống nếu không thuộc phe nào
 @export var giver: StringName                   # npc_…
-@export var act := 1
+@export var act := 1                            # 0 là Mở đầu
+@export var is_trial := false                   # nhiệm vụ của bản đồ thử, không thuộc Hồi nào
 
 @export_group("Điều kiện mở")
 @export var requires_flags: Array[StringName] = []
@@ -115,7 +116,7 @@ Tiến độ lưu theo dạng: `{"qst_x": {"state": "active", "stage": "s2", "pr
 
 ## 5. Nhật ký và HUD (S11-02)
 
-- **Nhật ký:** hai tab "Đang làm" và "Đã xong". Nhiệm vụ đang theo dõi đứng đầu, rồi chủ tuyến, rồi các loại khác. Khung chi tiết: tên, người giao, tóm tắt, lời của bước hiện tại, mục tiêu kèm tiến độ ("Hạ lính Chấp Pháp 1/3", mục tiêu xong có dấu √ vì font không có ✓). Mở từ menu Tạm dừng.
+- **Nhật ký:** hai tab "Đang làm" và "Đã xong". Nhiệm vụ đang theo dõi đứng đầu, rồi chủ tuyến, rồi các loại khác; việc của bản đồ thử (`is_trial`) xếp sau việc của truyện. Khung chi tiết: tên, dòng "Chủ tuyến · Mở đầu · bước 2/6" (Hồi nào, bước mấy trên mấy; việc của bản đồ thử ghi "Bản đồ thử" thay cho Hồi), người giao, tóm tắt, lời của bước hiện tại, mục tiêu kèm tiến độ ("Hạ lính Chấp Pháp 1/3", mục tiêu xong có dấu √ vì font không có ✓). Mở từ menu Tạm dừng.
 - **HUD:** dưới số Linh Thạch, hiện tên nhiệm vụ đang theo dõi và mục tiêu đầu tiên chưa xong. Không theo dõi nhiệm vụ nào thì ẩn. Mục tiêu đó ở đâu thì bản đồ nhỏ và dấu chỉ đường cho biết (mục 12).
 - Nhận nhiệm vụ mới khi chưa theo dõi nhiệm vụ nào thì tự theo dõi nhiệm vụ đó.
 - Thông báo giữa phía trên màn hình, mỗi thông báo 3 giây kể cả lúc mờ dần: "Nhiệm vụ mới", "Hoàn thành", thêm Đạo Tâm vừa đổi, bậc danh vọng mới, Linh Đài vừa thắp (đề xuất (S11)). Đang nói chuyện thì đợi nói xong mới hiện, đồ vừa nhận cũng vậy.
@@ -278,7 +279,7 @@ Trả lời câu "nhận việc xong thì đi đâu" (QĐ-051 trong [quyet-dinh.
 | `reach` | Vùng đó |
 | `kill` | Mọi con loài đó còn sống; con gần nhất là đích |
 | `collect` | Mọi điểm hái ra món đó còn hái được |
-| `flag` | Vật đặt cờ đó, ví dụ cột cờ |
+| `flag` | Vật đặt cờ đó, ví dụ cột cờ, giá tang vật, Linh Đài đầu tiên, bến đò; trận Đao Phủ thì là đài chém |
 | `deliver`, `choice` | Người ghi ở `place`; không ghi thì là người giao nhiệm vụ (`giver`) |
 
 - Đích ở chỗ khác với cách suy này thì ghi `place` cho mục tiêu, như `s3` của "Tiếng Sáo Trong Lau" chỉ tới hồn cô gái.

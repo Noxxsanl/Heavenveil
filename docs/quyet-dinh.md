@@ -2,7 +2,7 @@
 
 > **Mục đích:** ghi một chỗ mọi quyết định kỹ thuật và thiết kế đã chốt hoặc đang đề xuất, kèm lý do; danh sách câu hỏi cần chốt và hạn chốt.
 > **Dùng khi:** trước khi đổi một cách làm đã có; khi đặc tả có chỗ ghi "(đề xuất)"; đầu mỗi sprint, xem câu hỏi nào sắp tới hạn.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 **Trạng thái**
 
@@ -70,6 +70,7 @@
 | QĐ-054 | Khu chính của một Hồi rộng khoảng 120 × 100 m, gấp năm Gò Hoang | Gò Hoang khoảng 52 × 46 m, chạy 10 giây là hết | Đã chốt hướng (01/01/2027), áp dụng từ S13 | [sprint-gd3-gd4.md](sprint-gd3-gd4.md), S13, S16 |
 | QĐ-055 | Chơi thử hai cổng M1 và M2 bằng bản sau S12C, không dùng bản 0.1.0 đã đóng gói | S12B đổi cách đánh, nên số đo trên bản cũ không còn nói được gì về game đang làm | Đã chốt (01/01/2027) | [sprint-gd3-gd4.md](sprint-gd3-gd4.md), mục 2; [playtest.md](playtest.md), mục 1 |
 | QĐ-056 | Tên và con số của S12B: ba loại sách **Võ Phổ, Pháp Quyển, Tâm Quyết**; sáu Bí Kỹ, ba phép, bốn tâm pháp; bộ đòn đại đao và côn; chỗ nhặt ở Gò Hoang. Nghịch Triều Kiếm là đỡ đòn nhưng là một chiêu tốn Linh Lực, game vẫn không có nút đỡ. Giữ nút Bí Kỹ 0,25 giây ra chiêu 2; ai không giữ được thì bật nút riêng (C, LT). Đọc sách xong dùng được ngay | Bạn muốn chiêu thức đa dạng hơn. Mỗi chiêu một công dụng khác nhau, mỗi tâm pháp có một cái giá, nên không có bộ nào "đúng nhất" | Đã chốt (01/01/2027), làm ở S12B | [cong-phap.md](dac-ta/cong-phap.md) |
+| QĐ-057 | Nội dung và số của Mở đầu: kịch bản phim sáu tranh; Trảm Tiên Đài năm chặng, mỗi chặng dạy một nút; **Đao Phủ Thiên Lao** Khí Huyết 4.000, công 200 (đo xong đề xuất 160, mục 4), thua hay thắng đều đi tiếp; **Phù Quan Trạch**, Đăng Nhi, Linh Đài đầu tiên. Tên mới: Ngục Tốt, Giám Trảm Quan, Lão Tù, Phù Quan Trạch, Nghịch Mệnh Bội, "Thoát Trảm Tiên Đài". Vào game tay không, lấy lại vũ khí ở chặng 2. Nhân vật mới bắt đầu ở Phàm Thai; ô lưu cũ và cảnh chơi thử giữ nguyên. Đã qua Mở đầu một lần thì nhân vật sau được đi thẳng tới Gò Hoang, không có thưởng Đao Phủ. Phim không nói người cầm cờ nay là ai | Vào chơi mà biết mình là ai, vừa chơi vừa học nút. Đi thẳng được thì chơi lại không phải xem lần hai | Đã chốt (01/01/2027), làm ở S12C | [mo-dau.md](dac-ta/mo-dau.md) |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -314,6 +315,16 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [cong-phap.md](dac-ta/cong-phap.md), mục 3 (S12B) | Nghịch Triều Kiếm: đang chém trả thì không trúng đòn. Lạc Nham Côn: không có mục tiêu thì nhảy đủ 4 m | Chém trả vẫn bị đánh ngang; nhảy tại chỗ |
 | [cong-phap.md](dac-ta/cong-phap.md), mục 4 (S12B) | Ngự Kiếm Thuật: sức mạnh mỗi thanh 50, hạ từ số đã duyệt là 70, để không nhanh gấp đôi các phép khác | Giữ 70 và tăng Linh Lực từ 35 lên 50 |
 | [cong-phap.md](dac-ta/cong-phap.md), mục 6 (S12B) | Rương trong trại và rương ven nước chỉ có sách, không kèm món khác | Thêm Linh Thạch hoặc đan |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 2 (S12C) | Chín tranh dựng bằng script là bản tạm: sáu tranh của phim, ba tranh của cảnh sao rơi | Giữ tới S15; hoặc thuê vẽ sớm |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 3–5 (S12C) | Các câu ghi *(đề xuất)*: lời Giám Trảm Quan, lính canh, Lão Tù, chữ đọc được, phần giữa của thoại Đăng Nhi, lời kể cảnh sao rơi | Sửa thẳng trong bảng rồi báo mình, mình chép vào game |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 3 (S12C) | Lão Tù nói chuyện được và có chân dung; nhân vật nữ thì gọi "nha đầu" | Chỉ có một câu lúc còng đứt |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 4 (S12C) | Tên bốn chiêu của Đao Phủ: Quét Ngang, Bổ Đầu, Xoay Đao, Nhảy Chém. Không có phase 2, chỉ nói thêm một câu khi còn nửa Khí Huyết | Thêm phase 2 ở S15 |
+| [can-bang.md](can-bang.md), mục 4.5 (S12C) | Đao Phủ: công 160 thay cho 200 đã duyệt ở QĐ-057, hệ số ba chiêu nặng 1,15 / 1,3 / 1,1, để người mới trụ được 60–90 giây như đã định | Giữ 200: người mới gục sau 20–50 giây |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 3 (S12C) | Thêm một cổng giữa hành lang và sân canh, chỉ mở khi đã lấy vũ khí, để không ai đi vào sân tay không | Bỏ cổng, vào sân tay không cũng được |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 1 (S12C) | Màn hỏi "Bắt đầu từ đâu" của nhân vật thứ hai trở đi: lời hỏi và hai nút "Từ Mở đầu", "Thẳng tới Gò Hoang (bản đồ thử)" | Đặt lựa chọn này trong màn tạo nhân vật |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 3, 4 (S12C) | Lời giới thiệu Ngục Tốt, Đao Phủ trong Vạn Thú Lục; mô tả Lão Tù, Đăng Nhi; lời từng bước của nhiệm vụ Mở đầu | Sửa thẳng trong `data/csv/` và file nhiệm vụ |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 5 (S12C) | Đoạn Kiếm nhặt lên thì vào ô vũ khí thứ hai; vũ khí khởi đầu vẫn ở ô đầu. Riêng Võ Phu thì tải trọng lên 31%, vượt mốc 30%, nên từ né nhanh thành né thường | Chỉ cho vào túi; hoặc hạ cân nặng Đoạn Kiếm từ 3,5 xuống 2,5 để Võ Phu vẫn né nhanh |
+| [mo-dau.md](dac-ta/mo-dau.md), mục 6 (S12C) | Nhiệm vụ Mở đầu sáu bước, bước cuối là lên đò, để dấu chỉ đường dẫn tới tận bến | Năm bước, hết ở ngôi sao đầu tiên |
 
 ## 5. Thêm một quyết định
 

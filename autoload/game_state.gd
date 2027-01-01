@@ -8,8 +8,12 @@ const BALANCE: BalanceConfig = preload("res://data/balance.tres")
 const DEFAULT_NAME := "Vô Danh"
 const DEFAULT_ORIGIN := &"org_kiem_khach"
 const DEFAULT_PALETTE := &"pal_vai_tho"
-## Chưa có Mở đầu nên bỏ qua Phàm Thai (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 1).
+## Nhân vật mặc định, và người chọn đi thẳng tới Gò Hoang, bỏ qua Phàm Thai.
 const START_REALM := &"rlm_diem_tinh"
+## Cảnh giới của người vào Mở đầu (docs/dac-ta/mo-dau.md, mục 1).
+const PROLOGUE_REALM := &"rlm_pham_thai"
+## Các ô mà Mở đầu lấy đồ ra, để lại trên giá tang vật.
+const CONFISCATED_SLOTS: Array[StringName] = [&"weapon_1", &"catalyst"]
 const NAME_MAX := 16
 ## Tín vật có tác dụng ngay khi tạo nhân vật.
 const LINH_QUA_TU := &"key_linh_qua_tu"
@@ -68,6 +72,8 @@ var radial: Array[StringName] = []
 var radial_index := 0
 ## Linh Thạch đang mang; chết thì rơi hết thành Tàn Niệm.
 var linh_thach := 0
+## Đã có hồ lô. Chỉ người đang ở Mở đầu mới chưa có.
+var has_flask := true
 var flask_charges := 0
 var flask_max := 0
 ## Số Linh Quả Tử đã dùng, mỗi quả thêm một lượt hồ lô.
@@ -80,6 +86,8 @@ var additives: Array[StringName] = []
 var additives_ready := true
 ## Linh Đài nghỉ gần nhất, chỗ hồi sinh; rỗng là chưa nghỉ ở đâu.
 var last_linh_dai: StringName = &""
+## Khu đứng dậy khi chưa nghỉ ở Linh Đài nào; rỗng là khu đầu tiên của main.tscn.
+var wake_level := ""
 ## Linh Đài đã thắp: ID → {"name": String, "level": String}.
 var discovered_linh_dai: Dictionary[StringName, Dictionary] = {}
 ## Tàn Niệm đang nằm chờ: số Linh Thạch (0 là không có), level và chỗ nằm.
@@ -135,6 +143,8 @@ func start_new(
 	talents.clear()
 	flask_fruits = 1 if keepsake == LINH_QUA_TU else 0
 	flask_potency = 0
+	has_flask = true
+	wake_level = ""
 	additives.clear()
 	additives.resize(ADDITIVE_SLOTS)
 	bestiary.clear()
@@ -168,6 +178,46 @@ func restart() -> void:
 	_update_flask_max()
 	refill_flask()
 	EventBus.world_reset.emit()
+
+
+# --- Mở đầu (docs/dac-ta/mo-dau.md) ---
+
+
+## Gọi ngay sau start_new(): nhân vật vừa tạo vào Mở đầu ở khu này. Phàm Thai, chưa có hồ lô; vũ khí và pháp khí
+## bị lấy mất, chờ take_back_gear().
+func start_prologue(level_path: String) -> void:
+	realm_id = PROLOGUE_REALM
+	wake_level = level_path
+	has_flask = false
+	for slot: StringName in CONFISCATED_SLOTS:
+		var uid: int = equipment.get(slot, 0)
+		if equipment.erase(slot):
+			inventory.take(uid)
+	_update_flask_max()
+	EventBus.character_changed.emit()
+	EventBus.equipment_changed.emit()
+
+
+## Lấy lại vũ khí và pháp khí khởi đầu, cầm luôn vào tay. Món nào đã có lại rồi thì thôi.
+func take_back_gear() -> void:
+	var start := origin().start_equipment
+	for slot: StringName in CONFISCATED_SLOTS:
+		if start.has(slot) and not has_item(start[slot]):
+			_give_worn(start[slot], slot)
+
+
+## Nhặt được hồ lô, đã rót đầy.
+func receive_flask() -> void:
+	if has_flask:
+		return
+	has_flask = true
+	_update_flask_max()
+	refill_flask()
+
+
+## Lần sau mở game thì đứng dậy ở khu này, nếu vẫn chưa nghỉ ở Linh Đài nào.
+func set_wake_level(level_path: String) -> void:
+	wake_level = level_path
 
 
 # --- Độ khó, thời gian chơi ---
@@ -1071,13 +1121,13 @@ func to_dict() -> Dictionary:
 			"active_weapon": WEAPON_SLOTS.find(active_weapon) + 1, "spells": _as_texts(spells),
 			"inner_art": String(inner_art), "radial": _as_texts(radial), "radial_index": radial_index,
 			"flask": {
-				"fruits": flask_fruits, "potency": flask_potency, "additives": _as_texts(additives),
+				"owned": has_flask, "fruits": flask_fruits, "potency": flask_potency, "additives": _as_texts(additives),
 			},
 		},
 		"inventory": inventory.to_array(),
 		"next_item_uid": inventory.next_uid,
 		"world": {
-			"last_linh_dai": String(last_linh_dai),
+			"last_linh_dai": String(last_linh_dai), "wake_level": wake_level,
 			"discovered_linh_dai": _with_text_keys(discovered_linh_dai), "tan_niem": tan_niem,
 			"flags": _with_text_keys(flags), "gathered_temp": _as_texts(gathered_temp),
 			"vendor_stock": _with_text_keys(vendor_stock), "bestiary": _with_text_keys(bestiary),
@@ -1162,6 +1212,8 @@ func _read_gear(hero: SaveReader) -> void:
 
 
 func _read_flask(flask: SaveReader) -> void:
+	# Save trước S12C chưa ghi, mà khi đó ai cũng có hồ lô từ đầu
+	has_flask = flask.truth("owned", true)
 	flask_fruits = maxi(flask.whole("fruits"), 0)
 	flask_potency = maxi(flask.whole("potency"), 0)
 	additives.clear()
@@ -1185,6 +1237,9 @@ func _read_world(world: SaveReader) -> void:
 	last_linh_dai = world.id("last_linh_dai")
 	if not discovered_linh_dai.has(last_linh_dai):
 		last_linh_dai = &""
+	wake_level = world.text("wake_level")
+	if not ResourceLoader.exists(wake_level):
+		wake_level = ""
 	_read_tan_niem(world.section("tan_niem"))
 	flags.clear()
 	var marks := world.dictionary("flags")
@@ -1268,7 +1323,7 @@ func _pay(cost: CraftCost) -> bool:
 
 
 func _update_flask_max() -> void:
-	flask_max = clampi(BALANCE.flask_start + flask_fruits + _flask_bonus, 0, flask_cap())
+	flask_max = clampi(BALANCE.flask_start + flask_fruits + _flask_bonus, 0, flask_cap()) if has_flask else 0
 	flask_charges = mini(flask_charges, flask_max)
 	EventBus.flask_changed.emit(flask_charges, flask_max)
 

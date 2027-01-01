@@ -15,6 +15,8 @@ extends Resource
 @export var giver: StringName
 ## Hồi; 0 là Mở đầu.
 @export_range(0, 5, 1) var act := 1
+## Nhiệm vụ của bản đồ thử, không thuộc Hồi nào: nhật ký ghi "Bản đồ thử" thay cho số Hồi.
+@export var is_trial := false
 
 @export_group("Điều kiện mở")
 @export var requires_flags: Array[StringName] = []

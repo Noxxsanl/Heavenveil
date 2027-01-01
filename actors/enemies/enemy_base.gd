@@ -284,6 +284,11 @@ func start_attack(attack: AttackData) -> void:
 	action.start(attack.animation, 0.1)
 
 
+## Vệt lưỡi cho lần vung sắp tới, theo tầm và cung của đòn này. Chiêu có phần riêng (AttackMove) thì tự gọi.
+func prepare_trail(attack: AttackData) -> void:
+	_slash_trail.prepare(attack)
+
+
 ## Tới lúc chớp báo: từ đây đòn chắc chắn ra. Hồi chiêu tính sẵn từ lúc đòn kết thúc.
 func commit_attack(attack: AttackData) -> void:
 	committed = true

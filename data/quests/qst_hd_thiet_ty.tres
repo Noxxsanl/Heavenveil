@@ -63,6 +63,7 @@ title = "Bàn Tay Sắt"
 summary = "Thiết Tý, thợ rèn bị Khí Minh trục xuất, đang ngồi chợ vá nồi. Tay sắt của y đã mòn khớp."
 kind = &"huynh_de"
 giver = &"npc_thiet_ty"
+is_trial = true
 stages = Array[ExtResource("2_nakd0")]([SubResource("Resource_rrs88"), SubResource("Resource_5m1ca"), SubResource("Resource_xm24s"), SubResource("Resource_um24w")])
 reward_items = Dictionary[StringName, int]({
 &"mat_cuong_hoa_thach_ha": 2

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c846judjrh5cu"
+path="res://.godot/imported/dang_nhi.dialogue-5bccbc6c43f1820e4b209e0d2e0d2822.tres"
+
+[deps]
+
+source_file="res://dialogue/h0/dang_nhi.dialogue"
+dest_files=["res://.godot/imported/dang_nhi.dialogue-5bccbc6c43f1820e4b209e0d2e0d2822.tres"]
+
+[params]
+
+defaults=true

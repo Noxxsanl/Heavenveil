@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/enm_nguc_tot.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="PackedScene" path="res://art/weapons/con_go.tscn" id="4_con"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/enemy_animations.tres" id="5_common"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/nguc_tot/nguc_tot_animations.tres" id="6_anims"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_da.tres" id="7_step"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_coat"]
+resource_name = "prison_coat"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.24, 0.25, 0.31, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_coat_dark"]
+resource_name = "prison_coat_dark"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.14, 0.14, 0.19, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sash"]
+resource_name = "prison_sash"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.62, 0.2, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pants"]
+resource_name = "prison_pants"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.19, 0.18, 0.21, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hat"]
+resource_name = "prison_hat"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.1, 0.1, 0.13, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_crown"]
+top_radius = 0.115
+bottom_radius = 0.135
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_brim"]
+top_radius = 0.255
+bottom_radius = 0.265
+height = 0.022
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+top_radius = 0.138
+bottom_radius = 0.14
+height = 0.035
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sash"]
+top_radius = 0.175
+bottom_radius = 0.17
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_keys"]
+size = Vector3(0.05, 0.13, 0.05)
+
+[node name="NgucTot" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Model" parent="."]
+materials = Dictionary[StringName, Material]({
+&"hair": SubResource("ShaderMaterial_coat_dark"),
+&"pants": SubResource("ShaderMaterial_pants"),
+&"robe": SubResource("ShaderMaterial_coat"),
+&"robe_dark": SubResource("ShaderMaterial_coat_dark"),
+&"rope": SubResource("ShaderMaterial_sash"),
+&"straw": SubResource("ShaderMaterial_hat")
+})
+
+[node name="Sash" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.82, 0, 0.055, 0)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("CylinderMesh_sash")
+
+[node name="Keys" type="MeshInstance3D" parent="Model/Hips"]
+transform = Transform3D(0.94, 0.342, 0, -0.342, 0.94, 0, 0, 0, 1, 0.18, -0.03, -0.03)
+material_override = SubResource("ShaderMaterial_hat")
+mesh = SubResource("BoxMesh_keys")
+
+[node name="Star" parent="Model/Hips/Spine"]
+visible = false
+
+[node name="Bangs" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="BangsMid" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockL" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="LockR" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="HairTail" parent="Model/Hips/Spine/Neck/Head"]
+visible = false
+
+[node name="HatCrown" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, 0.01)
+material_override = SubResource("ShaderMaterial_hat")
+mesh = SubResource("CylinderMesh_crown")
+
+[node name="HatBand" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.228, 0.01)
+material_override = SubResource("ShaderMaterial_sash")
+mesh = SubResource("CylinderMesh_band")
+
+[node name="HatBrim" type="MeshInstance3D" parent="Model/Hips/Spine/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0.01)
+material_override = SubResource("ShaderMaterial_hat")
+mesh = SubResource("CylinderMesh_brim")
+
+[node name="ConGo" parent="Model/Hips/Spine/ShoulderR/ElbowR/WristR" instance=ExtResource("4_con")]
+
+[node name="ActionPlayer" parent="."]
+libraries/ = ExtResource("5_common")
+libraries/nguc_tot = ExtResource("6_anims")
+
+[node name="StepSound" parent="."]
+stream = ExtResource("7_step")
+
+[editable path="Model"]

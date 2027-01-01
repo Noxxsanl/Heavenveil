@@ -11,13 +11,17 @@
 [ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="9_pause"]
 [ext_resource type="PackedScene" path="res://ui/fader.tscn" id="10_fader"]
 [ext_resource type="Script" path="res://tools/debug_keys.gd" id="11_debug"]
+[ext_resource type="PackedScene" path="res://ui/story/subtitle.tscn" id="12_subtitle"]
+[ext_resource type="PackedScene" path="res://ui/story/title_card.tscn" id="13_card"]
+[ext_resource type="PackedScene" path="res://ui/story/story_player.tscn" id="14_story"]
 
-[node name="Main" type="Node" node_paths=PackedStringArray("player", "camera_rig", "fader", "debug_keys")]
+[node name="Main" type="Node" node_paths=PackedStringArray("player", "camera_rig", "fader", "debug_keys", "story")]
 script = ExtResource("1_main")
 player = NodePath("Player")
 camera_rig = NodePath("CameraRig")
 fader = NodePath("Fader")
 debug_keys = NodePath("DebugKeys")
+story = NodePath("StoryPlayer")
 
 [node name="LevelRoot" type="Node3D" parent="."]
 unique_name_in_owner = true
@@ -33,6 +37,11 @@ player = NodePath("../Player")
 [node name="ControlHints" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_hints")]
 player = NodePath("../Player")
 
+[node name="Subtitle" parent="." node_paths=PackedStringArray("player") instance=ExtResource("12_subtitle")]
+player = NodePath("../Player")
+
+[node name="TitleCard" parent="." instance=ExtResource("13_card")]
+
 [node name="DialogueBox" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_dialogue")]
 player = NodePath("../Player")
 
@@ -46,6 +55,8 @@ player = NodePath("../Player")
 player = NodePath("../Player")
 
 [node name="Fader" parent="." instance=ExtResource("10_fader")]
+
+[node name="StoryPlayer" parent="." instance=ExtResource("14_story")]
 
 [node name="DebugKeys" type="Node" parent="." node_paths=PackedStringArray("camera_rig", "player")]
 script = ExtResource("11_debug")

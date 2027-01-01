@@ -20,8 +20,9 @@ var _next_spawn: StringName = &""
 var _next_rest: StringName = &""
 
 
-## Vào khu này, đứng ở spawn_id: một Linh Đài, hoặc một Marker3D trong khu. Rỗng thì đứng ở đầu khu.
-func load_level(level_path: String, spawn_id: StringName = &"") -> void:
+## Vào khu này, đứng ở spawn_id: một Linh Đài, hoặc một Marker3D trong khu. Rỗng thì đứng ở đầu khu. Có story thì
+## chiếu cảnh truyện đó giữa lúc màn tối, rồi mới mở khu; chỉ chiếu được khi đang ở trong main.tscn.
+func load_level(level_path: String, spawn_id: StringName = &"", story: StoryReel = null) -> void:
 	if is_busy:
 		return
 	if _main == null:
@@ -31,18 +32,22 @@ func load_level(level_path: String, spawn_id: StringName = &"") -> void:
 		return
 	if not await _leave():
 		return
+	if story != null:
+		await _main.story.play(story)
+		if _main == null:
+			return
 	_open(level_path)
 	_place(spawn_id)
 	await _arrive()
 
 
 ## Chơi tiếp với nhân vật mà SaveManager vừa nạp: mở main.tscn mới tinh, đứng dậy ở Linh Đài nghỉ gần nhất,
-## tính như một lần nghỉ. Chưa nghỉ ở đâu thì về đầu khu mở đầu.
+## tính như một lần nghỉ. Chưa nghỉ ở đâu thì về khu ghi trong GameState.wake_level, rỗng thì là khu đầu tiên.
 func resume() -> void:
 	var place := GameState.last_linh_dai
 	_next_rest = place
 	_next_spawn = &""
-	_next_level = GameState.discovered_linh_dai[place]["level"] if place != &"" else ""
+	_next_level = GameState.discovered_linh_dai[place]["level"] if place != &"" else GameState.wake_level
 	get_tree().change_scene_to_file(MAIN_SCENE)
 
 

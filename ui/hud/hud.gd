@@ -245,7 +245,9 @@ func _mark_usable() -> void:
 		_item_slot.set_usable(_item != null and GameState.has_item(_item.id))
 
 
+## Trước khi nhặt được hồ lô ở Mở đầu thì không có gì để hiện.
 func _on_flask_changed(charges: int, _maximum: int) -> void:
+	_flask_slot.visible = GameState.has_flask
 	_flask_slot.show_number(str(charges))
 	_flask_slot.set_usable(charges > 0)
 

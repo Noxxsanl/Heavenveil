@@ -21,7 +21,7 @@ func _initialize() -> void:
 		return
 	var portraits: Dictionary[String, Callable] = {
 		"lao_ngu": _draw_lao_ngu, "dan_chai": _draw_dan_chai, "thiet_ty": _draw_thiet_ty,
-		"hon_co_gai": _draw_hon_co_gai,
+		"hon_co_gai": _draw_hon_co_gai, "dang_nhi": _draw_dang_nhi, "lao_tu": _draw_lao_tu,
 	}
 	for id: String in portraits:
 		_image = Image.create_empty(SIZE, SIZE, false, Image.FORMAT_RGBA8)
@@ -164,6 +164,94 @@ func _draw_hon_co_gai() -> void:
 	# Đốm hồn quanh người
 	for spot: Vector2i in [Vector2i(5, 12), Vector2i(42, 9), Vector2i(3, 30), Vector2i(44, 26), Vector2i(8, 4)]:
 		_image.set_pixelv(spot, _palette.color("nuoc_4"))
+
+
+## Người cầm đèn: nữ trẻ, tóc búi cao cài trâm, áo choàng tối, mặt được ngọn đèn lồng hắt sáng từ bên dưới.
+func _draw_dang_nhi() -> void:
+	_backdrop("nuoc_2", "nuoc_1")
+	# Quầng đèn bên phải, mờ dần bằng chấm xen kẽ
+	for y: int in SIZE:
+		for x: int in SIZE:
+			var far := Vector2(x, y).distance_to(Vector2(40, 38))
+			if far < 9.0 or (far < 15.0 and (x + y) % 2 == 0):
+				_put(x, y, "son_1" if far > 9.0 else "son_2", false)
+	# Tóc sau lưng và búi
+	_polygon([Vector2(13, 16), Vector2(17, 8), Vector2(31, 8), Vector2(35, 16), Vector2(36, 38), Vector2(12, 38)], "toc_1")
+	_ellipse(Vector2(24, 6), Vector2(6, 4), "toc_1")
+	_line(Vector2(21, 4), Vector2(26, 4), "toc_2")
+	_shoulders("vai_2", "vai_1", 38)
+	# Áo choàng có mũ buông sau vai
+	_polygon([Vector2(4, 47), Vector2(8, 40), Vector2(17, 36), Vector2(19, 47)], "da_1")
+	_polygon([Vector2(44, 47), Vector2(40, 40), Vector2(31, 36), Vector2(30, 47)], "da_1")
+	_line(Vector2(17, 36), Vector2(19, 46), "da_2")
+	_line(Vector2(31, 36), Vector2(30, 46), "den_1")
+	_collar("vai_4", "vai_2", "nguoi_2")
+	_face(Vector2(24, 23), Vector2(8, 11), "nguoi_3", "nguoi_2", "vai_4")
+	# Nửa mặt phía đèn ấm lên
+	_line(Vector2(29, 29), Vector2(31, 26), "den_2")
+	_line(Vector2(27, 32), Vector2(30, 29), "den_2")
+	# Mắt dài, mi dưới, nhìn xuống người đối diện
+	for side: int in [-1, 1]:
+		_line(Vector2(24 + side * 6, 22), Vector2(24 + side * 2, 23), "toc_1")
+		_put(24 + side * 4, 23, "nuoc_2")
+		_put(24 + side * 4, 24, "toc_1")
+		_line(Vector2(24 + side * 6, 18), Vector2(24 + side * 3, 18), "toc_2")
+	_nose(Vector2(24, 27), "nguoi_2")
+	_line(Vector2(22, 31), Vector2(26, 31), "son_1")
+	# Mái lệch, một lọn trước vai
+	_polygon([Vector2(27, 9), Vector2(20, 15), Vector2(16, 21), Vector2(14, 30), Vector2(12, 30), Vector2(13, 14), Vector2(18, 8)], "toc_1")
+	_polygon([Vector2(27, 9), Vector2(31, 14), Vector2(33, 21), Vector2(34, 31), Vector2(36, 31), Vector2(35, 14), Vector2(31, 8)], "toc_1")
+	_line(Vector2(17, 11), Vector2(14, 20), "toc_2")
+	_line(Vector2(13, 30), Vector2(14, 44), "toc_1")
+	_line(Vector2(14, 30), Vector2(15, 43), "toc_1")
+	# Trâm hình sao có tua
+	_line(Vector2(17, 3), Vector2(31, 8), "den_1")
+	_put(32, 8, "den_2")
+	_line(Vector2(32, 9), Vector2(32, 13), "den_1")
+	_put(32, 14, "nuoc_4")
+	# Chấm sao giữa trán
+	_put(24, 15, "den_2")
+	# Đèn lồng giơ ngang vai
+	_line(Vector2(40, 26), Vector2(40, 31), "go_2")
+	_rect(Rect2i(37, 31, 7, 1), "go_1")
+	_rect(Rect2i(36, 32, 9, 10), "den_1")
+	_rect(Rect2i(38, 33, 5, 8), "den_2")
+	_line(Vector2(38, 32), Vector2(38, 41), "son_2")
+	_line(Vector2(42, 32), Vector2(42, 41), "son_2")
+	_rect(Rect2i(37, 42, 7, 1), "go_1")
+	_line(Vector2(40, 43), Vector2(40, 46), "son_1")
+
+
+## Ông lão tử tù: gầy, tóc bạc bù xù, gông gỗ quanh cổ, mắt còn tinh.
+func _draw_lao_tu() -> void:
+	_backdrop("toc_2", "toc_1")
+	_polygon([Vector2(11, 15), Vector2(16, 6), Vector2(32, 6), Vector2(37, 15), Vector2(39, 31), Vector2(9, 31)], "da_3")
+	_shoulders("vai_1", "bun_3", 41)
+	_face(Vector2(24, 23), Vector2(8, 11), "nguoi_2", "nguoi_1", "nguoi_3")
+	_eyes(Vector2(24, 23), 4, "toc_1", "da_5")
+	# Má hóp, nếp nhăn
+	_line(Vector2(17, 27), Vector2(19, 31), "nguoi_1")
+	_line(Vector2(31, 27), Vector2(29, 31), "nguoi_1")
+	_line(Vector2(20, 16), Vector2(27, 16), "nguoi_1")
+	_nose(Vector2(24, 27), "nguoi_1")
+	# Râu thưa, miệng cười lệch
+	_polygon([Vector2(19, 32), Vector2(29, 32), Vector2(27, 38), Vector2(24, 42), Vector2(21, 38)], "da_4")
+	_line(Vector2(22, 34), Vector2(24, 41), "da_5")
+	_line(Vector2(21, 31), Vector2(27, 30), "son_1")
+	# Tóc rối xõa hai bên
+	_polygon([Vector2(24, 8), Vector2(18, 13), Vector2(15, 20), Vector2(14, 32), Vector2(9, 34), Vector2(10, 14), Vector2(16, 6)], "da_4")
+	_polygon([Vector2(24, 8), Vector2(30, 13), Vector2(33, 20), Vector2(34, 32), Vector2(39, 34), Vector2(38, 14), Vector2(32, 6)], "da_3")
+	for spot: Vector2i in [Vector2i(17, 5), Vector2i(21, 4), Vector2i(28, 5), Vector2i(32, 4), Vector2i(10, 12)]:
+		_rect(Rect2i(spot, Vector2i(2, 2)), "da_4")
+	_line(Vector2(21, 9), Vector2(19, 19), "da_5")
+	_line(Vector2(27, 9), Vector2(30, 18), "da_4")
+	# Gông
+	_rect(Rect2i(3, 38, 42, 7), "go_3")
+	_rect(Rect2i(3, 38, 42, 1), "go_4")
+	_rect(Rect2i(3, 44, 42, 1), "go_1")
+	_line(Vector2(24, 39), Vector2(24, 43), "go_1")
+	for x: int in [7, 40]:
+		_rect(Rect2i(x, 40, 2, 3), "da_4")
 
 
 ## Nền hai mảng màu, sáng ở trên.

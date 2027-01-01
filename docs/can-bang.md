@@ -3,7 +3,7 @@
 > **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá, từ S6 thêm Thí Luyện và cách chỉnh số theo lời người chơi thử.
 > **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); tra kết quả mong đợi của bảng tính.
 > **Nguồn:** công thức và số gốc ở [du-lieu.md](du-lieu.md), mục 5 và 7; tên thuộc tính ở [thuat-ngu.md](thuat-ngu.md), mục 3; thuộc tính khởi đầu của xuất thân ở [thiet-ke.md](thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring".
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 File này không đặt số mới: bảng ở mục 1–3 tính ra từ công thức của [du-lieu.md](du-lieu.md), bảng ở mục 4 và 6 tính và đo từ dữ liệu của game. Đổi công thức hoặc số gốc thì sửa ở nguồn trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
 
@@ -189,6 +189,26 @@ Người chơi máy tay nghề 0,6, mỗi lượt hở đánh lâu bằng 2,5 nh
 - Kim Cang Quyền, Quyển Lãng Đao, Xuất Phong, Huyết Ảnh cũng không lợi khi đánh một mục tiêu. Ba chiêu đầu làm ra cho đám đông; máy đo không thấy được phần đó.
 - Đề xuất, chờ bạn chơi thử: Bát Phương Côn từ 0,35 lên 0,5 mỗi nhát.
 - Đo lại một chiêu: thêm ID chiêu và xuất thân vào cuối lệnh, `-- test_duel 0.6 2.5 1 0.5 spl_ngu_kiem_thuat org_dao_si`. Chỉ đánh thường thì ghi `khong`.
+
+### 4.5 Đao Phủ Thiên Lao (S12C, 02/01/2027)
+
+Mục tiêu đã duyệt: người mới thua trong 60–90 giây, người giỏi vẫn thắng được. Số gốc ở `data/csv/enemies.csv` và `attacks.csv`; cách né ở [mo-dau.md](dac-ta/mo-dau.md), mục 4.
+
+Khí Huyết 4.000, phòng ngự 60, Thế 300 giữ đúng số đã duyệt. Công 200 thì người mới gục sau 20–50 giây, nên hạ xuống **160**, bớt hệ số ba chiêu nặng *(đề xuất)*: Bổ Đầu 1,4 → 1,15, Xoay Đao 1,5 → 1,3, Nhảy Chém 1,3 → 1,1.
+
+Đo bằng `test_duel_headsman`, đồ và chỉ số lúc mới vào game, ba trận mỗi ô. "Gục" là lần gục đầu tiên: lúc đó trận thật đã kết thúc.
+
+| Xuất thân | Tay nghề 0,4 (mới chơi): gục sau | Đao Phủ còn | Tay nghề 0,9 (giỏi) |
+|---|---|---|---|
+| Kiếm Khách | 57–89 giây | 49–65% | Không gục, hạ trong 36–54 giây |
+| Võ Phu | 66–81 giây | 23–54% | Không gục, hạ trong 29–53 giây |
+| Tăng Nhân | 58–83 giây | 54–68% | Không gục, hạ trong 29–49 giây |
+| Đạo Sĩ | 21–45 giây | 81–93% | Thắng một trận; hai trận gục ở 84 và 92 giây, Đao Phủ còn 21–31% |
+| Vô Căn | 37–73 giây | 78–94% | Thắng một trận mất 313 giây; hai trận gục ở 63 và 65 giây |
+
+- Máy chỉ chém, không dùng phép. Đạo Sĩ thật đứng xa ném Hỏa Phù sẽ sống lâu hơn số này.
+- Vô Căn là xuất thân khó nhất, cấp 1, thắng được trận này là chuyện hiếm: giữ vậy.
+- Người chơi thật thắng quá dễ thì nâng Khí Huyết trước, đừng nâng công: công cao làm người mới gục trước khi kịp thấy đủ bốn chiêu.
 
 ## 5. Bảng tính (S7-08)
 
