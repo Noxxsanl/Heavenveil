@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_vmnek"]
+
+[resource]
+script = ExtResource("1_vmnek")
+id = &"atk_dao_1"
+owner = &"dai_dao"
+animation = &"dao1"
+startup_f = 14
+active_f = 5
+recovery_f = 20
+combo_from_f = 20
+cancel_from_f = 20
+motion_value = 1.35
+poise_damage = 20.0
+mana_gain = 6.0
+hit_range = 2.5
+hit_arc = 150.0
+lunge = 0.5
+knockback = 0.6
+hitstop = 0.07
+shake = 0.25

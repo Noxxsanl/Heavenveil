@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="PackedScene" path="res://combat/phi_kiem.tscn" id="1_dy3bn"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_atn85"]
+
+[resource]
+script = ExtResource("2_atn85")
+id = &"atk_ngu_kiem_thuat"
+owner = &"spl_ngu_kiem_thuat"
+animation = &"cast"
+startup_f = 21
+recovery_f = 18
+cancel_from_f = 24
+poise_damage = 10.0
+knockback = 0.2
+hitstop = 0.03
+shake = 0.1
+projectile = ExtResource("1_dy3bn")
+projectile_speed = 18.0
+projectile_range = 9.0
+projectile_count = 3

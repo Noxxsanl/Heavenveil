@@ -42,6 +42,7 @@
 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md) | S4–S5 | EnemyBase, 2 quái đầu, quái tinh anh, BossBase, Hà Bá bản khối xám |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md) | S5, S8 | Tạo nhân vật, Linh Đài, Tàn Niệm, Tinh Đồ, cảnh giới, Thiên Phú, Tẩy Tủy Đan |
 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md) | S9–S10 | Túi đồ, ô trang bị, tải trọng, Bí Kỹ, Phú Linh, vòng chọn, Lò Rèn, Đan Phòng, cửa hàng, rơi đồ, Vạn Thú Lục, dữ liệu thử |
+| [cong-phap.md](dac-ta/cong-phap.md) | S12B | Sách công pháp, hai chiêu trên một vũ khí, chiêu và phép mới, tâm pháp, chỗ nhặt ở bản thử |
 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) | S11 | Nhiệm vụ, QuestManager, hội thoại, cờ thế giới, Đạo Tâm, danh vọng, truyền tống, 3 nhiệm vụ mẫu |
 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md) | S6, S12 | Ô lưu, cấu trúc save, ghi an toàn, chuyển đổi phiên bản, cài đặt, menu, build tự động |
 
@@ -99,7 +100,7 @@ Lệnh `spec` của `context.gd` đọc bảng này, nên ghi đúng số mục 
 | S11 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) |
 | S12 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md); [kiem-thu.md](kiem-thu.md), mục 5–9; [playtest.md](playtest.md), mục 8 |
 | S12A | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12; [phong-cach-art.md](phong-cach-art.md), mục 3, 7 |
-| S12B | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 4–6, 13; [chien-dau.md](dac-ta/chien-dau.md), mục 2, 4, 7, 10; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 7 |
+| S12B | [cong-phap.md](dac-ta/cong-phap.md), mục 1–7; [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 4–6, 13; [chien-dau.md](dac-ta/chien-dau.md), mục 4, 7, 10; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 7 |
 | S12C | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1, 3–6; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 5–7, 10, 12; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1, 3, 5 |
 
 ## 4. Viết và sửa tài liệu

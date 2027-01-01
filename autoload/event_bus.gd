@@ -36,7 +36,7 @@ signal linh_thach_changed(total: int)
 signal flask_changed(charges: int, maximum: int)
 @warning_ignore("unused_signal")
 signal tan_niem_recovered(amount: int)
-## Thuộc tính, cảnh giới, Thiên Phú hoặc cả nhân vật vừa đổi: Player đọc lại từ GameState.
+## Thuộc tính, cảnh giới, Thiên Phú, tâm pháp hoặc cả nhân vật vừa đổi: Player đọc lại từ GameState.
 @warning_ignore("unused_signal")
 signal character_changed()
 @warning_ignore("unused_signal")
@@ -48,6 +48,9 @@ signal realm_advanced(realm_id: StringName)
 signal item_collected(item_id: StringName, count: int)
 @warning_ignore("unused_signal")
 signal item_removed(item_id: StringName, count: int)
+## Đọc xong cuốn sách này, và đã học được thứ nó dạy.
+@warning_ignore("unused_signal")
+signal book_read(book_id: StringName)
 ## Đồ đang mặc, vũ khí đang cầm, Bí Kỹ hoặc Phú Linh của vũ khí vừa đổi.
 @warning_ignore("unused_signal")
 signal equipment_changed()

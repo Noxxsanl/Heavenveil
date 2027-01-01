@@ -7,13 +7,13 @@ extends Node
 enum State { EMPTY, READY, BROKEN, TOO_NEW }
 
 ## Tăng khi đổi cấu trúc file, kèm một nhánh trong migrate() và một file mẫu trong tests/fixtures/.
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 const SLOTS := 3
 ## Ô của bản lưu nhanh bằng phím F5, chỉ có trong bản debug.
 const QUICK_SLOT := 0
 const NO_SLOT := -1
 ## Hàm chuyển một file từ bản này lên bản kế: số bản → tên hàm nhận và trả về từ điển. Chỉ thêm, không bớt.
-const MIGRATIONS: Dictionary[int, StringName] = {}
+const MIGRATIONS: Dictionary[int, StringName] = {1: &"_add_second_art"}
 
 ## Ô đang chơi; NO_SLOT là không lưu.
 var slot := NO_SLOT
@@ -226,6 +226,17 @@ func migrate(data: Dictionary) -> Dictionary:
 		data = call(MIGRATIONS[version], data)
 		version += 1
 		data["save_version"] = version
+	return data
+
+
+## Bản 2 (S12B): vũ khí có ô Bí Kỹ thứ hai, nhân vật có tâm pháp đang vận dụng. File cũ thì cả hai còn trống.
+func _add_second_art(data: Dictionary) -> Dictionary:
+	if data.get("player") is Dictionary:
+		data["player"]["inner_art"] = ""
+	if data.get("inventory") is Array:
+		for item: Variant in data["inventory"]:
+			if item is Dictionary:
+				item["art_2"] = ""
 	return data
 
 

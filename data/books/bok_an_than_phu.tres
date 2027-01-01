@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_phap_quyen.png" id="1_2lqd0"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_4lyp6"]
+
+[resource]
+script = ExtResource("2_4lyp6")
+teaches = &"spl_an_than_phu"
+id = &"bok_an_than_phu"
+name = "Pháp Quyển: Ẩn Thân Phù"
+icon = ExtResource("1_2lqd0")
+price = 1200

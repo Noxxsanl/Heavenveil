@@ -263,6 +263,25 @@ grow_horizontal = 0
 grow_vertical = 0
 action = &"art"
 
+[node name="Art2Slot" parent="Status" instance=ExtResource("3_slot")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -148.0
+offset_top = -232.0
+offset_right = -80.0
+offset_bottom = -132.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(34, 100)
+action = &"art_2"
+
 [node name="BossBar" parent="Status" instance=ExtResource("10_boss")]
 layout_mode = 1
 anchors_preset = 7

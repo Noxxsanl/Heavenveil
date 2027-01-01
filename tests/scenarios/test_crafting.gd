@@ -250,7 +250,7 @@ func _check_loot_rolls() -> void:
 		pieces += table.roll(rng, 1.5).keys().filter(func(id: StringName) -> bool: return id.begins_with("arm_")).size()
 	check(near(pieces / float(ROLLS), 0.165, 0.012), "item_drop_mult 1,5: %.2f%%" % (100.0 * pieces / ROLLS))
 	table = Database.get_data(&"loot_ha_ba") as LootTableData
-	check(table.roll(rng, 3.0) == {&"key_tinh_hach_ha_ba": 1, &"mat_tinh_thiet": 3, &"mat_yeu_dan_ha": 1}, "Hà Bá rơi Tinh Hạch, 3 Tinh Thiết, 1 Yêu Đan; tỉ lệ không vượt quá 1")
+	check(table.roll(rng, 3.0) == {&"key_tinh_hach_ha_ba": 1, &"mat_tinh_thiet": 3, &"mat_yeu_dan_ha": 1, &"bok_tuy_phong": 1, &"bok_ngu_kiem_thuat": 1}, "Hà Bá rơi Tinh Hạch, 3 Tinh Thiết, 1 Yêu Đan, 2 cuốn sách; tỉ lệ không vượt quá 1")
 	var most := 0
 	for i: int in 200:
 		most = maxi(most, (Database.get_data(&"loot_gather_mo_sat") as LootTableData).roll(rng)[&"mat_hac_thiet"])
@@ -404,7 +404,7 @@ func _check_bestiary() -> void:
 			at[i] = GameState.bestiary_rank(&"enm_thuy_tac")
 	check(at == {9: 1, 10: 2, 29: 2, 30: 3} and heard == [1, 2, 3], "con thứ 10 mở mốc 2, con thứ 30 mở mốc 3, mỗi mốc báo một lần")
 	EventBus.bestiary_advanced.disconnect(listen)
-	var bonus := player.loadout.strike_bonus(&"vat_ly", true, false)
+	var bonus := player.loadout.strike_bonus(&"vat_ly", Loadout.EXECUTION, true, false)
 	var base := bonus.damage_against(&"quai", &"enm_linh_chap_phap")
 	check(near(bonus.damage_against(&"quai", &"enm_thuy_tac") / base, 1.05, 0.0001), "sát thương lên Thủy tặc × 1,05")
 	check(near(base, 1.0, 0.0001) and near(bonus.damage_against(&"quai", &"enm_thuy_tac_tinh_anh"), base, 0.0001), "lên lính Chấp Pháp và cả Thủy tặc tinh anh thì không đổi")

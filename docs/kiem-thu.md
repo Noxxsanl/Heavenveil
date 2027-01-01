@@ -68,6 +68,11 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_inventory` (nhanh) | Túi đồ, ô trang bị, Bí Kỹ, Phú Linh, Tâm Khiếu, vòng chọn trong `GameState`: thêm, bớt, gộp chồng, tách phẩm, đổi chỗ, không mất và không nhân đôi món nào; ghi ra rồi đọc lại y nguyên; sáu xuất thân có đúng đồ |
 | `test_gear` (nhanh) | Đồ trên người thật: thiếu yêu cầu, bốn mức tải trọng, quãng né và khung bất tử từng kiểu, quá tải, Phú Linh, khắc hệ, tay không, đổi vũ khí, HUD |
 | `test_arts` (nhanh) | Từng Bí Kỹ, phép, pháp bảo, đan: sát thương, tầm, tiêu hao, hồi chiêu, buff, hủy bằng né, hết đồ, thiếu yêu cầu, ngưỡng Đạo Tâm |
+| `test_movesets` (nhanh) | Bộ đòn đại đao, côn: khung hình, tầm, góc quét, Thế, nhịp so với kiếm; nối đòn, tụ lực, Phản kích của từng bộ |
+| `test_books` (nhanh) | Đọc sách, lắp tự động, sách trùng; quái chỉ rơi cuốn chưa có, ưu tiên cuốn hợp vũ khí; hai ô Bí Kỹ, bấm và giữ, nút riêng; lưu rồi đọc lại |
+| `test_new_arts` (nhanh) | Sáu Bí Kỹ của S12B: Linh Lực, né hủy, việc riêng của từng chiêu |
+| `test_new_spells` (nhanh) | Ngự Kiếm Thuật, Độn Thổ, Phục Địa Phù: như trên, cả chỗ hiện ra sát vách, sát nước |
+| `test_inner_arts` (nhanh) | Bốn tâm pháp: phần được, phần mất đo trong trận; đổi cái khác thì hết hẳn; màn Tâm Pháp |
 | `test_crafting` (nhanh) | Rèn, thăng phẩm, luyện đan, mua bán, hồ lô, rơi đồ, thu thập, Vạn Thú Lục trong `GameState` và trong trận: đúng giá, đúng chỉ số, thiếu gì thì không mất gì; bảng rơi thử 10.000 lần; dược dẫn khi uống thật; hạ 30 con thì +5% |
 | `test_crafting_menus` (nhanh) | Các màn Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục bấm bằng tay cầm và chuột; đi bộ tới được từng trạm, từng điểm hái. Dùng cảnh `test_boss_ha_ba` |
 | `test_quests` (nhanh) | `QuestManager`, cờ, lựa chọn, danh vọng trong `GameState`, không cần đi lại: bảy loại mục tiêu, rẽ nhánh, thưởng, tự nhận khi vào khu, giao đồ, ghi ra rồi đọc lại |
@@ -98,7 +103,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_boss_attacks` (nhanh) | Từng chiêu của Hà Bá: khớp bảng số, mốc chớp, sát thương, cách né, chạy vòng quanh thì vẫn trúng vồ cắn, bị cắt ngang thì dọn sạch |
 | `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh, "Ở lại" trên bảng kết quả |
 | `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
-| `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Bốn số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên, phần tải trọng (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Ví dụ `-- test_duel 0.4 1.5 1 0.9` |
+| `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Bốn số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên, phần tải trọng (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Ví dụ `-- test_duel 0.4 1.5 1 0.9`. Số thứ năm là ID một chiêu thì máy chỉ dùng chiêu đó, để so các chiêu: `-- test_duel 0.6 2.5 1 0.5 art_xuat_phong` |
 | `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
 | `test_settings` (nhanh) | Ghi, đọc lại, file hỏng; đổi phím có hiệu lực ngay, đổi chỗ, khôi phục; đòn nặng ở nút riêng; cò tay cầm bóp một lần chỉ ra một nhát |
 | `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; độ tương phản của chữ trên khung giấy và Tinh Đồ; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |

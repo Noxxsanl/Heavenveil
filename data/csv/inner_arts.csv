@@ -1,0 +1,5 @@
+id,name,description,icon,modifiers,dodge_stamina,dodge_mana,steady,rage,rage_floor
+inn_tuy_phong,Tùy Phong,"Né Chuẩn trả lại Thể Lực và Linh Lực, Phản kích đau hơn. Đổi lại, Khí Huyết tối đa giảm.",art/ui/icon_tuy_phong.png,counter_damage_mult:+25%;max_health:-10%,20,10,,,
+inn_ban_thach,Bàn Thạch,"Đang ra đòn thì trúng đòn không bị choáng, trừ đòn chớp đỏ. Đổi lại, né tốn nhiều Thể Lực hơn.",art/ui/icon_ban_thach.png,damage_taken_mult:-8%;dodge_stamina_mult:+25%,,,TRUE,,
+inn_tich_van,Tích Vân,"Đánh trúng hồi gấp đôi Linh Lực, Bí Kỹ và phép mạnh hơn. Đổi lại, đòn thường yếu đi.",art/ui/icon_tich_van.png,mana_on_hit_mult:+100%;skill_damage_mult:+10%;basic_damage_mult:-15%,,,,,
+inn_nhien_huyet,Nhiên Huyết,"Càng mất Khí Huyết, đòn càng đau. Đổi lại, hồ lô hồi ít hơn.",art/ui/icon_nhien_huyet.png,flask_heal_mult:-25%,,,,0.3,0.3

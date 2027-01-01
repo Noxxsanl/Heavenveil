@@ -32,6 +32,7 @@ const DERIVED: Array[StringName] = [
 ## Hệ số có gốc 1,0; thường nhận modifier phần trăm.
 const MULTIPLIERS: Array[StringName] = [
 	&"damage_mult", &"physical_damage_mult", &"counter_damage_mult", &"poise_damage_mult",
+	&"basic_damage_mult", &"skill_damage_mult",
 	&"damage_taken_mult", &"stamina_regen_mult", &"dodge_stamina_mult", &"dodge_distance_mult",
 	&"mana_on_hit_mult", &"art_mana_cost_mult", &"perfect_window_mult", &"charge_time_mult",
 	&"cast_speed_mult", &"flask_heal_mult", &"linh_thach_drop_mult", &"item_drop_mult",

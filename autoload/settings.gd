@@ -11,7 +11,7 @@ const DEFAULTS: Dictionary[String, Dictionary] = {
 	"video": {"preset": "chuan", "window_mode": "fullscreen", "vsync": true, "show_fps": false},
 	"gameplay": {
 		"game_speed": 100, "screen_shake": true, "controller_rumble": true, "button_prompts": true,
-		"heavy_attack_button": false, "radial_toggle": false, "language": "vi",
+		"heavy_attack_button": false, "art_2_button": false, "radial_toggle": false, "language": "vi",
 	},
 }
 ## Các khóa chỉ nhận một trong những giá trị này.
@@ -22,7 +22,7 @@ const CHOICES: Dictionary[String, Array] = {
 ## Các hành động đổi phím được, theo thứ tự hiện trong màn Đổi phím.
 const ACTIONS: Array[StringName] = [
 	&"move_up", &"move_down", &"move_left", &"move_right", &"attack", &"heavy_attack", &"dodge",
-	&"art", &"cast", &"flask", &"interact", &"lock_on", &"swap_weapon", &"pause",
+	&"art", &"art_2", &"cast", &"flask", &"interact", &"lock_on", &"swap_weapon", &"pause",
 ]
 ## Hành động của giao diện mà đẩy cần cũng ra: phải lọc sự kiện liên tục như ACTIONS.
 const STICK_NAVIGATION: Array[StringName] = [&"ui_left", &"ui_right"]

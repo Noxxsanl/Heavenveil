@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_vo_pho.png" id="1_cea2i"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_kryu3"]
+
+[resource]
+script = ExtResource("2_kryu3")
+teaches = &"art_phong_bo"
+id = &"bok_phong_bo"
+name = "Võ Phổ: Phong Bộ"
+icon = ExtResource("1_cea2i")
+price = 900

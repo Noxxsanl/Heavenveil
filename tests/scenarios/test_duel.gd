@@ -3,30 +3,51 @@ extends "kit.gd"
 ## lô thì tính một lần gục, hồi đầy rồi đánh tiếp, nên một lần chạy cho biết cả thời gian hạ boss lẫn số lần
 ## gục. Chạy thêm --fixed-fps 60. Thêm bốn số sau tên bài: tay nghề né đòn 0–1, số nhát trung bình mỗi lần
 ## boss hở, số ngẫu nhiên, phần tải trọng đang mang (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Mặc định 0,6
-## 2,5 5 0,5.
+## 2,5 5 0,5. Thêm số thứ năm là ID một Bí Kỹ hay phép thì máy chỉ dùng chiêu đó, cứ đủ Linh Lực là ra; Bí Kỹ
+## không hợp kiếm thì cầm đại đao hoặc côn của xuất thân hợp nó. "khong" là chỉ đánh thường, và số thứ sáu là ID
+## xuất thân. Dùng để so các chiêu với nhau (S12B-10).
+##
+## Lượt hở tính bằng thời gian: đòn nào lâu hơn một nhát kiếm thì tốn nhiều phần hơn. Đếm theo nhát thì đại đao
+## và các chiêu chậm trông mạnh hơn thật.
 
 const STEP := 1.0 / 60.0
 ## Đánh quá chừng này giây mà chưa xong thì coi như hỏng.
 const LIMIT := 600.0
+## Boss không mất máu suốt chừng này giây là trận bị kẹt: dừng và in ra ai đang làm gì.
+const STALL := 60.0
 const ATTACK_REACH := 2.5
-## Còn ít hơn chừng này máu thì một đòn nữa là gục.
-const NEARLY_DEAD := 230.0
+## Một nhát kiếm trung bình chừng này khung thì nối được đòn kế.
+const KIEM_SWING_F := 14.7
+## Chiêu dùng lúc nào cũng được, không cần boss hở hay đứng gần.
+const PREPARED: Array[StringName] = [&"sword_qi", &"orbit", &"mine"]
+## Còn ít hơn chừng này máu thì một đòn nữa là gục. Phải hơn chiêu đau nhất của boss: máy chết thật thì hồi sinh
+## ở ngoài đấu trường và trận đứng lại.
+const NEARLY_DEAD := 290.0
 
 var _boss: BossBase
 var _skill := 0.6
 var _greed := 2.5
 var _time := 0.0
+var _last_health := 0.0
+var _quiet := 0.0
 # Chiêu đang đối phó: đã bốc cách né chưa, và bấm né lúc nào
 var _facing_attack: AttackData
 var _dodges: Array[Dictionary] = []
 var _walk := Vector3.ZERO
 var _fails := false
-var _swings_left := 0
+# Lượt hở này còn đánh được chừng này nhát kiếm
+var _swings_left := 0.0
 var _was_attacking := false
 var _hits_taken := 0
 var _falls := 0
 var _drinks := 0
 var _taken: Dictionary[StringName, float] = {}
+# Máu boss mất vì từng đòn của người chơi
+var _dealt: Dictionary[StringName, float] = {}
+# Chiêu duy nhất được dùng; null là dùng Nhất Thiểm và Hỏa Phù như người chơi thật
+var _chosen: SkillData
+var _plain := false
+var _uses := 0
 
 
 func scene_path() -> String:
@@ -44,9 +65,13 @@ func run() -> void:
 	_greed = float(args[2]) if args.size() > 2 else _greed
 	seed(int(args[3]) if args.size() > 3 else 5)
 	GameState.reset()
+	if args.size() > 5:
+		_choose(StringName(args[5]), StringName(args[6]) if args.size() > 6 else &"")
 	var arena_node := arena.get_node("ArenaHaBa") as BossArena
 	_boss = arena_node.boss
 	player.hurtbox.hit_received.connect(_on_hit)
+	_boss.hurtbox.hit_received.connect(func(hit: DamageInfo) -> void:
+		_dealt[hit.attack.id] = _dealt.get(hit.attack.id, 0.0) + roundf(hit.amount))
 	EventBus.boss_defeated.connect(func(_id: StringName) -> void: _boss = null)
 	await reset_player(Vector3(0, 0.05, 10.2))
 	var phase_two_at := 0.0
@@ -54,14 +79,84 @@ func run() -> void:
 		_think()
 		await physics_frame
 		_time += STEP * Engine.time_scale
+		if _boss != null and not is_equal_approx(_boss.health.current, _last_health):
+			_last_health = _boss.health.current
+			_quiet = 0.0
+		_quiet += STEP
+		if _quiet > STALL:
+			print("KẸT: %.0f giây boss không mất máu. Người chơi %s ở %s, boss %s %s ở %s, Linh Lực %.0f, còn %.1f nhát, phím chờ \"%s\"" % [
+					STALL, state(), player.global_position, _boss.machine.current.name, _boss.action.assigned_animation,
+					_boss.global_position, player.mana.current, _swings_left, player.buffer.pending()])
+			break
 		if _boss != null and phase_two_at == 0.0 and _boss.current_phase == 2:
 			phase_two_at = _time
 	_steer(Vector3.ZERO)
 	print("né %s, tay nghề %.1f, mỗi lần hở %.1f nhát: %.0f giây (phase 1 %.0f giây), trúng %d nhát, gục %d lần, uống %d lượt" % [
 			player.loadout.load_kind(), _skill, _greed, _time, phase_two_at, _hits_taken, _falls, _drinks])
 	print("máu mất theo chiêu: ", _taken)
+	print("máu boss mất theo đòn: ", _dealt)
+	if _chosen != null:
+		print("chỉ dùng %s: %d lần" % [_chosen.name, _uses])
 	check(_boss == null, "hạ được boss trong %.1f phút" % (_time / 60.0))
 	check(GameState.linh_thach == 1600, "được %d Linh Thạch" % GameState.linh_thach)
+
+
+func _choose(id: StringName, origin: StringName) -> void:
+	_plain = true
+	if origin != &"":
+		GameState.start_new(origin, &"", GameState.DEFAULT_PALETTE, "")
+	if not Database.has_data(id):
+		return
+	_chosen = Database.get_data(id) as SkillData
+	if _chosen.kind == &"spell":
+		teach(id)
+		return
+	for candidate: StringName in [&"org_kiem_khach", &"org_vo_phu", &"org_tang_nhan"]:
+		if origin == &"":
+			GameState.start_new(candidate, &"", GameState.DEFAULT_PALETTE, "")
+		var weapon := GameState.weapon_in_hand()
+		if _chosen.fits_weapon(weapon.data() as WeaponData):
+			GameState.give_item(id)
+			GameState.set_art(weapon.uid, id)
+			return
+
+
+## Ra chiêu đã chọn nếu đủ Linh Lực, đứng đúng tầm và hiệu ứng lần trước đã hết.
+func _use_chosen(distance: float) -> bool:
+	if _chosen == null or _chosen.effect == &"parry" or not _can_use_chosen():
+		return false
+	var reach := ATTACK_REACH
+	if _chosen.attack.projectile != null or _chosen.kind == &"spell" or _chosen.effect == &"leap":
+		reach = 5.0
+	if distance > reach or player.effects.has(EffectsComponent.SWORD_QI) or player.effects.has(EffectsComponent.ORBIT):
+		return false
+	_uses += 1
+	if _chosen.effect not in PREPARED:
+		_swings_left -= _length(_chosen.attack)
+	player.buffer.push(&"cast" if _chosen.kind == &"spell" else &"art", 0.2)
+	return true
+
+
+## Đòn này dài bằng mấy nhát kiếm: tới lúc né ra được, hoặc tới lúc trúng đủ các nhát.
+func _length(attack: AttackData) -> float:
+	return maxf(maxi(attack.combo_from_f, attack.cancel_from_f), attack.startup_f + attack.active_f) / KIEM_SWING_F
+
+
+## Sắp tới lúc nối được đòn kế. Đòn cuối của chuỗi không nối được thì chờ nó xong.
+func _can_chain() -> bool:
+	var attack := player._hitbox._attack
+	return attack.combo_from_f > 0 and player.action.frame() >= attack.combo_from_f - 6
+
+
+func _swing_length() -> float:
+	var total := 0.0
+	for attack: AttackData in player.loadout.moveset.combo:
+		total += _length(attack)
+	return total / player.loadout.moveset.combo.size()
+
+
+func _can_use_chosen() -> bool:
+	return player.mana.has(_chosen.mana_cost) and state() in ["Idle", "Move"] and player.buffer.pending() == &""
 
 
 func _think() -> void:
@@ -72,7 +167,7 @@ func _think() -> void:
 	elif _was_attacking:
 		_was_attacking = false
 		# Đánh vài nhát trong lượt hở này rồi giữ khoảng cách
-		_swings_left = maxi(roundi(randfn(_greed, _greed * 0.35)), 0)
+		_swings_left = maxf(randfn(_greed, _greed * 0.35), 0.0)
 	if state() in ["Hurt", "Drink", "Execution"]:
 		_steer(Vector3.ZERO)
 		return
@@ -81,7 +176,7 @@ func _think() -> void:
 		return
 	_facing_attack = null
 	if boss_state == &"Stagger":
-		_press_on(offset, 99)
+		_press_on(offset, 99.0)
 	elif boss_state in [&"Recover", &"Chase"]:
 		if player.health.current < player.health.max_health * 0.45 and GameState.flask_charges > 0 and state() in ["Idle", "Move"]:
 			_drinks += 1
@@ -94,12 +189,18 @@ func _think() -> void:
 
 
 ## Áp sát rồi đánh; hết số nhát định đánh thì lùi ra.
-func _press_on(offset: Vector3, swings: int) -> void:
-	if swings <= 0:
+func _press_on(offset: Vector3, swings: float) -> void:
+	if _chosen != null and _chosen.effect in PREPARED and _use_chosen(0.0):
+		return
+	# Còn chưa tới nửa nhát thì thôi
+	if swings < _swing_length() * 0.5:
 		_steer(-offset.normalized() if offset.length() < 4.0 else Vector3.ZERO)
 		return
+	if _use_chosen(offset.length()):
+		_steer(offset.normalized())
+		return
 	if offset.length() > ATTACK_REACH:
-		if offset.length() > 5.0 and player.mana.has(35.0) and state() in ["Idle", "Move"]:
+		if not _plain and offset.length() > 5.0 and player.mana.has(35.0) and state() in ["Idle", "Move"]:
 			_steer(offset.normalized())
 			player.buffer.push(&"cast", 0.2)
 			_swings_left -= 1
@@ -109,12 +210,12 @@ func _press_on(offset: Vector3, swings: int) -> void:
 	_steer(offset.normalized())
 	if player.buffer.pending() != &"" or state() == "Art":
 		return
-	if player.mana.has(60.0) and state() in ["Idle", "Move"]:
+	if not _plain and player.mana.has(60.0) and state() in ["Idle", "Move"]:
 		player.buffer.push(&"art", 0.2)
 		_swings_left -= 1
-	elif state() != "Attack" or player.action.frame() > 10:
+	elif state() != "Attack" or _can_chain():
 		player.buffer.push(&"attack", 0.2)
-		_swings_left -= 1
+		_swings_left -= _swing_length()
 
 
 ## Đối phó một chiêu: tới lúc thì né, hoặc chạy ra khỏi vùng.
@@ -125,6 +226,11 @@ func _defend(offset: Vector3) -> void:
 		_plan_defense(attack, offset)
 	var frame := _boss.action.frame()
 	if not _dodges.is_empty() and frame >= (_dodges[0]["frame"] as int):
+		if _chosen != null and _chosen.effect == &"parry" and attack.hit_range > 0.0 and not attack.red and _can_use_chosen():
+			_uses += 1
+			player.buffer.push(&"art", 0.2)
+			_dodges.pop_front()
+			return
 		_steer(_direction(_dodges[0]["way"], offset))
 		player.buffer.push(&"dodge", 0.2)
 		_dodges.pop_front()

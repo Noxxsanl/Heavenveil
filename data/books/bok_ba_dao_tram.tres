@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_vo_pho.png" id="1_u4hta"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_o8kv7"]
+
+[resource]
+script = ExtResource("2_o8kv7")
+teaches = &"art_ba_dao_tram"
+id = &"bok_ba_dao_tram"
+name = "Võ Phổ: Bá Đao Trảm"
+icon = ExtResource("1_u4hta")
+price = 900

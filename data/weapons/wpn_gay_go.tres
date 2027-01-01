@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_5le32")
 weapon_type = &"con"
+moveset = &"con"
 base_attack = 70.0
 scaling = Dictionary[StringName, StringName]({
 &"luc_dao": &"E",

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_vo_pho.png" id="1_un1u6"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_vcy3u"]
+
+[resource]
+script = ExtResource("2_vcy3u")
+teaches = &"art_luu_van_kiem_y"
+id = &"bok_luu_van_kiem_y"
+name = "Võ Phổ: Lưu Vân Kiếm Ý"
+icon = ExtResource("1_un1u6")
+price = 900

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_1eph8"]
+
+[resource]
+script = ExtResource("1_1eph8")
+id = &"atk_dao_tu_luc"
+owner = &"dai_dao"
+animation = &"dao_charge_attack"
+startup_f = 12
+active_f = 6
+recovery_f = 34
+cancel_from_f = 20
+motion_value = 2.0
+poise_damage = 50.0
+motion_value_max = 3.0
+poise_damage_max = 75.0
+stamina_cost = 30.0
+mana_gain = 12.0
+hit_range = 3.0
+hit_arc = 160.0
+lunge = 1.0
+knockback = 1.8
+hitstop = 0.1
+shake = 0.4

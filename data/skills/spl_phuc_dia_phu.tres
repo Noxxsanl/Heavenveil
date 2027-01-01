@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_phuc_dia_phu.tres" id="1_dq34n"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_phuc_dia.png" id="2_pui1o"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_nkp7k"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_0xrfq"]
+
+[resource]
+script = ExtResource("4_0xrfq")
+kind = &"spell"
+element = &"tho"
+attack = ExtResource("1_dq34n")
+effect = &"mine"
+magnitude = 3.0
+duration = 30.0
+mana_cost = 20.0
+school = &"bach_gia"
+base_power = 110.0
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 10
+})
+id = &"spl_phuc_dia_phu"
+name = "Phục Địa Phù"
+description = "Chôn một lá bùa dưới chân, kẻ địch giẫm phải thì nổ. Chôn được ba lá một lúc."
+icon = ExtResource("2_pui1o")

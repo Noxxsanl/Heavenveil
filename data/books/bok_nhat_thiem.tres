@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_vo_pho.png" id="1_5xew5"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_0p1lw"]
+
+[resource]
+script = ExtResource("2_0p1lw")
+teaches = &"art_nhat_thiem"
+id = &"bok_nhat_thiem"
+name = "Võ Phổ: Nhất Thiểm"
+icon = ExtResource("1_5xew5")
+price = 900

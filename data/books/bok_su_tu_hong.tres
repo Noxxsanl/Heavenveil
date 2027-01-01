@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_phap_quyen.png" id="1_bugcv"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_rdhh4"]
+
+[resource]
+script = ExtResource("2_rdhh4")
+teaches = &"spl_su_tu_hong"
+id = &"bok_su_tu_hong"
+name = "Pháp Quyển: Sư Tử Hống"
+icon = ExtResource("1_bugcv")
+price = 1200

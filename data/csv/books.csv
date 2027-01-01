@@ -1,0 +1,28 @@
+id,name,description,icon,price,teaches
+bok_nhat_thiem,Võ Phổ: Nhất Thiểm,,art/ui/icon_vo_pho.png,900,art_nhat_thiem
+bok_ba_dao_tram,Võ Phổ: Bá Đao Trảm,,art/ui/icon_vo_pho.png,900,art_ba_dao_tram
+bok_huyet_anh,Võ Phổ: Huyết Ảnh,,art/ui/icon_vo_pho.png,900,art_huyet_anh
+bok_kim_cang_quyen,Võ Phổ: Kim Cang Quyền,,art/ui/icon_vo_pho.png,900,art_kim_cang_quyen
+bok_phong_bo,Võ Phổ: Phong Bộ,,art/ui/icon_vo_pho.png,900,art_phong_bo
+bok_luu_van_kiem_y,Võ Phổ: Lưu Vân Kiếm Ý,,art/ui/icon_vo_pho.png,900,art_luu_van_kiem_y
+bok_nghich_trieu_kiem,Võ Phổ: Nghịch Triều Kiếm,,art/ui/icon_vo_pho.png,900,art_nghich_trieu_kiem
+bok_xuat_phong,Võ Phổ: Xuất Phong,,art/ui/icon_vo_pho.png,900,art_xuat_phong
+bok_liet_dia_tram,Võ Phổ: Liệt Địa Trảm,,art/ui/icon_vo_pho.png,900,art_liet_dia_tram
+bok_quyen_lang_dao,Võ Phổ: Quyển Lãng Đao,,art/ui/icon_vo_pho.png,900,art_quyen_lang_dao
+bok_lac_nham_con,Võ Phổ: Lạc Nham Côn,,art/ui/icon_vo_pho.png,900,art_lac_nham_con
+bok_bat_phuong_con,Võ Phổ: Bát Phương Côn,,art/ui/icon_vo_pho.png,900,art_bat_phuong_con
+bok_hoa_phu,Pháp Quyển: Hỏa Phù,,art/ui/icon_phap_quyen.png,1200,spl_hoa_phu
+bok_chuong_tam_loi,Pháp Quyển: Chưởng Tâm Lôi,,art/ui/icon_phap_quyen.png,1200,spl_chuong_tam_loi
+bok_kim_quang_ho_the,Pháp Quyển: Kim Quang Hộ Thể,,art/ui/icon_phap_quyen.png,1200,spl_kim_quang_ho_the
+bok_hoi_xuan_an,Pháp Quyển: Hồi Xuân Ấn,,art/ui/icon_phap_quyen.png,1200,spl_hoi_xuan_an
+bok_su_tu_hong,Pháp Quyển: Sư Tử Hống,,art/ui/icon_phap_quyen.png,1200,spl_su_tu_hong
+bok_phe_huyet_trao,Pháp Quyển: Phệ Huyết Trảo,,art/ui/icon_phap_quyen.png,1200,spl_phe_huyet_trao
+bok_phi_tieu_phu,Pháp Quyển: Phi Tiêu Phù,,art/ui/icon_phap_quyen.png,1200,spl_phi_tieu_phu
+bok_an_than_phu,Pháp Quyển: Ẩn Thân Phù,,art/ui/icon_phap_quyen.png,1200,spl_an_than_phu
+bok_ngu_kiem_thuat,Pháp Quyển: Ngự Kiếm Thuật,,art/ui/icon_phap_quyen.png,1200,spl_ngu_kiem_thuat
+bok_don_tho,Pháp Quyển: Độn Thổ,,art/ui/icon_phap_quyen.png,1200,spl_don_tho
+bok_phuc_dia_phu,Pháp Quyển: Phục Địa Phù,,art/ui/icon_phap_quyen.png,1200,spl_phuc_dia_phu
+bok_tuy_phong,Tâm Quyết: Tùy Phong,,art/ui/icon_tam_quyet.png,1500,inn_tuy_phong
+bok_ban_thach,Tâm Quyết: Bàn Thạch,,art/ui/icon_tam_quyet.png,1500,inn_ban_thach
+bok_tich_van,Tâm Quyết: Tích Vân,,art/ui/icon_tam_quyet.png,1500,inn_tich_van
+bok_nhien_huyet,Tâm Quyết: Nhiên Huyết,,art/ui/icon_tam_quyet.png,1500,inn_nhien_huyet

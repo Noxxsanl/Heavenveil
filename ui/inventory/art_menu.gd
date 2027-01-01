@@ -1,7 +1,7 @@
 class_name ArtMenu
 extends GameMenu
-## Bí Kỹ và Phú Linh ở Linh Đài (docs/dac-ta/trang-bi-va-che-tao.md, mục 5): chọn vũ khí bên trái, rồi đổi Bí
-## Kỹ, Phú Linh của nó ở giữa. Giai đoạn 2 đổi Phú Linh chưa tốn gì.
+## Bí Kỹ và Phú Linh ở Linh Đài (docs/dac-ta/trang-bi-va-che-tao.md, mục 5; docs/dac-ta/cong-phap.md, mục 2):
+## chọn vũ khí bên trái, rồi đổi hai ô Bí Kỹ, Phú Linh của nó ở giữa. Giai đoạn 2 đổi Phú Linh chưa tốn gì.
 
 const EQUIP_SOUND := preload("res://audio/sfx/ui_trang_bi.wav")
 
@@ -12,8 +12,12 @@ var _weapon: ItemInstance
 var _browsing := false
 var _rows: Dictionary[int, ItemRow] = {}
 var _affinity := ChoiceButton.new()
+# Đang lắp vào ô nào: 0 là chiêu 1, 1 là chiêu 2
+var _slot := 0
+var _slots := ChoiceButton.new()
 
 @onready var _weapon_box: VBoxContainer = %Weapons
+@onready var _art_title: Label = %ArtTitle
 @onready var _art_box: VBoxContainer = %Arts
 @onready var _affinity_box: VBoxContainer = %AffinityBox
 @onready var _affinity_note: Label = %AffinityNote
@@ -33,12 +37,18 @@ func _setup() -> void:
 	_affinity.focus_entered.connect(_on_affinity_focused)
 	_affinity_box.add_child(_affinity)
 	_affinity_box.move_child(_affinity, 1)
+	_slots.setup([0, 1], [tr("Ô 1: bấm"), tr("Ô 2: giữ")] as Array[String], 0)
+	_slots.chosen.connect(_on_slot_chosen)
+	_slots.focus_entered.connect(_on_slots_focused)
+	_art_title.add_sibling(_slots)
 	_back.pressed.connect(_go_back)
 
 
 func open() -> void:
 	_details.player = player
 	_browsing = false
+	_slot = 0
+	_slots.setup([0, 1], [tr("Ô 1: bấm"), tr("Ô 2: nút riêng") if ArtSelector.has_own_button() else tr("Ô 2: giữ")] as Array[String], 0)
 	_message.text = ""
 	_rows.clear()
 	_clear(_weapon_box)
@@ -78,8 +88,9 @@ func _refresh_rows() -> void:
 				"" if slot == &"" else "%s %s" % [ItemSlot.MARK, tr(ItemText.SLOTS[slot])])
 		_rows[uid].set_locked(_browsing)
 	# Túi không có vũ khí nào thì cũng không đứng vào nút Phú Linh được
-	_affinity.disabled = _rows.is_empty()
-	_affinity.focus_mode = Control.FOCUS_NONE if _rows.is_empty() else Control.FOCUS_ALL
+	for button: ChoiceButton in [_slots, _affinity]:
+		button.disabled = _rows.is_empty()
+		button.focus_mode = Control.FOCUS_NONE if _rows.is_empty() else Control.FOCUS_ALL
 
 
 func _on_weapon_focused(item: ItemInstance) -> void:
@@ -108,8 +119,11 @@ func _fill_arts() -> void:
 	for id: StringName in GameState.art_options(_weapon.uid):
 		var art := Database.get_data(id) as SkillData
 		var row := ItemRow.new()
-		row.show_text(art.icon, tr(art.name),
-				"%s %s" % [ItemSlot.MARK, tr("Đang lắp")] if _weapon.art_id == id else "")
+		var note := ""
+		for slot: int in GameState.ART_SLOTS:
+			if _weapon.art_at(slot) == id:
+				note = "%s %s" % [ItemSlot.MARK, tr("Ô %d") % (slot + 1)]
+		row.show_text(art.icon, tr(art.name), note)
 		row.focus_entered.connect(_on_art_focused.bind(art))
 		row.pressed.connect(_on_art_pressed.bind(art))
 		_art_box.add_child(row)
@@ -125,14 +139,24 @@ func _on_art_focused(art: SkillData) -> void:
 
 
 func _on_art_pressed(art: SkillData) -> void:
-	if not GameState.set_art(_weapon.uid, art.id):
+	if not GameState.set_art(_weapon.uid, art.id, _slot):
 		_message.text = tr("Bí Kỹ của thần binh không đổi được.")
 		AudioManager.play_ui.call_deferred(UiSound.REFUSED)
 		return
 	AudioManager.play_ui.call_deferred(EQUIP_SOUND)
 	_fill_arts()
 	(_art_box.get_child(GameState.art_options(_weapon.uid).find(art.id)) as Control).grab_focus()
-	_message.text = tr("Đã lắp %s vào %s.") % [tr(art.name), tr(_weapon.data().name)]
+	_message.text = tr("Đã lắp %s vào ô %d của %s.") % [tr(art.name), _slot + 1, tr(_weapon.data().name)]
+
+
+func _on_slots_focused() -> void:
+	_lock_weapons()
+	_message.text = ""
+	_details.show_item(_weapon)
+
+
+func _on_slot_chosen(slot: int) -> void:
+	_slot = slot
 
 
 func _on_affinity_focused() -> void:

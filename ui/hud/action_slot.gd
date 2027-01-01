@@ -55,9 +55,9 @@ func set_warning(on: bool) -> void:
 	_warning.visible = on
 
 
-## Viết tên phím của thiết bị đang dùng, trừ khi người chơi đã tắt gợi ý nút.
-func show_key() -> void:
-	_key.text = InputPrompt.name_of(action)
+## Viết tên phím của thiết bị đang dùng, hoặc chữ này thay cho tên phím, trừ khi người chơi đã tắt gợi ý nút.
+func show_key(text := "") -> void:
+	_key.text = InputPrompt.name_of(action) if text == "" else text
 	_key.visible = Settings.is_on("gameplay", "button_prompts")
 
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_c4flv"]
+
+[resource]
+script = ExtResource("1_c4flv")
+id = &"atk_don_tho"
+owner = &"spl_don_tho"
+animation = &"don_tho"
+startup_f = 12
+active_f = 24
+recovery_f = 16
+cancel_from_f = 42
+motion_value = 0.0
+lunge = 5.0

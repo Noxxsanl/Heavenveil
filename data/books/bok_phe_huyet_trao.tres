@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_phap_quyen.png" id="1_0ijmo"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_ydyol"]
+
+[resource]
+script = ExtResource("2_ydyol")
+teaches = &"spl_phe_huyet_trao"
+id = &"bok_phe_huyet_trao"
+name = "Pháp Quyển: Phệ Huyết Trảo"
+icon = ExtResource("1_0ijmo")
+price = 1200

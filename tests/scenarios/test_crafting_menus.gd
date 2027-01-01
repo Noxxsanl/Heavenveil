@@ -128,7 +128,7 @@ func _check_buying() -> void:
 	await _use_station("SapHang")
 	check(_shop.visible and _tab() == "Mua", "mở ở tab %s: %s" % [_tab(), _title(_shop)])
 	var rows := _shop.get_node("%Rows")
-	check(rows.get_child_count() == 11, "%d món hàng" % rows.get_child_count())
+	check(rows.get_child_count() == 15, "%d món hàng" % rows.get_child_count())
 	await _pick(rows, "Hồi Xuân Đan")
 	await _pad(JOY_BUTTON_DPAD_RIGHT)
 	check(_text(_shop, "%Costs").contains("2.000 / 600") and _text(_shop, "%Changes").contains("5"), "2 viên: tổng giá %s; %s" % [_text(_shop, "%Costs").replace("\n", " "), _text(_shop, "%Changes").replace("\n", " ")])
@@ -183,7 +183,7 @@ func _check_selling() -> void:
 	check(not GameState.has_item(&"wpn_kiem_ngan") and GameState.linh_thach == 975, "đồ thường thì bán ngay")
 	check((_shop.get_node("%Empty") as Label).visible and _focus() == _shop.get_node("%Back"), "hết món: báo trống, con trỏ ở nút Trở lại")
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)
-	check(_tab() == "Mua" and rows.get_child_count() == 11, "LB: về lại tab Mua")
+	check(_tab() == "Mua" and rows.get_child_count() == 15, "LB: về lại tab Mua")
 	await _close(_shop)
 	await _check_rows()
 

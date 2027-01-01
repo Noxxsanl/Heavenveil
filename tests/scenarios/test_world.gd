@@ -15,6 +15,7 @@ func run() -> void:
 	root.size = Vector2i(1920, 1080)
 	_test_layout()
 	await _test_chest()
+	_test_books_placed()
 	await _test_shortcut()
 	await _test_banner()
 	await _test_spawners()
@@ -72,6 +73,31 @@ func _test_chest() -> void:
 	GameState.rest_at(&"ld_test_02")
 	await ticks(5)
 	check(lid.rotation.x < -1.5 and _prompt() == "", "nghỉ ở Linh Đài: vẫn mở")
+	check(GameState.has_item(&"bok_tich_van"), "rương ở gò có Tâm Quyết: Tích Vân")
+	for each: Array in [["Persistent/RuongTrai", &"bok_ban_thach"], ["Persistent/RuongVenNuoc", &"bok_don_tho"]]:
+		await _stand(_node(each[0]), Vector3(0.0, 0.0, 1.1))
+		var hint := _prompt()
+		await tap(&"interact", 3, "key")
+		await ticks(10)
+		check(hint == "Mở rương" and GameState.has_item(each[1]), "%s: nhắc \"%s\", có %s" % [each[0], hint, each[1]])
+
+
+## Cuốn nào trong bảng books cũng có ít nhất một chỗ lấy ở khu này: rương, quái hay người bán (S12B-09).
+func _test_books_placed() -> void:
+	print("Chỗ nhặt sách")
+	var places: Dictionary[StringName, int] = {}
+	for chest: Chest in _node("Persistent").find_children("*", "Chest", false, false):
+		for id: StringName in chest.items:
+			places[id] = places.get(id, 0) + 1
+	for table: StringName in [&"loot_thuy_tac_tinh_anh", &"loot_thuy_quy", &"loot_ha_ba"]:
+		for entry: LootEntry in (Database.get_data(table) as LootTableData).entries:
+			places[entry.item] = places.get(entry.item, 0) + 1
+	for goods: VendorEntry in (Database.get_data(&"vnd_cho_trai") as VendorData).entries:
+		places[goods.item] = places.get(goods.item, 0) + 1
+	var books := 0
+	for id: StringName in [&"bok_xuat_phong", &"bok_quyen_lang_dao", &"bok_bat_phuong_con", &"bok_nghich_trieu_kiem", &"bok_liet_dia_tram", &"bok_lac_nham_con", &"bok_phuc_dia_phu", &"bok_ngu_kiem_thuat", &"bok_don_tho", &"bok_tuy_phong", &"bok_ban_thach", &"bok_tich_van", &"bok_nhien_huyet"]:
+		books += 1 if places.get(id, 0) == 1 and Database.has_data(id) else 0
+	check(books == 13, "%d trên 13 cuốn có đúng một chỗ lấy" % books)
 
 
 func _test_shortcut() -> void:

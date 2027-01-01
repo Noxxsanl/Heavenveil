@@ -1,6 +1,6 @@
 extends SceneTree
 ## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép, kiểu né (S9-06, S9-07), nguyên liệu và mặt kẻ địch (S10-07),
-## loại nhiệm vụ (S11-02), vừa lưu game (S12-01) thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
+## loại nhiệm vụ (S11-02), vừa lưu game (S12-01), sách và công pháp (S12B) thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
 ## Muốn sửa tay thì sửa thẳng file PNG và đừng chạy lại script này. Từ thư mục gốc dự án:
 ##   <godot> --headless --path . --script tools/art/build_items.gd
 
@@ -265,6 +265,87 @@ const ICONS: Dictionary[StringName, Array] = {
 		"..............", "..kkk....kkk..", ".kkkkk..kkkkk.", ".kFFFk..kFFFk.", ".FFFFF..FFFFF.",
 		".fFFFf..fFFFf.", "..fff....fff..", ".rRRRr..nbbbn.", "rRRRRRFFbbbbbn", "rRRRRFFFFbbbbn",
 		"rRRRRRFFbbbbbn", "rRyyyRrnbyyybn", "rRRRRRrnbbbbbn", ".rRRRr..nbbbn.",
+	],
+	# --- Sách công pháp: Võ Phổ, Pháp Quyển, Tâm Quyết (S12B)
+	&"vo_pho": [
+		"..RRRRRRRRRR..", "..RRRRRRRRrR..", "..RWWWWRRRyR..", "..RWkkWRRRrR..", "..RWkkWRRRrR..",
+		"..RWkkWRRRyR..", "..RWkkWRRRrR..", "..RWWWWRRRrR..", "..RRRRRRRRyR..", "..RRRRRRRRrR..",
+		"..RRRRRRRRrR..", "..RRRRRRRRyR..", "..rwwwwwwwwr..", "..rrrrrrrrrr..",
+	],
+	&"phap_quyen": [
+		"..oooooooooo..", ".oobbbbbbbboo.", "..obbbbbbbbo..", "...WWWWWWWW...", "...WwYYYYwW...",
+		"...WYRRRRYW...", "...WYRWWRYW...", "...WYRWWRYW...", "...WYRRRRYW...", "...WwYYYYwW...",
+		"...WWWWWWWW...", "..onnnnnnnno..", ".oonnnnnnnnoo.", "..oooooooooo..",
+	],
+	&"tam_quyet": [
+		"..GGGGGGGGGG..", "..GGGGGGGGgG..", "..GGGGGGGGyG..", "..GGGWWGGGgG..", "..GGWWWWGGgG..",
+		"..GWWkkWWGyG..", "..GWWkkWWGgG..", "..GGWWWWGGgG..", "..GGGWWGGGyG..", "..GGGGGGGGgG..",
+		"..GGGGGGGGgG..", "..GGGGGGGGyG..", "..gwwwwwwwwg..", "..gggggggggg..",
+	],
+	# --- Sáu Bí Kỹ, ba phép, bốn tâm pháp của S12B
+	&"nghich_trieu": [
+		"......WS......", "......WS......", "..bb..WS..bb..", ".bB...WS...Bb.", "bB....WS....Bb",
+		"bB....WS....Bb", "bB....WS....Bb", "bBB...WS...BBb", ".bB...WS...Bb.", ".bBB.yyyy.BBb.",
+		"..bB.yyyy.Bb..", "...b..OO..b...", "......OO......", "......RR......",
+	],
+	&"xuat_phong": [
+		"..............", ".BBBB.........", "...BBBB.......", ".....WBBB.....", "......WWBB....",
+		".......WWB..B.", "BBB....WWB..BB", "..BBB..WWB..WB", "....WB.WWB..WB", ".....WBWB..WB.",
+		".....WBB...WB.", "....WBB...WB..", "..BBB...WBB...", ".......BB.....",
+	],
+	&"liet_dia": [
+		"............SS", "..........SSS.", "........SSWS..", "......SSWSS...", "......WWSS....",
+		".......SS.....", "..............", "y....yy....y..", ".yYyyYYyyyYy..", "oOOyYOOyYOOoO.",
+		"OokOkyYykOkOOo", ".OOkkOykkkOOO.", "..OOOkkOOOO...", "....OOOO......",
+	],
+	&"quyen_lang": [
+		"....bbbbbb....", "..bbBBBBBBbb..", ".bBB......BBb.", "bB...bbbb...Bb", "bB..bBBBBb..Bb",
+		"bB.bB....Bb.Bb", "bB.bB.SS.Bb.Bb", "bB.bB.SS...bB.", "bB..bB....bB..", "bBb..bBBBBb...",
+		".bB...bbbb....", "..bBB.......SS", "...bbBBBBBSSS.", ".....bbbbbSS..",
+	],
+	&"lac_nham": [
+		".....yyyy.....", ".....yyyy.....", "......oo......", "......oo......", "Y.....oo.....Y",
+		".Y....oo....Y.", "......oo......", ".....yyyy.....", "..Y..yyyy..Y..", "...YYYYYYYY...",
+		".sSSsYYYYsSSs.", "sSSssdYYdsSSSs", ".ddsddkkddsdd.", "...dd....dd...",
+	],
+	&"bat_phuong": [
+		"yy..........yy", "yyo...bb...oyy", "..oo.BBBB.oo..", "...oo....oo...", "....oo..oo....",
+		".bB..oooo..Bb.", ".bB...oo...Bb.", ".bB...oo...Bb.", ".bB..oooo..Bb.", "....oo..oo....",
+		"...oo....oo...", "..oo.BBBB.oo..", "yyo...bb...oyy", "yy..........yy",
+	],
+	&"ngu_kiem": [
+		"......YY......", "......YY......", "..Y...YY...Y..", "..YY..YY..YY..", "..YY..YY..YY..",
+		"..YY..YY..YY..", "..YY..YY..YY..", "..YY..YY..YY..", "..YY.yyyy.YY..", ".yyyy.OO.yyyy.",
+		"..OO..OO..OO..", "..OO......OO..", "bb..bbbbbb..bb", "..bbb....bbb..",
+	],
+	&"don_tho": [
+		"......kk......", ".....kkkk.....", ".....kFFk.....", ".....kFFk.....", "....nnnnnn....",
+		"...nnbbbbnn...", "...nbbbbbbn...", "...nbbbbbbn...", ".OOnbbbbbbnOO.", "OooOnbbbbnOooO",
+		"oooOOOOOOOOooo", ".OooooooooooO.", "..OOoooooOOO..", "....OOOOOO....",
+	],
+	&"phuc_dia": [
+		"...yyyyyyyy...", "...yYYRRYYy...", "...yYRRRRYy...", "...yYYRRYYy...", "...yYRRRRYy...",
+		"...yYYRRYYy...", "...yYRYYRYy...", "...yYYYYYYy...", "OOOyYYRRYYyOOO", "oooOOOOOOOOooo",
+		"OooooooooooooO", ".R..oOooOo..R.", "RYR..R..R..RYR", ".R...YRRY...R.",
+	],
+	&"tuy_phong": [
+		"..............", "....BBBB......", "...B....B.....", "........B..GG.", "BBBBBBBB..GGGg",
+		".........GGgGg", "........GGgGg.", "BBBBBB.GGgGg..", "......GGgGg...", ".....GGGgg....",
+		"BBBB.gGgg.....", "....Bgg.......", "...Bg.........", "..B...........",
+	],
+	&"ban_thach": [
+		".......", "......S", ".....SS", ".....SS", "....SSs", "....Sss", "...SSss",
+		"..SSssd", "..Sssdd", ".SSsddd", ".Sssddd", "SSssddd", "Sssdddk", "kkkkkkk",
+	],
+	&"tich_van": [
+		"..............", ".....WWWW.....", "....WWWWWW....", "..WWWWWWWWWW..", ".WWWWBBWWWWWW.",
+		".WWWBWWBWWBWW.", "WWWWWWWBWWWBWW", "WWBWWWBBWWWBWW", ".BBBWBBBBWBBB.", "..bbbbbbbbbb..",
+		".....Y..Y.....", "....Y..Y......", "...YY.YY......", "....Y..Y......",
+	],
+	&"nhien_huyet": [
+		"......R.......", "......RR......", "...R..RRR.....", "...RR.RyRR..R.", "..RRR.RyyR.RR.",
+		"..RyRRRyYyRRR.", ".RRyyRyyYYyyR.", ".RyYyyyYYYYyRR", ".RyYYYYYYYYyR.", ".RRyYYrrYYyRR.",
+		"..RyYrrrrYyR..", "..RRyrrrryRR..", "...RRRrrRRR...", ".....RRRR.....",
 	],
 	# --- Vừa lưu game: ngọc giản
 	&"luu": [

@@ -1,12 +1,13 @@
 class_name InventoryMenu
 extends GameMenu
 ## Túi Càn Khôn (docs/dac-ta/trang-bi-va-che-tao.md, mục 1 và 6): chín tab theo loại, lưới món đồ, phần xem
-## kỹ. Bấm vào một món thì hiện các việc làm được với nó: mặc, cởi, gán vào vòng chọn, dùng.
+## kỹ. Bấm vào một món thì hiện các việc làm được với nó: mặc, cởi, gán vào vòng chọn, dùng, đọc.
 
 ## Món phải uống, phải ném bằng động tác của nhân vật: menu Tạm dừng đóng lại rồi cho dùng.
 signal used(item: ItemInstance)
 
 const EQUIP_SOUND := preload("res://audio/sfx/ui_trang_bi.wav")
+const READ_SOUND := preload("res://audio/sfx/ui_doc_sach.wav")
 
 @export var player: Player
 
@@ -155,6 +156,8 @@ func _offer_actions() -> void:
 		_add_action(tr("Mặc vào: %s") % tr(ItemText.SLOTS[slot]), _put_on.bind(slot))
 	if item is ConsumableData and (item as ConsumableData).is_usable_in_fight():
 		_add_action(tr("Dùng"), _use)
+	if GameState.can_read(item as BookData):
+		_add_action(tr("Đọc"), _read)
 	if GameState.can_assign(item.id):
 		_add_action(tr("Gán vào vòng chọn"), _open_assign_page)
 	if _actions.get_child_count() == 0:
@@ -173,6 +176,10 @@ func _why_nothing(item: ItemData) -> String:
 	if item is SkillData:
 		return tr("Lắp phép ở Linh Đài, mục Tâm Khiếu.") if (item as SkillData).kind == &"spell" else (
 				tr("Lắp vào vũ khí ở Linh Đài, mục Bí Kỹ."))
+	if item is BookData:
+		return tr("Đã học rồi. Cuốn này đem bán được.")
+	if item is InnerArtData:
+		return tr("Đổi tâm pháp ở Linh Đài, mục Tâm Pháp.")
 	if item is ConsumableData:
 		return tr("Dùng ở Linh Đài.")
 	return tr("Món này không dùng trực tiếp được.")
@@ -216,6 +223,34 @@ func _use() -> void:
 	_fill_grid()
 	_focus_chosen()
 	_message.text = tr("Linh Thạch: %s") % StatText.number(GameState.linh_thach)
+
+
+## Đọc sách: mất sách, học được mãi; còn chỗ thì nó tự lắp vào, và nói cách dùng ngay.
+func _read() -> void:
+	var learned := GameState.lesson_of(_chosen.data() as BookData)
+	var result := GameState.read_book(_chosen.uid)
+	if result == GameState.BookResult.REFUSED:
+		return
+	AudioManager.play_ui.call_deferred(READ_SOUND)
+	_fill_grid()
+	_focus_chosen()
+	_message.text = _how_to_use(learned, result == GameState.BookResult.READY)
+
+
+func _how_to_use(learned: ItemData, is_ready: bool) -> String:
+	var title := tr(learned.name)
+	if learned is InnerArtData:
+		return tr("Đã học và đang vận dụng %s.") % title if is_ready else (
+				tr("Đã học %s. Đổi tâm pháp ở Linh Đài, mục Tâm Pháp.") % title)
+	if (learned as SkillData).kind == &"spell":
+		return tr("Đã học %s và lắp vào Tâm Khiếu.") % title if is_ready else (
+				tr("Đã học %s. Lắp phép ở Linh Đài, mục Tâm Khiếu.") % title)
+	if not is_ready:
+		return tr("Đã học %s. Lắp vào vũ khí ở Linh Đài, mục Bí Kỹ.") % title
+	if player.loadout.art_2 != learned:
+		return tr("Đã học %s và lắp vào vũ khí đang cầm.") % title
+	return tr("Đã học %s: nhấn nút %s để dùng.") % [title, InputPrompt.name_of(&"art_2")] if ArtSelector.has_own_button() else (
+			tr("Đã học %s: giữ nút %s để dùng.") % [title, InputPrompt.name_of(&"art")])
 
 
 func _open_assign_page() -> void:

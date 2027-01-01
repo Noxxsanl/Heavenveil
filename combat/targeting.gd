@@ -103,6 +103,17 @@ func best_target(direction: Vector3, reach: float) -> Hurtbox:
 	return _soft_target(direction, reach)
 
 
+## Kẻ gần nhất trong reach mét, ở phía nào cũng được; đang khóa ai trong tầm thì là kẻ đó. null là không có.
+func nearest(reach: float) -> Hurtbox:
+	if is_locked() and _offset_to(target).length() <= reach:
+		return target
+	var best: Hurtbox = null
+	for hurtbox: Hurtbox in _in_reach(reach):
+		if best == null or _offset_to(hurtbox).length() < _offset_to(best).length():
+			best = hurtbox
+	return best
+
+
 ## Kẻ hợp nhất trong hình nón quanh direction: ưu tiên ở gần và nằm giữa hình nón.
 func _soft_target(direction: Vector3, reach: float) -> Hurtbox:
 	var half_cone := deg_to_rad(balance.soft_lock_angle * 0.5)

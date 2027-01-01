@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="InnerArtData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_tuy_phong.png" id="1_wdj7o"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_hw8n4"]
+[ext_resource type="Script" path="res://data/classes/inner_art_data.gd" id="3_t1a88"]
+
+[sub_resource type="Resource" id="Resource_ak5aw"]
+script = ExtResource("2_hw8n4")
+stat = &"counter_damage_mult"
+kind = 1
+value = 0.25
+
+[sub_resource type="Resource" id="Resource_k46qv"]
+script = ExtResource("2_hw8n4")
+stat = &"max_health"
+kind = 1
+value = -0.1
+
+[resource]
+script = ExtResource("3_t1a88")
+modifiers = Array[ExtResource("2_hw8n4")]([SubResource("Resource_ak5aw"), SubResource("Resource_k46qv")])
+dodge_stamina = 20.0
+dodge_mana = 10.0
+id = &"inn_tuy_phong"
+name = "Tùy Phong"
+description = "Né Chuẩn trả lại Thể Lực và Linh Lực, Phản kích đau hơn. Đổi lại, Khí Huyết tối đa giảm."
+icon = ExtResource("1_wdj7o")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_tam_quyet.png" id="1_mvdt6"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_7nk8r"]
+
+[resource]
+script = ExtResource("2_7nk8r")
+teaches = &"inn_ban_thach"
+id = &"bok_ban_thach"
+name = "Tâm Quyết: Bàn Thạch"
+icon = ExtResource("1_mvdt6")
+price = 1500

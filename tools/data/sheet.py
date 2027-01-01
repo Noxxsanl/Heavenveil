@@ -32,7 +32,7 @@ OUTPUT = ROOT / "docs" / "bang-can-bang.xlsx"
 
 # Tab nhập vào game, theo thứ tự hiện trong bảng tính. Trùng tên file trong data/csv/.
 TABS = ["balance", "origins", "weapons", "armors", "talismans", "catalysts", "tools", "affinities", "skills",
-        "attacks", "enemies", "realms", "talents", "key_items", "consumables", "materials", "recipes", "loot",
+        "inner_arts", "books", "attacks", "enemies", "realms", "talents", "key_items", "consumables", "materials", "recipes", "loot",
         "vendors", "enhance_costs", "grade_up_costs", "factions", "npcs"]
 # Tab mà nhiều dòng chung một ID: phải ghép thêm cột thứ hai mới phân biệt được dòng
 GROUPED_TABS = ["loot", "vendors"]

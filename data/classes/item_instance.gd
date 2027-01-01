@@ -14,8 +14,9 @@ var grade := 0
 var enhance := 0
 ## ID kiểu Phú Linh; rỗng là chưa phú linh.
 var affinity: StringName
-## Bí Kỹ đang lắp trên vũ khí; rỗng là không có.
+## Bí Kỹ ở ô 1 và ô 2 của vũ khí; rỗng là ô trống.
 var art_id: StringName
+var art_2_id: StringName
 
 
 static func create(item_uid: int, item: ItemData, amount := 1, item_grade := -1) -> ItemInstance:
@@ -38,15 +39,32 @@ func affinity_data() -> AffinityData:
 	return null if affinity == &"" else Database.get_data(affinity) as AffinityData
 
 
-## Bí Kỹ đang lắp; null là không có.
+## Bí Kỹ ở ô 1; null là ô trống.
 func art() -> SkillData:
 	return null if art_id == &"" else Database.get_data(art_id) as SkillData
+
+
+## Bí Kỹ ở ô 2; null là ô trống.
+func art_2() -> SkillData:
+	return null if art_2_id == &"" else Database.get_data(art_2_id) as SkillData
+
+
+## ID Bí Kỹ ở ô này, slot là 0 hoặc 1; rỗng là ô trống.
+func art_at(slot: int) -> StringName:
+	return art_id if slot == 0 else art_2_id
+
+
+func put_art(slot: int, id: StringName) -> void:
+	if slot == 0:
+		art_id = id
+	else:
+		art_2_id = id
 
 
 func to_dict() -> Dictionary:
 	return {
 		"uid": uid, "id": String(data_id), "count": count, "grade": grade, "enhance": enhance,
-		"affinity": String(affinity), "art": String(art_id),
+		"affinity": String(affinity), "art": String(art_id), "art_2": String(art_2_id),
 	}
 
 
@@ -64,6 +82,13 @@ static func from_dict(saved: SaveReader) -> ItemInstance:
 	if Database.has_data(wanted) and Database.get_data(wanted) is AffinityData:
 		instance.affinity = wanted
 	if saved.has("art"):
-		wanted = saved.id("art")
-		instance.art_id = wanted if Database.has_data(wanted) and Database.get_data(wanted) is SkillData else &""
+		instance.art_id = _known_art(saved.id("art"))
+	instance.art_2_id = _known_art(saved.id("art_2"))
+	if instance.art_2_id == instance.art_id:
+		instance.art_2_id = &""
 	return instance
+
+
+## ID này nếu còn là một Bí Kỹ trong game; không thì rỗng.
+static func _known_art(id: StringName) -> StringName:
+	return id if Database.has_data(id) and Database.get_data(id) is SkillData else &""

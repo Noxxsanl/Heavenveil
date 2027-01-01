@@ -238,6 +238,11 @@ extends Resource
 @export_group("Pháp và vòng chọn")
 ## Phép khác hệ với pháp khí, hoặc không đeo pháp khí: công còn chừng này phần.
 @export_range(0.0, 1.0, 0.01) var catalyst_mismatch: float
+## Vũ khí mang hai chiêu: giữ nút Bí Kỹ quá chừng này giây thì ra chiêu 2.
+@export var art_hold: float
+## Phục Địa Phù: địch tới gần lá bùa chừng này mét thì nổ; chôn xong chừng này giây mới có tác dụng.
+@export var mine_reach: float
+@export var mine_arm_time: float
 ## Giữ nút Pháp quá chừng này giây thì mở vòng chọn; tốc độ thời gian trong lúc mở.
 @export var radial_hold: float
 @export_range(0.0, 1.0, 0.01) var radial_slow: float

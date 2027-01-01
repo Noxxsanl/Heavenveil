@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_tam_quyet.png" id="1_7mj4r"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_b3ekw"]
+
+[resource]
+script = ExtResource("2_b3ekw")
+teaches = &"inn_tuy_phong"
+id = &"bok_tuy_phong"
+name = "Tâm Quyết: Tùy Phong"
+icon = ExtResource("1_7mj4r")
+price = 1500

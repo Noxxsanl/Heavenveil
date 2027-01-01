@@ -78,6 +78,8 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 | `key_` | Vật phẩm truyện, vật phẩm nâng cấp | `key_tinh_hach_ha_ba` |
 | `art_` | Bí Kỹ | `art_nhat_thiem` |
 | `spl_` | Phép | `spl_hoa_phu` |
+| `inn_` | Tâm pháp | `inn_tuy_phong` |
+| `bok_` | Sách công pháp: `bok_` cộng phần sau tiền tố của thứ nó dạy | `bok_liet_dia_tram` |
 | `atk_` | Đòn đánh | `atk_kiem_1`, `atk_thuy_tac_chem` |
 | `enm_` | Kẻ địch | `enm_thuy_tac` |
 | `boss_` | Boss | `boss_ha_ba` |
@@ -182,7 +184,7 @@ Không có cột cường hóa tối đa: suy ra từ phẩm (mục 5.4).
 | `magnitude`, `duration` | Độ lớn và thời gian (giây) của `effect` |
 | `modifiers` | Buff chỉ số trong `duration` giây, viết như ngọc bội |
 
-Từ S9 game dùng mọi cột, có đủ 6 Bí Kỹ và 8 phép. Các `effect`:
+Từ S9 game dùng mọi cột. Hết S12B có 12 Bí Kỹ và 11 phép. Các `effect`:
 
 | `effect` | Việc | `magnitude` |
 |---|---|---|
@@ -193,6 +195,16 @@ Từ S9 game dùng mọi cột, có đủ 6 Bí Kỹ và 8 phép. Các `effect`:
 | `heal` | Hồi dần trong `duration` giây | Phần Khí Huyết tối đa |
 | `lifesteal` | Hồi theo sát thương gây ra | Phần sát thương |
 | `stealth` | Ẩn thân `duration` giây | Quái ở xa hơn chừng này mét thì không thấy |
+| `parry` | Thế đỡ trong khung hiệu lực; bị đánh thì ra đòn `chain_next` (S12B) | — |
+| `sword_qi` | `duration` giây, mỗi nhát thường bắn thêm đòn `chain_next` (S12B) | — |
+| `whirl` | Vừa đánh vừa đi, trụ vững (S12B) | Phần tốc độ chạy |
+| `leap` | Nhảy tới mục tiêu trong lúc khởi động, không trúng đòn (S12B) | Khung bắt đầu rời đất |
+| `deflect` | Gạt tên, đạn bay vào vùng chém (S12B) | — |
+| `orbit` | Kiếm bay quanh người `duration` giây, tự lao vào địch (S12B) | Giây giữa hai thanh |
+| `burrow` | Độn thổ tới sau lưng mục tiêu (S12B) | Tầm, mét |
+| `mine` | Chôn bùa nằm `duration` giây (S12B) | Số lá tối đa |
+
+`chain_next` của đòn người chơi là đòn đi kèm của chiêu: nhát chém trả, luồng kiếm khí. `pierce` bằng `TRUE` là đạn xuyên qua người.
 
 ### 4.8 `tools` → ToolData (S9)
 
@@ -240,6 +252,7 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `chain_next` | Boss | ID đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo để `weight` bằng 0 cho khỏi bị bốc riêng |
 | `projectile` | Cả hai | Đường dẫn scene đạn, nếu có. Đòn có đạn thì `hit_range` bằng 0 |
 | `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn, hoặc con sóng của boss (m/giây); bay hết quãng này thì mất (m) |
+| `pierce` | Cả hai | `TRUE` là đạn xuyên qua người, mỗi kẻ trúng một lần; chỉ dừng khi chạm vách hoặc hết quãng |
 | `projectile_count`, `projectile_spread` | Người chơi | Số viên mỗi lần bắn; góc xòe từ viên ngoài cùng bên này sang bên kia (độ) |
 
 ### 4.12 `enemies` → EnemyData (S7)
@@ -295,6 +308,21 @@ Code nằm trong `tools/data/`: `csv_importer.gd`, `csv_table.gd` (đọc file),
 7. In tóm tắt: số file tạo mới, cập nhật, giữ nguyên, số lỗi. Chạy lại bao nhiêu lần cũng ra cùng kết quả, không tạo bản trùng.
 
 **Thêm một tab mới:** viết class trong `data/classes/` (có `@tool`, không dùng mảng Packed: [kien-truc.md](kien-truc.md), mục 10), thêm một dòng vào `TABS` (hoặc `GROUPED`), thêm tên tab vào `TABS` của `tools/data/sheet.py`, tạo file CSV.
+
+### 4.15 `inner_arts` → InnerArtData: tâm pháp (S12B)
+
+Là vật phẩm: có trong túi là đã học. Cột riêng:
+
+| Cột | Ý nghĩa |
+|---|---|
+| `modifiers` | Viết như ngọc bội; nguồn là `inner:<id>` |
+| `dodge_stamina`, `dodge_mana` | Trả lại mỗi lần Né Chuẩn |
+| `steady` | `TRUE`: đang ra đòn thì trúng đòn không bị choáng, trừ đòn chớp đỏ |
+| `rage`, `rage_floor` | Sát thương cộng thêm nhiều nhất, và phần Khí Huyết còn lại mà từ đó trở xuống thì được đủ mức; tăng đều từ lúc đầy Khí Huyết |
+
+### 4.16 `books` → BookData: sách công pháp (S12B)
+
+Cột riêng: `teaches`, ID của Bí Kỹ, phép hoặc tâm pháp mà cuốn sách dạy. Loại sách (Võ Phổ, Pháp Quyển, Tâm Quyết) suy ra từ đó, `name` viết sẵn cả hai phần.
 
 ## 5. Công thức
 
@@ -489,6 +517,8 @@ Chỉ số có đuôi `_mult` có giá trị gốc 1,0 nên trong bảng tính p
 | `defense` | Phòng ngự |
 | `resist_kim` … `resist_tho`, `resist_huyet` | Kháng theo hệ |
 | `damage_mult` | Sát thương gây ra, mọi loại |
+| `basic_damage_mult` | Sát thương đòn thường: combo, tụ lực, Phản kích (S12B) |
+| `skill_damage_mult` | Sát thương Bí Kỹ và phép (S12B) |
 | `physical_damage_mult` | Sát thương vật lý gây ra |
 | `counter_damage_mult` | Sát thương phản kích |
 | `poise_damage_mult` | Thế gây ra |
@@ -573,6 +603,9 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `bare_attack`, `bare_scaling` | 50, `luc_dao:E;than_phap:E` | Công gốc, bậc ăn theo khi đánh tay không (QĐ-042) |
 | `swap_commit_time`, `swap_duration` | 0.2, 0.4 | Đổi vũ khí: tới mốc này mới đổi; cả động tác |
 | `catalyst_mismatch` | 0.7 | Phép khác hệ pháp khí, hoặc không đeo pháp khí |
+| `art_hold` | 0.25 | Vũ khí mang hai chiêu: giữ nút Bí Kỹ quá chừng này thì ra chiêu 2 (S12B) |
+| `mine_reach` | 1.2 | Phục Địa Phù: địch tới gần lá bùa chừng này mét thì nổ (S12B) |
+| `mine_arm_time` | 0.5 | Phục Địa Phù: chôn xong chừng này giây mới có tác dụng (S12B) |
 | `radial_hold`, `radial_slow` | 0.25, 0.2 | Giữ nút Pháp quá chừng này thì mở vòng chọn; tốc độ thời gian khi đang mở |
 | `blind_strike_range` | 6 | Chưởng Tâm Lôi không có ai để nhắm thì đánh xuống trước mặt chừng này mét |
 | `bind_boss_time`, `bind_boss_step` | 1.5, 0.5 | Định Thân Phù giữ boss chừng này giây; mỗi lần dùng lại trong trận ngắn đi chừng này |

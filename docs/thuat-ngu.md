@@ -71,8 +71,17 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Phản kích | Đòn đánh ngay sau Né Chuẩn | Counter | `counter`; đòn `atk_kiem_phan_kich` |
 | Cửa sổ Né Chuẩn, cửa sổ phản kích | Khoảng đầu cú né mà trúng đòn thì thành Né Chuẩn; khoảng sau đó mà Đánh thì thành Phản kích | Perfect window, Counter window | `perfect_window`, `counter_window` |
 | Bí Kỹ | Chiêu riêng của vũ khí, tốn Linh Lực | Weapon Art | action `art`; `SkillData` loại `art` |
-| Sách công pháp | Đọc một lần là học mãi: chiêu vũ khí, phép, hoặc tâm pháp (từ S12B) | Manual | đặt tên trong code ở S12B |
-| Tâm pháp | Công pháp đổi lối đánh, mỗi lúc dùng một (từ S12B) | Inner art | đặt tên trong code ở S12B |
+| Chiêu 1, chiêu 2 | Hai Bí Kỹ trên một vũ khí: bấm nút ra chiêu 1, giữ ra chiêu 2 | First, second art | `art_id`, `art_2_id`; action `art_2` (tùy chọn trợ năng) |
+| Sách công pháp | Đọc một lần là học mãi: chiêu vũ khí, phép, hoặc tâm pháp | Manual, book | `BookData`, tiền tố `bok_`; `GameState.read_book()` |
+| Võ Phổ; Pháp Quyển; Tâm Quyết | Ba loại sách: dạy Bí Kỹ; dạy phép; dạy tâm pháp | Weapon, spell, inner manual | theo thứ sách dạy (`teaches`) |
+| Tâm pháp | Công pháp đổi lối đánh, mỗi lúc dùng một | Inner art | `InnerArtData`, tiền tố `inn_`; `InnerArtComponent`; `GameState.inner_art` |
+| Tùy Phong; Bàn Thạch; Tích Vân; Nhiên Huyết | Bốn tâm pháp đầu tiên | | `inn_tuy_phong`, `inn_ban_thach`, `inn_tich_van`, `inn_nhien_huyet` |
+| Nghịch Triều Kiếm; Xuất Phong | Chiêu kiếm: đỡ rồi chém trả; nhát thường bắn kiếm khí | | `art_nghich_trieu_kiem`, `art_xuat_phong` |
+| Liệt Địa Trảm; Quyển Lãng Đao | Chiêu đại đao: vết nứt chạy trên đất; vừa quay vừa đi | | `art_liet_dia_tram`, `art_quyen_lang_dao` |
+| Lạc Nham Côn; Bát Phương Côn | Chiêu côn: nhảy rồi nện; múa côn gạt tên | | `art_lac_nham_con`, `art_bat_phuong_con` |
+| Ngự Kiếm Thuật; Độn Thổ; Phục Địa Phù | Phép: kiếm bay tự đánh; chui đất ra sau lưng địch; bùa chôn dưới đất | | `spl_ngu_kiem_thuat`, `spl_don_tho`, `spl_phuc_dia_phu` |
+| Thế đỡ | Tư thế của Nghịch Triều Kiếm: trúng đòn thì không mất máu và chém trả | Parry | `parry`; `Player.parrying` |
+| Trụ vững | Trúng đòn vẫn mất máu nhưng không bị choáng | Super armor | `steady` |
 | Pháp | Nút dùng phép, pháp bảo, đan, lệnh bài | Cast | action `cast` |
 | Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `GameState.radial`; `RadialSelector`, `RadialMenu`, `RadialRing` |
 | Uống hồ lô | | Drink | action `flask`; trạng thái `Drink` |

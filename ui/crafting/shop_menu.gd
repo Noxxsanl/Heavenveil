@@ -169,6 +169,8 @@ func _price(goods: VendorEntry) -> CraftCost:
 
 
 func _is_learned(data: ItemData) -> bool:
+	if data is BookData:
+		return not GameState.can_read(data as BookData)
 	return data.is_unique() and GameState.has_item(data.id)
 
 

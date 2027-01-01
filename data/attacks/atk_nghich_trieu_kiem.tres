@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_nghich_trieu_tra.tres" id="1_0yj7c"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_ddl8c"]
+
+[resource]
+script = ExtResource("2_ddl8c")
+id = &"atk_nghich_trieu_kiem"
+owner = &"kiem"
+animation = &"nghich_trieu"
+startup_f = 4
+active_f = 30
+recovery_f = 14
+cancel_from_f = 36
+motion_value = 0.0
+hitstop = 0.08
+shake = 0.25
+chain_next = ExtResource("1_0yj7c")

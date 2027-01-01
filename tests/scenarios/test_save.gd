@@ -58,7 +58,7 @@ func _test_round_trip() -> void:
 	check(GameState.tan_niem_position == Vector3(1.25, 0.5, -3.75) and GameState.linh_thach == 321, "Tàn Niệm đúng chỗ, Linh Thạch đang mang đúng số")
 	check(GameState.flask_charges == GameState.flask_max and GameState.additives_ready, "tải lại tính như nghỉ: hồ lô đầy")
 	var text := FileAccess.get_file_as_string(SaveManager.path_of(1))
-	check(text.contains("\n\t\"save_version\": 1"), "file mở ra đọc được")
+	check(text.contains("\n\t\"save_version\": %d" % SaveManager.SAVE_VERSION), "file mở ra đọc được")
 	check(_order(after) == _order(before), "nhiệm vụ, Linh Đài giữ đúng thứ tự nhận và thắp: %s" % [_order(after)])
 	check(text.length() < 50000, "file nặng %.1f KB" % (text.length() / 1024.0))
 
@@ -204,6 +204,10 @@ func _test_fixtures() -> void:
 		check(GameState.weapon_in_hand().data_id == &"wpn_khai_son_dao" and GameState.weapon_in_hand().enhance == 3, "vũ khí đang cầm")
 		check(GameState.tan_niem_amount == 1800 and GameState.last_linh_dai == SHRINE and GameState.has_flag(&"f_h1_gap_lao_ngu"), "Tàn Niệm, Linh Đài, cờ")
 		check(QuestManager.is_at(MAIN_QUEST, &"s3") and QuestManager.tracked == MAIN_QUEST, "nhiệm vụ đang làm dở")
+		if version == 1:
+			check(GameState.weapon_in_hand().art_id == &"art_ba_dao_tram" and GameState.weapon_in_hand().art_2_id == &"" and GameState.inner_art == &"", "bản 1: Bí Kỹ cũ còn nguyên, ô 2 trống, chưa có tâm pháp")
+		else:
+			check(GameState.weapon_in_hand().art_2_id == &"art_phong_bo" and GameState.inner_art == &"inn_tich_van", "ô Bí Kỹ 2 và tâm pháp còn nguyên")
 		if version == SaveManager.SAVE_VERSION:
 			# Trường nào mới thêm mà quên ghi vào file mẫu thì hiện ra ở đây
 			_same(JSON.parse_string(text), SaveManager.snapshot(), "", ["saved_at", "game_version"])

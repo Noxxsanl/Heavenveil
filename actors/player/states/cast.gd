@@ -40,7 +40,9 @@ func physics_update(delta: float) -> void:
 		player.brake(delta)
 
 
-## Phép chỉ tác dụng lên mình thì không cần quay về phía địch.
+## Phép chỉ tác dụng lên mình, chôn dưới chân thì không cần quay về phía địch.
 func _aim() -> void:
+	if _spell.effect == &"mine":
+		return
 	if _attack.projectile != null or _attack.hit_range > 0.0:
 		player.facing = player.strike_direction(_attack)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_phap_quyen.png" id="1_j7gxe"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_dohr8"]
+
+[resource]
+script = ExtResource("2_dohr8")
+teaches = &"spl_chuong_tam_loi"
+id = &"bok_chuong_tam_loi"
+name = "Pháp Quyển: Chưởng Tâm Lôi"
+icon = ExtResource("1_j7gxe")
+price = 1200

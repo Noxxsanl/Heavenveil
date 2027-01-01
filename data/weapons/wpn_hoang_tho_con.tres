@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_wiswd")
 weapon_type = &"con"
+moveset = &"con"
 base_attack = 115.0
 requirements = Dictionary[StringName, int]({
 &"luc_dao": 14

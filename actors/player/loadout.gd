@@ -9,8 +9,14 @@ signal changed
 
 ## Nguồn của modifier là tiền tố này cộng tên ô.
 const SOURCE_PREFIX := "equip:"
+## Loại đòn, để biết chỉ số nào nhân vào: đòn thường là combo, tụ lực, Phản kích; chiêu là Bí Kỹ, phép. Đoạt
+## Mệnh không thuộc loại nào.
+const BASIC := &"basic_damage_mult"
+const SKILL := &"skill_damage_mult"
+const EXECUTION := &""
 
 @export var stats: StatsComponent
+@export var inner: InnerArtComponent
 @export var balance: BalanceConfig
 @export var movesets: Array[MovesetData] = []
 ## Chỗ treo mô hình vũ khí ở hai tay. Mỗi node con tên là một weapon_type, chỉ loại đang cầm hiện ra.
@@ -19,10 +25,12 @@ const SOURCE_PREFIX := "equip:"
 ## Vũ khí đang cầm, lúc nào cũng có: ô trống thì là tay không, và instance bằng null.
 var weapon: WeaponData
 var instance: ItemInstance
-## Phú Linh, Bí Kỹ, pháp khí; null là không có.
+## Phú Linh, pháp khí; null là không có.
 var affinity: AffinityData
-var art: SkillData
 var catalyst: CatalystData
+## Chiêu 1 và chiêu 2 của nút Bí Kỹ. Vũ khí chỉ lắp một Bí Kỹ thì nó là chiêu 1, dù nằm ở ô nào.
+var art: SkillData
+var art_2: SkillData
 var moveset: MovesetData
 ## Tổng trọng lượng đang mang.
 var weight := 0.0
@@ -39,6 +47,10 @@ func refresh() -> void:
 	weapon = weapon_at(instance)
 	affinity = null if instance == null else instance.affinity_data()
 	art = null if instance == null else instance.art()
+	art_2 = null if instance == null else instance.art_2()
+	if art == null:
+		art = art_2
+		art_2 = null
 	var worn_catalyst := GameState.equipped(&"catalyst")
 	catalyst = null if worn_catalyst == null else worn_catalyst.data() as CatalystData
 	moveset = _moveset_of(weapon)
@@ -122,10 +134,14 @@ func missing() -> Array[StringName]:
 	return stats.unmet(weapon.requirements)
 
 
-## Hệ số nhân thêm vào một đòn. with_weapon: đòn bằng vũ khí thì tính cả Phú Linh; phép thì không.
-func strike_bonus(strike_element: StringName, is_counter: bool, with_weapon: bool) -> StrikeBonus:
+## Hệ số nhân thêm vào một đòn. kind: BASIC, SKILL hoặc EXECUTION. with_weapon: đòn bằng vũ khí thì tính cả
+## Phú Linh; phép thì không.
+func strike_bonus(
+		strike_element: StringName, kind: StringName, is_counter: bool, with_weapon: bool) -> StrikeBonus:
 	var bonus := StrikeBonus.new()
-	bonus.damage_mult = stats.value(&"damage_mult")
+	bonus.damage_mult = stats.value(&"damage_mult") * inner.rage_mult()
+	if kind != EXECUTION:
+		bonus.damage_mult *= stats.value(kind)
 	bonus.poise_mult = stats.value(&"poise_damage_mult")
 	bonus.mastered = GameState.mastered_species()
 	bonus.mastery_mult = 1.0 + balance.bestiary_bonus

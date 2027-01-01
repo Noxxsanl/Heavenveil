@@ -19,7 +19,7 @@ func clear() -> void:
 
 
 ## Bỏ vào túi, trả về số món thật sự thêm được. Món gộp được thì dồn vào chồng cùng phẩm, đầy max_stack
-## thì mở chồng mới; món không gộp thì mỗi món một ô. Phép, Bí Kỹ đã có rồi thì thôi. grade −1 là phẩm
+## thì mở chồng mới; món không gộp thì mỗi món một ô. Phép, Bí Kỹ, tâm pháp đã có rồi thì thôi. grade −1 là phẩm
 ## lúc nhặt được của dữ liệu gốc.
 func add(item: ItemData, amount := 1, grade := -1) -> int:
 	if amount <= 0 or (item.is_unique() and count_of(item.id) > 0):
@@ -126,7 +126,7 @@ static func category_of(item: ItemData) -> StringName:
 		return &"catalyst"
 	if item is ToolData:
 		return &"tool"
-	if item is SkillData:
+	if item is SkillData or item is BookData or item is InnerArtData:
 		return &"skill"
 	if item is ConsumableData:
 		return &"consumable"

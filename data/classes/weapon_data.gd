@@ -4,7 +4,7 @@ extends ItemData
 ## Một vũ khí: docs/du-lieu.md, mục 4.3. Công tính bằng StatScaling.weapon_power().
 
 @export_custom(PROPERTY_HINT_ENUM, "kiem,dai_dao,con,thuong,song_doan") var weapon_type: StringName = &"kiem"
-## Bộ chiêu (MovesetData). Tới hết Giai đoạn 2 vũ khí nào cũng dùng bộ kiem; bộ tay là đánh tay không.
+## Bộ chiêu (MovesetData): kiem, dai_dao, con; thương và song đoản còn dùng bộ kiem. Bộ tay là đánh tay không.
 @export var moveset: StringName = &"kiem"
 
 @export_group("Sức công")

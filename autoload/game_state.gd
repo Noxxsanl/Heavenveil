@@ -21,12 +21,17 @@ const DI_HOA_MAX := 100
 ## Bậc danh vọng cao nhất của mỗi phe, hội.
 const REPUTATION_MAX := 4
 const WEAPON_SLOTS: Array[StringName] = [&"weapon_1", &"weapon_2"]
+## Số ô Bí Kỹ trên mỗi vũ khí.
+const ART_SLOTS := 2
 ## Số ô dược dẫn của hồ lô.
 const ADDITIVE_SLOTS := 2
 const DEFAULT_DIFFICULTY := &"tu_si"
 const GENDERS: Array[StringName] = [&"nam", &"nu"]
 ## Trong file lưu, ô trang bị trống ghi số này.
 const NO_ITEM := -1
+
+## Đọc một cuốn sách thì: không đọc được, đã học, hay đã học và lắp sẵn nên dùng được ngay.
+enum BookResult { REFUSED, LEARNED, READY }
 
 ## Nhân vật: tên, và ID của xuất thân, tín vật (rỗng là không chọn), bộ màu. gender là một trong GENDERS, chỉ đổi
 ## vẻ ngoài.
@@ -56,6 +61,8 @@ var equipment: Dictionary[StringName, int] = {}
 var active_weapon := WEAPON_SLOTS[0]
 ## Phép đang lắp trong Tâm Khiếu.
 var spells: Array[StringName] = []
+## Tâm pháp đang vận dụng; rỗng là không có.
+var inner_art: StringName = &""
 ## Tám ô vòng chọn, giữ ID dữ liệu chứ không giữ uid; rỗng là ô trống. radial_index là ô đang chọn.
 var radial: Array[StringName] = []
 var radial_index := 0
@@ -331,8 +338,8 @@ func change_di_hoa(amount: int) -> void:
 # --- Túi đồ ---
 
 
-## Nhận món đồ này. props: những gì khác bản gốc, gồm grade, enhance, affinity, art; enhance trở đi chỉ
-## dùng cho món không gộp chồng. Trả về false khi không thêm được gì: ID lạ, hoặc phép, Bí Kỹ đã học.
+## Nhận món đồ này. props: những gì khác bản gốc, gồm grade, enhance, affinity, art, art_2; enhance trở đi chỉ
+## dùng cho món không gộp chồng. Trả về false khi không thêm được gì: ID lạ, hoặc phép, Bí Kỹ, tâm pháp đã học.
 func give_item(id: StringName, count := 1, props := {}) -> bool:
 	var item := Database.get_data(id) as ItemData
 	if item == null:
@@ -347,6 +354,7 @@ func give_item(id: StringName, count := 1, props := {}) -> bool:
 			instance.enhance = props.get("enhance", instance.enhance)
 			instance.affinity = props.get("affinity", instance.affinity)
 			instance.art_id = props.get("art", instance.art_id)
+			instance.art_2_id = props.get("art_2", instance.art_2_id)
 	EventBus.item_collected.emit(id, added)
 	return true
 
@@ -366,6 +374,8 @@ func remove_item(which: Variant, count := 1) -> bool:
 			return false
 	if not has_item(id):
 		unequip_spell(id)
+		if inner_art == id:
+			set_inner_art(&"")
 		for i: int in additives.size():
 			if additives[i] == id:
 				additives[i] = &""
@@ -389,6 +399,72 @@ func spare_count_of(id: StringName) -> int:
 
 func has_item(id: StringName, count := 1) -> bool:
 	return count_of(id) >= count
+
+
+# --- Sách công pháp ---
+
+
+## Bí Kỹ, phép hoặc tâm pháp mà cuốn này dạy; null là chưa có dữ liệu.
+func lesson_of(book: BookData) -> ItemData:
+	return Database.get_data(book.teaches) as ItemData if Database.has_data(book.teaches) else null
+
+
+## Đọc cuốn này thì học được thứ mới.
+func can_read(book: BookData) -> bool:
+	return book != null and lesson_of(book) != null and not has_item(book.teaches)
+
+
+## Đọc cuốn sách này: mất sách, học được mãi (docs/dac-ta/cong-phap.md, mục 1). Còn chỗ thì lắp luôn: Bí Kỹ vào
+## ô trống của vũ khí đang cầm, phép vào Tâm Khiếu, tâm pháp thì vận dụng nếu chưa có cái nào.
+func read_book(uid: int) -> BookResult:
+	var instance := inventory.find(uid)
+	var book := instance.data() as BookData if instance != null else null
+	if not can_read(book) or not remove_item(uid):
+		return BookResult.REFUSED
+	give_item(book.teaches)
+	var is_ready := _put_to_use(lesson_of(book))
+	EventBus.book_read.emit(book.id)
+	return BookResult.READY if is_ready else BookResult.LEARNED
+
+
+## Mức ưu tiên của món này khi quái rơi đồ (LootTableData.roll): sách đã học hoặc đang có trong túi thì −1 là
+## đừng rơi, Võ Phổ hợp vũ khí đang cầm thì 1, còn lại 0.
+func loot_rank(id: StringName) -> int:
+	var book := Database.get_data(id) as BookData
+	if book == null:
+		return 0
+	if not can_read(book) or has_item(id):
+		return -1
+	var skill := lesson_of(book) as SkillData
+	var weapon := weapon_in_hand()
+	if skill == null or skill.kind != &"art" or weapon == null:
+		return 0
+	return 1 if skill.fits_weapon(weapon.data() as WeaponData) else 0
+
+
+func _put_to_use(learned: ItemData) -> bool:
+	if learned is InnerArtData:
+		return inner_art == &"" and set_inner_art(learned.id)
+	var skill := learned as SkillData
+	if skill.kind == &"spell":
+		return equip_spell(skill.id)
+	var weapon := weapon_in_hand()
+	if weapon == null or weapon.art_id == skill.id or weapon.art_2_id == skill.id:
+		return false
+	for slot: int in ART_SLOTS:
+		if weapon.art_at(slot) == &"" and set_art(weapon.uid, skill.id, slot):
+			return true
+	return false
+
+
+## Vận dụng tâm pháp này thay cho cái đang có; rỗng là thôi. Trả về false khi chưa học.
+func set_inner_art(id: StringName) -> bool:
+	if id != &"" and not (has_item(id) and Database.get_data(id) is InnerArtData):
+		return false
+	if id != inner_art:
+		inner_art = id
+		EventBus.character_changed.emit()
+	return true
 
 
 # --- Trang bị ---
@@ -471,19 +547,22 @@ func art_options(uid: int) -> Array[StringName]:
 		result.append(weapon.default_art)
 	for known: ItemInstance in inventory.sorted(&"skill"):
 		var skill := known.data() as SkillData
-		if skill.fits_weapon(weapon) and not result.has(skill.id):
+		if skill != null and skill.fits_weapon(weapon) and not result.has(skill.id):
 			result.append(skill.id)
 	return result
 
 
-## Lắp Bí Kỹ vào vũ khí này. Trả về false với thần binh, và với Bí Kỹ chưa học hay không hợp loại.
-func set_art(uid: int, art_id: StringName) -> bool:
-	if not art_options(uid).has(art_id):
+## Lắp Bí Kỹ vào ô slot (0 hoặc 1) của vũ khí này; đang nằm ở ô kia thì hai ô đổi chỗ. Trả về false với Bí Kỹ
+## chưa học hay không hợp loại, và khi phải dời Bí Kỹ ở ô 1 của thần binh.
+func set_art(uid: int, art_id: StringName, slot := 0) -> bool:
+	if slot < 0 or slot >= ART_SLOTS or not art_options(uid).has(art_id):
 		return false
 	var instance := inventory.find(uid)
-	if (instance.data() as WeaponData).fixed_art:
+	if (instance.data() as WeaponData).fixed_art and (slot == 0 or instance.art_id == art_id):
 		return false
-	instance.art_id = art_id
+	if instance.art_at(1 - slot) == art_id:
+		instance.put_art(1 - slot, instance.art_at(slot))
+	instance.put_art(slot, art_id)
 	EventBus.equipment_changed.emit()
 	return true
 
@@ -695,10 +774,10 @@ func can_sell(uid: int) -> bool:
 	var instance := inventory.find(uid)
 	if instance == null or slot_of(uid) != &"":
 		return false
-	if spells.has(instance.data_id) or additives.has(instance.data_id):
+	if spells.has(instance.data_id) or additives.has(instance.data_id) or inner_art == instance.data_id:
 		return false
 	for item: ItemInstance in inventory.items:
-		if item.art_id == instance.data_id:
+		if item.art_id == instance.data_id or item.art_2_id == instance.data_id:
 			return false
 	return Inventory.category_of(instance.data()) != &"key" and sell_price(instance.data()) > 0
 
@@ -990,7 +1069,7 @@ func to_dict() -> Dictionary:
 			"palette": String(palette_id), "attributes": points, "realm": String(realm_id),
 			"talents": _as_texts(talents), "linh_thach": linh_thach, "equipment": worn,
 			"active_weapon": WEAPON_SLOTS.find(active_weapon) + 1, "spells": _as_texts(spells),
-			"radial": _as_texts(radial), "radial_index": radial_index,
+			"inner_art": String(inner_art), "radial": _as_texts(radial), "radial_index": radial_index,
 			"flask": {
 				"fruits": flask_fruits, "potency": flask_potency, "additives": _as_texts(additives),
 			},
@@ -1065,6 +1144,9 @@ func _read_gear(hero: SaveReader) -> void:
 		if instance != null and is_slot_open(slot) and instance.data().fits(slot) and slot_of(instance.uid) == &"":
 			equipment[slot] = instance.uid
 	active_weapon = WEAPON_SLOTS[clampi(hero.whole("active_weapon", 1), 1, WEAPON_SLOTS.size()) - 1]
+	inner_art = hero.id("inner_art")
+	if not has_item(inner_art) or not _is_data(inner_art, InnerArtData):
+		inner_art = &""
 	spells.clear()
 	radial.clear()
 	radial.resize(RADIAL_SIZE)
@@ -1168,8 +1250,10 @@ func _with_text_keys(source: Dictionary) -> Dictionary:
 	return result
 
 
-## Phép, Bí Kỹ học một lần là đủ: đã có thì không nhận thêm, và không nhận hai bản một lúc.
+## Phép, Bí Kỹ, tâm pháp học một lần là đủ: đã có thì không nhận thêm, và không nhận hai bản một lúc.
 func _is_learned(item: ItemData, count: int) -> bool:
+	if item is BookData:
+		return not can_read(item as BookData)
 	return item.is_unique() and (has_item(item.id) or count > 1)
 
 
@@ -1195,6 +1279,7 @@ func _pack_start_items(data: OriginData) -> void:
 	inventory.clear()
 	equipment.clear()
 	active_weapon = WEAPON_SLOTS[0]
+	inner_art = &""
 	spells.clear()
 	radial.clear()
 	radial.resize(RADIAL_SIZE)

@@ -1,14 +1,18 @@
 class_name Projectile
 extends Node3D
-## Đạn bay thẳng, không đổi hướng: tên của lính Chấp Pháp, phép của người chơi. Bay ngang mặt đất, trừ khi kẻ
-## bị nhắm đứng cao hơn hay thấp hơn. Tên chạm vách thì cắm lại một lúc, trúng người thì mất; phép (bursts)
-## chạm gì cũng nổ. Bay hết projectile_range thì mất; bị né thì bay tiếp. Người bắn giữ đạn lại để dùng lần
-## sau. Scene con đặt Hitbox và hình của đạn, mũi quay về -Z.
+## Đạn bay thẳng, không đổi hướng: tên của lính Chấp Pháp, phép của người chơi, vết nứt chạy trên đất. Bay
+## ngang mặt đất, trừ khi kẻ bị nhắm đứng cao hơn hay thấp hơn. Tên chạm vách thì cắm lại một lúc, trúng
+## người thì mất; phép (bursts) chạm gì cũng nổ. Bay hết projectile_range thì mất; bị né thì bay tiếp. Người
+## bắn giữ đạn lại để dùng lần sau. Scene con đặt Hitbox và hình của đạn, mũi quay về -Z.
 
 ## Trúng một kẻ rồi nổ hoặc mất.
 signal struck(hurtbox: Hurtbox, info: DamageInfo)
 
+## Nhóm để tìm đạn đang bay: Bát Phương Côn gạt tên.
+const GROUP := &"projectiles"
 const WORLD_MASK := 1
+## Đạn bám đất dò xuống dưới mũi chừng này mét; không thấy đất thì là tới mép vực, dừng ở đó.
+const GROUND_REACH := 3.0
 ## Người bắn và kẻ bị nhắm đứng chênh nhau quá chừng này mét thì đạn bay chếch.
 const LEVEL_GAP := 0.2
 ## Cắm trên vách chừng này giây rồi mất.
@@ -20,6 +24,8 @@ const BURST_TIME := 0.6
 @export var bursts := false
 ## Tiếng nổ, phát qua AudioManager.
 @export var burst_sound: AudioStream
+## Hình của đạn chạy sát mặt đất; vùng gây đòn vẫn bay ngang ngực.
+@export var hugs_ground := false
 
 var _attack: AttackData
 var _direction := Vector3.FORWARD
@@ -34,11 +40,14 @@ var _linger_left := 0.0
 @onready var _streak: Node3D = %Streak
 @onready var _stick_sound := get_node_or_null(^"%StickSound") as AudioStreamPlayer3D
 @onready var _burst := get_node_or_null(^"%Burst") as GPUParticles3D
+## Hạt rải lại trên đường bay, còn thấy một lúc sau khi đạn mất; không bắt buộc.
+@onready var _trail := get_node_or_null(^"%Trail") as GPUParticles3D
 
 
 func _ready() -> void:
 	# Bay độc lập với người bắn
 	top_level = true
+	add_to_group(GROUP)
 	_hitbox.hit.connect(_on_hit)
 	stop()
 
@@ -56,11 +65,8 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position += _direction * step
 	_distance_left -= step
-	if _distance_left <= 0.0:
-		if bursts:
-			_explode()
-		else:
-			stop()
+	if _distance_left <= 0.0 or (hugs_ground and not _lay_on_ground()):
+		_finish()
 
 
 ## Bắn từ điểm này theo hướng nằm ngang này. source: người bắn, để tính hướng đẩy lùi và để Phản
@@ -84,11 +90,20 @@ func launch(
 	_streak.visible = true
 	visible = true
 	set_physics_process(true)
+	if hugs_ground:
+		_lay_on_ground()
+	if _trail != null:
+		_trail.restart()
 	_hits_wall(Vector3(source.global_position.x, from.y, source.global_position.z), _tip.global_position)
 
 
 func is_flying() -> bool:
 	return is_physics_processing() and _linger_left <= 0.0
+
+
+## Kẻ đã bắn.
+func shooter() -> Node3D:
+	return _hitbox.source
 
 
 ## Không còn bay, không còn cắm hay nổ: bắn lại được.
@@ -119,6 +134,28 @@ func _hits_wall(from: Vector3, to: Vector3) -> bool:
 	return true
 
 
+## Đặt hình của đạn sát đất dưới mũi. Trả về false khi dưới đó không có đất.
+func _lay_on_ground() -> bool:
+	var from := _tip.global_position
+	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * GROUND_REACH, WORLD_MASK)
+	var ground := get_world_3d().direct_space_state.intersect_ray(query)
+	if ground.is_empty():
+		return false
+	var height := (ground["position"] as Vector3).y
+	for part: Node3D in [_streak, _trail, _burst] as Array[Node3D]:
+		if part != null:
+			part.global_position.y = height
+	return true
+
+
+## Hết đường bay.
+func _finish() -> void:
+	if bursts:
+		_explode()
+	else:
+		stop()
+
+
 ## Cắm lại trên vách.
 func _stick() -> void:
 	_hitbox.end()
@@ -132,6 +169,8 @@ func _explode() -> void:
 	_streak.visible = false
 	_linger_left = BURST_TIME
 	_burst.restart()
+	if _trail != null:
+		_trail.emitting = false
 	if burst_sound != null:
 		AudioManager.play_sfx_3d(burst_sound, global_position)
 
@@ -145,7 +184,5 @@ func stop() -> void:
 
 func _on_hit(hurtbox: Hurtbox, info: DamageInfo) -> void:
 	struck.emit(hurtbox, info)
-	if bursts:
-		_explode()
-	else:
-		stop()
+	if not _attack.pierce:
+		_finish()

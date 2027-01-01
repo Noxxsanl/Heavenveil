@@ -20,6 +20,8 @@ func handle_input(event: InputEvent) -> void:
 		player.buffer.push(&"dodge", player.balance.input_buffer)
 	elif Settings.pressed(event, &"art"):
 		player.press_art(event)
+	elif ArtSelector.has_own_button() and Settings.pressed(event, &"art_2"):
+		player.press_art(event, true)
 	elif Settings.pressed(event, &"cast"):
 		player.press_cast(event)
 	elif Settings.pressed(event, &"interact"):
@@ -39,18 +41,25 @@ func try_act() -> bool:
 			or try_swap() or try_interact())
 
 
-## Có phím Bí Kỹ đang chờ và đủ Linh Lực thì ra Bí Kỹ của vũ khí đang cầm. Linh Lực trừ ngay.
+## Có phím Bí Kỹ đang chờ và đủ Linh Lực thì ra chiêu 1 hoặc chiêu 2 của vũ khí đang cầm. Linh Lực trừ ngay.
 func try_art() -> bool:
-	if not player.buffer.consume(&"art"):
+	var second := player.buffer.consume(&"art_2")
+	if not second and not player.buffer.consume(&"art"):
 		return false
-	if player.art == null:
-		player.refuse(tr("Tay không thì không có Bí Kỹ") if player.loadout.is_bare_handed()
-				else tr("Vũ khí này chưa lắp Bí Kỹ"))
+	var skill := player.loadout.art_2 if second else player.art
+	if skill == null:
+		player.refuse(_no_art_reason(second))
 		return false
-	if not player.mana.try_spend(player.art_cost()):
+	if not player.mana.try_spend(player.art_cost(skill)):
 		return false
-	machine.transition_to(&"Art")
+	machine.transition_to(&"Art", {"art": skill})
 	return true
+
+
+func _no_art_reason(second: bool) -> String:
+	if player.loadout.is_bare_handed():
+		return tr("Tay không thì không có Bí Kỹ")
+	return tr("Vũ khí này chưa lắp chiêu 2") if second else tr("Vũ khí này chưa lắp Bí Kỹ")
 
 
 ## Có phím Pháp đang chờ thì dùng món đang chọn trong vòng chọn: phép thì niệm, đan và pháp bảo thì lấy ra
@@ -73,7 +82,7 @@ func try_cast() -> bool:
 	if not player.mana.has(spell.mana_cost):
 		player.mana.refuse()
 		return false
-	machine.transition_to(&"Cast", {"spell": spell})
+	machine.transition_to(&"Burrow" if spell.effect == &"burrow" else &"Cast", {"spell": spell})
 	return true
 
 

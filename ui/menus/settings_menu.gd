@@ -46,6 +46,8 @@ func _setup() -> void:
 			tr("Tắt thì ẩn bảng gợi ý ở mép phải và tên phím trên các ô ở góc màn hình."))
 	_add_switch("gameplay", "heavy_attack_button", tr("Đòn nặng ở nút riêng"),
 			tr("Bật thì giữ nút Đòn nặng để tụ lực, không phải giữ nút Đánh."))
+	_add_switch("gameplay", "art_2_button", tr("Chiêu 2 ở nút riêng"),
+			tr("Bật thì nhấn nút Chiêu 2 để ra Bí Kỹ thứ hai của vũ khí, không phải giữ nút Bí Kỹ."))
 	_add_choice("gameplay", "radial_toggle", tr("Vòng chọn"), [false, true],
 			[tr("Giữ nút"), tr("Nhấn nút")],
 			tr("Nhấn nút: nhấn Pháp là mở vòng, nhấn lần nữa là dùng món đang trỏ, không phải giữ nút."))

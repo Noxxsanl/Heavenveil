@@ -152,6 +152,8 @@ Mục tiêu 2,5–4 phút ở mức Tu Sĩ. Đo ngày 26/12/2026 bằng người
 | 0,6: vừa | 71% | 2–3 nhát | **2,0 phút** | 107–136 giây | 1–3 | 3–9 |
 | 0,9: giỏi | 89% | 4 nhát | **1,3 phút** | 69–99 giây | 0–1 | 0–4 |
 
+Đo lại ngày 01/01/2027, sau khi thêm Linh Lực (S12A) và bộ đòn mới (S12B), mỗi hàng 3 trận: 2,8 phút, 2,0 phút và 1,1 phút; gục 3–4, 2–3 và 0–1 lần. Gần như cũ, riêng người giỏi nhanh hơn một chút. Từ S12B lượt hở tính bằng thời gian thay cho số nhát.
+
 Vồ cắn và lặn lấy nhiều máu nhất: ở hai hàng đầu, vồ cắn chiếm 29–38% số máu mất, lặn 25–28%.
 
 Chạy lại một trận: `<godot> --headless --path . --fixed-fps 60 --script tests/scenarios/run_scenario.gd -- test_duel 0.6 2.5 5`. Ba số cuối là tay nghề, số nhát trung bình mỗi lượt hở, số ngẫu nhiên.
@@ -168,6 +170,25 @@ Chạy lại một trận: `<godot> --headless --path . --fixed-fps 60 --script 
 
 - Giữ Khí Huyết 5.000 tới khi có người chơi thật: máy không ngập ngừng, không học chiêu dần, nên chỉ cho biết cỡ của con số.
 - Chơi thử ở S6 mà thấy ngắn thì nâng Khí Huyết lên 6.500. Tính theo tỉ lệ thì ba hàng trên thành khoảng 3,9, 2,6 và 1,7 phút.
+
+### 4.4 So các chiêu (S12B, 01/01/2027)
+
+Người chơi máy tay nghề 0,6, mỗi lượt hở đánh lâu bằng 2,5 nhát kiếm, chỉ dùng đúng một chiêu và cứ đủ Linh Lực là ra. Đồ và chỉ số khởi đầu của xuất thân. Mỗi chiêu 2–3 trận, mỗi trận lệch nhau tới một phần tư, nên chỉ đọc được chênh lệch lớn. Đơn vị là giây, càng nhỏ càng mạnh.
+
+| Kiếm Khách | | Võ Phu | | Tăng Nhân | | Đạo Sĩ | |
+|---|---|---|---|---|---|---|---|
+| Chỉ đánh thường | 123 | Chỉ đánh thường | 134 | Chỉ đánh thường | 130 | Chỉ đánh thường | 205 |
+| Nhất Thiểm | 95 | Bá Đao Trảm | 86 | Lạc Nham Côn | 108 | Ngự Kiếm Thuật | 94 |
+| Lưu Vân Kiếm Ý | 103 | Liệt Địa Trảm | 103 | Kim Cang Quyền | 130 | Phục Địa Phù | 134 |
+| Nghịch Triều Kiếm | 113 | Quyển Lãng Đao | 152 | Bát Phương Côn | 192 | Chưởng Tâm Lôi | 158 |
+| Xuất Phong | 137 | | | | | Hỏa Phù | 177 |
+| Huyết Ảnh | 139 | | | | | | |
+
+- Ba bộ đòn ngang nhau khi chỉ đánh thường: 123, 134, 130 giây.
+- Trong mỗi loại vũ khí và trong các phép, chiêu nhanh nhất không nhanh gấp đôi chiêu khác, trừ **Bát Phương Côn**: 192 giây, chậm hơn cả đánh thường. Chiêu này để gạt tên và đẩy đám đông; đánh một con boss thì năm nhát 0,35 quá nhẹ so với gần hai giây múa.
+- Kim Cang Quyền, Quyển Lãng Đao, Xuất Phong, Huyết Ảnh cũng không lợi khi đánh một mục tiêu. Ba chiêu đầu làm ra cho đám đông; máy đo không thấy được phần đó.
+- Đề xuất, chờ bạn chơi thử: Bát Phương Côn từ 0,35 lên 0,5 mỗi nhát.
+- Đo lại một chiêu: thêm ID chiêu và xuất thân vào cuối lệnh, `-- test_duel 0.6 2.5 1 0.5 spl_ngu_kiem_thuat org_dao_si`. Chỉ đánh thường thì ghi `khong`.
 
 ## 5. Bảng tính (S7-08)
 

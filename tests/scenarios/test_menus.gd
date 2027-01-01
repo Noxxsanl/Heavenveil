@@ -169,6 +169,8 @@ func _test_rebind() -> void:
 	check(keys.is_waiting(), "bóp cò nhẹ thì chưa tính")
 	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.9)
 	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	check(focus_name() == "Swap", "cò trái đang dành cho Chiêu 2: hỏi đổi chỗ")
+	await _pad(JOY_BUTTON_A)
 	check(pad_cell.text == "LT", "gán cò trái: %s" % pad_cell.text)
 	await _pad(JOY_BUTTON_A)
 	await _axis(JOY_AXIS_RIGHT_X, 1.0)
@@ -191,10 +193,10 @@ func _test_rest() -> void:
 	player.start_rest("Thử")
 	await ticks(5)
 	check(focus_name() == "StarChartButton", "focus ở Thắp sao: %s" % focus_name())
-	# Tâm Khiếu, Bí Kỹ, Hồ lô rồi tới Rời đi; Đột phá, Tẩy tủy ẩn vì chưa có vật phẩm
-	for i: int in 4:
+	# Tâm Khiếu, Bí Kỹ, Tâm Pháp, Hồ lô rồi tới Rời đi; Đột phá, Tẩy tủy ẩn vì chưa có vật phẩm
+	for i: int in 5:
 		await _pad(JOY_BUTTON_DPAD_DOWN)
-	check(focus_name() == "Leave", "xuống bốn nút là Rời đi: %s" % focus_name())
+	check(focus_name() == "Leave", "xuống năm nút là Rời đi: %s" % focus_name())
 	await _pad(JOY_BUTTON_A)
 	check(await wait_state(["Idle"], 60) >= 0, "tay cầm: A ở nút Rời đi là đứng dậy")
 	player.start_rest("Thử")

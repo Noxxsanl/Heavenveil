@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_ngu_kiem_thuat.tres" id="1_ux3o4"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_ngu_kiem.png" id="2_fw0qo"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_pyxko"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_s80ap"]
+
+[resource]
+script = ExtResource("4_s80ap")
+kind = &"spell"
+element = &"kim"
+attack = ExtResource("1_ux3o4")
+effect = &"orbit"
+magnitude = 0.6
+duration = 12.0
+mana_cost = 35.0
+school = &"dao_thuat"
+base_power = 50.0
+slots = 2
+requirements = Dictionary[StringName, int]({
+&"ngo_tinh": 14
+})
+id = &"spl_ngu_kiem_thuat"
+name = "Ngự Kiếm Thuật"
+description = "Ba thanh kiếm sáng bay quanh người 12 giây, có kẻ địch lại gần thì từng thanh tự lao vào."
+icon = ExtResource("2_fw0qo")

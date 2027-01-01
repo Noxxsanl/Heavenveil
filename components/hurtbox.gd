@@ -8,6 +8,8 @@ extends Area3D
 signal hit_received(info: DamageInfo)
 ## Đòn chạm vào đúng cửa sổ Né Chuẩn: không mất máu (docs/dac-ta/chien-dau.md, mục 6).
 signal perfect_dodged(info: DamageInfo)
+## Đòn chạm vào đúng thế đỡ: không mất máu (docs/dac-ta/cong-phap.md, mục 3).
+signal parried(info: DamageInfo)
 ## Người chơi vừa khóa, hoặc vừa nhả, mục tiêu này.
 signal locked_changed(on: bool)
 
@@ -36,6 +38,8 @@ var damage_taken_mult := 1.0
 var iframes := false
 ## Cửa sổ Né Chuẩn đang mở, do trạng thái Dodge bật; Né Chuẩn một lần là tự đóng.
 var perfect_window := false
+## Đang trong thế đỡ của Nghịch Triều Kiếm, do trạng thái Art bật tắt.
+var parrying := false
 ## Bất tử vì lý do khác: đã chết, Đoạt Mệnh, cảnh truyện, phím F4.
 var invulnerable := false
 ## Đang bị người chơi khóa mục tiêu; Targeting gán.
@@ -52,8 +56,8 @@ func _ready() -> void:
 	add_to_group(GROUP)
 
 
-## Trả về false khi né chuẩn hoặc đang bất tử: đòn chưa tính là trúng. Đòn chớp đỏ thì không né
-## chuẩn được.
+## Trả về false khi né chuẩn hoặc đang bất tử: đòn chưa tính là trúng. Đòn chớp đỏ thì không né chuẩn,
+## không đỡ được.
 func receive(info: DamageInfo) -> bool:
 	if info.attack_id != 0 and info.attack_id == _dodged_attack_id:
 		return false
@@ -64,5 +68,9 @@ func receive(info: DamageInfo) -> bool:
 		return false
 	if iframes or invulnerable:
 		return false
+	if parrying and not info.red:
+		# Với kẻ đánh thì đòn đã trúng: nó dừng bước, tên thì mất
+		parried.emit(info)
+		return true
 	hit_received.emit(info)
 	return true

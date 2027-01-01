@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_lac_nham_con.tres" id="1_lp4og"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_lac_nham.png" id="2_e8cmd"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_4bbdj"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_grnfd"]
+
+[resource]
+script = ExtResource("4_grnfd")
+attack = ExtResource("1_lp4og")
+effect = &"leap"
+magnitude = 8.0
+mana_cost = 24.0
+weapon_types = Array[StringName]([&"con"])
+id = &"art_lac_nham_con"
+name = "Lạc Nham Côn"
+description = "Nhảy tới kẻ địch rồi nện xuống, chấn mọi kẻ quanh chỗ rơi. Trên không thì không trúng đòn."
+icon = ExtResource("2_e8cmd")

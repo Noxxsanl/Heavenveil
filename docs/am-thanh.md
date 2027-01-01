@@ -176,7 +176,9 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_nhat_do`, `sfx_thu_thap` | Nhặt vật phẩm; hái ở điểm thu thập | S10 | 1 mỗi loại | Tạm (27/12/2026) |
 | `sfx_truyen_tong` | Truyền tống giữa hai Linh Đài | S11 | 1 | Tạm (28/12/2026) |
 | `sfx_mo_ruong`, `sfx_mo_cua`, `sfx_keo_co` | Mở rương; mở cửa lối tắt; dựng cờ | S11 | 1 mỗi loại | Tạm (28/12/2026) |
-| `sfx_truyen_tong` | Truyền tống | S11 | 1 | |
+| `sfx_do_don`, `sfx_kiem_khi` | Nghịch Triều Kiếm đỡ được đòn; luồng kiếm khí của Xuất Phong | S12B | 1 mỗi loại | Tạm (01/01/2027) |
+| `sfx_dat_nut` | Liệt Địa Trảm, Lạc Nham Côn | S12B | 1 | Tạm (01/01/2027) |
+| `sfx_ngu_kiem`, `sfx_don_tho` | Gọi kiếm và từng thanh kiếm lao đi; Độn Thổ, chôn Phục Địa Phù | S12B | 1 mỗi loại | Tạm (01/01/2027) |
 
 **Giao diện (S6–S12)**
 
@@ -187,6 +189,7 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `ui_trang_bi`, `ui_vong_chon` | Đổi trang bị; mở vòng chọn (trỏ sang ô khác dùng `ui_di_chuyen`) | S9 | Tạm (27/12/2026) |
 | `ui_mua_ban` | Mua, bán | S10 | Tạm (27/12/2026) |
 | `ui_nhiem_vu_moi`, `ui_nhiem_vu_xong` | Nhiệm vụ mới, cập nhật; hoàn thành | S11 | Tạm (28/12/2026) |
+| `ui_doc_sach` | Đọc sách công pháp | S12B | Tạm (01/01/2027) |
 | `ui_chu_thoai` | Chữ hội thoại hiện ra, cứ vài chữ một tiếng | S11 | Tạm (28/12/2026) |
 
 ## 11. Âm nền và nhạc tới hết Giai đoạn 2

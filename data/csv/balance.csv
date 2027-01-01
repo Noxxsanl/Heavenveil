@@ -24,7 +24,7 @@ perfect_slow_duration,0.5,Chậm trong chừng này (giây thực)
 counter_window,1,Thời gian để tung phản kích sau Né Chuẩn
 stamina_regen,45,Thể Lực hồi mỗi giây
 stamina_regen_delay,0.6,Chờ sau lần tiêu cuối rồi mới hồi
-mana_regen,4,"Linh Lực hồi mỗi giây (sửa sau chơi thử 01/01/2027)"
+mana_regen,4,Linh Lực hồi mỗi giây (sửa sau chơi thử 01/01/2027)
 mana_regen_delay,2,Chờ sau lần tiêu cuối rồi mới hồi
 flask_start,3,Lượt hồ lô lúc đầu (thiết kế)
 flask_cap,10,Lượt hồ lô nhiều nhất (thiết kế)
@@ -114,6 +114,7 @@ bare_scaling,luc_dao:E;than_phap:E,Bậc ăn theo khi đánh tay không
 swap_duration,0.4,Cả động tác đổi vũ khí
 swap_commit_time,0.2,Tới mốc này thì vũ khí mới nằm trong tay; né trước đó thì chưa đổi
 catalyst_mismatch,0.7,"Phép khác hệ với pháp khí, hoặc không đeo pháp khí: công còn chừng này phần (thiết kế)"
+art_hold,0.25,Vũ khí mang hai chiêu: giữ nút Bí Kỹ quá chừng này thì ra chiêu 2
 radial_hold,0.25,Giữ nút Pháp quá chừng này thì mở vòng chọn
 radial_slow,0.2,Tốc độ thời gian khi vòng chọn đang mở
 blind_strike_range,6,Chưởng Tâm Lôi không có ai để nhắm thì đánh xuống trước mặt chừng này mét
@@ -138,3 +139,5 @@ difficulty_enemy_health,pham_nhan:1;tu_si:1;nghich_thien:1.4,Độ khó: Khí Hu
 difficulty_perfect_window,pham_nhan:2;tu_si:1;nghich_thien:1,Độ khó: cửa sổ Né Chuẩn nhân chừng này (thiết kế)
 difficulty_flask_cap,pham_nhan:10;tu_si:10;nghich_thien:6,Độ khó: lượt hồ lô nhiều nhất (thiết kế)
 difficulty_death_loss,pham_nhan:0;tu_si:1;nghich_thien:1,"Độ khó: chết thì rơi chừng này phần Linh Thạch đang mang; 0 là không rơi, Tàn Niệm cũ cũng còn (thiết kế)"
+mine_reach,1.2,Phục Địa Phù: địch tới gần chừng này thì nổ
+mine_arm_time,0.5,Phục Địa Phù: chôn xong chừng này giây mới có tác dụng

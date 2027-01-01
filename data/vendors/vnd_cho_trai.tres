@@ -3,64 +3,84 @@
 [ext_resource type="Script" path="res://data/classes/vendor_entry.gd" id="1_8h4r7"]
 [ext_resource type="Script" path="res://data/classes/vendor_data.gd" id="2_oxvai"]
 
-[sub_resource type="Resource" id="Resource_s8ony"]
+[sub_resource type="Resource" id="Resource_8h4r7"]
 script = ExtResource("1_8h4r7")
 item = &"con_hoi_xuan_dan"
 stock = 5
 restock = &"rest"
 
-[sub_resource type="Resource" id="Resource_baujy"]
+[sub_resource type="Resource" id="Resource_oxvai"]
 script = ExtResource("1_8h4r7")
 item = &"con_tu_linh_dan"
 stock = 5
 restock = &"rest"
 
-[sub_resource type="Resource" id="Resource_4xqcf"]
+[sub_resource type="Resource" id="Resource_s8ony"]
 script = ExtResource("1_8h4r7")
 item = &"mat_cuong_hoa_thach_ha"
 stock = 10
 restock = &"rest"
 
-[sub_resource type="Resource" id="Resource_qowqn"]
+[sub_resource type="Resource" id="Resource_baujy"]
 script = ExtResource("1_8h4r7")
 item = &"mat_linh_chi"
 
-[sub_resource type="Resource" id="Resource_c0ajp"]
+[sub_resource type="Resource" id="Resource_4xqcf"]
 script = ExtResource("1_8h4r7")
 item = &"mat_hac_thiet"
 
-[sub_resource type="Resource" id="Resource_lujsl"]
+[sub_resource type="Resource" id="Resource_qowqn"]
 script = ExtResource("1_8h4r7")
 item = &"spl_phi_tieu_phu"
 price = 1500
 stock = 1
 
-[sub_resource type="Resource" id="Resource_lh4it"]
+[sub_resource type="Resource" id="Resource_c0ajp"]
 script = ExtResource("1_8h4r7")
 item = &"tsm_kim_thiem"
 stock = 1
 
-[sub_resource type="Resource" id="Resource_tcygq"]
+[sub_resource type="Resource" id="Resource_lujsl"]
 script = ExtResource("1_8h4r7")
 item = &"arm_ngu_phu_dau"
 stock = 1
 
-[sub_resource type="Resource" id="Resource_ejkdu"]
+[sub_resource type="Resource" id="Resource_lh4it"]
 script = ExtResource("1_8h4r7")
 item = &"arm_ngu_phu_than"
 stock = 1
 
-[sub_resource type="Resource" id="Resource_s4len"]
+[sub_resource type="Resource" id="Resource_tcygq"]
 script = ExtResource("1_8h4r7")
 item = &"arm_ngu_phu_tay"
 stock = 1
 
-[sub_resource type="Resource" id="Resource_7fwxd"]
+[sub_resource type="Resource" id="Resource_ejkdu"]
 script = ExtResource("1_8h4r7")
 item = &"arm_ngu_phu_chan"
+stock = 1
+
+[sub_resource type="Resource" id="Resource_s4len"]
+script = ExtResource("1_8h4r7")
+item = &"bok_nghich_trieu_kiem"
+stock = 1
+
+[sub_resource type="Resource" id="Resource_7fwxd"]
+script = ExtResource("1_8h4r7")
+item = &"bok_liet_dia_tram"
+stock = 1
+
+[sub_resource type="Resource" id="Resource_38jln"]
+script = ExtResource("1_8h4r7")
+item = &"bok_lac_nham_con"
+stock = 1
+
+[sub_resource type="Resource" id="Resource_ypnjy"]
+script = ExtResource("1_8h4r7")
+item = &"bok_phuc_dia_phu"
 stock = 1
 
 [resource]
 script = ExtResource("2_oxvai")
 id = &"vnd_cho_trai"
-entries = Array[ExtResource("1_8h4r7")]([SubResource("Resource_s8ony"), SubResource("Resource_baujy"), SubResource("Resource_4xqcf"), SubResource("Resource_qowqn"), SubResource("Resource_c0ajp"), SubResource("Resource_lujsl"), SubResource("Resource_lh4it"), SubResource("Resource_tcygq"), SubResource("Resource_ejkdu"), SubResource("Resource_s4len"), SubResource("Resource_7fwxd")])
+entries = Array[ExtResource("1_8h4r7")]([SubResource("Resource_8h4r7"), SubResource("Resource_oxvai"), SubResource("Resource_s8ony"), SubResource("Resource_baujy"), SubResource("Resource_4xqcf"), SubResource("Resource_qowqn"), SubResource("Resource_c0ajp"), SubResource("Resource_lujsl"), SubResource("Resource_lh4it"), SubResource("Resource_tcygq"), SubResource("Resource_ejkdu"), SubResource("Resource_s4len"), SubResource("Resource_7fwxd"), SubResource("Resource_38jln"), SubResource("Resource_ypnjy")])

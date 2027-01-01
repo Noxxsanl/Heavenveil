@@ -24,6 +24,7 @@
 | Drink | Nhấn Hồ lô khi còn lượt | Trước 0,3 giây: Né → Dodge, không mất lượt; hết 0,9 giây → Idle | Mục 9 |
 | Art | Nhấn Bí Kỹ khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc bấm |
 | Cast | Nhấn Pháp khi đủ Linh Lực | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Linh Lực trừ lúc phép bay ra |
+| Burrow | Nhấn Pháp khi đang chọn Độn Thổ (S12B) | Né từ khung `cancel_from_f` → Dodge; hết animation → Idle | Dưới đất thì không nhận đòn; [cong-phap.md](cong-phap.md), mục 4 |
 | SwapWeapon | Nhấn Đổi vũ khí | Trước 0,2 giây (`swap_commit_time`): Né → Dodge, chưa đổi; hết 0,4 giây (`swap_duration`) → Idle | [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 2 |
 | UseItem | Nhấn Pháp khi đang chọn đan, pháp bảo; hoặc chọn Dùng trong túi đồ | Trước 0,3 giây (`item_commit_time`): Né → Dodge, không mất gì; hết 0,8 giây (`item_duration`) → Idle | [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6 |
 | Gather | Tương tác với điểm hái, mỏ (S10) | Trước 0,4 giây (`gather_commit_time`): Né → Dodge, điểm còn nguyên; hết 0,6 giây (`gather_duration`) → Idle |
@@ -94,6 +95,32 @@ Thời gian tính bằng khung hình ở 60 FPS (8 khung ≈ 0,13 giây). "Nối
 | `atk_tay_tu_luc` | 7 | 6 | 27 | — | 13 | 1,50 → 2,00 | 30 → 45 | 7 | 1,9 m | 120° | 1,0 m |
 | `atk_tay_phan_kich` | 5 | 6 | 21 | 11 | 11 | 1,70 | 35 | 8 | 1,9 m | 110° | 1,0 m |
 | `atk_tay_doat_menh` | 12 | 6 | 36 | — | — | 3,50 | — | 12 | 2,4 m | 60° | Như Đoạt Mệnh |
+
+**Bộ đòn đại đao** (S12B-07; nhịp, hệ số, Thế, tầm bạn duyệt 01/01/2027, phần còn lại đề xuất (S12B)). Ba nhát mất 1,70 giây, kiếm là 1,13:
+
+| ID | Khởi động | Hiệu lực | Hồi | Nối đòn từ | Né hủy từ | Hệ số đòn | Thế | Linh Lực hồi | Tầm | Góc | Bước tiến | Đẩy lùi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `atk_dao_1` | 14 | 5 | 20 | 20 | 20 | 1,35 | 20 | 6 | 2,5 m | 150° | 0,5 m | 0,6 m |
+| `atk_dao_2` | 15 | 5 | 22 | 22 | 22 | 1,45 | 24 | 6 | 2,5 m | 170° | 0,5 m | 0,7 m |
+| `atk_dao_3` | 22 | 6 | 32 | — | 32 | 2,10 | 45 | 9 | 2,8 m | 80° | 1,0 m | 1,4 m |
+| `atk_dao_tu_luc` | 12 | 6 | 34 | — | 20 | 2,00 → 3,00 | 50 → 75 | 12 | 3,0 m | 160° | 1,0 m | 1,8 m |
+| `atk_dao_phan_kich` | 8 | 6 | 26 | 15 | 15 | 2,20 | 55 | 14 | 2,7 m | 140° | 1,0 m | 1,2 m |
+| `atk_dao_doat_menh` | 12 | 6 | 36 | — | — | 4,00 | — | 15 | 2,4 m | 60° | Như Đoạt Mệnh | 0 |
+
+Tụ lực bằng đại đao tốn 30 Thể Lực; kiếm, côn, tay không là 25.
+
+**Bộ đòn côn** (S12B-08, như trên). Ba nhát mất 1,23 giây; nhát ba quét tròn:
+
+| ID | Khởi động | Hiệu lực | Hồi | Nối đòn từ | Né hủy từ | Hệ số đòn | Thế | Linh Lực hồi | Tầm | Góc | Bước tiến | Đẩy lùi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `atk_con_1` | 10 | 4 | 16 | 14 | 14 | 0,95 | 14 | 4 | 2,6 m | 160° | 0,35 m | 0,5 m |
+| `atk_con_2` | 9 | 4 | 16 | 13 | 13 | 0,95 | 14 | 4 | 2,6 m | 175° | 0,35 m | 0,5 m |
+| `atk_con_3` | 15 | 8 | 24 | — | 23 | 1,50 | 30 | 7 | 2,6 m | 360° | 0,4 m | 1,3 m |
+| `atk_con_tu_luc` | 9 | 6 | 27 | — | 15 | 1,50 → 2,10 | 45 → 65 | 8 | 3,2 m | 60° | 1,4 m | 2,0 m |
+| `atk_con_phan_kich` | 6 | 6 | 22 | 12 | 12 | 1,70 | 45 | 10 | 2,8 m | 150° | 1,0 m | 1,2 m |
+| `atk_con_doat_menh` | 12 | 6 | 36 | — | — | 4,00 | — | 15 | 2,4 m | 60° | Như Đoạt Mệnh | 0 |
+
+Đoạt Mệnh của mọi bộ đòn giữ 12 / 6 / 36 khung để khớp với động tác của kẻ bị đâm. Song đoản và thương còn dùng bộ đòn kiếm.
 
 **Năm Bí Kỹ mới** (S9, đề xuất; hệ số và Thế theo [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13):
 
@@ -191,6 +218,7 @@ Dòng thời gian một cú né thường:
 - **Hỏa Phù:** khởi động 0,35 giây, đứng yên khi niệm; phù bay thẳng 14 m/giây, tầm 12 m, hệ Hỏa, tốn 15 Linh Lực; tự nhắm trong 12 m (`spell_lock_range`); kẻ bị nhắm đứng cao thấp hơn quá 0,2 m thì phù bay chếch (đề xuất (S11)). Hồi 0,3 giây, né được từ 0,4 giây. Sức mạnh gốc 90 ([trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 13), hệ số đòn 1,3 và Thế 15 (đề xuất), nhân thêm bậc ăn theo của pháp khí ([du-lieu.md](../du-lieu.md), mục 5.5). Chạm gì cũng nổ, mỗi lá bùa chỉ trúng một địch; đứng sát vách mà niệm thì nổ ngay trên vách. Trúng thì khựng hình và rung như đòn kiếm. Niệm xong thì nhắm lại một lần, nên mục tiêu dời chỗ trong lúc niệm vẫn trúng.
 - Bị đánh cắt ngang khi đang niệm thì không mất Linh Lực. Bí Kỹ đã trừ lúc bấm nên bị cắt ngang vẫn mất.
 - Giữ Pháp quá 0,25 giây mở vòng chọn (S9): [trang-bi-va-che-tao.md](trang-bi-va-che-tao.md), mục 6.
+- **Hai chiêu trên một vũ khí, sáu chiêu và ba phép thêm ở S12B:** [cong-phap.md](cong-phap.md), mục 2 đến 4.
 
 ## 11. Nhắm mục tiêu (S4)
 

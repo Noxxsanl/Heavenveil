@@ -12,6 +12,8 @@ extends Resource
 @export var counter_attack: AttackData
 ## Đoạt Mệnh: đòn Đánh khi đứng gần kẻ đang choáng.
 @export var execution_attack: AttackData
+## Động tác giữ lúc tụ lực, chạy vòng lặp.
+@export var charge_animation := &"charge"
 ## Đánh bằng tay thì không có vệt chém.
 @export var has_trail := true
 

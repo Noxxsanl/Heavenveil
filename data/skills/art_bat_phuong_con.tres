@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_bat_phuong_con.tres" id="1_40vdx"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_bat_phuong.png" id="2_3rnw6"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_ayb76"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_mj13q"]
+
+[resource]
+script = ExtResource("4_mj13q")
+attack = ExtResource("1_40vdx")
+effect = &"deflect"
+mana_cost = 20.0
+weapon_types = Array[StringName]([&"con", &"thuong"])
+id = &"art_bat_phuong_con"
+name = "Bát Phương Côn"
+description = "Múa côn năm nhát, gạt tên bay tới trước mặt, đẩy lùi kẻ địch."
+icon = ExtResource("2_3rnw6")

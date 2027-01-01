@@ -3,23 +3,38 @@
 [ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_qguni"]
 [ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_qwo6i"]
 
-[sub_resource type="Resource" id="Resource_hmrh2"]
+[sub_resource type="Resource" id="Resource_qguni"]
 script = ExtResource("1_qguni")
 item = &"mat_cuong_hoa_thach_ha"
 max_count = 2
 
-[sub_resource type="Resource" id="Resource_b4qa2"]
+[sub_resource type="Resource" id="Resource_qwo6i"]
 script = ExtResource("1_qguni")
 item = &"mat_hac_thiet"
 chance = 0.6
 max_count = 2
 
-[sub_resource type="Resource" id="Resource_uxd3y"]
+[sub_resource type="Resource" id="Resource_hmrh2"]
 script = ExtResource("1_qguni")
 item = &"con_hoi_xuan_dan"
 chance = 0.25
 
+[sub_resource type="Resource" id="Resource_b4qa2"]
+script = ExtResource("1_qguni")
+item = &"bok_xuat_phong"
+group = &"sach"
+
+[sub_resource type="Resource" id="Resource_uxd3y"]
+script = ExtResource("1_qguni")
+item = &"bok_quyen_lang_dao"
+group = &"sach"
+
+[sub_resource type="Resource" id="Resource_q6pcx"]
+script = ExtResource("1_qguni")
+item = &"bok_bat_phuong_con"
+group = &"sach"
+
 [resource]
 script = ExtResource("2_qwo6i")
 id = &"loot_thuy_tac_tinh_anh"
-entries = Array[ExtResource("1_qguni")]([SubResource("Resource_hmrh2"), SubResource("Resource_b4qa2"), SubResource("Resource_uxd3y")])
+entries = Array[ExtResource("1_qguni")]([SubResource("Resource_qguni"), SubResource("Resource_qwo6i"), SubResource("Resource_hmrh2"), SubResource("Resource_b4qa2"), SubResource("Resource_uxd3y"), SubResource("Resource_q6pcx")])

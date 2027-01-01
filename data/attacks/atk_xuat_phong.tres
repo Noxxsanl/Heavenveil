@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_xuat_phong_luong.tres" id="1_v6vf2"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_6d8ij"]
+
+[resource]
+script = ExtResource("2_6d8ij")
+id = &"atk_xuat_phong"
+owner = &"kiem"
+animation = &"xuat_phong"
+startup_f = 12
+recovery_f = 16
+cancel_from_f = 16
+motion_value = 0.0
+chain_next = ExtResource("1_v6vf2")

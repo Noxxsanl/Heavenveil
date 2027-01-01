@@ -59,6 +59,7 @@ var _item: ItemData
 @onready var _item_slot: ActionSlot = %ItemSlot
 @onready var _weapon_slot: ActionSlot = %WeaponSlot
 @onready var _art_slot: ActionSlot = %ArtSlot
+@onready var _art_2_slot: ActionSlot = %Art2Slot
 @onready var _load_icon: TextureRect = %LoadIcon
 @onready var _warning: Label = %Warning
 @onready var _buffs: BuffRow = %Buffs
@@ -118,9 +119,11 @@ func _ready() -> void:
 	EventBus.quest_completed.connect(_on_quest_completed)
 	EventBus.reputation_changed.connect(_on_reputation_changed)
 	EventBus.linh_dai_discovered.connect(_on_linh_dai_discovered)
+	EventBus.book_read.connect(_on_book_read)
 	EventBus.game_saved.connect(_on_game_saved)
 	EventBus.save_failed.connect(func(_slot: int) -> void: _add_notice(&"save", tr("Không lưu được game")))
 	player.stats.stats_changed.connect(_show_loadout)
+	_name_keys()
 	_buffs.setup(player.effects)
 	_radial_menu.setup(player)
 	_guide.player = player
@@ -153,7 +156,7 @@ func _process(delta: float) -> void:
 
 
 func _on_settings_changed(section: String, key: String) -> void:
-	if section == Settings.INPUT or key == "button_prompts":
+	if section == Settings.INPUT or key in ["button_prompts", "art_2_button"]:
 		_name_keys()
 
 
@@ -161,6 +164,10 @@ func _on_settings_changed(section: String, key: String) -> void:
 func _name_keys() -> void:
 	for slot: ActionSlot in [_flask_slot, _item_slot, _weapon_slot, _art_slot]:
 		slot.show_key()
+	if ArtSelector.has_own_button():
+		_art_2_slot.show_key()
+	else:
+		_art_2_slot.show_key(tr("Giữ"))
 	_on_target_changed(player.interactor.target)
 
 
@@ -205,6 +212,10 @@ func _show_loadout() -> void:
 	_warning.visible = not warnings.is_empty()
 	_art_slot.show_icon(player.art.icon if player.art != null else null)
 	_art_slot.show_number("%d" % player.art_cost() if player.art != null else "")
+	_art_2_slot.visible = loadout.art_2 != null
+	if loadout.art_2 != null:
+		_art_2_slot.show_icon(loadout.art_2.icon)
+		_art_2_slot.show_number("%d" % player.art_cost(loadout.art_2))
 	_show_selected_item()
 
 
@@ -225,6 +236,7 @@ func _show_selected_item() -> void:
 func _mark_usable() -> void:
 	var current := player.mana.current
 	_art_slot.set_usable(player.art != null and current >= player.art_cost())
+	_art_2_slot.set_usable(current >= player.art_cost(player.loadout.art_2))
 	if _item is SkillData:
 		var spell := _item as SkillData
 		_item_slot.set_usable(
@@ -318,6 +330,11 @@ func _on_reputation_changed(faction_id: StringName, _rank: int) -> void:
 
 func _on_linh_dai_discovered(id: StringName) -> void:
 	_add_notice(&"linh_dai", tr("Đã thắp %s") % tr(GameState.discovered_linh_dai[id]["name"]))
+
+
+func _on_book_read(id: StringName) -> void:
+	var learned := GameState.lesson_of(Database.get_data(id) as BookData)
+	_add_notice(StringName("book:" + id), tr("Đã học %s") % tr(learned.name))
 
 
 func _on_game_saved(_slot: int) -> void:

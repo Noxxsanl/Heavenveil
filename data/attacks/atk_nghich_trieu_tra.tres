@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_li3c7"]
+
+[resource]
+script = ExtResource("1_li3c7")
+id = &"atk_nghich_trieu_tra"
+owner = &"kiem"
+animation = &"nghich_trieu_tra"
+startup_f = 5
+active_f = 6
+recovery_f = 21
+cancel_from_f = 18
+motion_value = 2.2
+poise_damage = 55.0
+hit_range = 2.6
+hit_arc = 130.0
+lunge = 0.8
+knockback = 1.0
+hitstop = 0.1
+shake = 0.35

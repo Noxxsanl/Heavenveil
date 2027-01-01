@@ -10,12 +10,15 @@ var _attack: AttackData
 var _combo_open := false
 # Nút Đánh của chính đòn này vẫn chưa nhả
 var _held := false
+# Đã qua khung vung
+var _swung := false
 
 
 ## msg: "attack" là đòn cần ra, "charge" là phần tụ lực 0..1.
 func enter(msg: Dictionary = {}) -> void:
 	_attack = msg["attack"]
 	_combo_open = false
+	_swung = false
 	_held = (
 			not player.separate_heavy_button and player.combo.has(_attack)
 			and Input.is_action_pressed(&"attack"))
@@ -31,6 +34,9 @@ func physics_update(delta: float) -> void:
 	if _held and _wait_for_release():
 		return
 	var frame := player.action.frame()
+	if not _swung and frame >= _attack.startup_f:
+		_swung = true
+		player.skills.follow_up()
 	if _attack.cancel_from_f > 0 and frame >= _attack.cancel_from_f and try_dodge():
 		return
 	# Đổi vũ khí trong menu giữa combo thì chuỗi đòn đã khác, có thể không còn đòn kế

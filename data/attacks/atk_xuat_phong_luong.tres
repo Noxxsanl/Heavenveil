@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="PackedScene" path="res://combat/kiem_khi.tscn" id="1_uahit"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_u5pbw"]
+
+[resource]
+script = ExtResource("2_u5pbw")
+id = &"atk_xuat_phong_luong"
+owner = &"kiem"
+motion_value = 0.2
+projectile = ExtResource("1_uahit")
+projectile_speed = 16.0
+projectile_range = 5.0

@@ -446,7 +446,7 @@ func die() -> void:
 	if Database.has_data(data.loot_table):
 		var table := Database.get_data(data.loot_table) as LootTableData
 		var item_mult := player.stats.value(&"item_drop_mult") if player != null else 1.0
-		LootDrop.spill(LOOT_DROP, table.roll(LootDrop.rng, item_mult), self)
+		LootDrop.spill(LOOT_DROP, table.roll(LootDrop.rng, item_mult, GameState.loot_rank), self)
 	EventBus.enemy_killed.emit(data.id, data.role)
 
 

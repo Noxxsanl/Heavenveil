@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="InnerArtData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_tich_van.png" id="1_lu2qj"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_ywyht"]
+[ext_resource type="Script" path="res://data/classes/inner_art_data.gd" id="3_idey5"]
+
+[sub_resource type="Resource" id="Resource_t6rxr"]
+script = ExtResource("2_ywyht")
+stat = &"mana_on_hit_mult"
+kind = 1
+value = 1.0
+
+[sub_resource type="Resource" id="Resource_lwyfo"]
+script = ExtResource("2_ywyht")
+stat = &"skill_damage_mult"
+kind = 1
+value = 0.1
+
+[sub_resource type="Resource" id="Resource_gc2w8"]
+script = ExtResource("2_ywyht")
+stat = &"basic_damage_mult"
+kind = 1
+value = -0.15
+
+[resource]
+script = ExtResource("3_idey5")
+modifiers = Array[ExtResource("2_ywyht")]([SubResource("Resource_t6rxr"), SubResource("Resource_lwyfo"), SubResource("Resource_gc2w8")])
+id = &"inn_tich_van"
+name = "Tích Vân"
+description = "Đánh trúng hồi gấp đôi Linh Lực, Bí Kỹ và phép mạnh hơn. Đổi lại, đòn thường yếu đi."
+icon = ExtResource("1_lu2qj")

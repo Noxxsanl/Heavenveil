@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_liet_dia_tram.tres" id="1_63uf0"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_liet_dia.png" id="2_8mw6n"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_q21tl"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_a5ud2"]
+
+[resource]
+script = ExtResource("4_a5ud2")
+attack = ExtResource("1_63uf0")
+mana_cost = 25.0
+weapon_types = Array[StringName]([&"dai_dao"])
+id = &"art_liet_dia_tram"
+name = "Liệt Địa Trảm"
+description = "Bổ xuống đất, vết nứt chạy thẳng 7 m, trúng mọi kẻ trên đường."
+icon = ExtResource("2_8mw6n")

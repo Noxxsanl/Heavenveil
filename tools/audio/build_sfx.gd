@@ -117,6 +117,13 @@ func _write_all() -> void:
 	_report(_chest().save(FOLDER + "sfx_mo_ruong.wav", 0.6), "sfx_mo_ruong")
 	_report(_gate().save(FOLDER + "sfx_mo_cua.wav", 0.65), "sfx_mo_cua")
 	_report(_flag_up().save(FOLDER + "sfx_keo_co.wav", 0.6), "sfx_keo_co")
+	# S12B
+	_report(_read_book().save(FOLDER + "ui_doc_sach.wav", 0.42, 0.0, 0.15), "ui_doc_sach")
+	_report(_parry().save(FOLDER + "sfx_do_don.wav", 0.8, 1.0, 0.1), "sfx_do_don")
+	_report(_sword_qi().save(FOLDER + "sfx_kiem_khi.wav", 0.5, 0.0, 0.05), "sfx_kiem_khi")
+	_report(_ground_split().save(FOLDER + "sfx_dat_nut.wav", 0.85, 1.4, 0.15), "sfx_dat_nut")
+	_report(_flying_sword().save(FOLDER + "sfx_ngu_kiem.wav", 0.5, 0.0, 0.1), "sfx_ngu_kiem")
+	_report(_burrow().save(FOLDER + "sfx_don_tho.wav", 0.6, 0.8, 0.1), "sfx_don_tho")
 	# S6: giao diện
 	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
 	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
@@ -839,6 +846,69 @@ func _fire_burst() -> SoundKit:
 	kit.add_whoosh(0.0, 0.8, Vector3(1300, 900, 240), 1.1, 0.06, 1.0)
 	for crackle: int in 10:
 		kit.add_burst(0.08 + crackle * 0.06, 0.005, 1800.0 + (crackle % 5) * 600.0, 0.9, 0.35)
+	return kit
+
+
+## Đọc sách: lật hai trang giấy rồi ngân một nốt đàn.
+func _read_book() -> SoundKit:
+	var kit := SoundKit.new(1.0, 760)
+	for page: int in 2:
+		kit.add_whoosh(page * 0.17, 0.16, Vector3(1700, 4200, 2600), 0.9, 0.4, 0.8)
+		kit.add_burst(0.13 + page * 0.17, 0.006, 3600.0, 1.0, 0.35)
+	kit.add_pluck(0.36, 587.0, 0.6, 0.45, 0.6)
+	kit.add_pluck(0.44, 880.0, 0.55, 0.4, 0.5)
+	return kit
+
+
+## Thế đỡ của Nghịch Triều Kiếm bắt được đòn: hai lưỡi thép chạm nhau, ngân cao hơn tiếng chém trúng giáp.
+func _parry() -> SoundKit:
+	var kit := SoundKit.new(0.9, 761)
+	var base := 1760.0
+	kit.add_partials(0.0, [
+		Vector3(base, 0.24, 1.0), Vector3(base * 1.48, 0.18, 0.7), Vector3(base * 2.17, 0.12, 0.5),
+		Vector3(base * 3.3, 0.07, 0.35), Vector3(base * 0.5, 0.14, 0.4),
+	], 0.7)
+	kit.add_burst(0.0, 0.005, 6000.0, 0.8, 1.0)
+	kit.add_thump(0.0, 210.0, 80.0, 0.05, 0.7)
+	return kit
+
+
+## Một luồng kiếm khí: gió mỏng vút đi, có ánh thép.
+func _sword_qi() -> SoundKit:
+	var kit := SoundKit.new(0.45, 762)
+	kit.add_whoosh(0.0, 0.34, Vector3(1800, 5200, 2400), 0.35, 0.22, 1.0)
+	kit.add_partials(0.02, [Vector3(2637, 0.09, 0.4), Vector3(3951, 0.06, 0.25)], 0.5)
+	return kit
+
+
+## Liệt Địa Trảm: nện một cú rồi đất nứt chạy ra xa.
+func _ground_split() -> SoundKit:
+	var kit := SoundKit.new(1.0, 763)
+	kit.add_thump(0.0, 190.0, 38.0, 0.16, 1.5)
+	kit.add_burst(0.0, 0.05, 420.0, 1.0, 1.0)
+	kit.add_whoosh(0.04, 0.75, Vector3(240, 520, 160), 1.0, 0.25, 1.0)
+	for chip: int in 11:
+		kit.add_burst(0.05 + chip * 0.05, 0.008, 1100.0 + (chip % 4) * 620.0, 1.0, 0.5 - chip * 0.03)
+	return kit
+
+
+## Ngự Kiếm Thuật: kiếm rời vỏ bay lên, cũng dùng lúc từng thanh lao đi.
+func _flying_sword() -> SoundKit:
+	var kit := SoundKit.new(0.7, 764)
+	kit.add_whoosh(0.0, 0.3, Vector3(1400, 4600, 3000), 0.4, 0.45, 0.8)
+	kit.add_partials(0.05, [
+		Vector3(1975, 0.2, 0.6), Vector3(2960, 0.14, 0.4), Vector3(4430, 0.08, 0.25),
+	], 0.6)
+	return kit
+
+
+## Độn Thổ: đất sụt xuống, sỏi rơi theo. Chôn bùa cũng dùng tiếng này.
+func _burrow() -> SoundKit:
+	var kit := SoundKit.new(0.6, 765)
+	kit.add_thump(0.0, 140.0, 46.0, 0.12, 1.1)
+	kit.add_whoosh(0.0, 0.45, Vector3(700, 380, 180), 1.1, 0.15, 1.0)
+	for pebble: int in 7:
+		kit.add_burst(0.08 + pebble * 0.05, 0.005, 1700.0 + (pebble % 3) * 700.0, 1.0, 0.3)
 	return kit
 
 

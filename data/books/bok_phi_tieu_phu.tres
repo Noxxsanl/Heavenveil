@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_phap_quyen.png" id="1_jrr0l"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_d7gtv"]
+
+[resource]
+script = ExtResource("2_d7gtv")
+teaches = &"spl_phi_tieu_phu"
+id = &"bok_phi_tieu_phu"
+name = "Pháp Quyển: Phi Tiêu Phù"
+icon = ExtResource("1_jrr0l")
+price = 1200

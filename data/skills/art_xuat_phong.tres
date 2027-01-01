@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_xuat_phong.tres" id="1_u7jja"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_xuat_phong.png" id="2_20uyi"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_bj5ph"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_ehrh8"]
+
+[resource]
+script = ExtResource("4_ehrh8")
+attack = ExtResource("1_u7jja")
+effect = &"sword_qi"
+duration = 8.0
+mana_cost = 30.0
+weapon_types = Array[StringName]([&"kiem", &"song_doan"])
+id = &"art_xuat_phong"
+name = "Xuất Phong"
+description = "Trong 8 giây, mỗi nhát đánh thường phóng thêm một luồng kiếm khí bay 5 m."
+icon = ExtResource("2_20uyi")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="InnerArtData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_ban_thach.png" id="1_k5i62"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="2_upyr8"]
+[ext_resource type="Script" path="res://data/classes/inner_art_data.gd" id="3_5175u"]
+
+[sub_resource type="Resource" id="Resource_26bnm"]
+script = ExtResource("2_upyr8")
+stat = &"damage_taken_mult"
+kind = 1
+value = -0.08
+
+[sub_resource type="Resource" id="Resource_un1fn"]
+script = ExtResource("2_upyr8")
+stat = &"dodge_stamina_mult"
+kind = 1
+value = 0.25
+
+[resource]
+script = ExtResource("3_5175u")
+modifiers = Array[ExtResource("2_upyr8")]([SubResource("Resource_26bnm"), SubResource("Resource_un1fn")])
+steady = true
+id = &"inn_ban_thach"
+name = "Bàn Thạch"
+description = "Đang ra đòn thì trúng đòn không bị choáng, trừ đòn chớp đỏ. Đổi lại, né tốn nhiều Thể Lực hơn."
+icon = ExtResource("1_k5i62")

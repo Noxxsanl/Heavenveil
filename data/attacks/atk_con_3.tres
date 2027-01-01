@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_5iumd"]
+
+[resource]
+script = ExtResource("1_5iumd")
+id = &"atk_con_3"
+owner = &"con"
+animation = &"con3"
+startup_f = 15
+active_f = 8
+recovery_f = 24
+cancel_from_f = 23
+motion_value = 1.5
+poise_damage = 30.0
+mana_gain = 7.0
+hit_range = 2.6
+hit_arc = 360.0
+lunge = 0.4
+knockback = 1.3
+hitstop = 0.07
+shake = 0.25

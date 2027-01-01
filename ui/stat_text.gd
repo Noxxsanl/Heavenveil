@@ -38,6 +38,7 @@ const RESISTS: Dictionary[StringName, String] = {
 const MULTIPLIERS: Dictionary[StringName, String] = {
 	&"damage_mult": "Sát thương", &"physical_damage_mult": "Sát thương vật lý",
 	&"counter_damage_mult": "Phản kích", &"poise_damage_mult": "Thế gây ra",
+	&"basic_damage_mult": "Sát thương đòn thường", &"skill_damage_mult": "Sát thương Bí Kỹ, phép",
 	&"damage_taken_mult": "Sát thương nhận vào", &"stamina_regen_mult": "Hồi Thể Lực",
 	&"dodge_stamina_mult": "Thể Lực mỗi lần né", &"dodge_distance_mult": "Quãng né",
 	&"mana_on_hit_mult": "Linh Lực khi đánh trúng", &"art_mana_cost_mult": "Linh Lực của Bí Kỹ",

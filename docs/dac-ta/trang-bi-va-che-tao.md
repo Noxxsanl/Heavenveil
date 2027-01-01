@@ -11,9 +11,9 @@
 - **Gộp chồng:** nguyên liệu, đồ tiêu hao, vật phẩm truyện gộp theo `data_id` và `grade` (đan khác chất lượng là chồng riêng). Vũ khí, giáp, ngọc bội, pháp khí, pháp bảo không gộp: mỗi món một `uid`, vì cấp cường hóa có thể khác nhau.
 - **`uid`:** số nguyên tăng dần, lấy từ `Inventory.next_uid` (được lưu), không dùng thời gian hay số ngẫu nhiên.
 - **Tối đa mỗi chồng:** cột `max_stack`. Tới hết Giai đoạn 2 đặt đủ lớn (99) để không chạm; đầy thì mở chồng mới (S9); phần dư vào kho ở Linh Đài làm ở Giai đoạn 3.
-- **Phân loại** (tab trong màn túi đồ): Vũ khí, Giáp, Ngọc bội, Pháp khí, Pháp bảo, Phép và Bí Kỹ, Tiêu hao, Nguyên liệu, Vật phẩm truyện. Sắp xếp mặc định: loại → phẩm → tên.
+- **Phân loại** (tab trong màn túi đồ): Vũ khí, Giáp, Ngọc bội, Pháp khí, Pháp bảo, Công pháp (sách, Bí Kỹ, phép, tâm pháp; S12B), Tiêu hao, Nguyên liệu, Vật phẩm truyện. Sắp xếp mặc định: loại → phẩm → tên.
 - **API của `GameState`:** `give_item(id, count, props)`, `remove_item(id_or_uid, count)`, `count_of(id)`, `has_item(id, count)`. Thêm và bớt phát `item_collected`, `item_removed`.
-- **Phép và Bí Kỹ** cũng là vật phẩm trong túi (mỗi loại một bản): có trong túi là đã học.
+- **Phép, Bí Kỹ, tâm pháp** cũng là vật phẩm trong túi (mỗi loại một bản): có trong túi là đã học.
 - **Màn Túi Càn Khôn** (S9-07, đề xuất): mở từ menu Tạm dừng. Chín tab, đổi bằng Q, E hoặc LB, RB; lưới 8 cột; bấm một món thì hiện các việc làm được: mặc, cởi, gán vào vòng chọn, dùng. Túi Linh Thạch mở ngay tại chỗ; đan thì menu đóng lại rồi nhân vật uống, vì uống phải tốn động tác.
 
 ## 2. Ô trang bị và đổi vũ khí (S9-02, S9-04)
@@ -64,8 +64,8 @@ Thời lượng, quãng né, khung bất tử của từng kiểu: [chien-dau.md
 
 **Bí Kỹ**
 
-- Mỗi vũ khí lắp 1 Bí Kỹ (`art_id` trên `ItemInstance`); mặc định lấy từ `default_art` của vũ khí.
-- Đổi ở Linh Đài, mục "Bí Kỹ": chọn vũ khí → chọn trong các Bí Kỹ đã học hợp loại vũ khí (cột `weapon_types`, trống là mọi loại).
+- Mỗi vũ khí có hai ô Bí Kỹ (`art_id`, `art_2_id` trên `ItemInstance`) từ S12B: [cong-phap.md](cong-phap.md), mục 2. Ô 1 lúc đầu lấy từ `default_art` của vũ khí, ô 2 trống.
+- Đổi ở Linh Đài, mục "Bí Kỹ": chọn vũ khí → chọn ô 1 hoặc ô 2 → chọn trong các Bí Kỹ đã học hợp loại vũ khí (cột `weapon_types`, trống là mọi loại).
 - Đề xuất: học một lần thì lắp cho bao nhiêu vũ khí cũng được (câu hỏi mở ở mục 15). Bí Kỹ gốc của vũ khí luôn lắp lại được, kể cả khi chưa học (S9).
 - Thần binh (`fixed_art = TRUE`) không đổi được.
 - Nút Bí Kỹ dùng Bí Kỹ của vũ khí **đang cầm** ([chien-dau.md](chien-dau.md), mục 10).
@@ -202,7 +202,7 @@ Từ +0 lên +5 tốn 3.500 Linh Thạch và 11 Cường Hóa Thạch hạ phẩ
 
 Nhập vào bảng tính theo cột ở [du-lieu.md](../du-lieu.md), mục 4. Tất cả là v0.
 
-**10 vũ khí** (bộ chiêu `kiem` cho tất cả tới hết Giai đoạn 2):
+**10 vũ khí** (từ S12B đại đao dùng bộ đòn `dai_dao`, côn dùng `con`; kiếm, song đoản, thương dùng `kiem`):
 
 | ID | Tên | Loại | Phẩm | Công gốc | Nặng | Yêu cầu | Ăn theo | Hệ | Bí Kỹ mặc định | Dùng để thử |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -217,7 +217,7 @@ Nhập vào bảng tính theo cột ở [du-lieu.md](../du-lieu.md), mục 4. T�
 | `wpn_hoang_tho_con` | Hoàng Thổ Côn | `con` | 0 | 115 | 8 | `luc_dao:14` | `luc_dao:D` | `tho` | `art_kim_cang_quyen` | Khắc hệ với Hà Bá |
 | `wpn_truy_hon_thuong` | Truy Hồn Thương | `thuong` | 0 | 105 | 6 | `luc_dao:11;than_phap:11` | `luc_dao:E;than_phap:E` | `vat_ly` | `art_phong_bo` | Loại thương |
 
-**6 Bí Kỹ** (`SkillData`, `kind = art`):
+**6 Bí Kỹ** (`SkillData`, `kind = art`); sáu cái thêm ở S12B nằm trong [cong-phap.md](cong-phap.md), mục 3:
 
 | ID | Tên | Loại vũ khí | Linh Lực | Đòn | Tác dụng |
 |---|---|---|---|---|---|
@@ -228,7 +228,7 @@ Nhập vào bảng tính theo cột ở [du-lieu.md](../du-lieu.md), mục 4. T�
 | `art_phong_bo` | Phong Bộ | (mọi loại) | 10 | `atk_phong_bo` | Lùi nhanh 3 m, bất tử 0,25 giây |
 | `art_luu_van_kiem_y` | Lưu Vân Kiếm Ý | `kiem` | 30 | `atk_luu_van_kiem_y` | 3 luồng kiếm khí bay 8 m, mỗi luồng hệ số 0,8 |
 
-**8 phép** (`SkillData`, `kind = spell`):
+**8 phép** (`SkillData`, `kind = spell`); ba phép thêm ở S12B nằm trong [cong-phap.md](cong-phap.md), mục 4:
 
 | ID | Tên | Hệ | Khiếu | Linh Lực | Sức mạnh gốc | Yêu cầu | Tác dụng |
 |---|---|---|---|---|---|---|---|

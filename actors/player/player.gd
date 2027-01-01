@@ -41,6 +41,7 @@ const HEAL_COLOR := Color(0.55, 0.85, 0.45, 0.55)
 const ITEM_COLOR := Color(0.93, 0.78, 0.4, 0.5)
 const FIRE_CAST_SOUND: AudioStream = preload("res://audio/sfx/sfx_hoa_phu_ban.wav")
 const CAST_SOUND: AudioStream = preload("res://audio/sfx/sfx_niem_chu.wav")
+const PARRY_SOUND: AudioStream = preload("res://audio/sfx/sfx_do_don.wav")
 ## Mỗi cú rung của tay cầm dài chừng này giây.
 const RUMBLE_TIME := 0.16
 ## Bị xô (tiếng gầm của boss) thì trượt đi trong chừng này giây.
@@ -50,6 +51,8 @@ const SQUEEZE_SPEED := 4.0
 ## Dò lối ra khỏi thân địch: tám hướng, xa dần từng nấc này mét, tới chừng này nấc.
 const WAY_OUT_STEP := 0.25
 const WAY_OUT_STEPS := 6
+## Các trạng thái đang ra đòn: Bàn Thạch giữ cho khỏi choáng.
+const STRIKING_STATES: Array[StringName] = [&"Attack", &"Charge", &"Art"]
 const ENEMY_LAYER := 3
 const ENEMY_MASK := 1 << (ENEMY_LAYER - 1)
 
@@ -69,7 +72,7 @@ var counter_attack: AttackData:
 var execution_attack: AttackData:
 	get:
 		return loadout.moveset.execution_attack
-## Bí Kỹ của vũ khí đang cầm; null là không có, hoặc đang tay không.
+## Chiêu 1 của vũ khí đang cầm; null là không có, hoặc đang tay không.
 var art: SkillData:
 	get:
 		return loadout.art
@@ -86,6 +89,8 @@ var separate_heavy_button := false
 var stun_immunity_left := 0.0
 ## Vừa Né Chuẩn: đòn Đánh trong khoảng này thành Phản kích.
 var counter_left := 0.0
+## Đang trụ vững: trúng đòn vẫn mất máu nhưng không choáng. Trạng thái Art bật tắt.
+var steady := false
 ## Bất tử để thử (phím F4). Đổi qua set_invincible().
 var invincible := false
 ## Mặt đất dưới chân làm chạy chậm, né ngắn đi chừng này lần; nước sâu gán (DeepWater).
@@ -116,15 +121,21 @@ var _heal_rate := 0.0
 var _safe_spot_wait := 0.0
 # Phép đang niệm hồi lại chừng này phần sát thương gây ra
 var _lifesteal := 0.0
+# Vũ khí đang cầm ở lần xem trước, để biết vừa đổi sang cái khác
+var _last_weapon: ItemInstance
 
 @onready var model: HumanModel = %Model
 @onready var action: ActionPlayer = %ActionPlayer
 @onready var machine: StateMachine = %StateMachine
 @onready var stats: StatsComponent = %Stats
 @onready var talents: TalentsComponent = %Talents
+@onready var inner: InnerArtComponent = %InnerArt
 @onready var loadout: Loadout = %Loadout
 @onready var effects: EffectsComponent = %Effects
 @onready var skills: SkillUser = %SkillUser
+@onready var orbit: SwordOrbit = %SwordOrbit
+@onready var dirt: DirtVfx = %DirtVfx
+@onready var arts: ArtSelector = %ArtSelector
 @onready var radial: RadialSelector = %RadialSelector
 @onready var health: HealthComponent = %Health
 @onready var stamina: StaminaComponent = %Stamina
@@ -162,6 +173,8 @@ func _ready() -> void:
 	_refill()
 	EventBus.character_changed.connect(_on_character_changed)
 	EventBus.equipment_changed.connect(loadout.refresh)
+	_last_weapon = loadout.instance
+	loadout.changed.connect(_on_loadout_changed)
 	EventBus.linh_dai_rested.connect(_on_linh_dai_rested)
 	EventBus.settings_changed.connect(_on_settings_changed)
 	EventBus.difficulty_changed.connect(func(_difficulty: StringName) -> void: _apply_stats())
@@ -199,10 +212,13 @@ func press_attack(action_name: StringName, event: InputEvent) -> void:
 	buffer.push(action_name, balance.input_buffer)
 
 
-## Vừa nhấn Bí Kỹ. Chuột phải và phím Q đều ngắm theo con trỏ, tay cầm thì theo cần.
-func press_art(event: InputEvent) -> void:
+## Vừa nhấn Bí Kỹ, hoặc nút riêng của chiêu 2. Chuột và bàn phím đều ngắm theo con trỏ, tay cầm thì theo cần.
+func press_art(event: InputEvent, second := false) -> void:
 	_aims_with_mouse = event is InputEventMouseButton or event is InputEventKey
-	buffer.push(&"art", balance.input_buffer)
+	if second:
+		buffer.push(&"art_2", balance.input_buffer)
+	else:
+		arts.press()
 
 
 ## Vừa nhấn Pháp: vòng chọn xem đây là chạm để dùng, hay giữ để mở vòng.
@@ -313,15 +329,22 @@ func brake(delta: float) -> void:
 	move(flat.move_toward(Vector3.ZERO, balance.attack_braking * delta), delta)
 
 
+## Đi ngầm dưới đất: dời thẳng tới chỗ này trong một nhịp, không va chạm với gì.
+func drift(at: Vector3) -> void:
+	global_position = at
+	velocity = Vector3.ZERO
+	targeting.facing = facing
+
+
 ## Sức công của vũ khí đang cầm, hoặc của tay không.
 func attack_power() -> float:
 	return loadout.attack_power()
 
 
-## Linh Lực của Bí Kỹ đang lắp, đã tính Thiên Phú; không có Bí Kỹ thì bằng 0. Làm tròn để số trên HUD đúng
-## bằng số bị trừ.
-func art_cost() -> float:
-	return 0.0 if art == null else roundf(art.mana_cost * stats.value(&"art_mana_cost_mult"))
+## Linh Lực của Bí Kỹ này (mặc định là chiêu 1), đã tính Thiên Phú; không có thì bằng 0. Làm tròn để số trên
+## HUD đúng bằng số bị trừ.
+func art_cost(skill: SkillData = loadout.art) -> float:
+	return 0.0 if skill == null else roundf(skill.mana_cost * stats.value(&"art_mana_cost_mult"))
 
 
 ## Thể Lực mỗi lần né.
@@ -346,7 +369,10 @@ func full_charge_time() -> float:
 func start_attack(attack: AttackData, charge: float) -> void:
 	_hitbox.is_counter = attack == counter_attack
 	_hitbox.element = loadout.element()
-	_hitbox.bonus = loadout.strike_bonus(_hitbox.element, _hitbox.is_counter, true)
+	var kind := Loadout.BASIC if loadout.moveset.attacks().has(attack) else Loadout.SKILL
+	if attack == execution_attack:
+		kind = Loadout.EXECUTION
+	_hitbox.bonus = loadout.strike_bonus(_hitbox.element, kind, _hitbox.is_counter, true)
 	_hitbox.begin(attack, attack_power(), charge)
 	if _hitbox.is_counter:
 		# Mỗi lần Né Chuẩn được một Phản kích
@@ -355,6 +381,14 @@ func start_attack(attack: AttackData, charge: float) -> void:
 	_slash_trail.prepare(attack)
 	# Đoạt Mệnh khớp khung với động tác của kẻ bị đâm nên không nhanh chậm theo vũ khí
 	action.start(attack.animation, 0.05, 1.0 if attack == execution_attack else loadout.attack_speed())
+
+
+## Vừa đỡ được một đòn bằng thế đỡ này, ở chỗ này.
+func feel_parry(stance: AttackData, at: Vector3) -> void:
+	TimeScale.request(&"hitstop", balance.hitstop_scale, stance.hitstop)
+	shaken.emit(stance.shake)
+	hit_flash.flash(PERFECT_DODGE_COLOR)
+	AudioManager.play_sfx_3d(PARRY_SOUND, at)
 
 
 ## Nhát kế của đòn nhiều nhát: trúng lại được kẻ vừa trúng.
@@ -371,7 +405,7 @@ func end_attack() -> void:
 
 
 func start_charge() -> void:
-	action.start(&"charge", 0.1)
+	action.start(loadout.moveset.charge_animation, 0.1)
 	_charge_sound.play()
 
 
@@ -424,7 +458,7 @@ func start_spell(spell: SkillData) -> void:
 	if attack.hit_range > 0.0 and attack.projectile == null:
 		_hitbox.is_counter = false
 		_hitbox.element = spell.element
-		_hitbox.bonus = loadout.strike_bonus(spell.element, false, false)
+		_hitbox.bonus = loadout.strike_bonus(spell.element, Loadout.SKILL, false, false)
 		_hitbox.begin(attack, loadout.spell_power(spell))
 		_slash_trail.enabled = true
 		_slash_trail.prepare(attack)
@@ -515,6 +549,7 @@ func revive() -> void:
 func respawn(at: Vector3, direction: Vector3) -> void:
 	effects.clear()
 	skills.clear_cooldowns()
+	skills.stop_shots()
 	place(at, direction)
 	revive()
 
@@ -543,6 +578,7 @@ func set_invincible(on: bool) -> void:
 func _sync_character() -> void:
 	stats.setup(GameState.attributes)
 	talents.apply(GameState.talents)
+	inner.apply(GameState.inner_art)
 	loadout.refresh()
 	model.wear(Outfit.of(GameState.origin_id, GameState.gender))
 	var palette := Database.get_data(GameState.palette_id) as PaletteData
@@ -596,13 +632,26 @@ func _on_hit_received(info: DamageInfo) -> void:
 	if health.is_dead():
 		effects.clear()
 		machine.transition_to(&"Dead")
-	elif stun_immunity_left <= 0.0:
+	elif stun_immunity_left <= 0.0 and not _stands_firm(info):
 		machine.transition_to(&"Hurt", {"info": info})
+
+
+## Trúng đòn này mà không choáng: đang trụ vững, hoặc tâm pháp giữ cho lúc đang ra đòn.
+func _stands_firm(info: DamageInfo) -> bool:
+	return steady or (STRIKING_STATES.has(machine.current.name) and inner.is_steady_against(info))
+
+
+## Xuất Phong là kiếm khí của thanh kiếm đã ra chiêu: đổi vũ khí thì hết.
+func _on_loadout_changed() -> void:
+	if loadout.instance != _last_weapon:
+		_last_weapon = loadout.instance
+		effects.end(EffectsComponent.SWORD_QI)
 
 
 func _on_perfect_dodged(info: DamageInfo) -> void:
 	counter_left = balance.counter_window
 	_counter_source = info.source
+	inner.reward_dodge()
 	TimeScale.request(
 			&"perfect_dodge", balance.perfect_slow_scale, balance.perfect_slow_duration)
 	hit_flash.flash(PERFECT_DODGE_COLOR)
@@ -733,7 +782,11 @@ func _check_attacks() -> void:
 	for moveset: MovesetData in loadout.movesets:
 		attacks.append_array(moveset.attacks())
 	for id: StringName in Database.ids("art_") + Database.ids("spl_"):
-		attacks.append((Database.get_data(id) as SkillData).attack)
+		var attack := (Database.get_data(id) as SkillData).attack
+		attacks.append(attack)
+		# Đòn đi kèm có động tác riêng, như nhát chém trả
+		if attack.chain_next != null and attack.chain_next.total_f() > 0:
+			attacks.append(attack.chain_next)
 	for attack: AttackData in attacks:
 		# Niệm chú, lùi nhanh thì không có vùng chém để so
 		var strikes := attack.hit_range > 0.0 or attack.projectile != null

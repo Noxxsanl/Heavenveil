@@ -128,8 +128,9 @@ Cột "Cả game" lấy từ [thiet-ke.md](thiet-ke.md), mục "Khối lượng 
 | Trận đột phá | 1 | 1 | 1 | 1 | 0 | 4 |
 | Huynh đệ | 3 | 3 | 3 | 3 | 0 | 12 |
 | Mẫu vũ khí | 10 | 10 | 9 | 8 | 8 | 45 |
-| Bí Kỹ | 6 | 5 | 6 | 4 | 4 | 25 |
-| Phép | 8 | 8 | 10 | 8 | 6 | 40 |
+| Bí Kỹ | 12 | 5 | 6 | 4 | 4 | 31 |
+| Phép | 11 | 8 | 10 | 8 | 6 | 43 |
+| Tâm pháp | 4 | 0 | 0 | 0 | 0 | 4 |
 | Ngọc bội | 6 | 6 | 6 | 6 | 6 | 30 |
 | Bộ giáp | 8 | 5 | 5 | 4 | 3 | 25 |
 | Cổ vật | 8 | 8 | 8 | 8 | 8 | 40 |
@@ -140,7 +141,7 @@ Cột "Cả game" lấy từ [thiet-ke.md](thiet-ke.md), mục "Khối lượng 
 | Chân dung | 9 | 7 | 6 | 5 | 4 | 31 |
 | Thoại (nghìn chữ) | 12 | 28 | 25 | 25 | 20 | 110 |
 
-Hàng Bí Kỹ và Phép của Demo sẽ tăng, và có thêm hàng Tâm pháp, sau khi bạn duyệt danh sách ở S12B-01.
+Hàng Bí Kỹ, Phép, Tâm pháp của Demo đã tính danh sách duyệt ở S12B-01 (QĐ-056): thêm sáu Bí Kỹ, ba phép, bốn tâm pháp so với [thiet-ke.md](thiet-ke.md). Tâm pháp của các Hồi sau chưa có kế hoạch.
 
 15 trận boss cốt truyện gồm: Đao Phủ Thiên Lao, Lạc Sương lần 1, Hà Bá (Demo); Ngục Chủ Thiết Diện, Lạc Sương lần 2, Tri Phủ Huyết Nguyệt (Hồi 2); Lạc Sương lần 3, Tông Chủ và Kiếm Linh (Hồi 3); Huyết Ảnh Ma Tôn, Bia Linh Trấn Tinh (Hồi 4); bốn Thiên tướng, Đạo Tôn (Hồi 5).
 

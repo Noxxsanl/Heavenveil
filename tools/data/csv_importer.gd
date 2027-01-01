@@ -27,6 +27,14 @@ const TABS := {
 		"script": preload("res://data/classes/skill_data.gd"), "prefixes": ["art_", "spl_"],
 		"required": ["name", "kind", "mana_cost", "element"],
 	},
+	"inner_arts": {
+		"script": preload("res://data/classes/inner_art_data.gd"), "prefixes": ["inn_"],
+		"required": ["name", "description"],
+	},
+	"books": {
+		"script": preload("res://data/classes/book_data.gd"), "prefixes": ["bok_"],
+		"required": ["name", "price", "teaches"],
+	},
 	"weapons": {
 		"script": preload("res://data/classes/weapon_data.gd"), "prefixes": ["wpn_"],
 		"required": ["name", "weapon_type", "moveset", "grade", "base_attack", "weight", "element"],
@@ -124,6 +132,7 @@ const HAND_MADE: Array[String] = ["palettes", "quests"]
 ## báo, vì vật phẩm được thêm dần qua các sprint.
 const ID_COLUMNS := {
 	"default_art": "art_", "loot_table": "loot_", "start_equipment": "", "start_items": "", "start_spells": "spl_",
+	"teaches": "",
 	"realm_min": "rlm_", "required_item": "key_", "output": "", "inputs": "mat_", "item": "",
 	"material": "mat_", "ore": "mat_", "core": "mat_",
 }

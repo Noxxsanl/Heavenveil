@@ -14,6 +14,8 @@ const HEAL := &"heal"
 const MANA := &"mana"
 const STEALTH := &"stealth"
 const DEATH_WARD := &"death_ward"
+const SWORD_QI := &"sword_qi"
+const ORBIT := &"orbit"
 
 @export var stats: StatsComponent
 @export var health: HealthComponent
@@ -53,7 +55,7 @@ func apply(
 	if effect == MANA:
 		mana.restore(magnitude)
 		return true
-	if effect not in [BUFF, HEAL, STEALTH, DEATH_WARD]:
+	if effect not in [BUFF, HEAL, STEALTH, DEATH_WARD, SWORD_QI, ORBIT]:
 		return false
 	var running := ActiveEffect.new()
 	running.source = source
@@ -75,6 +77,19 @@ func active() -> Array[ActiveEffect]:
 
 func has(effect: StringName) -> bool:
 	return _find(effect) != null
+
+
+## Món đang cho hiệu ứng này; null là không có.
+func source_of(effect: StringName) -> ItemData:
+	var running := _find(effect)
+	return null if running == null else running.source
+
+
+## Hết ngay hiệu ứng này, nếu đang có.
+func end(effect: StringName) -> void:
+	var running := _find(effect)
+	if running != null:
+		_remove(running.source.id)
 
 
 ## Ẩn thân: kẻ ở xa hơn khoảng này không thấy được.

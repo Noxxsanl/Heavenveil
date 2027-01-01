@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="2_hitbox"]
+[ext_resource type="PackedScene" path="res://art/weapons/phi_kiem.tscn" id="3_blade"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(0.4, 0.8, 0.7)
+
+[sub_resource type="Gradient" id="Gradient_burst"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 0.9, 1, 0.95, 0.78, 0.4, 1, 0.4, 0.26, 0.1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_burst"]
+gradient = SubResource("Gradient_burst")
+
+[sub_resource type="Curve" id="Curve_burst"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_burst"]
+curve = SubResource("Curve_burst")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_burst"]
+scale_curve = SubResource("CurveTexture_burst")
+direction = Vector3(0, 1, 0)
+spread = 180
+initial_velocity_min = 1.5
+initial_velocity_max = 4
+gravity = Vector3(0, -3, 0)
+damping_min = 5
+damping_max = 9
+scale_min = 0.8
+scale_max = 2
+color_ramp = SubResource("GradientTexture1D_burst")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chip"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_chip"]
+material = SubResource("StandardMaterial3D_chip")
+size = Vector2(0.06, 0.06)
+
+[node name="PhiKiem" type="Node3D"]
+script = ExtResource("1_projectile")
+bursts = true
+
+[node name="Streak" parent="." instance=ExtResource("3_blade")]
+unique_name_in_owner = true
+
+[node name="Tip" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+
+[node name="Hitbox" type="Area3D" parent="." node_paths=PackedStringArray("shape_node")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+collision_layer = 8
+collision_mask = 64
+monitorable = false
+script = ExtResource("2_hitbox")
+shape_node = NodePath("CollisionShape3D")
+blocked_by_walls = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("BoxShape3D_hit")
+disabled = true
+
+[node name="Burst" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+emitting = false
+amount = 12
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_burst")
+draw_pass_1 = SubResource("QuadMesh_chip")

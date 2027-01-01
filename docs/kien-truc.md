@@ -31,13 +31,14 @@ res://
 │  ├─ graphics/      # mức đồ họa thap.tres, chuan.tres (GraphicsPreset, mục 16)
 │  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
-│     skills/ affinities/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
+│     skills/ books/ inner_arts/ affinities/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ npcs/ quests/
 ├─ dialogue/         # file .dialogue theo khu vực
 ├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
 │  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019); outfits/: vẻ ngoài của từng xuất thân (Outfit)
 │  ├─ player/        # player.tscn, player.gd, Loadout (đồ đang dùng), SkillUser (phép, pháp bảo),
-│  │                 # RadialSelector (vòng chọn), states/, movesets/ (bộ đòn kiếm, tay không)
+│  │                 # RadialSelector (vòng chọn), ArtSelector (nút Bí Kỹ), SwordOrbit, states/,
+│  │                 # movesets/ (bộ đòn kiếm, đại đao, côn, tay không)
 │  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
 │  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1
 │  └─ npcs/          # Npc: người nói chuyện được; mỗi người một scene kế thừa npc.tscn
@@ -46,7 +47,7 @@ res://
 ├─ components/       # Health, Stamina, Mana, Poise, Stats, Talents, Effects, Hitbox, Hurtbox, HitFlash,
 │                    # StateMachine, Interactable, Interactor, PersistentObject, MapMark…
 ├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
-│                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
+│                    # là phép Hỏa Phù), TalismanMine (bùa chôn), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường), loot_drop/ (đồ rơi),
 │                    # gather_point/ (điểm hái, mỗi loại cây và mỏ một scene), station/ (Lò Rèn, Đan Phòng, sạp hàng);
 │                    # chest/ (rương), shortcut/ (cửa lối tắt), banner/ (cột cờ), signpost/ (biển sang khu khác)
@@ -196,6 +197,7 @@ Chỉ đưa lên `EventBus` những sự kiện mà hệ thống ở xa cần bi
 | `tan_niem_recovered(amount)` | GameState (`recover_tan_niem()`; TanNiem gọi) | `TalentsComponent` (khi nối hook `heal_on_tan_niem`, Giai đoạn 3) | S5 |
 | `character_changed()`: thuộc tính, cảnh giới, Thiên Phú, hoặc cả nhân vật vừa đổi | GameState | Player (lấy lại chỉ số, Thiên Phú, bộ màu) | S8 |
 | `item_collected(item_id, count)`, `item_removed(item_id, count)` | GameState (`give_item()`, `remove_item()`) | HUD (số lượng ở ô Pháp; báo nhặt, `PickupList`), QuestManager | S9 |
+| `book_read(book_id)`: đọc xong một cuốn sách công pháp | GameState (`read_book()`) | HUD (dòng báo) | S12B |
 | `equipment_changed()`: đồ đang mặc, vũ khí đang cầm, Bí Kỹ hoặc Phú Linh của vũ khí | GameState | Player (`Loadout.refresh()`), HUD | S9 |
 | `radial_changed()`: phép trong Tâm Khiếu, món trong tám ô, hoặc ô đang chọn | GameState | HUD | S9 |
 | `level_up(new_level)` | GameState (`raise_attributes()`), sau `character_changed` | HUD (thông báo, tiếng thắp sao) | S8 |
@@ -235,7 +237,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `HealthComponent` | Player, Enemy | Khí Huyết tối đa và hiện tại; `set_maximum()` khi đổi mức tối đa, Stamina và Mana cũng vậy | `changed`, `damaged(info)`, `healed(amount)`, `died` | S3 |
 | `StaminaComponent` | Player | Thể Lực, tốc độ hồi, độ trễ hồi | `changed`, `depleted`, `refused` (muốn tiêu mà thiếu) | S3 |
 | `Hitbox` (Area3D) | Vũ khí, đòn của quái, đạn | `AttackData` đang dùng, `attack_id` | `hit(hurtbox, info)` | S3 |
-| `Hurtbox` (Area3D) | Thân Player, Enemy | Chất liệu (thịt, kim loại…), hệ khắc và kháng, cờ bất tử, cửa sổ Né Chuẩn, đang bị khóa mục tiêu | `hit_received(info)`, `perfect_dodged(info)`, `locked_changed(on)` | S3–S4 |
+| `Hurtbox` (Area3D) | Thân Player, Enemy | Chất liệu (thịt, kim loại…), hệ khắc và kháng, cờ bất tử, cửa sổ Né Chuẩn, đang bị khóa mục tiêu, đang trong thế đỡ (`parrying`) | `hit_received(info)`, `perfect_dodged(info)`, `parried(info)`, `locked_changed(on)` | S3–S4, S12B |
 | `HitFlash` | Player, Enemy | Các mesh cần chớp; màu ánh giữ lâu (F2) | — | S3 |
 | `PoiseComponent` | Enemy; quái thường để Thế tối đa bằng 0 | Thế tối đa, hiện tại, giảm dần; đang choáng còn bao lâu | `changed`, `broken`, `recovered` | S4 |
 | `Targeting` (`combat/`) | Player | Hướng tự nhắm mềm; mục tiêu đang khóa. Mục tiêu là `Hurtbox`, nên vật nào đánh được thì nhắm được | `target_changed(target)` | S4 |
@@ -245,6 +247,9 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `EffectsComponent` | Player | Hiệu ứng có thời hạn từ phép, đan, pháp bảo: buff chỉ số (modifier nguồn `buff:<id>`), hồi dần, ẩn thân, đỡ chết. Dùng lại thì tính lại giờ, không cộng dồn | `changed` | S9 |
 | `Loadout` (`actors/player/`) | Player | Vũ khí, Bí Kỹ, pháp khí, bộ đòn đang dùng, tải trọng; đọc từ `GameState`, trả lời công, tốc độ đánh, sức phép, thiếu yêu cầu gì | `changed` | S9 |
 | `SkillUser` (`actors/player/`) | Player | Bắn đạn, gọi sét của phép và Bí Kỹ; dùng đan, pháp bảo; hồi chiêu; `refusal(món)` nói vì sao chưa dùng được | `struck(target, info)` | S9 |
+| `ArtSelector` (`actors/player/`) | Player | Nút Bí Kỹ: bấm ra chiêu 1, giữ ra chiêu 2, hoặc hai nút riêng; đẩy phím vào bộ đệm | — | S12B |
+| `InnerArtComponent` | Player | Tâm pháp đang vận dụng: modifier nguồn `inner:<id>`; trả lại Thể Lực khi Né Chuẩn, đứng vững khi ra đòn, mất máu thì mạnh lên | — | S12B |
+| `SwordOrbit` (`actors/player/`) | Player | Các thanh kiếm của Ngự Kiếm Thuật: bay quanh người, tự lao vào địch | — | S12B |
 | `RadialSelector` (`actors/player/`) | Player | Nút Pháp: chạm hay giữ; vòng chọn đang mở, ô đang trỏ | `opened`, `closed`, `hovered_changed` | S9 |
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết. Vật bị xóa lúc đang đứng cạnh cũng báo `target_changed(null)` | `target_changed(target)` | S5 |
@@ -278,7 +283,7 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 
 | Nhân vật | Trạng thái |
 |---|---|
-| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Talk, Dead |
+| Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Talk, Dead, Burrow |
 | Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Bound, Return, Dead |
 | Quái tinh anh | Như quái thường, thêm Stagger |
 | Boss | Idle, Roar, Chase, Attack, Recover, Bound, Stagger, Dead |
@@ -427,7 +432,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 | `move_down` | S | Cần trái ↓ | Joypad Axis 1 + | Deadzone 0,2 |
 | `attack` | Chuột trái | X | Joypad Button 2 | Giữ quá 0,35 giây là tụ lực |
 | `dodge` | Space | A | Joypad Button 0 | |
-| `art` | Chuột phải | Y | Joypad Button 3 | Bí Kỹ |
+| `art` | Chuột phải | Y | Joypad Button 3 | Bí Kỹ: bấm ra chiêu 1, giữ quá 0,25 giây ra chiêu 2 (S12B) |
 | `cast` | Q | B | Joypad Button 1 | Giữ quá 0,25 giây mở vòng chọn |
 | `flask` | R | LB | Joypad Button 9 | |
 | `interact` | E | RB | Joypad Button 10 | |
@@ -436,6 +441,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 | `ui_tab_prev`, `ui_tab_next` | Q; E | LB; RB | Joypad Button 9; 10 | Đổi tab trong Túi Càn Khôn (S9), không đổi được phím |
 | `pause` | Esc | Start / Menu | Joypad Button 6 | |
 | `heavy_attack` | F | RT | Joypad Axis 5 + | Chỉ dùng khi bật trợ năng "đòn nặng ở nút riêng" |
+| `art_2` | C | LT | Joypad Axis 4 + | Chỉ dùng khi bật trợ năng "chiêu 2 ở nút riêng" (S12B) |
 | `ui_accept`, `ui_cancel` | Enter, Space; Esc | A; B | Joypad Button 0; 1 | Xác nhận, quay lại trong menu. Hành động có sẵn của Godot nhưng mặc định không có nút tay cầm, nên dự án khai lại (S6) |
 | `aim_left`, `aim_right`, `aim_up`, `aim_down` | — (dùng vị trí con trỏ chuột) | Cần phải | Joypad Axis 2, 3 | Đổi mục tiêu khi khóa (S4), chọn ô vòng chọn (S9); deadzone 0,5 |
 

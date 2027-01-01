@@ -34,8 +34,8 @@ func run() -> void:
 func _check_unmet() -> void:
 	print("Kiếm Khách cầm Khai Sơn Đao: thiếu Lực Đạo 16")
 	GameState.reset()
-	var normal := await _swing_time()
 	wear(&"weapon_1", &"wpn_khai_son_dao")
+	var normal := player.combo[0].total_f() / 60.0
 	check(near(player.attack_power(), 78.0, 0.01), "công 130 × 0,6 = %.1f" % player.attack_power())
 	check(player.loadout.missing() == ([&"luc_dao"] as Array[StringName]), "báo thiếu Lực Đạo")
 	var slow := await _swing_time()
@@ -44,7 +44,7 @@ func _check_unmet() -> void:
 	var hits := _hits_on(target)
 	await tap(&"attack")
 	await wait_state(["Idle"])
-	check(hits.size() == 1 and near(hits[0].amount, DamageCalculator.after_defense(78.0, target.data.defense), 0.01), "đòn thật mất %.1f" % hits[0].amount)
+	check(hits.size() == 1 and near(hits[0].amount, DamageCalculator.after_defense(78.0 * player.combo[0].motion_value, target.data.defense), 0.01), "đòn thật mất %.1f" % hits[0].amount)
 	await clear_enemies()
 	GameState.set_attribute(&"luc_dao", 16)
 	check(player.loadout.missing().is_empty() and player.attack_power() > 130.0, "đủ Lực Đạo: công %.1f" % player.attack_power())

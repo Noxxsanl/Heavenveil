@@ -127,15 +127,15 @@ Trên Windows, `user://` là `%APPDATA%\Heavenveil\` nhờ cài đặt Custom Us
 - Không bao giờ xóa hàm chuyển đổi cũ. Mỗi phiên bản save giữ một file mẫu trong `tests/fixtures/save_v<N>.json`; test tự động tải từng file mẫu, chuyển lên bản mới nhất rồi kiểm tra ([kiem-thu.md](../kiem-thu.md), mục 2).
 - Save mới hơn game (người chơi mở bằng bản cũ hơn) thì từ chối tải, báo cần cập nhật game. Xóa hay ghi đè ô đó thì file chỉ bị đổi tên thành `.corruptM`, vì nhân vật bên trong vẫn còn nguyên vẹn.
 
-Hàm chuyển đổi khai trong bảng `SaveManager.MIGRATIONS` (số bản → tên hàm nhận và trả về từ điển). Bản 1 chưa có hàm nào. Khi có bản 2:
+Hàm chuyển đổi khai trong bảng `SaveManager.MIGRATIONS` (số bản → tên hàm nhận và trả về từ điển). Đang ở bản 2 (S12B): mỗi vũ khí có thêm `art_2`, nhân vật có thêm `inner_art`; `_add_second_art()` cho cả hai để trống. Hàm của bản sau viết như ví dụ này:
 
 ```gdscript
-const SAVE_VERSION := 2
-const MIGRATIONS: Dictionary[int, StringName] = {1: &"_migrate_1_to_2"}
+const SAVE_VERSION := 3
+const MIGRATIONS: Dictionary[int, StringName] = {1: &"_add_second_art", 2: &"_split_bank"}
 
 
-# Ví dụ: bản 2 tách Linh Thạch đang mang khỏi Linh Thạch gửi Tiền Trang (Giai đoạn 4a)
-func _migrate_1_to_2(data: Dictionary) -> Dictionary:
+# Ví dụ: bản 3 tách Linh Thạch đang mang khỏi Linh Thạch gửi Tiền Trang (Giai đoạn 4a)
+func _split_bank(data: Dictionary) -> Dictionary:
 	var player: Dictionary = data["player"]
 	player["linh_thach_carried"] = player.get("linh_thach", 0)
 	player["linh_thach_bank"] = 0
@@ -160,10 +160,11 @@ func _migrate_1_to_2(data: Dictionary) -> Dictionary:
 | `gameplay` | `button_prompts` | đúng / sai | đúng |
 | `gameplay` | `heavy_attack_button` | đúng / sai | sai |
 | `gameplay` | `radial_toggle` | đúng / sai | sai |
+| `gameplay` | `art_2_button` | đúng / sai | sai |
 | `gameplay` | `language` | `vi` | `vi` |
 | `input` | tên hành động | danh sách phím (dạng từ điển, xem dưới) | không có khóa = phím mặc định |
 
-- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`; `radial_toggle` làm ở S9; `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `language` làm ở S12. `language` chỉ có một giá trị nên chưa có dòng nào trong menu.
+- **Đã làm ở S6:** năm âm lượng, `preset`, `window_mode`, `screen_shake`, `heavy_attack_button` và mục `input`; `radial_toggle` làm ở S9; `art_2_button` (chiêu 2 ở nút riêng) làm ở S12B; `vsync`, `show_fps`, `game_speed`, `controller_rumble`, `button_prompts`, `language` làm ở S12. `language` chỉ có một giá trị nên chưa có dòng nào trong menu.
 - **Màn Cài đặt** chia hai cột: trái là âm thanh và hình ảnh, phải là lối chơi. Dòng Độ khó chỉ hiện khi đang chơi một nhân vật.
 - `show_fps` hiện số FPS ở góc phải trên. `button_prompts` tắt thì HUD bỏ chữ nhắc phím ở các ô hành động và dòng gợi ý điều khiển; chữ nhắc cạnh vật ("Nói chuyện", "Mở") vẫn còn vì đó là nội dung, không phải gợi ý.
 - `window_mode` là `windowed` thì cửa sổ bằng 85% màn hình, đặt ở giữa. Chạy bản build với `-- --windowed` thì giữ nguyên cửa sổ, để thử và đo FPS; chạy từ Godot cũng vậy.

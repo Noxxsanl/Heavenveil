@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_quyen_lang_dao.tres" id="1_7vtbs"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_quyen_lang.png" id="2_xyg73"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_o2s8r"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_xgjr6"]
+
+[resource]
+script = ExtResource("4_xgjr6")
+attack = ExtResource("1_7vtbs")
+effect = &"whirl"
+magnitude = 0.5
+mana_cost = 30.0
+weapon_types = Array[StringName]([&"dai_dao"])
+id = &"art_quyen_lang_dao"
+name = "Quyển Lãng Đao"
+description = "Xoay bốn vòng đao, vừa quay vừa đi được, trúng đòn không bị choáng."
+icon = ExtResource("2_xyg73")

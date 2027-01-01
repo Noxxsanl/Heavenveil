@@ -75,8 +75,8 @@ func _test_settings_in_game() -> void:
 			break
 		seen.append((at.get_parent().get_child(0) as Label).text)
 		await _pad(JOY_BUTTON_DPAD_DOWN)
-	check(seen.size() == 16 and seen[8] == "Hiện FPS" and seen[9] == "Độ khó", "đi xuống qua đủ %d ô: %s" % [seen.size(), ", ".join(seen)])
-	for i: int in 7:
+	check(seen.size() == 17 and seen[8] == "Hiện FPS" and seen[9] == "Độ khó", "đi xuống qua đủ %d ô: %s" % [seen.size(), ", ".join(seen)])
+	for i: int in 8:
 		await _pad(JOY_BUTTON_DPAD_UP)
 	var choice := root.gui_get_focus_owner() as ChoiceButton
 	check(choice != null and choice.text.contains("Nghịch Thiên"), "đi ngược lên: %s" % (choice.text if choice != null else "?"))

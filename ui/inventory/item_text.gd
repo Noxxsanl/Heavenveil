@@ -5,7 +5,7 @@ class_name ItemText
 ## Loại trong túi (Inventory.CATEGORIES) → tên tab.
 const CATEGORIES: Dictionary[StringName, String] = {
 	&"weapon": "Vũ khí", &"armor": "Giáp", &"talisman": "Ngọc bội", &"catalyst": "Pháp khí",
-	&"tool": "Pháp bảo", &"skill": "Phép, Bí Kỹ", &"consumable": "Tiêu hao",
+	&"tool": "Pháp bảo", &"skill": "Công pháp", &"consumable": "Tiêu hao",
 	&"material": "Nguyên liệu", &"key": "Vật phẩm truyện",
 }
 const CATEGORY_ICONS: Dictionary[StringName, Texture2D] = {
@@ -34,6 +34,10 @@ const SCHOOLS: Dictionary[StringName, String] = {
 const GRADES: Array[String] = ["Phàm", "Linh", "Huyền", "Địa", "Thiên", "Tiên"]
 ## Chất lượng của đan, là phẩm của chồng đan đó.
 const QUALITIES: Array[String] = ["Hạ phẩm", "Trung phẩm", "Thượng phẩm"]
+## Loại sách theo tiền tố của thứ nó dạy.
+const BOOK_KINDS: Dictionary[String, String] = {
+	"art_": "Võ Phổ", "spl_": "Pháp Quyển", "inn_": "Tâm Quyết",
+}
 ## Kiểu né theo tải trọng (StatScaling.LOAD_KINDS).
 const LOADS: Dictionary[StringName, String] = {
 	&"nhanh": "Né nhanh", &"thuong": "Né thường", &"nang": "Né nặng", &"qua_tai": "Quá tải",
@@ -82,6 +86,10 @@ static func kind(item: ItemData, grade: int) -> String:
 		parts.append(_tr("Bí Kỹ") if skill.kind == &"art" else _tr("Phép"))
 		if skill.school != &"":
 			parts.append(_tr(SCHOOLS[skill.school]))
+	elif item is BookData:
+		parts.append(_tr(BOOK_KINDS[(item as BookData).teaches.left(4)]))
+	elif item is InnerArtData:
+		parts.append(_tr("Tâm pháp"))
 	else:
 		parts.append(_tr(CATEGORIES[Inventory.category_of(item)]))
 	if item is WeaponData or item is ArmorData or item is CatalystData or grade > 0 or (
@@ -96,6 +104,14 @@ static func rank(item: ItemInstance) -> String:
 	if item.grade == 0:
 		return ""
 	return _tr(QUALITIES[item.grade] if item.data() is ConsumableData else GRADES[item.grade])
+
+
+## Mô tả của món này; sách để trống mô tả thì là mô tả của thứ nó dạy.
+static func description(item: ItemData) -> String:
+	var book := item as BookData
+	if book != null and book.description == "" and GameState.lesson_of(book) != null:
+		return _tr(GameState.lesson_of(book).description)
+	return _tr(item.description)
 
 
 ## Ghép các phần có chữ thành một dòng.
@@ -123,6 +139,10 @@ static func facts(data: ItemData, item: ItemInstance, player: Player, quality :=
 		_add_requirements(result, catalyst.requirements, player)
 	elif data is SkillData:
 		_skill_facts(result, data as SkillData, player)
+	elif data is BookData:
+		_book_facts(result, data as BookData, player)
+	elif data is InnerArtData:
+		_inner_facts(result, data as InnerArtData)
 	elif data is ToolData:
 		_add(result, "Hồi chiêu", _tr("%s giây") % StatText.decimal((data as ToolData).cooldown))
 	elif data is ConsumableData:
@@ -184,11 +204,15 @@ static func _weapon_facts(
 	if affinity != null:
 		_add(result, "Phú Linh", _tr(affinity.name))
 	var art: SkillData = null
+	var second: SkillData = null
 	if item != null:
 		art = item.art()
+		second = item.art_2()
 	elif weapon.default_art != &"":
 		art = Database.get_data(weapon.default_art) as SkillData
 	_add(result, "Bí Kỹ", _tr("Không có") if art == null else _tr(art.name))
+	if second != null:
+		_add(result, "Bí Kỹ, ô 2", _tr(second.name))
 
 
 static func _consumable_facts(result: Array[Fact], item: ConsumableData, quality: int) -> void:
@@ -200,13 +224,42 @@ static func _consumable_facts(result: Array[Fact], item: ConsumableData, quality
 			_add(result, "Hồi Linh Lực", StatText.decimal(item.magnitude * strength))
 		&"linh_thach":
 			_add(result, "Linh Thạch", StatText.number(roundi(item.magnitude * strength)))
-	for modifier: StatModifier in item.modifiers_at(strength):
+	_add_modifiers(result, item.modifiers_at(strength))
+	if item.duration > 0.0:
+		_add(result, "Trong", _tr("%s giây") % StatText.decimal(item.duration))
+
+
+## Sách: đã học chưa, rồi tới số liệu của thứ nó dạy.
+static func _book_facts(result: Array[Fact], book: BookData, player: Player) -> void:
+	var lesson := GameState.lesson_of(book)
+	if lesson == null:
+		return
+	if GameState.has_item(lesson.id):
+		_add(result, "Trạng thái", _tr("Đã học"))
+	if lesson is SkillData:
+		_skill_facts(result, lesson as SkillData, player)
+	elif lesson is InnerArtData:
+		_inner_facts(result, lesson as InnerArtData)
+
+
+static func _inner_facts(result: Array[Fact], inner: InnerArtData) -> void:
+	if inner.dodge_stamina > 0.0:
+		_add(result, "Thể Lực mỗi lần Né Chuẩn", "+" + StatText.decimal(inner.dodge_stamina))
+	if inner.dodge_mana > 0.0:
+		_add(result, "Linh Lực mỗi lần Né Chuẩn", "+" + StatText.decimal(inner.dodge_mana))
+	if inner.steady:
+		_add(result, "Đang ra đòn", _tr("Không bị choáng"))
+	if inner.rage > 0.0:
+		_add(result, "Sát thương khi cạn Khí Huyết", _tr("tới +%s") % StatText.percent(inner.rage))
+	_add_modifiers(result, inner.modifiers)
+
+
+static func _add_modifiers(result: Array[Fact], modifiers: Array[StatModifier]) -> void:
+	for modifier: StatModifier in modifiers:
 		var is_part := modifier.kind == StatModifier.Kind.PERCENT or StatText.RESISTS.has(modifier.stat)
 		_add(result, StatText.title_of(modifier.stat), "%s%s" % [
 				"+" if modifier.value > 0.0 else "",
 				StatText.percent(modifier.value) if is_part else StatText.decimal(modifier.value)])
-	if item.duration > 0.0:
-		_add(result, "Trong", _tr("%s giây") % StatText.decimal(item.duration))
 
 
 static func _skill_facts(result: Array[Fact], skill: SkillData, player: Player) -> void:

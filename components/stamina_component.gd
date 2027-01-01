@@ -53,6 +53,10 @@ func try_spend(amount: float) -> bool:
 	return true
 
 
+func restore(amount: float) -> void:
+	_set_current(current + amount)
+
+
 func has(amount: float) -> bool:
 	return current >= amount
 

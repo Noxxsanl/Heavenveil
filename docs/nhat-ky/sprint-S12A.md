@@ -114,4 +114,4 @@ Chưa làm, đã biết:
 - Ngày 01/01/2027: S12A-01 đến S12A-05 xong, "Chờ test", đã commit và push lên `main`. Bối cảnh cho phiên sau: [context.md](../context.md).
 - Việc kế tiếp của bạn: mục 3 ở trên.
 - Phiên sau của trợ lý: S12B-01, soạn danh sách sách công pháp, chiêu, phép, tâm pháp (tên, tác dụng, con số, nhặt ở đâu), **gửi bạn duyệt rồi mới viết code**.
-- Lệnh `sprint S12B` chưa chạy được: `context.gd` chưa đọc kế hoạch mới và chưa hiểu mã có chữ. Tới khi sửa, mở mục S12B trong `docs/sprint-gd3-gd4.md` bằng cách dò tiêu đề `### S12B`.
+- Mở phiên sau bằng lệnh `sprint S12B`: `context.gd` đã đọc được kế hoạch mới và mã có chữ (sửa sau commit đợt 1, vào cùng commit của S12B).

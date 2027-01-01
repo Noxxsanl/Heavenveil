@@ -5,6 +5,9 @@ loot_thuy_tac,con_hoi_xuan_dan,0.05,1,1,
 loot_thuy_tac_tinh_anh,mat_cuong_hoa_thach_ha,1,1,2,
 loot_thuy_tac_tinh_anh,mat_hac_thiet,0.6,1,2,
 loot_thuy_tac_tinh_anh,con_hoi_xuan_dan,0.25,1,1,
+loot_thuy_tac_tinh_anh,bok_xuat_phong,1,1,1,sach
+loot_thuy_tac_tinh_anh,bok_quyen_lang_dao,1,1,1,sach
+loot_thuy_tac_tinh_anh,bok_bat_phuong_con,1,1,1,sach
 loot_linh_chap_phap,mat_cuong_hoa_thach_ha,0.2,1,1,
 loot_linh_chap_phap,arm_chap_phap_dau,0.03,1,1,giap
 loot_linh_chap_phap,arm_chap_phap_than,0.02,1,1,giap
@@ -12,9 +15,12 @@ loot_linh_chap_phap,arm_chap_phap_tay,0.03,1,1,giap
 loot_linh_chap_phap,arm_chap_phap_chan,0.03,1,1,giap
 loot_thuy_quy,mat_yeu_dan_ha,0.5,1,1,
 loot_thuy_quy,mat_cuong_hoa_thach_ha,1,1,2,
+loot_thuy_quy,bok_nhien_huyet,1,1,1,
 loot_ha_ba,key_tinh_hach_ha_ba,1,1,1,
 loot_ha_ba,mat_tinh_thiet,1,3,3,
 loot_ha_ba,mat_yeu_dan_ha,1,1,1,
+loot_ha_ba,bok_tuy_phong,1,1,1,
+loot_ha_ba,bok_ngu_kiem_thuat,1,1,1,
 loot_gather_mo_sat,mat_hac_thiet,1,1,2,
 loot_gather_mo_sat,mat_cuong_hoa_thach_ha,0.25,1,1,
 loot_gather_linh_chi,mat_linh_chi,1,1,2,

@@ -80,7 +80,7 @@ const FRAMES_PER_SECOND := 60.0
 ## Boss dùng chiêu này ở những phase nào; bỏ trống là phase nào cũng dùng.
 @export var phase: Array[int] = []
 ## Đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo
-## thì để weight bằng 0 cho khỏi bị bốc riêng.
+## thì để weight bằng 0 cho khỏi bị bốc riêng. Của người chơi: đòn đi kèm Bí Kỹ, như nhát chém trả của thế đỡ.
 @export var chain_next: AttackData
 
 @export_group("Đạn")
@@ -93,6 +93,8 @@ const FRAMES_PER_SECOND := 60.0
 ## Bắn ra chừng này viên một lúc, xòe đều trong góc này.
 @export_range(1, 9, 1) var projectile_count := 1
 @export_range(0.0, 180.0, 1.0, "suffix:°") var projectile_spread := 0.0
+## Đạn xuyên qua người, trúng mỗi kẻ một lần rồi bay tiếp; chỉ dừng khi chạm vách hoặc hết quãng.
+@export var pierce := false
 
 
 ## Tổng số khung của đòn.

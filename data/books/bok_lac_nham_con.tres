@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BookData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_vo_pho.png" id="1_yf1f0"]
+[ext_resource type="Script" path="res://data/classes/book_data.gd" id="2_a04bm"]
+
+[resource]
+script = ExtResource("2_a04bm")
+teaches = &"art_lac_nham_con"
+id = &"bok_lac_nham_con"
+name = "Võ Phổ: Lạc Nham Côn"
+icon = ExtResource("1_yf1f0")
+price = 900

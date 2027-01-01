@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/star_glow.gdshader" id="3_glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blade"]
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.96, 0.95, 0.78, 1)
+shader_parameter/intensity = 1.9
+shader_parameter/pulse_rate = 0
+shader_parameter/pulse_depth = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aura"]
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/color = Color(0.93, 0.74, 0.34, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/pulse_rate = 6
+shader_parameter/pulse_depth = 0.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_tip"]
+size = Vector3(0.09, 0.16, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+size = Vector3(0.09, 0.5, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_guard"]
+size = Vector3(0.22, 0.05, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hilt"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[node name="PhiKiem" type="Node3D"]
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.1)
+material_override = SubResource("ShaderMaterial_blade")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Point" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.43)
+material_override = SubResource("ShaderMaterial_blade")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_tip")
+
+[node name="Guard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.16)
+material_override = SubResource("ShaderMaterial_aura")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_guard")
+
+[node name="Hilt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.27)
+material_override = SubResource("ShaderMaterial_aura")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_hilt")

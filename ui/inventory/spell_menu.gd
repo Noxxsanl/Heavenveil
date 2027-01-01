@@ -29,7 +29,7 @@ func open() -> void:
 		child.queue_free()
 	for item: ItemInstance in GameState.inventory.sorted(&"skill"):
 		var spell := item.data() as SkillData
-		if spell.kind != &"spell":
+		if spell == null or spell.kind != &"spell":
 			continue
 		var row := ItemRow.new()
 		row.focus_entered.connect(_on_row_focused.bind(spell))

@@ -138,7 +138,7 @@ func _check_import_twice() -> void:
 	var loot := _load("loot/loot_linh_chap_phap.tres") as LootTableData
 	check(loot.entries.size() == 5 and loot.entries[4].group == &"giap" and is_equal_approx(loot.entries[2].chance, 0.02),
 			"các dòng chung ID gộp thành một bảng rơi đồ, đúng thứ tự")
-	check((_load("vendors/vnd_cho_trai.tres") as VendorData).entries.size() == 11, "người bán cũng vậy")
+	check((_load("vendors/vnd_cho_trai.tres") as VendorData).entries.size() == 15, "người bán cũng vậy")
 	var balance := _load("balance.tres") as BalanceConfig
 	check(balance.enhance_linh_thach.size() == 15 and balance.enhance_linh_thach[4] == 1500
 			and balance.grade_core[0] == &"mat_yeu_dan_ha", "bảng giá rèn vào BalanceConfig")

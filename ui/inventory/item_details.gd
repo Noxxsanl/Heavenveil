@@ -73,7 +73,7 @@ func _show(data: ItemData, item: ItemInstance, title: String, grade: int) -> voi
 	_icon.texture = data.icon
 	_name_label.text = title
 	_kind.text = ItemText.kind(data, grade)
-	_describe(tr(data.description))
+	_describe(ItemText.description(data))
 	_list(ItemText.facts(data, item, player, grade))
 
 

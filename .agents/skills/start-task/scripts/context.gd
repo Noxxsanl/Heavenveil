@@ -5,18 +5,20 @@ extends SceneTree
 ## Chạy từ thư mục gốc dự án:
 ##   <Godot ..._console.exe> --headless --no-header --path . --script .agents/skills/start-task/scripts/context.gd -- <lệnh>
 ## Lệnh:
-##   sprint S5                  docs/context.md, tiến độ và bàn giao, kế hoạch, chỗ bị thay, câu hỏi còn mở
+##   sprint S5                  docs/context.md, tiến độ và bàn giao, kế hoạch, chỗ bị thay, câu hỏi còn mở;
+##                              mã có chữ cũng được: S12B
 ##   spec S5                    các mục đặc tả của sprint, theo docs/README.md, mục 3
 ##   doc kien-truc 4-5,8        các mục 4, 5, 8 của docs/kien-truc.md; bỏ số mục thì in mục lục
 ##   code                       mỗi script một dòng: đường dẫn, lớp, việc nó làm
 ##   code actors/enemies combat signal, @export, biến và hàm công khai của script có đường dẫn chứa các chuỗi đó
 ## Thoát 0 khi in được, 1 khi lệnh sai hoặc không tìm thấy.
 
-const PLAN := "res://docs/sprint-gd0-gd2.md"
+const PLANS: Array[String] = ["res://docs/sprint-gd0-gd2.md", "res://docs/sprint-gd3-gd4.md"]
 const DECISIONS := "res://docs/quyet-dinh.md"
 const INDEX := "res://docs/README.md"
 const CONTEXT := "res://docs/context.md"
-const JOURNAL := "res://docs/nhat-ky/sprint-S%02d.md"
+## Số sprint hai chữ số, rồi tới chữ cái nếu có.
+const JOURNAL := "res://docs/nhat-ky/sprint-S%02d%s.md"
 const DOC_DIRS: Array[String] = ["res://docs/", "res://docs/dac-ta/", "res://docs/nhat-ky/"]
 const SKIPPED_DIRS: Array[String] = ["addons", "build", "docs"]
 ## Không ghi thư mục thì bỏ qua hai nơi này, vì ít khi cần.
@@ -37,9 +39,9 @@ func _initialize() -> void:
 	if command == "code":
 		_add_code(rest)
 	elif command == "sprint" and rest.size() == 1:
-		_add_sprint(_sprint_number(rest[0]))
+		_add_sprint(_sprint_code(rest[0]))
 	elif command == "spec" and rest.size() == 1:
-		_add_spec(_sprint_number(rest[0]))
+		_add_spec(_sprint_code(rest[0]))
 	elif command == "doc" and not rest.is_empty():
 		_add_doc(_find_doc(rest[0]), ",".join(rest.slice(1)))
 	else:
@@ -59,25 +61,29 @@ func _fail(message: String) -> void:
 # --- Sprint ---
 
 
-## "S5", "s05" và "S5-01" đều ra 5.
-func _sprint_number(text: String) -> int:
-	var found := RegEx.create_from_string("^[Ss]?0*(\\d+)").search(text)
-	return found.get_string(1).to_int() if found != null else 0
+## "S5", "s05" và "S5-01" đều ra "S5"; "s12a-02" ra "S12A". Mã sai thì trả lại nguyên văn.
+func _sprint_code(text: String) -> String:
+	var found := RegEx.create_from_string("^[Ss]?0*(\\d+)([A-Za-z]?)(?:-\\d+)?$").search(text)
+	return "S" + found.get_string(1) + found.get_string(2).to_upper() if found != null else text
 
 
-func _add_sprint(number: int) -> void:
-	var sprint := "S%d" % number
-	var plan := _plan_of(sprint)
+func _add_sprint(sprint: String) -> void:
+	var plan_path := ""
+	var plan: PackedStringArray = []
+	for path: String in PLANS:
+		if plan.is_empty():
+			plan_path = path
+			plan = _plan_of(sprint, path)
 	if plan.is_empty():
-		_fail("Không có sprint %s trong %s" % [sprint, PLAN])
+		_fail("Không có sprint %s trong %s" % [sprint, ", ".join(PLANS)])
 		return
 	_title("Bối cảnh hiện tại: docs/context.md")
 	if FileAccess.file_exists(CONTEXT):
 		_add_lines(_read(CONTEXT))
 	else:
 		_out.append("Chưa có. Viết theo skill next-sprint, phần A.")
-	_add_journal(number)
-	_title("Kế hoạch %s: docs/sprint-gd0-gd2.md" % sprint)
+	_add_journal(sprint)
+	_title("Kế hoạch %s: %s" % [sprint, plan_path.trim_prefix("res://")])
 	_add_lines(plan)
 	_add_decisions(sprint)
 	_title("Đặc tả của %s (in bằng lệnh: spec %s)" % [sprint, sprint])
@@ -86,10 +92,10 @@ func _add_sprint(number: int) -> void:
 		_out.append("- %s: %s" % [doc, docs[doc] if docs[doc] != "" else "cả file, xem mục lục rồi chọn mục"])
 
 
-func _plan_of(sprint: String) -> PackedStringArray:
+func _plan_of(sprint: String, path: String) -> PackedStringArray:
 	var found: PackedStringArray = []
 	var inside := false
-	for line: String in _read(PLAN):
+	for line: String in _read(path):
 		if line.begins_with("## ") or line.begins_with("### "):
 			inside = line.begins_with("### %s " % sprint)
 		if inside and line != "---":
@@ -98,8 +104,9 @@ func _plan_of(sprint: String) -> PackedStringArray:
 
 
 ## Trạng thái từng việc, thứ tự làm và mục Bàn giao trong nhật ký của sprint.
-func _add_journal(number: int) -> void:
-	var path := JOURNAL % number
+func _add_journal(sprint: String) -> void:
+	var number := sprint.trim_prefix("S").to_int()
+	var path := JOURNAL % [number, sprint.trim_prefix("S%d" % number)]
 	_title("Tiến độ: %s" % path.trim_prefix("res://"))
 	if not FileAccess.file_exists(path):
 		_out.append("Chưa có nhật ký: sprint chưa mở, dùng skill next-sprint.")
@@ -162,10 +169,10 @@ func _docs_of(sprint: String) -> Dictionary[String, String]:
 	return docs
 
 
-func _add_spec(number: int) -> void:
-	var docs := _docs_of("S%d" % number)
+func _add_spec(sprint: String) -> void:
+	var docs := _docs_of(sprint)
 	if docs.is_empty():
-		_fail("Không có S%d trong bảng ở docs/README.md, mục 3" % number)
+		_fail("Không có %s trong bảng ở docs/README.md, mục 3" % sprint)
 	for doc: String in docs:
 		_add_doc("res://" + doc, docs[doc])
 

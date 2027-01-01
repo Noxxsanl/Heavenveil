@@ -32,7 +32,7 @@ func is_stackable() -> bool:
 	return true
 
 
-## Học một lần là đủ, có thêm bản thứ hai cũng không để làm gì: phép và Bí Kỹ.
+## Học một lần là đủ, có thêm bản thứ hai cũng không để làm gì: phép, Bí Kỹ, tâm pháp.
 func is_unique() -> bool:
 	return false
 

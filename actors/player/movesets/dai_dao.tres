@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MovesetData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/moveset_data.gd" id="1_moveset"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_1.tres" id="3_atk_dao_1"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_2.tres" id="4_atk_dao_2"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_3.tres" id="5_atk_dao_3"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_tu_luc.tres" id="6_atk_dao_tu_luc"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_phan_kich.tres" id="7_atk_dao_phan_kich"]
+[ext_resource type="Resource" path="res://data/attacks/atk_dao_doat_menh.tres" id="8_atk_dao_doat_menh"]
+
+[resource]
+script = ExtResource("1_moveset")
+id = &"dai_dao"
+combo = Array[ExtResource("2_attack")]([ExtResource("3_atk_dao_1"), ExtResource("4_atk_dao_2"), ExtResource("5_atk_dao_3")])
+charged_attack = ExtResource("6_atk_dao_tu_luc")
+counter_attack = ExtResource("7_atk_dao_phan_kich")
+execution_attack = ExtResource("8_atk_dao_doat_menh")
+charge_animation = &"dao_charge"

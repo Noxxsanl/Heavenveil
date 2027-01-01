@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_don_tho.tres" id="1_vsrs4"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_don_tho.png" id="2_ro62q"]
+[ext_resource type="Script" path="res://data/classes/stat_modifier.gd" id="3_v5wqp"]
+[ext_resource type="Script" path="res://data/classes/skill_data.gd" id="4_ocy8o"]
+
+[resource]
+script = ExtResource("4_ocy8o")
+kind = &"spell"
+attack = ExtResource("1_vsrs4")
+effect = &"burrow"
+magnitude = 8.0
+mana_cost = 18.0
+school = &"bach_gia"
+requirements = Dictionary[StringName, int]({
+&"co_duyen": 10
+})
+id = &"spl_don_tho"
+name = "Độn Thổ"
+description = "Chìm xuống đất rồi hiện ra sau lưng kẻ đang nhắm. Dưới đất thì không trúng đòn."
+icon = ExtResource("2_ro62q")

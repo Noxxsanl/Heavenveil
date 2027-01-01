@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://data/classes/moveset_data.gd" id="5_moveset"]
 [ext_resource type="Resource" path="res://actors/player/movesets/kiem.tres" id="6_kiem"]
 [ext_resource type="Resource" path="res://actors/player/movesets/tay.tres" id="7_tay"]
+[ext_resource type="Resource" path="res://actors/player/movesets/dai_dao.tres" id="7_dai_dao"]
+[ext_resource type="Resource" path="res://actors/player/movesets/bo_con.tres" id="7_con"]
 [ext_resource type="Script" path="res://actors/player/loadout.gd" id="8_loadout"]
 [ext_resource type="Script" path="res://components/effects_component.gd" id="9_effects"]
 [ext_resource type="PackedScene" path="res://art/weapons/thanh_phong_kiem.tscn" id="10_sword"]
@@ -40,6 +42,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_phan_kich.wav" id="37_counter"]
 [ext_resource type="Script" path="res://combat/targeting.gd" id="38_target"]
 [ext_resource type="Script" path="res://actors/player/radial_selector.gd" id="39_radial"]
+[ext_resource type="Script" path="res://actors/player/art_selector.gd" id="39_art_selector"]
 [ext_resource type="Script" path="res://actors/player/states/execution.gd" id="40_execution"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_doat_menh.wav" id="41_execution"]
 [ext_resource type="Script" path="res://actors/player/states/swap_weapon.gd" id="42_swap"]
@@ -56,6 +59,10 @@
 [ext_resource type="Script" path="res://actors/player/states/rest.gd" id="53_rest"]
 [ext_resource type="Script" path="res://actors/player/states/gather.gd" id="54_gather"]
 [ext_resource type="Script" path="res://actors/player/states/talk.gd" id="59_talk"]
+[ext_resource type="Script" path="res://actors/player/states/burrow.gd" id="60_burrow"]
+[ext_resource type="Script" path="res://components/inner_art_component.gd" id="61_inner"]
+[ext_resource type="Script" path="res://actors/player/sword_orbit.gd" id="62_orbit"]
+[ext_resource type="PackedScene" path="res://vfx/dirt_vfx.tscn" id="63_dirt"]
 [ext_resource type="PackedScene" path="res://art/weapons/khai_son_dao.tscn" id="55_dai_dao"]
 [ext_resource type="PackedScene" path="res://art/weapons/con_go.tscn" id="56_con"]
 [ext_resource type="PackedScene" path="res://art/weapons/truy_hon_thuong.tscn" id="57_thuong"]
@@ -148,12 +155,21 @@ unique_name_in_owner = true
 script = ExtResource("44_mana")
 balance = ExtResource("2_lsqbn")
 
-[node name="Loadout" type="Node" parent="." node_paths=PackedStringArray("stats", "racks")]
+[node name="InnerArt" type="Node" parent="." node_paths=PackedStringArray("stats", "health", "stamina", "mana")]
+unique_name_in_owner = true
+script = ExtResource("61_inner")
+stats = NodePath("../Stats")
+health = NodePath("../Health")
+stamina = NodePath("../Stamina")
+mana = NodePath("../Mana")
+
+[node name="Loadout" type="Node" parent="." node_paths=PackedStringArray("stats", "inner", "racks")]
 unique_name_in_owner = true
 script = ExtResource("8_loadout")
 stats = NodePath("../Stats")
+inner = NodePath("../InnerArt")
 balance = ExtResource("2_lsqbn")
-movesets = Array[ExtResource("5_moveset")]([ExtResource("6_kiem"), ExtResource("7_tay")])
+movesets = Array[ExtResource("5_moveset")]([ExtResource("6_kiem"), ExtResource("7_tay"), ExtResource("7_dai_dao"), ExtResource("7_con")])
 racks = [NodePath("../Model/Hips/Spine/ShoulderR/ElbowR/WristR/RackR"), NodePath("../Model/Hips/Spine/ShoulderL/ElbowL/RackL")]
 
 [node name="Effects" type="Node" parent="." node_paths=PackedStringArray("stats", "health", "mana")]
@@ -166,6 +182,18 @@ mana = NodePath("../Mana")
 [node name="SkillUser" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("34_skills")
+balance = ExtResource("2_lsqbn")
+
+[node name="SwordOrbit" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("62_orbit")
+
+[node name="DirtVfx" parent="." instance=ExtResource("63_dirt")]
+unique_name_in_owner = true
+
+[node name="ArtSelector" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("39_art_selector")
 balance = ExtResource("2_lsqbn")
 
 [node name="RadialSelector" type="Node" parent="."]
@@ -349,6 +377,9 @@ script = ExtResource("51_art")
 
 [node name="Cast" type="Node" parent="StateMachine"]
 script = ExtResource("52_cast")
+
+[node name="Burrow" type="Node" parent="StateMachine"]
+script = ExtResource("60_burrow")
 
 [node name="SwapWeapon" type="Node" parent="StateMachine"]
 script = ExtResource("42_swap")

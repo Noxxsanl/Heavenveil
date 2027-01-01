@@ -4,16 +4,24 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
-Sửa nền sau buổi chơi thử 01/01/2027 (S12A).
+Sửa nền sau buổi chơi thử 01/01/2027 (S12A) và thêm chiêu thức (S12B).
 
 ### Thêm
 
 - 01/01/2027: mỗi xuất thân một vẻ ngoài riêng, có bản nam và bản nữ (S12A-03).
 - 01/01/2027: bản đồ nhỏ ở góc phải trên; dấu chỉ đường tới mục tiêu của nhiệm vụ đang theo dõi, kèm số mét (S12A-04).
 - 01/01/2027: bài thử `test_guide`.
+- 01/01/2027: sách công pháp (S12B-02): đọc một lần là học mãi, ba loại Võ Phổ, Pháp Quyển, Tâm Quyết; nhặt từ rương, quái, Hà Bá và người bán ở Gò Hoang (S12B-09).
+- 01/01/2027: hai chiêu trên một vũ khí (S12B-03): bấm nút Bí Kỹ ra chiêu 1, giữ ra chiêu 2; Cài đặt có lựa chọn nút riêng.
+- 01/01/2027: sáu Bí Kỹ (S12B-04): Nghịch Triều Kiếm, Xuất Phong, Liệt Địa Trảm, Quyển Lãng Đao, Lạc Nham Côn, Bát Phương Côn.
+- 01/01/2027: ba phép (S12B-05): Ngự Kiếm Thuật, Độn Thổ, Phục Địa Phù.
+- 01/01/2027: bốn tâm pháp (S12B-06): Tùy Phong, Bàn Thạch, Tích Vân, Nhiên Huyết; đổi ở Linh Đài.
+- 01/01/2027: bộ đòn riêng cho đại đao và côn (S12B-07, S12B-08).
+- 01/01/2027: năm bài thử `test_movesets`, `test_books`, `test_new_arts`, `test_new_spells`, `test_inner_arts`.
 
 ### Đổi
 
+- 01/01/2027: file lưu lên bản 2; nhân vật cũ tự chuyển, ô Bí Kỹ thứ hai và tâm pháp để trống (S12B-02).
 - 01/01/2027: tạo nhân vật trên một trang, mọi thứ chọn sẵn nên bấm Bắt đầu lúc nào cũng được (S12A-02). Hai tín vật chưa có tác dụng không còn trong danh sách.
 - 01/01/2027: mọi người thêm 50 Linh Lực; ngừng dùng chiêu 2 giây thì tự hồi 4 mỗi giây (S12A-01).
 - 01/01/2027: bảng gợi ý phím sang mép trái; Linh Thạch và nhiệm vụ nằm dưới bản đồ nhỏ. Bộ màu "Vải Thô" đổi tên thành "Màu gốc".
