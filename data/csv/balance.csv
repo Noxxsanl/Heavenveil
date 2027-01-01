@@ -24,6 +24,8 @@ perfect_slow_duration,0.5,Chậm trong chừng này (giây thực)
 counter_window,1,Thời gian để tung phản kích sau Né Chuẩn
 stamina_regen,45,Thể Lực hồi mỗi giây
 stamina_regen_delay,0.6,Chờ sau lần tiêu cuối rồi mới hồi
+mana_regen,4,"Linh Lực hồi mỗi giây (sửa sau chơi thử 01/01/2027)"
+mana_regen_delay,2,Chờ sau lần tiêu cuối rồi mới hồi
 flask_start,3,Lượt hồ lô lúc đầu (thiết kế)
 flask_cap,10,Lượt hồ lô nhiều nhất (thiết kế)
 flask_heal,0.35,Phần Khí Huyết mỗi lượt
@@ -92,7 +94,7 @@ attribute_max,99,Thuộc tính cao nhất
 can_cot_soft_caps,25;45,Hai mốc giảm hiệu quả của Căn Cốt (thiết kế)
 attr_soft_caps,20;40,"Hai mốc giảm hiệu quả của bảy thuộc tính còn lại, và của đường cong ăn theo (thiết kế)"
 health_growth,150;30;20;5,Khí Huyết theo Căn Cốt: gốc; mỗi điểm tới mốc 1; giữa hai mốc; sau mốc 2
-mana_growth,50;5;3;1,"Linh Lực theo Thần Thức, ghi như trên"
+mana_growth,100;5;3;1,"Linh Lực theo Thần Thức, ghi như trên"
 stamina_growth,70;3;1.5;0.5,"Thể Lực theo Nại Lực, ghi như trên"
 equip_load_growth,30;2;1.2;0.4,"Tải trọng theo Nại Lực, ghi như trên"
 base_defense,20,"Phòng ngự gốc, chưa tính cấp và giáp"

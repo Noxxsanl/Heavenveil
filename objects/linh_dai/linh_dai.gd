@@ -8,6 +8,8 @@ const GROUP := &"linh_dai"
 @export var linh_dai_id: StringName
 @export var display_name := "Linh Đài"
 
+var _mark: MapMark
+
 @onready var _interactable: Interactable = %Interactable
 @onready var _spawn_point: Marker3D = %SpawnPoint
 ## Lửa và ánh sáng, chỉ có khi đã thắp.
@@ -20,7 +22,8 @@ func _ready() -> void:
 		push_error("%s: chưa gán linh_dai_id" % get_path())
 	add_to_group(GROUP)
 	_interactable.interacted.connect(_on_interacted)
-	_flame.visible = GameState.discovered_linh_dai.has(linh_dai_id)
+	_mark = MapMark.attach(self, MapMark.LINH_DAI, [linh_dai_id], 2.2)
+	_show_lit(GameState.discovered_linh_dai.has(linh_dai_id))
 
 
 ## Chỗ người chơi đứng dậy khi hồi sinh ở đây, và hướng nhìn lúc đó.
@@ -36,7 +39,12 @@ func spawn_direction() -> Vector3:
 func _on_interacted(by: Player) -> void:
 	var level: Node = Level.active if Level.active != null else get_tree().current_scene
 	GameState.discover_linh_dai(linh_dai_id, display_name, level.scene_file_path)
-	_flame.visible = true
+	_show_lit(true)
 	_rest_sound.play()
 	GameState.rest_at(linh_dai_id)
 	by.start_rest(display_name)
+
+
+func _show_lit(lit: bool) -> void:
+	_flame.visible = lit
+	_mark.is_lit = lit

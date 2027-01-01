@@ -3,7 +3,7 @@
 > **Mục đích:** quy tắc chung để nhân vật 3D, khối, UI và hiệu ứng ăn khớp nhau. Đây là "tài liệu phong cách 1 trang" của việc S1-12; các con số ở mục 1 đã chốt ngày 25/12/2026.
 > **Dùng khi:** dựng mô hình nhân vật; vẽ hoặc mua asset; nhập asset vào Godot; dặn người vẽ thuê.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md), mục "Hướng nghệ thuật & cách làm 2.5D"; [sprint-gd0-gd2.md](sprint-gd0-gd2.md), S1–S2; [quyet-dinh.md](quyet-dinh.md), QĐ-019 (nhân vật 3D toon, thay phần sprite của thiết kế) và QĐ-020 đến QĐ-024.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 ![Góc đầm ở cổng M0](anh/ra-chat-m0.png)
 
@@ -60,7 +60,14 @@
 - **Kẻ địch nhận ra bằng dáng trước, màu sau:** hai loại quái cùng Hồi không trùng dáng. Quái đánh xa có điểm nhấn dễ thấy từ xa (mũ, cung).
 - Quái tinh anh: cùng mô hình, đổi màu vật liệu (thiết kế ghi đổi màu bằng shader) qua `HumanModel.materials`: tên vật liệu gốc (`robe`, `robe_dark`, `rope`, `skin`, `pants`, `hair`, `straw`) → vật liệu thay cho nó.
 
-**Vô Danh** (nhân vật chính): tử tù mặc Áo Tử Tù ([dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1): áo gai thô trắng ngà, gấu sờn, thắt dây thừng, tóc dài buộc lỏng, dép rơm, đốm sao sáng ở ngực (`shaders/star_glow.gdshader`, nhịp chậm). Dáng trung tính (bạn chọn 24/12/2026). Màu vật liệu đề xuất (24/12/2026), viết theo sRGB:
+**Người chơi** (S12A, QĐ-049): mỗi xuất thân một vẻ ngoài, bản nam và bản nữ; bảng tả từng người ở [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 2.
+
+- Nhận ra bằng bóng trước, màu sau, như kẻ địch: mỗi người một nét đọc được từ góc camera của game (áo choàng rách, giáp vai, đĩa bát quái, cà sa, mũ có tai, gông cổ). Chi tiết ở lưng và trên đầu quan trọng hơn ở mặt, vì camera nhìn từ trên xuống.
+- Mười hai cảnh dựng bằng `tools/art/build_outfits.gd`, dùng bộ khối của `outfit_kit.gd` (vạt áo, tóc, còng, chuỗi hạt…). Dựng lại: `<godot> --headless --path . --script tools/art/build_outfits.gd`. Lệnh ghi đè cả mười hai; đã sửa tay cảnh nào trong editor thì bỏ dòng của nó trong `_initialize()` trước.
+- Mỗi node con trùng tên một khớp của `HumanModel`. Không thêm khớp mới: vạt dài, áo choàng, bím tóc gắn vào khớp có sẵn để đung đưa theo.
+- Vật liệu muốn đổi theo bộ màu thì đặt đúng tên trong bảng dưới (`robe`, `robe_dark`, `pants`, `rope`, `hair`, `skin`, `tie`, `straw`); tên khác thì giữ màu.
+
+**Mô hình gốc** của `HumanModel`, cũng là nền cho NPC và quái: tử tù mặc Áo Tử Tù ([dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1): áo gai thô trắng ngà, gấu sờn, thắt dây thừng, tóc dài buộc lỏng, dép rơm, đốm sao sáng ở ngực (`shaders/star_glow.gdshader`, nhịp chậm). Dáng trung tính (bạn chọn 24/12/2026). Màu vật liệu đề xuất (24/12/2026), viết theo sRGB:
 
 | Vật liệu | Màu | Vật liệu | Màu |
 |---|---|---|---|
@@ -74,7 +81,7 @@
 
 | Bộ màu | Áo | Áo, chỗ tối | Dây buộc tóc |
 |---|---|---|---|
-| Vải Thô | Màu gốc ở bảng trên | | |
+| Màu gốc (`pal_vai_tho`) | Giữ màu của từng bộ đồ | | |
 | Khói Lam | (0,64; 0,74; 0,82) | (0,39; 0,47; 0,57) | (0,27; 0,43; 0,60) |
 | Nghệ Vàng | (0,88; 0,68; 0,34) | (0,60; 0,41; 0,20) | (0,60; 0,22; 0,17) |
 | Ngọc Bích | (0,58; 0,79; 0,69) | (0,29; 0,50; 0,47) | (0,85; 0,66; 0,30) |
@@ -225,7 +232,8 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
   - S11 thêm 4 icon: ba loại nhiệm vụ (chủ tuyến, huynh đệ, phụ tuyến) và thủy quỷ.
 - **Chân dung** (S11-09, đề xuất): bốn ảnh 48×48 trong `art/portraits/`, vẽ bằng `tools/art/build_portraits.gd`, màu lấy từ bảng màu; khung thoại phóng 4 lần. Bản tạm, chỉ để phân biệt người nói.
 - **Vũ khí trên tay** (S9, đề xuất): năm mô hình theo loại (kiếm, đại đao, côn, thương, song đoản đao) trong `art/weapons/`; tay không thì không cầm gì. Bản tạm bằng khối đơn giản.
-- **HUD** (S5, S9, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; Linh Thạch ở góc phải trên; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
+- **HUD** (S5, S9, S12A, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; bảng gợi ý phím ở mép trái; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; bản đồ nhỏ ở góc phải trên, rồi tới Linh Thạch, nhiệm vụ đang theo dõi, đồ vừa nhặt; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
+- **Bản đồ nhỏ và dấu chỉ đường** (S12A, đề xuất): hình học đơn giản viền mực, vẽ bằng code. Vàng là việc phải làm, xanh ngọc là Linh Đài, cam là trạm, xanh da trời là lối đi, tím là Tàn Niệm; mỗi loại còn khác nhau ở hình, để không chỉ dựa vào màu. Nền lấy màu từ vật liệu của khối.
 
 ## 8. Hiệu ứng
 

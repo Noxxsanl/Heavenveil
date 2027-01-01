@@ -1,144 +1,132 @@
 class_name CharacterMenu
 extends GameMenu
-## Màn tạo nhân vật (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 1 và 2): xuất thân → tín vật → bộ màu →
-## tên → xem lại, kèm chọn độ khó. Bước nào cũng lùi được, ở bước đầu thì là hủy. Đi hết mới ghi vào GameState.
+## Màn tạo nhân vật (docs/dac-ta/nhan-vat-va-tien-trien.md, mục 1 và 2), tất cả trên một trang: trái là sáu
+## xuất thân, giữa là nhân vật cùng ô tên và nút Bắt đầu, phải là chỉ số và các lựa chọn còn lại. Mọi thứ đã chọn
+## sẵn nên bấm Bắt đầu lúc nào cũng được; bấm rồi mới ghi vào GameState.
 
 ## Đã tạo xong nhân vật trong GameState; màn hình chính đưa vào cảnh chơi.
 signal created
 
-enum Step { ORIGIN, KEEPSAKE, LOOK, NAME, REVIEW }
+## Tín vật để chọn. Lệnh Bài Tán Tu và Chìa Đá Cổ chưa có tác dụng nên chưa đưa ra (QĐ-048).
+const KEEPSAKES: Array[StringName] = [&"key_linh_qua_tu", &"tsm_huyet_ngoc", &"con_tui_linh_thach"]
+## Chiều cao của một nút xuất thân.
+const ORIGIN_HEIGHT := 64.0
+## Tên của hai dáng người, theo giới tính.
+const GENDER_NAMES: Dictionary[StringName, String] = {&"nam": "Nam", &"nu": "Nữ"}
+## Tên gợi ý: cho tay cầm, hoặc khi bộ gõ tiếng Việt trục trặc.
+const NAMES: Dictionary[StringName, Array] = {
+	&"nam": ["Lý Thanh Vân", "Hàn Mặc", "Trần Tiểu Vũ", "Cố Dạ Vũ", "Diệp Vô Ưu"],
+	&"nu": ["Mộ Dung Tuyết", "Diệp Vô Ưu", "Cố Dạ Vũ", "Trần Tiểu Vũ"],
+}
 
-const TITLES: Array[String] = ["Xuất thân", "Tín vật", "Ngoại hình", "Tên", "Xem lại"]
-## Tín vật để chọn (docs/thiet-ke.md), và những cái đã có tác dụng trong bản này.
-const KEEPSAKES: Array[StringName] = [
-	&"key_linh_qua_tu", &"tsm_huyet_ngoc", &"con_tui_linh_thach", &"key_lenh_bai_tan_tu", &"key_chia_da_co",
-]
-const WORKING_KEEPSAKES: Array[StringName] = [
-	&"key_linh_qua_tu", &"tsm_huyet_ngoc", &"con_tui_linh_thach",
-]
-## Tên để chọn khi dùng tay cầm, hoặc khi bộ gõ tiếng Việt trục trặc.
-const NAMES: Array[String] = [
-	"Vô Danh", "Lý Thanh Vân", "Trần Tiểu Vũ", "Hàn Mặc", "Cố Dạ Vũ", "Diệp Vô Ưu", "Mộ Dung Tuyết",
-]
-
-var _step := Step.ORIGIN
 var _origin: OriginData
-var _keepsake: ItemData
+var _gender := GameState.GENDERS[0]
+var _keepsake := KEEPSAKES[0]
 var _palette: PaletteData
 var _difficulty := GameState.DEFAULT_DIFFICULTY
-# Nút của từng lựa chọn, để lùi lại thì focus về đúng cái đã chọn
-var _buttons: Dictionary[Resource, Button] = {}
+# Tên người chơi tự gõ, và ô đang hiện tên gợi ý thứ mấy; -1 là chưa hiện cái nào
+var _typed_name := ""
+var _name_index := -1
+var _origin_buttons: Dictionary[StringName, Button] = {}
 
-@onready var _title: Label = %Title
-@onready var _pages: Array[Control] = [%OriginPage, %KeepsakePage, %LookPage, %NamePage, %ReviewPage]
-@onready var _origins: GridContainer = %Origins
+@onready var _origins: VBoxContainer = %Origins
+@onready var _gender_choice: ChoiceButton = %Gender
+@onready var _palette_choice: ChoiceButton = %Palette
+@onready var _keepsake_choice: ChoiceButton = %Keepsake
+@onready var _keepsake_note: Label = %KeepsakeNote
+@onready var _difficulty_choice: ChoiceButton = %Difficulty
+@onready var _difficulty_note: Label = %DifficultyNote
+@onready var _stage: ModelStage = %Stage
+@onready var _name_edit: LineEdit = %NameEdit
+@onready var _other_name: Button = %OtherName
+@onready var _back: Button = %Back
+@onready var _start: Button = %Start
+@onready var _origin_name: Label = %OriginName
 @onready var _origin_note: Label = %OriginNote
 @onready var _attributes: GridContainer = %Attributes
 @onready var _derived: GridContainer = %Derived
 @onready var _gear: Label = %Gear
-@onready var _keepsakes: VBoxContainer = %Keepsakes
-@onready var _keepsake_note: Label = %KeepsakeNote
-@onready var _palettes: GridContainer = %Palettes
-@onready var _name_edit: LineEdit = %NameEdit
-@onready var _suggestion: ChoiceButton = %Suggestion
-@onready var _name_done: Button = %NameDone
-@onready var _review: GridContainer = %Review
-@onready var _difficulty_choice: ChoiceButton = %Difficulty
-@onready var _difficulty_note: Label = %DifficultyNote
-@onready var _start: Button = %Start
-@onready var _back: Button = %Back
-@onready var _stage: ModelStage = %Stage
 
 
 func _setup() -> void:
+	var origins := ButtonGroup.new()
 	for id: StringName in Database.ids("org_"):
 		var origin := Database.get_data(id) as OriginData
-		_add_choice(_origins, origin, origin.name, _show_origin, _pick_origin)
-	for id: StringName in KEEPSAKES:
-		var item := Database.get_data(id) as ItemData
-		_add_choice(_keepsakes, item, item.name, _show_keepsake, _pick_keepsake)
-	for palette: PaletteData in _sorted_palettes():
-		_add_choice(_palettes, palette, palette.name, _stage.show_palette, _pick_palette)
+		_add_origin(origin, origins)
+	# Đi hết danh sách thì vòng lại, không lạc sang chỗ khác
+	var first := _origins.get_child(0) as Button
+	var last := _origins.get_child(-1) as Button
+	first.focus_neighbor_top = first.get_path_to(last)
+	last.focus_neighbor_bottom = last.get_path_to(first)
+	_gender_choice.chosen.connect(_pick_gender)
+	_palette_choice.chosen.connect(_pick_palette)
+	_keepsake_choice.chosen.connect(_pick_keepsake)
+	_difficulty_choice.chosen.connect(_pick_difficulty)
 	_name_edit.max_length = GameState.NAME_MAX
 	_name_edit.placeholder_text = GameState.DEFAULT_NAME
-	_name_edit.text_submitted.connect(func(_text: String) -> void: _go_to(Step.REVIEW))
-	_name_edit.text_changed.connect(_offer_names)
+	_name_edit.focus_entered.connect(_on_name_focused)
+	_name_edit.text_changed.connect(_on_name_typed)
+	_name_edit.text_submitted.connect(func(_text: String) -> void: _start.grab_focus())
 	_name_edit.gui_input.connect(_on_name_input)
-	_suggestion.chosen.connect(func(suggested: String) -> void: _name_edit.text = suggested)
-	_name_done.pressed.connect(_go_to.bind(Step.REVIEW))
-	_difficulty_choice.chosen.connect(_pick_difficulty)
+	_other_name.pressed.connect(_show_next_name)
 	_start.pressed.connect(_create)
 	_back.pressed.connect(_go_back)
 
 
 ## Mỗi lần mở là tạo lại từ đầu.
 func open() -> void:
-	_origin = Database.get_data(GameState.DEFAULT_ORIGIN) as OriginData
-	_keepsake = Database.get_data(KEEPSAKES[0]) as ItemData
+	var palettes := _sorted_palettes()
+	var palette_names: Array[String] = []
+	for palette: PaletteData in palettes:
+		palette_names.append(tr(palette.name))
 	_palette = Database.get_data(GameState.DEFAULT_PALETTE) as PaletteData
+	_palette_choice.setup(palettes, palette_names, _palette)
+	var keepsake_names: Array[String] = []
+	for id: StringName in KEEPSAKES:
+		keepsake_names.append(tr((Database.get_data(id) as ItemData).name))
+	_keepsake_choice.setup(KEEPSAKES, keepsake_names, KEEPSAKES[0])
+	_pick_keepsake(KEEPSAKES[0])
 	_difficulty_choice.setup(StatNames.DIFFICULTIES, StatText.difficulty_names(), GameState.DEFAULT_DIFFICULTY)
 	_pick_difficulty(GameState.DEFAULT_DIFFICULTY)
 	_name_edit.text = ""
-	_offer_names("")
-	_stage.show_palette(_palette)
+	_on_name_typed("")
+	_gender = GameState.GENDERS[0]
+	var gender_names: Array[String] = []
+	for gender: StringName in GameState.GENDERS:
+		gender_names.append(tr(GENDER_NAMES[gender]))
+	_gender_choice.setup(GameState.GENDERS, gender_names, _gender)
+	_origin_buttons[GameState.DEFAULT_ORIGIN].set_pressed_no_signal(true)
+	_pick_origin(Database.get_data(GameState.DEFAULT_ORIGIN) as OriginData)
 	super()
-	_go_to(Step.ORIGIN)
-
-
-func _go_back() -> void:
-	if _step == Step.ORIGIN:
-		close()
-		return
-	# Đang xem thử màu khác mà lùi thì trả về màu đã chọn
-	_stage.show_palette(_palette)
-	AudioManager.play_ui(UiSound.BACK)
-	_go_to(_step - 1)
-
-
-func _go_to(step: Step) -> void:
-	_step = step
-	_title.text = "%s · %d/%d" % [tr(TITLES[step]), step + 1, TITLES.size()]
-	for i: int in _pages.size():
-		_pages[i].visible = i == step
-	_back.text = tr("Hủy") if step == Step.ORIGIN else tr("Trở lại")
-	match step:
-		Step.ORIGIN:
-			_focus_choice(_origin)
-		Step.KEEPSAKE:
-			_focus_choice(_keepsake)
-		Step.LOOK:
-			_focus_choice(_palette)
-		Step.NAME:
-			# Tay cầm không gõ được chữ, nên đứng sẵn ở tên gợi ý
-			if Settings.with_pad:
-				_suggestion.grab_focus()
-			else:
-				_name_edit.grab_focus()
-				_name_edit.edit()
-		Step.REVIEW:
-			_show_review()
-			_start.grab_focus()
+	_origin_buttons[GameState.DEFAULT_ORIGIN].grab_focus()
 
 
 func _create() -> void:
-	GameState.start_new(_origin.id, _keepsake.id, _palette.id, _name_edit.text, _difficulty)
+	GameState.start_new(_origin.id, _keepsake, _palette.id, _name_edit.text, _difficulty, _gender)
 	close()
 	created.emit()
 
 
-## Một nút cho mỗi lựa chọn: đứng ở nút thì gọi show_it để xem trước, bấm thì gọi pick_it.
-func _add_choice(parent: Container, data: Resource, text: String, show_it: Callable, pick_it: Callable) -> void:
+## Một nút trong danh sách xuất thân: con trỏ đi tới, hoặc bấm chuột vào, là chọn luôn. Nhấn Enter, A hay → thì
+## sang Bắt đầu.
+func _add_origin(origin: OriginData, group: ButtonGroup) -> void:
 	var button := Button.new()
-	button.text = tr(text)
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.focus_entered.connect(show_it.bind(data))
-	button.pressed.connect(pick_it.bind(data))
-	parent.add_child(button)
-	_buttons[data] = button
-
-
-func _focus_choice(data: Resource) -> void:
-	_buttons[data].grab_focus()
+	button.text = tr(origin.name)
+	button.toggle_mode = true
+	button.button_group = group
+	button.custom_minimum_size.y = ORIGIN_HEIGHT
+	_origins.add_child(button)
+	_origin_buttons[origin.id] = button
+	button.focus_neighbor_right = button.get_path_to(_start)
+	button.focus_entered.connect(func() -> void: button.button_pressed = true)
+	button.toggled.connect(func(on: bool) -> void:
+		if on:
+			_pick_origin(origin))
+	button.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed(&"ui_accept"):
+			button.accept_event()
+			AudioManager.play_ui(UiSound.ACCEPT)
+			_start.grab_focus())
 
 
 func _sorted_palettes() -> Array[PaletteData]:
@@ -151,17 +139,27 @@ func _sorted_palettes() -> Array[PaletteData]:
 
 func _pick_origin(origin: OriginData) -> void:
 	_origin = origin
-	_go_to(Step.KEEPSAKE)
+	# Từ giữa màn hình quay lại danh sách thì về đúng xuất thân đang chọn, chứ không lỡ chọn cái nằm ngang hàng
+	for control: Control in [_back, _name_edit]:
+		control.focus_neighbor_left = control.get_path_to(_origin_buttons[origin.id])
+	_stage.show_look(origin.id, _gender, _palette)
+	_show_origin(origin)
 
 
-func _pick_keepsake(item: ItemData) -> void:
-	_keepsake = item
-	_go_to(Step.LOOK)
+func _pick_gender(gender: StringName) -> void:
+	_gender = gender
+	_name_index = -1 if _typed_name.is_empty() else 0
+	_stage.show_look(_origin.id, _gender, _palette)
 
 
 func _pick_palette(palette: PaletteData) -> void:
 	_palette = palette
-	_go_to(Step.NAME)
+	_stage.show_look(_origin.id, _gender, _palette)
+
+
+func _pick_keepsake(id: StringName) -> void:
+	_keepsake = id
+	_keepsake_note.text = tr((Database.get_data(id) as ItemData).description)
 
 
 func _pick_difficulty(id: StringName) -> void:
@@ -169,23 +167,37 @@ func _pick_difficulty(id: StringName) -> void:
 	_difficulty_note.text = tr("%s Đổi lại được trong Cài đặt lúc đang chơi.") % StatText.difficulty_note(id)
 
 
-## Tên vừa gõ đứng đầu các tên gợi ý, nên lỡ bấm sang tên khác thì vẫn quay lại được.
-func _offer_names(typed: String) -> void:
-	var names: Array[String] = NAMES.duplicate()
-	if not typed.strip_edges().is_empty():
-		names.push_front(typed)
-	_suggestion.setup(names, names, names[0])
+## Gõ bằng bàn phím thì gõ được ngay, chữ mới thay tên cũ. Tay cầm không gõ được chữ.
+func _on_name_focused() -> void:
+	if not Settings.with_pad:
+		_name_edit.edit()
+		_name_edit.select_all()
+
+
+func _on_name_typed(text: String) -> void:
+	_typed_name = text.strip_edges()
+	_name_index = -1 if _typed_name.is_empty() else 0
 
 
 ## Đang gõ thì ô tên giữ hết phím mũi tên; riêng mũi tên xuống thì cho đi tiếp.
 func _on_name_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_down"):
 		_name_edit.accept_event()
-		_suggestion.grab_focus()
+		_start.grab_focus()
+
+
+## Tên tự gõ đứng đầu vòng tên gợi ý, nên lỡ bấm sang tên khác thì bấm tiếp là quay lại được.
+func _show_next_name() -> void:
+	var names: Array = NAMES[_gender].duplicate()
+	if not _typed_name.is_empty():
+		names.push_front(_typed_name)
+	_name_index = (_name_index + 1) % names.size()
+	_name_edit.text = names[_name_index]
 
 
 func _show_origin(origin: OriginData) -> void:
 	var attributes := origin.attributes()
+	_origin_name.text = tr(origin.name)
 	_origin_note.text = tr(origin.description)
 	_clear(_attributes)
 	for attribute: StringName in attributes:
@@ -222,21 +234,6 @@ func _starting_stats(origin: OriginData) -> StatsComponent:
 			var item := Database.get_data(origin.start_equipment[slot]) as ItemData
 			stats.set_modifiers(StringName("equip:" + slot), item.equip_modifiers())
 	return stats
-
-
-func _show_keepsake(item: ItemData) -> void:
-	var note := tr(item.description)
-	if not WORKING_KEEPSAKES.has(item.id):
-		note += "\n" + tr("Bản thử này chưa dùng được.")
-	_keepsake_note.text = note
-
-
-func _show_review() -> void:
-	_clear(_review)
-	_add_pair(_review, "Tên", GameState.clean_name(_name_edit.text))
-	_add_pair(_review, "Xuất thân", tr(_origin.name))
-	_add_pair(_review, "Tín vật", tr(_keepsake.name))
-	_add_pair(_review, "Ngoại hình", tr(_palette.name))
 
 
 func _add_pair(parent: Container, title: String, value: String) -> void:

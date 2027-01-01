@@ -13,6 +13,8 @@ const HIGH := 2.75
 ## Khi nào dựng được; bỏ trống là lúc nào cũng được.
 @export var allowed: WorldCondition
 
+var _mark: MapMark
+
 @onready var _interactable: Interactable = %Interactable
 @onready var _cloth: Node3D = %Cloth
 @onready var _raise_sound: AudioStreamPlayer3D = %RaiseSound
@@ -22,6 +24,7 @@ func _ready() -> void:
 	if flag == &"":
 		push_error("%s: chưa gán flag" % get_path())
 	_interactable.interacted.connect(_on_interacted)
+	_mark = MapMark.attach(self, MapMark.HIDDEN, [flag], HIGH)
 	if allowed != null:
 		allowed.watch(_refresh)
 	EventBus.flag_changed.connect(_on_flag_changed)
@@ -44,5 +47,6 @@ func _on_flag_changed(flag_id: StringName, _value: Variant) -> void:
 func _refresh() -> void:
 	var raised := GameState.has_flag(flag)
 	_interactable.enabled = not raised and (allowed == null or allowed.is_met())
+	_mark.active = not raised
 	_cloth.visible = raised
 	_cloth.position.y = HIGH

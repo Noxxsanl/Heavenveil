@@ -323,7 +323,7 @@ Mốc giảm hiệu quả theo thiết kế: Căn Cốt sau 25 và 45; thuộc t
 | Chỉ số | Theo | Tới mốc 1 | Giữa 2 mốc | Sau mốc 2 |
 |---|---|---|---|---|
 | Khí Huyết | Căn Cốt | 150 + 30 mỗi điểm | +20 mỗi điểm | +5 mỗi điểm |
-| Linh Lực | Thần Thức | 50 + 5 mỗi điểm | +3 mỗi điểm | +1 mỗi điểm |
+| Linh Lực | Thần Thức | 100 + 5 mỗi điểm | +3 mỗi điểm | +1 mỗi điểm |
 | Thể Lực | Nại Lực | 70 + 3 mỗi điểm | +1,5 mỗi điểm | +0,5 mỗi điểm |
 | Tải trọng tối đa | Nại Lực | 30 + 2 mỗi điểm | +1,2 mỗi điểm | +0,4 mỗi điểm |
 | Phòng ngự | Cấp và giáp | 20 + cấp + tổng phòng ngự của giáp | | |
@@ -331,7 +331,7 @@ Mốc giảm hiệu quả theo thiết kế: Căn Cốt sau 25 và 45; thuộc t
 | Điểm thuộc tính | 10 | 20 | 30 | 40 | 50 | 60 | 99 |
 |---|---|---|---|---|---|---|---|
 | Khí Huyết | 450 | 750 | 1.000 | 1.200 | 1.325 | 1.375 | 1.570 |
-| Linh Lực | 100 | 150 | 180 | 210 | 220 | 230 | 269 |
+| Linh Lực | 150 | 200 | 230 | 260 | 270 | 280 | 319 |
 | Thể Lực | 100 | 130 | 145 | 160 | 165 | 170 | 189,5 |
 | Tải trọng | 50 | 70 | 82 | 94 | 98 | 102 | 117,6 |
 
@@ -339,12 +339,12 @@ Các chỉ số giữ số lẻ, chỉ làm tròn khi hiện lên màn hình (Q�
 
 | Xuất thân | Cấp | Khí Huyết | Linh Lực | Thể Lực | Tải trọng |
 |---|---|---|---|---|---|
-| Kiếm Khách | 8 | 510 | 100 | 106 | 54 |
-| Võ Phu | 9 | 600 | 90 | 109 | 56 |
-| Đạo Sĩ | 6 | 420 | 125 | 97 | 48 |
-| Tăng Nhân | 7 | 540 | 115 | 103 | 52 |
-| Thợ Săn Yêu | 5 | 450 | 100 | 100 | 50 |
-| Vô Căn | 1 | 450 | 100 | 100 | 50 |
+| Kiếm Khách | 8 | 510 | 150 | 106 | 54 |
+| Võ Phu | 9 | 600 | 140 | 109 | 56 |
+| Đạo Sĩ | 6 | 420 | 175 | 97 | 48 |
+| Tăng Nhân | 7 | 540 | 165 | 103 | 52 |
+| Thợ Săn Yêu | 5 | 450 | 150 | 100 | 50 |
+| Vô Căn | 1 | 450 | 150 | 100 | 50 |
 
 Chỉ số phụ (v0):
 
@@ -535,6 +535,8 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `counter_window` | 1.0 | Thời gian để tung phản kích sau Né Chuẩn |
 | `stamina_regen` | 45 | Thể Lực hồi mỗi giây |
 | `stamina_regen_delay` | 0.6 | Chờ sau lần tiêu cuối rồi mới hồi |
+| `mana_regen` | 4 | Linh Lực tự hồi mỗi giây (QĐ-050) |
+| `mana_regen_delay` | 2 | Chờ sau lần tiêu cuối rồi mới tự hồi |
 | `hitstop_scale` | 0.05 | Mức chậm khi hitstop |
 | `player_hitstun` | 0.30 | Thời gian choáng nhẹ khi người chơi trúng đòn |
 | `hurt_dodge_from` | 0.15 | Từ lúc này trong khi choáng được Né |
@@ -590,7 +592,7 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `level_cost` | 2;30;270 | Ba hệ số a;b;c của giá lên cấp C(L) = aL² + bL + c (thiết kế) |
 | `attribute_max` | 99 | Thuộc tính cao nhất |
 | `health_growth` | 150;30;20;5 | Khí Huyết theo Căn Cốt: gốc; mỗi điểm tới mốc 1; giữa hai mốc; sau mốc 2 |
-| `mana_growth` | 50;5;3;1 | Linh Lực theo Thần Thức, ghi như trên |
+| `mana_growth` | 100;5;3;1 | Linh Lực theo Thần Thức, ghi như trên (gốc 50 tới S12, QĐ-050) |
 | `stamina_growth` | 70;3;1.5;0.5 | Thể Lực theo Nại Lực |
 | `equip_load_growth` | 30;2;1.2;0.4 | Tải trọng theo Nại Lực |
 | `attribute_neutral` | 10 | Điểm Thân Pháp, Cơ Duyên chưa cộng gì vào tốc độ niệm và tỉ lệ rơi đồ |

@@ -19,6 +19,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	MapMark.attach(self, MapMark.TAN_NIEM, [], 1.0)
 
 
 func _process(delta: float) -> void:

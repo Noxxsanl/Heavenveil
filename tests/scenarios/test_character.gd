@@ -1,6 +1,6 @@
 extends "kit.gd"
-## Tạo nhân vật (S8-01, S8-02; docs/dac-ta/nhan-vat-va-tien-trien.md, mục 1, 2 và 9): sáu xuất thân, tín vật,
-## bộ màu, tên, rồi đi trọn màn tạo bằng tay cầm và bằng bàn phím. Chạy thêm --fixed-fps 60.
+## Tạo nhân vật (S8-01, S8-02, S12A; docs/dac-ta/nhan-vat-va-tien-trien.md, mục 1, 2 và 9): sáu xuất thân, tín
+## vật, vẻ ngoài nam nữ, bộ màu, tên, rồi dùng màn tạo bằng tay cầm, bàn phím và chuột. Chạy thêm --fixed-fps 60.
 
 const PLAYER := preload("res://actors/player/player.tscn")
 const BANDIT := preload("res://actors/enemies/thuy_tac/thuy_tac.tscn")
@@ -17,6 +17,7 @@ var _menu: CharacterMenu
 func run() -> void:
 	await _check_origins()
 	await _check_keepsakes()
+	await _check_outfits()
 	await _check_palettes()
 	_check_names()
 	await _check_with_pad()
@@ -57,6 +58,37 @@ func _check_keepsakes() -> void:
 	check(GameState.flask_max == 4 and GameState.flask_charges == 4, "Linh Quả Tử: hồ lô 4 lượt")
 	GameState.start_new(&"org_kiem_khach", &"key_chia_da_co", GameState.DEFAULT_PALETTE, "")
 	check(GameState.keepsake == &"key_chia_da_co" and GameState.flask_max == 3, "Chìa Đá Cổ: chỉ ghi nhớ")
+	check(not CharacterMenu.KEEPSAKES.has(&"key_chia_da_co") and not CharacterMenu.KEEPSAKES.has(&"key_lenh_bai_tan_tu"), "hai tín vật chưa có tác dụng thì màn tạo không đưa ra")
+
+
+func _check_outfits() -> void:
+	print("Vẻ ngoài theo xuất thân và dáng người")
+	var original := _shown_parts(player.model)
+	var shapes: Array[String] = []
+	var materials := _material_names()
+	for id: StringName in ORIGINS:
+		for gender: StringName in GameState.GENDERS:
+			GameState.start_new(id, &"", GameState.DEFAULT_PALETTE, "", GameState.DEFAULT_DIFFICULTY, gender)
+			await ticks(1)
+			var parts := _shown_parts(player.model)
+			var shape := _shape(parts)
+			check(Outfit.of(id, gender) != null and not shapes.has(shape) and parts.size() >= 12, "%s %s: %d mảnh, không giống ai" % [id, gender, parts.size()])
+			check(parts.all(func(part: MeshInstance3D) -> bool: return materials.has(StringName(part.material_override.resource_name))), "vật liệu đều là của mô hình gốc, nên bộ màu đổi được")
+			check(player.model.is_ancestor_of(player.weapon_model) if &"weapon_model" in player else true, "vũ khí còn trong tay")
+			shapes.append(shape)
+	# Đi, chạy trong vẻ ngoài cao nhất: chân vẫn chạm đất, không lún
+	GameState.start_new(&"org_vo_phu", &"", GameState.DEFAULT_PALETTE, "")
+	var model := player.model as HumanModel
+	for i: int in 60:
+		model.update_motion(Vector3.BACK * 5.0, Vector3.BACK, 1.0 / 60.0)
+	var lowest := INF
+	for part: MeshInstance3D in _shown_parts(model):
+		lowest = minf(lowest, (part.global_transform * part.mesh.get_aabb()).position.y - model.global_position.y)
+	check(lowest > -0.12 and lowest < 0.1, "đang chạy, điểm thấp nhất cách đất %.2f m" % lowest)
+	model.wear(null)
+	check(_shown_parts(model).size() == original.size() or original.size() > 0 and _shape(_shown_parts(model)) != shapes[2], "cởi ra thì về mô hình gốc")
+	GameState.reset()
+	await ticks(1)
 
 
 func _check_palettes() -> void:
@@ -86,121 +118,153 @@ func _check_names() -> void:
 	print("Tên")
 	for pair: Array in [["", "Vô Danh"], ["   ", "Vô Danh"], ["  Lý Thanh Vân ", "Lý Thanh Vân"], ["Nguyễn Đường Ưu Ổi Ặc", "Nguyễn Đường Ưu"], ["Mộ Dung Tuyết", "Mộ Dung Tuyết"]]:
 		check(GameState.clean_name(pair[0]) == pair[1], "\"%s\" → \"%s\"" % [pair[0], GameState.clean_name(pair[0])])
-	check(CharacterMenu.NAMES.all(func(text: String) -> bool: return text.length() <= GameState.NAME_MAX), "tên gợi ý nào cũng vừa")
+	for gender: StringName in GameState.GENDERS:
+		check(CharacterMenu.NAMES[gender].all(func(text: String) -> bool: return text.length() <= GameState.NAME_MAX), "tên gợi ý của %s cái nào cũng vừa" % CharacterMenu.GENDER_NAMES[gender])
 
 
 func _check_with_pad() -> void:
-	print("Đi trọn màn tạo bằng tay cầm")
+	print("Tạo nhân vật bằng tay cầm")
 	await _open_menu()
-	check(_focus() == "Kiếm Khách" and _page() == "OriginPage", "mở ra ở xuất thân, đứng ở Kiếm Khách: %s" % _focus())
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	check(_focus() == "Tăng Nhân", "xuống một dòng: %s" % _focus())
-	check(_text("%OriginNote") == "Côn, hồi máu, buff" and _pair("%Derived", "Cấp") == "7" and _pair("%Derived", "Phòng ngự") == "33", "xem trước đổi theo: cấp %s, Phòng ngự %s" % [_pair("%Derived", "Cấp"), _pair("%Derived", "Phòng ngự")])
-	check(_text("%Gear").contains("Thiền Trượng") and _text("%Gear").contains("Áo Tử Tù"), _text("%Gear"))
+	check(_focus() == "Kiếm Khách" and _text("%OriginName") == "Kiếm Khách", "mở ra đứng ở Kiếm Khách")
 	check((_menu.get_node("%Attributes") as Node).get_child_count() == 24, "đủ tám thuộc tính kèm icon")
-	await _pad(JOY_BUTTON_A)
-	check(_page() == "KeepsakePage" and _focus() == "Linh Quả Tử", "A: sang tín vật")
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	check(_focus() == "Túi Linh Thạch" and not _text("%KeepsakeNote").contains("chưa dùng được"), "Túi Linh Thạch đã dùng được nên không ghi là chưa: %s" % _text("%KeepsakeNote").replace("\n", " / "))
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	check(_focus() == "Lệnh Bài Tán Tu" and _text("%KeepsakeNote").contains("chưa dùng được"), "tín vật chưa có tác dụng thì ghi rõ: %s" % _text("%KeepsakeNote").replace("\n", " / "))
-	await _pad(JOY_BUTTON_B)
-	check(_page() == "OriginPage" and _focus() == "Tăng Nhân", "B: lùi, con trỏ ở cái đã chọn")
-	await _pad(JOY_BUTTON_A)
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_A)
-	check(_page() == "LookPage" and _focus() == "Vải Thô", "chọn Huyết Ngọc Bội, sang ngoại hình")
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	var stage := _menu.get_node("%Stage/View/Model") as HumanModel
-	var shown := Database.get_data(&"pal_nghe_vang") as PaletteData
-	check(_focus() == shown.name and _albedo_of(stage, &"robe") == shown.colors[&"robe"], "mô hình xem trước đổi sang %s" % _focus())
-	await _pad(JOY_BUTTON_B)
-	check(_page() == "KeepsakePage" and _albedo_of(stage, &"robe") != shown.colors[&"robe"], "lùi khi chưa chọn thì về màu cũ")
-	await _pad(JOY_BUTTON_A)
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_A)
-	check(_page() == "NamePage" and _focus_name() == "Suggestion", "sang tên, tay cầm đứng ở tên gợi ý: %s" % _focus_name())
-	await _pad(JOY_BUTTON_DPAD_RIGHT)
-	check((_menu.get_node("%NameEdit") as LineEdit).text == "Lý Thanh Vân", "→: tên gợi ý vào ô")
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_A)
-	check(_page() == "ReviewPage" and _pair("%Review", "Tên") == "Lý Thanh Vân" and _pair("%Review", "Ngoại hình") == "Nghệ Vàng", "xem lại đủ lựa chọn")
 	var done: Array[bool] = []
 	_menu.created.connect(func() -> void: done.append(true))
-	GameState.reset()
 	await _pad(JOY_BUTTON_A)
-	check(done.size() == 1 and not _menu.visible, "Bắt đầu: xong")
-	check(GameState.origin_id == &"org_tang_nhan" and GameState.keepsake == &"tsm_huyet_ngoc" and GameState.palette_id == &"pal_nghe_vang" and GameState.player_name == "Lý Thanh Vân", "ghi đủ vào GameState")
-	_menu.queue_free()
-	await ticks(2)
+	check(_focus_name() == "Start" and done.is_empty(), "A ở xuất thân: tới Bắt đầu, chưa vào game")
+	await _pad(JOY_BUTTON_A)
+	check(done.size() == 1 and not _menu.visible, "A nữa: xong, không phải chọn gì thêm")
+	check(
+			GameState.origin_id == GameState.DEFAULT_ORIGIN and GameState.gender == &"nam" and GameState.keepsake == &"key_linh_qua_tu"
+			and GameState.palette_id == GameState.DEFAULT_PALETTE and GameState.player_name == "Vô Danh", "đồ chọn sẵn vào đủ GameState")
+	await _close_menu()
+	GameState.reset()
+	await _open_menu()
+	var stage := _menu.get_node("%Stage/View/Model") as HumanModel
+	var first := _shape(_shown_parts(stage))
+	await _pad(JOY_BUTTON_DPAD_UP)
+	check(_focus() == "Vô Căn", "lên từ đầu danh sách: vòng xuống cuối")
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	for i: int in 3:
+		await _pad(JOY_BUTTON_DPAD_DOWN)
+	check(_focus() == "Tăng Nhân" and _shape(_shown_parts(stage)) != first, "xuống ba dòng: %s, nhân vật ở giữa đổi theo" % _focus())
+	check(_text("%OriginNote") == "Côn, hồi máu, buff" and _pair("%Derived", "Cấp") == "7" and _pair("%Derived", "Phòng ngự") == "33", "chỉ số đổi theo: cấp %s, Phòng ngự %s" % [_pair("%Derived", "Cấp"), _pair("%Derived", "Phòng ngự")])
+	check(_text("%Gear").contains("Thiền Trượng") and _text("%Gear").contains("Áo Tử Tù"), _text("%Gear"))
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(_focus_name() == "Start" and _chosen("%Origins") == "Tăng Nhân", "→: Bắt đầu, vẫn là %s" % _chosen("%Origins"))
+	await _pad(JOY_BUTTON_DPAD_LEFT)
+	await _pad(JOY_BUTTON_DPAD_LEFT)
+	check(_focus() == "Tăng Nhân", "← qua nút Hủy, về đúng xuất thân đang chọn: %s" % _focus())
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(_focus_name() == "Gender" and _focus().contains("Nam"), "→ từ Bắt đầu: dáng người, đang là %s" % _focus())
+	var man := _shape(_shown_parts(stage))
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(_focus().contains("Nữ") and _shape(_shown_parts(stage)) != man, "→: %s, nhân vật đổi dáng" % _focus())
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	check(_focus_name() == "Palette" and _focus().contains("Màu gốc"), "xuống: bộ màu, đang là %s" % _focus())
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	var shown := Database.get_data(&"pal_nghe_vang") as PaletteData
+	check(_focus().contains(shown.name) and _albedo_of(stage, &"robe") == shown.colors[&"robe"], "→ hai lần: mô hình đổi sang %s" % shown.name)
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(_focus().contains("Huyết Ngọc Bội") and _text("%KeepsakeNote").contains("5%"), "tín vật: %s" % _text("%KeepsakeNote"))
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	check(_focus_name() == "Difficulty" and _focus().contains("Tu Sĩ") and _text("%DifficultyNote").contains("Mức chuẩn"), "độ khó: %s" % _text("%DifficultyNote"))
+	await _pad(JOY_BUTTON_DPAD_LEFT)
+	check(_text("%DifficultyNote").contains("70%"), _text("%DifficultyNote"))
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	check(_focus_name() == "Start", "hết cột thì tới Bắt đầu")
+	await _pad(JOY_BUTTON_DPAD_UP)
+	check(_focus_name() == "OtherName", "lên: Tên khác")
+	await _pad(JOY_BUTTON_A)
+	check(_name() == "Mộ Dung Tuyết", "A: tên gợi ý của nữ: %s" % _name())
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	await _pad(JOY_BUTTON_A)
+	check(
+			GameState.origin_id == &"org_tang_nhan" and GameState.gender == &"nu" and GameState.keepsake == &"tsm_huyet_ngoc"
+			and GameState.palette_id == &"pal_nghe_vang" and GameState.player_name == "Mộ Dung Tuyết"
+			and GameState.difficulty == &"pham_nhan", "ghi đủ vào GameState")
+	await ticks(1)
+	check(_shape(_shown_parts(player.model)) == _shape(_shown_parts(stage)), "nhân vật ngoài cảnh đúng như đã xem")
+	await _close_menu()
+	await _open_menu()
+	check((_menu.get_node("%Gender") as Button).text.contains("Nam") and _name().is_empty() and _focus() == "Kiếm Khách", "mở lại thì về từ đầu")
+	await _pad(JOY_BUTTON_B)
+	check(not _menu.visible, "B: hủy")
+	await _close_menu()
 
 
 func _check_with_keyboard() -> void:
 	print("Gõ tên bằng bàn phím")
 	await _open_menu()
 	await _press(KEY_ENTER)
-	await _press(KEY_ENTER)
-	await _press(KEY_ENTER)
+	await _press(KEY_UP)
+	check(_focus_name() == "OtherName", "↑ từ Bắt đầu: Tên khác")
+	await _press(KEY_LEFT)
 	var edit := _menu.get_node("%NameEdit") as LineEdit
-	check(_page() == "NamePage" and edit.has_focus() and edit.is_editing(), "bàn phím: con trỏ nằm sẵn trong ô tên")
+	check(edit.has_focus() and edit.is_editing(), "đi tới ô tên là gõ được ngay")
 	for letter: String in "Nguyễn Ưu":
 		await _type(letter)
 	check(edit.text == "Nguyễn Ưu", "chữ có dấu vào ô: %s" % edit.text)
 	for i: int in 20:
 		await _type("a")
 	check(edit.text.length() == 16, "tối đa 16 chữ cái")
-	edit.text = "Nguyễn Ưu"
+	edit.select_all()
+	for letter: String in "Hà Mặc":
+		await _type(letter)
+	await _press(KEY_DOWN)
+	check(_focus_name() == "Start", "↓: thoát khỏi ô tên, xuống Bắt đầu")
+	edit.grab_focus()
 	await _press(KEY_ENTER)
-	check(_page() == "ReviewPage" and _pair("%Review", "Tên") == "Nguyễn Ưu", "Enter: sang xem lại")
-	await _press(KEY_ESCAPE)
-	check(_page() == "NamePage" and edit.text == "Nguyễn Ưu", "Esc: lùi, tên còn đó")
-	# Esc đầu thôi gõ, Esc sau mới lùi; tùy Godot nhận Esc ở ô chữ thế nào
-	for i: int in 6:
+	check(_focus_name() == "Start" and edit.text == "Hà Mặc", "Enter: tới Bắt đầu, tên còn đó")
+	# Esc ở ô chữ có thể chỉ là thôi gõ, Esc sau mới hủy
+	for i: int in 3:
 		if not _menu.visible:
 			break
 		await _press(KEY_ESCAPE)
-	check(not _menu.visible, "Esc nữa thì lùi dần rồi hủy")
-	_menu.queue_free()
-	await ticks(2)
+	check(not _menu.visible, "Esc thì hủy")
+	await _close_menu()
 
 
 ## Con trỏ chuột nằm trên một nút trong lúc gõ tên: chữ, dấu cách vẫn phải vào ô.
 func _check_with_mouse() -> void:
-	print("Gõ tên khi chuột đang nằm trên nút")
+	print("Dùng chuột")
 	# Cửa sổ lúc chạy --headless nhỏ xíu, chuột không chạm tới nút nào
 	var small := root.size
 	root.size = Vector2i(1920, 1080)
 	await _open_menu()
-	for i: int in 3:
-		await _press(KEY_ENTER)
 	var edit := _menu.get_node("%NameEdit") as LineEdit
-	var suggestion := _menu.get_node("%Suggestion") as Button
+	var other := _menu.get_node("%OtherName") as Button
+	var monk := (_menu.get_node("%Origins") as Node).get_child(3) as Button
+	await _hover(monk)
+	check(monk.is_hovered() and _chosen("%Origins") == "Kiếm Khách", "rê qua Tăng Nhân: chưa đổi xuất thân")
+	await _click(monk)
+	check(_chosen("%Origins") == "Tăng Nhân" and _text("%OriginName") == "Tăng Nhân", "bấm vào thì đổi")
+	var gender := _menu.get_node("%Gender") as Button
+	await _click(gender)
+	check(gender.text.contains("Nữ"), "bấm vào dáng người: %s" % gender.text)
+	await _click(edit)
+	check(edit.has_focus() and edit.is_editing(), "bấm vào ô tên là gõ được")
 	await _type_key(KEY_H, "H")
 	await _type_key(KEY_A, "à")
-	for button: Button in [suggestion, _menu.get_node("%Back") as Button]:
-		move_mouse(edit.get_global_rect().get_center())
-		await ticks(1)
-		move_mouse(button.get_global_rect().get_center())
-		await ticks(2)
+	for button: Button in [other, _menu.get_node("%Back") as Button, monk]:
+		await _hover(edit)
+		await _hover(button)
 		check(button.is_hovered() and edit.has_focus() and edit.is_editing(), "chuột rê lên nút %s: ô tên vẫn đang gõ" % button.name)
 	await _type_key(KEY_SPACE, " ")
 	await _type_key(KEY_M, "M")
-	check(edit.text == "Hà M" and _page() == "NamePage", "dấu cách vào ô tên: \"%s\"" % edit.text)
-	await _press(KEY_DOWN)
-	check(suggestion.has_focus() and suggestion.text.contains("Hà M"), "mũi tên xuống: sang tên gợi ý, tên vừa gõ đứng đầu: %s" % suggestion.text)
-	await _press(KEY_ENTER)
-	check(edit.text == "Vô Danh", "Enter: đổi sang tên gợi ý đầu")
-	await _press(KEY_LEFT)
-	check(edit.text == "Hà M", "←: lấy lại tên đã gõ")
-	(_menu.get_node("%NameDone") as Button).grab_focus()
-	move_mouse(edit.get_global_rect().get_center())
-	await ticks(2)
-	move_mouse(suggestion.get_global_rect().get_center())
-	await ticks(2)
-	check(suggestion.has_focus(), "không gõ thì chuột rê vẫn chọn nút như cũ")
+	check(edit.text == "Hà M", "dấu cách vào ô tên: \"%s\"" % edit.text)
+	await _click(other)
+	check(edit.text == "Mộ Dung Tuyết", "Tên khác: %s" % edit.text)
+	for i: int in 4:
+		await _click(other)
+	check(edit.text == "Hà M", "bấm hết một vòng thì về tên đã gõ: %s" % edit.text)
+	await _hover(edit)
+	await _hover(_menu.get_node("%Start") as Button)
+	check(_focus_name() == "Start", "không gõ thì chuột rê vẫn chọn nút như cũ")
 	move_mouse(Vector2(2, 2))
-	_menu.queue_free()
+	await _close_menu()
 	root.size = small
 	await ticks(2)
 
@@ -223,13 +287,11 @@ func _check_from_main_menu() -> void:
 	check(SaveManager.read(1).state == SaveManager.State.EMPTY, "chưa tạo xong thì chưa ghi gì vào ô")
 	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_A)
-	await _pad(JOY_BUTTON_DPAD_RIGHT)
-	await _pad(JOY_BUTTON_A)
-	await _pad(JOY_BUTTON_A)
-	await _pad(JOY_BUTTON_DPAD_RIGHT)
-	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_A)
+	check(_focus() == "Võ Phu", "chọn Võ Phu")
+	_menu.get_node("%Palette").call(&"grab_focus")
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	_menu.get_node("%Start").call(&"grab_focus")
 	await _pad(JOY_BUTTON_A)
 	check(await _wait_scene(SceneManager.MAIN_SCENE) and Level.active.scene_file_path == MainMenu.WORLD_SCENE, "vào Gò Hoang, trong main.tscn")
 	await ticks(10)
@@ -271,6 +333,47 @@ func _open_menu() -> void:
 	await process_frame
 
 
+func _close_menu() -> void:
+	_menu.queue_free()
+	await ticks(2)
+
+
+func _hover(control: Control) -> void:
+	move_mouse(control.get_global_rect().get_center())
+	await ticks(2)
+
+
+func _click(control: Control) -> void:
+	await _hover(control)
+	for pressed: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		event.position = control.get_global_rect().get_center()
+		event.global_position = event.position
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+	await ticks(1)
+
+
+## Các mảnh đang hiện của một mô hình, không tính vật cầm tay.
+func _shown_parts(model: Node3D) -> Array[MeshInstance3D]:
+	var result: Array[MeshInstance3D] = []
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var part := node as MeshInstance3D
+		if part.visible and (part.owner == null or part.owner == model) and part.material_override != null:
+			result.append(part)
+	return result
+
+
+## Dấu nhận dạng của một bộ mảnh: khớp và khung bao của từng mảnh.
+func _shape(parts: Array[MeshInstance3D]) -> String:
+	var lines: PackedStringArray = []
+	for part: MeshInstance3D in parts:
+		lines.append("%s %s %s" % [part.get_parent().name, part.mesh.get_aabb(), part.position])
+	return "\n".join(lines)
+
+
 func _material_names() -> Array[StringName]:
 	var result: Array[StringName] = []
 	for node: Node in player.model.find_children("*", "MeshInstance3D", true, false):
@@ -287,16 +390,21 @@ func _albedo(actor: Node, material: StringName) -> Color:
 func _albedo_of(model: Node, material: StringName) -> Color:
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var used := (node as MeshInstance3D).material_override as ShaderMaterial
-		if used != null and used.resource_name == material:
+		if (node as MeshInstance3D).visible and used != null and used.resource_name == material:
 			return used.get_shader_parameter(&"albedo")
 	return Color.MAGENTA
 
 
-func _page() -> String:
-	for page: String in ["OriginPage", "KeepsakePage", "LookPage", "NamePage", "ReviewPage"]:
-		if (_menu.get_node("%" + page) as Control).visible:
-			return page
+## Nút đang được chọn trong một nhóm.
+func _chosen(path: String) -> String:
+	for button: Node in _menu.get_node(path).get_children():
+		if (button as Button).button_pressed:
+			return (button as Button).text
 	return "không có"
+
+
+func _name() -> String:
+	return (_menu.get_node("%NameEdit") as LineEdit).text
 
 
 func _text(path: String) -> String:

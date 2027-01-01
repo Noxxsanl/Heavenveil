@@ -18,5 +18,6 @@ func _ready() -> void:
 		return
 	if level_path == "":
 		push_error("%s: chưa gán level_path" % get_path())
+	MapMark.attach(self, MapMark.EXIT, [], 1.8)
 	_interactable.prompt = tr("Tới %s") % tr(place_name)
 	_interactable.interacted.connect(func(_by: Player) -> void: SceneManager.load_level(level_path, spawn_id))

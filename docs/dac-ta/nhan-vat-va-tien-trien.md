@@ -1,15 +1,22 @@
 # Đặc tả: Nhân vật và tiến triển
 
-> **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan).
+> **Phạm vi:** S5 (Linh Đài, chết và Tàn Niệm), S8 (tạo nhân vật, đổi bảng màu, lên cấp ở Tinh Đồ, cảnh giới Điểm Tinh → Liên Tú, Thiên Phú, Tẩy Tủy Đan), S12A (màn tạo nhân vật một trang, vẻ ngoài theo xuất thân).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring" và "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S5 và S8.
 > **Số liệu:** công thức và chỉ số dẫn xuất ở [du-lieu.md](../du-lieu.md), mục 5. Tên Thiên Phú, tên NPC trong tài liệu này là tên tạm.
 > **Cập nhật:** 01/01/2027
 
 ## 1. Tạo nhân vật (S8-01)
 
-**Luồng:** Xuất thân → Tín vật → Ngoại hình (bảng màu) → Tên → Xác nhận. Bước nào cũng quay lại được bước trước; nút Hủy ở bước đầu về menu chính.
+Tất cả nằm trên **một trang** (QĐ-048 trong [quyet-dinh.md](../quyet-dinh.md)). Mọi thứ đã chọn sẵn, nên người vội chỉ cần bấm Bắt đầu.
 
-**Màn chọn xuất thân** hiện 8 thuộc tính, cấp và chỉ số dẫn xuất lúc bắt đầu (Khí Huyết, Linh Lực, Thể Lực, Tải trọng, Phòng ngự), cùng đồ khởi đầu.
+| Cột | Có gì |
+|---|---|
+| Trái | Sáu xuất thân xếp dọc. Con trỏ tới người nào là chọn người đó; bấm Enter, A hoặc phím sang phải thì tới nút Bắt đầu |
+| Giữa | Nhân vật đứng quay chậm, đúng mô hình trong game, chưa cầm vũ khí; ô tên và nút "Tên khác"; Quay lại, Bắt đầu |
+| Phải | Lời giới thiệu, 8 thuộc tính, chỉ số lúc bắt đầu (Khí Huyết, Linh Lực, Thể Lực, Tải trọng, Phòng ngự), đồ khởi đầu; rồi bốn lựa chọn: Dáng (Nam, Nữ), Màu, Tín vật, Độ khó |
+
+- Chọn sẵn: xuất thân đầu danh sách, dáng nam, Màu gốc, Linh Quả Tử, Tu Sĩ.
+- Bấm Bắt đầu mới ghi vào `GameState`; Quay lại thì chưa mất gì.
 
 | Xuất thân | ID | Cấp | Vũ khí | Pháp khí | Bí Kỹ hoặc phép | Phòng ngự |
 |---|---|---|---|---|---|---|
@@ -21,9 +28,9 @@
 | Vô Căn | `org_vo_can` | 1 | `wpn_gay_go` | — | — | 27 |
 
 - Thuộc tính khởi đầu: bảng CSV trong tài liệu thiết kế. Khí Huyết, Linh Lực, Thể Lực, Tải trọng: [du-lieu.md](../du-lieu.md), mục 5.3.
-- Mọi xuất thân mặc **Áo Tử Tù** (`arm_tu_tu_than`, phòng ngự 6, nặng 4), vì Vô Danh mở đầu là tử tù. Giáp không đổi ngoại hình (thiết kế), nên không phải vẽ thêm. Phòng ngự ở bảng trên = 20 + cấp + 6.
-- Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem`: đại đao, côn, song đoản tạm dùng animation kiếm với số liệu riêng ([du-lieu.md](../du-lieu.md), mục 4.3). Sáu Bí Kỹ mỗi cái một animation (S9).
-- Chưa có Mở đầu (Giai đoạn 3), nên nhân vật mới bắt đầu ở cảnh giới **Điểm Tinh**. Bản đồ thử có từ S12; tới đó, tạo xong thì vào `test_boss_ha_ba`, ở chỗ vào khu.
+- Mọi xuất thân mặc **Áo Tử Tù** (`arm_tu_tu_than`, phòng ngự 6, nặng 4), vì Vô Danh mở đầu là tử tù. Giáp không đổi ngoại hình (thiết kế): người chơi trông thế nào là theo xuất thân, mục 2. Phòng ngự ở bảng trên = 20 + cấp + 6.
+- Tới hết Giai đoạn 2 chỉ có bộ chiêu `kiem`: đại đao, côn, song đoản tạm dùng animation kiếm với số liệu riêng ([du-lieu.md](../du-lieu.md), mục 4.3). Đại đao và côn có bộ đòn riêng từ S12B (QĐ-052). Sáu Bí Kỹ mỗi cái một animation (S9).
+- Chưa có Mở đầu (S12C), nên nhân vật mới bắt đầu ở cảnh giới **Điểm Tinh**, tại bản đồ thử Gò Hoang.
 - Vào game thì đồ khởi đầu mặc sẵn, phép khởi đầu lắp sẵn vào Tâm Khiếu và vòng chọn, Bí Kỹ theo vũ khí (S9).
 
 **Tín vật** (chọn 1):
@@ -36,22 +43,39 @@
 | Lệnh Bài Tán Tu | `key_lenh_bai_tan_tu` | Gọi một tán tu giúp đánh 3 lần | Giai đoạn 3; tới đó chỉ là vật phẩm truyện |
 | Chìa Đá Cổ | `key_chia_da_co` | Mở sớm một cửa bí cảnh | Giai đoạn 3; tới đó chỉ là vật phẩm truyện |
 
-S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ thống; Túi Linh Thạch dùng được từ S10. Hai món còn lại, Lệnh Bài Tán Tu và Chìa Đá Cổ, màn chọn ghi rõ là chưa dùng được trong bản này. Lưu game có từ S12, nên không phải lo save cũ thiếu vật phẩm.
+S8 lưu lựa chọn vào `GameState.keepsake` và áp những gì đã có hệ thống; Túi Linh Thạch dùng được từ S10. Hai món còn lại, Lệnh Bài Tán Tu và Chìa Đá Cổ, chưa đưa ra chọn (QĐ-048); nhân vật cũ lỡ chọn thì vẫn giữ món đó trong túi.
 
 **Tên**
 
 - `LineEdit` tối đa 16 ký tự, gõ được tiếng Việt có dấu; bỏ khoảng trắng đầu và cuối; để trống thì dùng "Vô Danh".
-- Có sẵn dòng chọn từ bảy tên gợi ý, cho tay cầm và khi bộ gõ tiếng Việt trục trặc (rủi ro của S8). Tên đã gõ đứng đầu dòng này, nên lỡ bấm sang tên khác vẫn lấy lại được.
+- Nút "Tên khác" lần lượt đưa ra các tên gợi ý, riêng cho nam và nữ; dành cho tay cầm và khi bộ gõ tiếng Việt trục trặc. Hết vòng thì trở lại tên đã gõ, nên lỡ bấm vẫn lấy lại được.
 - Đang gõ thì chuột rê qua nút khác không làm mất ô tên.
 
-**Giữ nhân vật** (S8, đề xuất): tới khi có lưu game (S12), nhân vật nằm trong `GameState` tới lúc tắt game. Về màn hình chính rồi chọn "Tạo nhân vật" lần nữa là làm lại từ đầu. Hết trận mà chơi lại thì giữ nhân vật, cấp, Thiên Phú và Linh Thạch, chỉ khu và boss về như cũ (`GameState.restart()`). "Thí Luyện" và "Đánh Hà Bá" ở màn hình chính luôn dùng Kiếm Khách mặc định, và mỗi trận mới nhân vật này về lại cấp 8, để kết quả chơi thử của cổng M1 so được với nhau. Trong một trận thì vẫn thắp sao được; sổ ghi buổi chơi ghi lại từng lần lên cấp.
+**Giữ nhân vật:** từ S12 mỗi nhân vật nằm trong một ô lưu ([luu-game-va-cai-dat.md](luu-game-va-cai-dat.md), mục 1). "Thí Luyện" và "Đánh Hà Bá" ở màn hình chính luôn dùng Kiếm Khách mặc định, và mỗi trận mới nhân vật này về lại cấp 8, để kết quả chơi thử của cổng M1 so được với nhau. Trong một trận thì vẫn thắp sao được; sổ ghi buổi chơi ghi lại từng lần lên cấp.
 
-## 2. Đổi bảng màu (S8-02)
+## 2. Vẻ ngoài và bộ màu (S8-02, S12A-03)
 
-- Nhân vật là mô hình 3D toon (QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)); mỗi vùng đổi màu (tóc, da, áo) là một vật liệu riêng. Một bộ màu là một hàng màu cho các vật liệu đó; chọn bộ nào thì gán `albedo` của các vật liệu tương ứng.
-- Đề xuất 6 bộ màu, là `PaletteData` trong `data/palettes/`: Vải Thô (màu gốc), Khói Lam, Nghệ Vàng, Ngọc Bích, Sen Hồng, Sương Bạc. Màu cụ thể: [phong-cach-art.md](../phong-cach-art.md), mục 3. Màn tạo nhân vật xem trước bằng chính mô hình trong game, đứng quay chậm.
-- Đổi màu bằng `ActorModel.recolor(colors)`: khóa là tên vật liệu gốc; vật liệu không có trong bộ màu thì về màu gốc.
-- **Lưu ý:** vật liệu nằm trong scene `HumanModel`, dùng chung cho mọi bản thể, nên `recolor()` nhân bản vật liệu trước khi gán. Shader thay màu và phương án xuất sẵn sprite cho từng bộ màu (ghi chú S8) không còn cần.
+**Vẻ ngoài** đi theo xuất thân, mỗi xuất thân một bản nam, một bản nữ (QĐ-049). Nhìn bóng người là biết ai, chưa cần tới màu:
+
+| Xuất thân | Dáng và đồ | Nam, nữ khác nhau |
+|---|---|---|
+| Kiếm Khách | Cao, thon; trường sam trắng lam, đuôi ngựa buộc cao, nửa tấm áo choàng rách, vỏ kiếm không | Vóc người, tóc mai |
+| Võ Phu | To ngang; để trần một vai và hai tay, giáp vai sắt, bao tay da | Nam râu quai nón; nữ tóc tết bím, băng ngực |
+| Đạo Sĩ | Gầy; đạo bào vàng nghệ, tay áo rộng, đĩa bát quái sau lưng | Nam râu dài, đạo quan; nữ hai búi tóc |
+| Tăng Nhân | Đậm người; áo nâu, cà sa đỏ hở vai phải, chuỗi hạt lớn | Nam đầu trọc; nữ đội mũ ni |
+| Thợ Săn Yêu | Mũ trùm lông thú có tai, khăn che nửa mặt, áo choàng ngắn, đai đeo túi | Nữ hai bím tóc trước ngực |
+| Vô Căn | Vẫn bộ áo tử tù rách nhất, tóc xõa rối, gông sắt đứt xích còn trên cổ | Vóc người, tóc |
+
+- Ai cũng sờn rách và còn đeo còng, vì Mở đầu họ đều là tử tù.
+- Mười hai cảnh trong `actors/human_model/outfits/`, class `Outfit`; `HumanModel.wear()` thay hết mảnh của mô hình gốc bằng các mảnh này. Khớp và động tác vẫn là của `HumanModel`, nên mọi đòn đánh dùng chung được.
+- Cách dựng và sửa: [phong-cach-art.md](../phong-cach-art.md), mục 3.
+- Giới tính lưu ở `GameState.gender` (`nam`, `nu`), chỉ đổi vẻ ngoài và tên gợi ý, không đổi chỉ số hay lời thoại. Ô lưu từ trước S12A chưa có thì tính là `nam`.
+
+**Bộ màu** là lựa chọn thêm, áp lên trên vẻ ngoài:
+
+- Sáu `PaletteData` trong `data/palettes/`: Màu gốc (giữ nguyên màu của bộ đồ), Khói Lam, Nghệ Vàng, Ngọc Bích, Sen Hồng, Sương Bạc. Màu cụ thể: [phong-cach-art.md](../phong-cach-art.md), mục 3.
+- Đổi màu bằng `ActorModel.recolor(colors)`: khóa là tên vật liệu gốc; vật liệu không có trong bộ màu thì giữ màu của nó. Nhờ vậy giáp vai, chuỗi hạt, còng tay không bị nhuộm theo.
+- **Lưu ý:** vật liệu dùng chung cho mọi bản thể, nên `recolor()` nhân bản vật liệu trước khi gán.
 
 ## 3. Linh Đài (S5)
 
@@ -165,6 +189,8 @@ Khi có Thiên Kiếp: thua thì đánh lại ngay, Tinh Hạch không mất (th
 
 Ngoài checklist cuối S8 trong [kế hoạch sprint](../sprint-gd0-gd2.md):
 
+- [ ] Vào màn tạo nhân vật, bấm Bắt đầu ngay là vào game được; đi hết màn bằng tay cầm không kẹt (`test_character`, `test_title`).
+- [ ] Mười hai vẻ ngoài: đủ mảnh ở mọi khớp, không hai bộ nào trùng nhau, đánh và chạy như mô hình gốc (`test_character`).
 - [ ] Tạo đủ 6 xuất thân; cấp, thuộc tính, chỉ số dẫn xuất khớp bảng ở [du-lieu.md](../du-lieu.md), mục 5.3 (`test_character`).
 - [ ] Kiếm Khách cấp 8 → 10 trừ đúng 1.340 Linh Thạch (`test_progress`).
 - [ ] Không cộng được thuộc tính quá 30 ở Điểm Tinh; sau khi đột phá Liên Tú thì lên được tới 40 (`test_progress`).

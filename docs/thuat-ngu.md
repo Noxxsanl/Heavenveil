@@ -24,7 +24,7 @@
 | Trong game | Nghĩa | Tiếng Anh | Trong code |
 |---|---|---|---|
 | Khí Huyết | Máu | Health (HP) | `health`, `HealthComponent` |
-| Linh Lực | Năng lượng cho Bí Kỹ và Pháp; hồi khi đánh trúng | Mana | `mana`, `ManaComponent` |
+| Linh Lực | Năng lượng cho Bí Kỹ và Pháp; hồi khi đánh trúng, và tự hồi chậm | Mana | `mana`, `ManaComponent` |
 | Thể Lực | Chỉ tốn khi né và tụ lực | Stamina | `stamina`, `StaminaComponent` |
 | Thế | Thanh choáng của boss và quái tinh anh | Poise | `poise`, `PoiseComponent` |
 | Hồ Lô Linh Tửu | Bình hồi máu, nạp lại ở Linh Đài | Healing Gourd | `flask` |
@@ -71,6 +71,8 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Phản kích | Đòn đánh ngay sau Né Chuẩn | Counter | `counter`; đòn `atk_kiem_phan_kich` |
 | Cửa sổ Né Chuẩn, cửa sổ phản kích | Khoảng đầu cú né mà trúng đòn thì thành Né Chuẩn; khoảng sau đó mà Đánh thì thành Phản kích | Perfect window, Counter window | `perfect_window`, `counter_window` |
 | Bí Kỹ | Chiêu riêng của vũ khí, tốn Linh Lực | Weapon Art | action `art`; `SkillData` loại `art` |
+| Sách công pháp | Đọc một lần là học mãi: chiêu vũ khí, phép, hoặc tâm pháp (từ S12B) | Manual | đặt tên trong code ở S12B |
+| Tâm pháp | Công pháp đổi lối đánh, mỗi lúc dùng một (từ S12B) | Inner art | đặt tên trong code ở S12B |
 | Pháp | Nút dùng phép, pháp bảo, đan, lệnh bài | Cast | action `cast` |
 | Vòng chọn | Giữ nút Pháp để chọn 1 trong 8 ô | Radial Menu | `GameState.radial`; `RadialSelector`, `RadialMenu`, `RadialRing` |
 | Uống hồ lô | | Drink | action `flask`; trạng thái `Drink` |
@@ -148,6 +150,8 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Xuất thân | Tiền kiếp chọn khi tạo nhân vật | Origin | `origin`, `OriginData` |
 | Tín vật | Vật phẩm khởi đầu chọn thêm | Keepsake | `keepsake` |
 | Bộ màu | Màu tóc, da, áo của nhân vật, chọn lúc tạo | Palette | `PaletteData`, `palette_id` |
+| Vẻ ngoài | Vóc người, tóc, trang phục của một xuất thân | Outfit | `Outfit`, `HumanModel.wear()` |
+| Dáng | Nam hoặc nữ; chỉ đổi vẻ ngoài | Gender | `gender`: `nam`, `nu` |
 | Tẩy Tủy Đan | Đặt lại điểm thuộc tính | Marrow Pill | `con_tay_tuy_dan` |
 
 **Cảnh giới:**
@@ -258,6 +262,9 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Lưu nhanh, tải nhanh | Chỉ có trong bản debug, phím F5 và F9 | Quick save, quick load | `quick_save()`, `quick_load()`; `save_debug.json` |
 | Tốc độ game | 70–100%, chỉ làm chậm trận đánh | Game speed | `game_speed`, `base_time_scale` |
 | Gợi ý nút | Chữ nhắc phím trên HUD | Button prompts | `button_prompts`, `ControlHints` |
+| Bản đồ nhỏ | Ô bản đồ ở góc phải trên | Minimap | `Minimap`, `MapImage` |
+| Dấu chỉ đường | Viên thoi trên đích của nhiệm vụ, hoặc mũi tên kèm số mét | Goal marker | `GoalMarker`, `QuestGuide` |
+| Dấu trên bản đồ | Thứ giúp một vật hiện trên bản đồ nhỏ và làm đích được | Map mark | `MapMark`; nhóm `map_marks` |
 | Ghi công | Màn ghi nguồn hình, âm, font, giấy phép | Credits | `CreditsMenu`, `CREDITS.md` |
 
 ## 9. Phe và hội

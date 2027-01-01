@@ -1,9 +1,9 @@
 # Đặc tả: Nhiệm vụ, hội thoại và thế giới
 
-> **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu).
+> **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu), S12A (bản đồ nhỏ, dấu chỉ đường).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Nhiệm vụ ngoài & đạo lộ sức mạnh" và "Đạo Tâm, Dị Hóa & các lựa chọn lớn"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S11.
 > **Số liệu:** tên NPC, lời thoại và phần thưởng trong tài liệu này là tạm, chỉ để thử cơ chế; nội dung thật viết ở Giai đoạn 3.
-> **Cập nhật:** 28/12/2026. Chỗ ghi "đề xuất (S11)" là mình tự chọn lúc làm, chờ bạn duyệt; danh sách gom ở [quyet-dinh.md](../quyet-dinh.md), mục 4.
+> **Cập nhật:** 01/01/2027. Chỗ ghi "đề xuất (S11)", "đề xuất (S12A)" là mình tự chọn lúc làm, chờ bạn duyệt; danh sách gom ở [quyet-dinh.md](../quyet-dinh.md), mục 4.
 
 ## 1. Mô hình nhiệm vụ
 
@@ -62,6 +62,7 @@ extends Resource
 @export var count := 1
 @export var optional := false
 @export var hint: String         # dòng hiện trên HUD, ví dụ "Hạ lính Chấp Pháp"
+@export var place: StringName    # npc_id, area_id… để chỉ đường tới; trống thì suy từ loại và target (mục 12)
 ```
 
 - **Khóa đạo lộ** (thiết kế: "các đạo lộ bị khóa khi xong"): nhiệm vụ đặt một cờ trong `flags_on_complete`, nhiệm vụ của đạo lộ kia có cờ đó trong `blocked_by_flags`.
@@ -115,7 +116,7 @@ Tiến độ lưu theo dạng: `{"qst_x": {"state": "active", "stage": "s2", "pr
 ## 5. Nhật ký và HUD (S11-02)
 
 - **Nhật ký:** hai tab "Đang làm" và "Đã xong". Nhiệm vụ đang theo dõi đứng đầu, rồi chủ tuyến, rồi các loại khác. Khung chi tiết: tên, người giao, tóm tắt, lời của bước hiện tại, mục tiêu kèm tiến độ ("Hạ lính Chấp Pháp 1/3", mục tiêu xong có dấu √ vì font không có ✓). Mở từ menu Tạm dừng.
-- **HUD:** dưới số Linh Thạch, hiện tên nhiệm vụ đang theo dõi và mục tiêu đầu tiên chưa xong. Không theo dõi nhiệm vụ nào thì ẩn.
+- **HUD:** dưới số Linh Thạch, hiện tên nhiệm vụ đang theo dõi và mục tiêu đầu tiên chưa xong. Không theo dõi nhiệm vụ nào thì ẩn. Mục tiêu đó ở đâu thì bản đồ nhỏ và dấu chỉ đường cho biết (mục 12).
 - Nhận nhiệm vụ mới khi chưa theo dõi nhiệm vụ nào thì tự theo dõi nhiệm vụ đó.
 - Thông báo giữa phía trên màn hình, mỗi thông báo 3 giây kể cả lúc mờ dần: "Nhiệm vụ mới", "Hoàn thành", thêm Đạo Tâm vừa đổi, bậc danh vọng mới, Linh Đài vừa thắp (đề xuất (S11)). Đang nói chuyện thì đợi nói xong mới hiện, đồ vừa nhận cũng vậy.
 
@@ -265,7 +266,49 @@ else
 
 Ba nhiệm vụ dùng đủ 7 loại mục tiêu, có lựa chọn đổi Đạo Tâm, có cộng danh vọng và có nhiệm vụ phụ thuộc cờ của nhiệm vụ khác.
 
-## 12. Chỉ tiêu chấp nhận
+## 12. Bản đồ nhỏ và dấu chỉ đường (S12A-04)
+
+Trả lời câu "nhận việc xong thì đi đâu" (QĐ-051 trong [quyet-dinh.md](../quyet-dinh.md)). Cả hai cùng hỏi `QuestGuide` (trong HUD): mục tiêu đầu tiên chưa xong của nhiệm vụ đang theo dõi làm được ở những chỗ nào trong khu này, chỗ nào gần nhất, đi đường nào.
+
+**Đích lấy ở đâu**
+
+| Loại mục tiêu | Chỗ cần tới |
+|---|---|
+| `talk` | Người đó |
+| `reach` | Vùng đó |
+| `kill` | Mọi con loài đó còn sống; con gần nhất là đích |
+| `collect` | Mọi điểm hái ra món đó còn hái được |
+| `flag` | Vật đặt cờ đó, ví dụ cột cờ |
+| `deliver`, `choice` | Người ghi ở `place`; không ghi thì là người giao nhiệm vụ (`giver`) |
+
+- Đích ở chỗ khác với cách suy này thì ghi `place` cho mục tiêu, như `s3` của "Tiếng Sáo Trong Lau" chỉ tới hồn cô gái.
+- Không tìm thấy trong khu đang chơi thì không chỉ gì, chỉ còn dòng chữ trên HUD.
+
+**Dấu chỉ đường** (`GoalMarker`)
+
+- Đích trong khung hình: viên thoi vàng nhấp nhô trên đầu đích.
+- Đích ngoài khung hình: mũi tên quanh nhân vật, kèm số mét.
+- Cách đích dưới 4 m thì bỏ số mét. Đang nói chuyện thì ẩn cả hai, cùng HUD.
+
+**Bản đồ nhỏ** (`Minimap`), ô 192 × 192 ở góc phải trên, thấy được khoảng 19 m quanh người chơi:
+
+| Ký hiệu | Là gì |
+|---|---|
+| Mũi tên ở giữa | Bạn, chỉ hướng đang quay mặt |
+| Thoi vàng nhấp nháy, đường chấm vàng | Đích và lối đi tới đó; đích ở ngoài bản đồ thì đứng ở mép |
+| Chấm kem | Người nói chuyện được; đang có nhiệm vụ mới thì thành dấu chấm than vàng |
+| Thoi xanh ngọc | Linh Đài; chưa thắp thì rỗng ruột |
+| Ô vuông cam | Lò Rèn, Đan Phòng, sạp hàng |
+| Mũi tên xanh da trời | Biển sang khu khác |
+| Chấm tím | Tàn Niệm của bạn |
+
+- Xoay theo camera, nên phía trên bản đồ luôn là phía trên màn hình.
+- Không hiện quái, trừ con đang phải hạ (đề xuất (S12A)).
+- Nền là ảnh vẽ từ GridMap lúc vào khu, mỗi ô khối một điểm ảnh, nên khu mới không phải vẽ bản đồ riêng. Khu không có GridMap thì bản đồ ẩn.
+
+**Muốn một vật hiện trên bản đồ hoặc làm đích được:** gắn `MapMark.attach(vật, loại, [các ID], chiều cao)` lúc `_ready()`. Người nói chuyện, Linh Đài, trạm, biển chỉ đường, Tàn Niệm, cột cờ, điểm hái, vùng, quái đã tự gắn. Vật chỉ làm đích, không có ký hiệu riêng, thì dùng loại `MapMark.HIDDEN`.
+
+## 13. Chỉ tiêu chấp nhận
 
 Ngoài checklist cuối S11 trong [kế hoạch sprint](../sprint-gd0-gd2.md). Bài thử nào kiểm thì ghi trong ngoặc ([kiem-thu.md](../kiem-thu.md), mục 2).
 
@@ -275,9 +318,10 @@ Ngoài checklist cuối S11 trong [kế hoạch sprint](../sprint-gd0-gd2.md). B
 - [x] Mỗi lựa chọn của "Tiếng sáo trong lau" đổi Đạo Tâm đúng ±10 và chỉ chọn được một lần (`test_dialogue`).
 - [x] Danh vọng không vượt quá 4 và không xuống dưới 0 (`test_quests`).
 - [x] Truyền tống đi và về giữa 2 Linh Đài; tới nơi thì quái hồi sinh và hồ lô đầy (`test_world`).
-- [ ] Từ S12: lưu giữa chừng một nhiệm vụ rồi tải lại, tiến độ giữ nguyên.
+- [x] Lưu giữa chừng một nhiệm vụ rồi tải lại, tiến độ giữ nguyên (`test_save`, `test_loop`).
+- [x] Cả ba nhiệm vụ mẫu: bước nào làm được trong khu thì dấu chỉ đường và bản đồ nhỏ chỉ đúng chỗ (`test_guide`).
 
-## 13. Câu hỏi mở
+## 14. Câu hỏi mở
 
 - Có cho bỏ nhiệm vụ không? S11 chưa có nút bỏ. Đề xuất: không bỏ được chủ tuyến; nhiệm vụ khác xem lại ở Giai đoạn 3.
 - Theo dõi một nhiệm vụ hay nhiều nhiệm vụ cùng lúc trên HUD? Đang làm: một.

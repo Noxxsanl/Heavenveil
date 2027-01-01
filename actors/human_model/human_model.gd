@@ -4,7 +4,11 @@ extends ActorModel
 ## Dáng đứng, đi, chạy tính bằng code: đứng thở và đảo mắt nhìn quanh; đi và chạy có nhịp bước theo
 ## quãng đường, bàn chân chạm đất đứng yên một chỗ, người đổ về trước, tay vung, nghiêng khi rẽ;
 ## tóc, vạt áo, đầu dây lưng đung đưa có quán tính.
-## Node cha (Player, NPC, quái hình người) gọi update_motion() mỗi nhịp vật lý.
+## Node cha (Player, NPC, quái hình người) gọi update_motion() mỗi nhịp vật lý. Mô hình trần là người mặc áo tử
+## tù; wear() thay hết mảnh bằng vẻ ngoài của một xuất thân.
+
+## Vừa thay mảnh của mô hình.
+signal parts_changed
 
 ## Lúc đứng, kiếm trong tay phải chúc ra trước; lúc chạy, kéo về phía sau. Hướng tính theo người.
 const SWORD_IDLE := Vector3(0.18, -0.8, -0.55)
@@ -64,6 +68,12 @@ var _hair_rest := Vector3.ZERO
 var _rope_rest := Vector3.ZERO
 var _skirt_front_rest := Vector3.ZERO
 var _skirt_back_rest := Vector3.ZERO
+# Vẻ ngoài đang mặc; null là mô hình gốc. Các mảnh của nó, và chiều cao so với mô hình gốc
+var _outfit: PackedScene
+var _worn: Array[Node] = []
+var _height := 1.0
+# Vị trí gốc của các khớp mà vẻ ngoài đã dời
+var _moved: Dictionary[Node3D, Vector3] = {}
 
 @onready var _hips: Node3D = %Hips
 @onready var _spine: Node3D = %Spine
@@ -83,6 +93,7 @@ var _skirt_back_rest := Vector3.ZERO
 @onready var _rope_end: Node3D = %RopeEnd
 @onready var _skirt_front: Node3D = %SkirtFront
 @onready var _skirt_back: Node3D = %SkirtBack
+@onready var _cape: Node3D = %Cape
 
 
 func _ready() -> void:
@@ -97,6 +108,47 @@ func _ready() -> void:
 	_joints = [
 		_hips, _spine, _head, _shoulder_l, _shoulder_r, _elbow_l, _elbow_r, _wrist_r,
 		_thigh_l, _thigh_r, _knee_l, _knee_r, _ankle_l, _ankle_r]
+
+
+## Thay hết mảnh của mô hình bằng vẻ ngoài này; null là về mô hình gốc. Khớp, dáng đi và vật cầm tay giữ nguyên.
+## Mặc lại đúng vẻ đang mặc thì không làm gì. Màu về màu gốc của vẻ ngoài, nên gọi recolor() sau hàm này.
+func wear(outfit: PackedScene) -> void:
+	if outfit == _outfit:
+		return
+	_outfit = outfit
+	for part: Node in _worn:
+		part.free()
+	_worn.clear()
+	for joint: Node3D in _moved:
+		joint.position = _moved[joint]
+	_moved.clear()
+	_original_materials.clear()
+	# Mảnh của mô hình gốc có owner là chính nó; vũ khí, hồ lô do cảnh khác gắn vào thì không
+	for node: Node in find_children("*", "MeshInstance3D"):
+		if node.owner == self:
+			(node as MeshInstance3D).visible = outfit == null
+	_height = 1.0
+	if outfit != null:
+		_put_on(outfit.instantiate() as Outfit)
+	scale = Vector3.ONE * _height
+	parts_changed.emit()
+
+
+## Chuyển từng mảnh sang khớp cùng tên.
+func _put_on(look: Outfit) -> void:
+	_height = look.height
+	for joint_name: StringName in look.joints:
+		var joint := get_node("%" + joint_name) as Node3D
+		_moved[joint] = joint.position
+		joint.position = look.joints[joint_name]
+	for holder: Node in look.get_children():
+		var joint := get_node("%" + holder.name) as Node3D
+		for part: Node in holder.get_children():
+			holder.remove_child(part)
+			part.owner = null
+			joint.add_child(part)
+			_worn.append(part)
+	look.free()
 
 
 func _advance(local_velocity: Vector3, delta: float) -> void:
@@ -126,7 +178,7 @@ func _step(local_velocity: Vector3, delta: float) -> void:
 			direction = -1.0
 	_hip_yaw = lerpf(_hip_yaw, heading, 1.0 - exp(-14.0 * delta))
 	var previous := _phase
-	var advance := direction * local_velocity.length() * delta / _stride()
+	var advance := direction * local_velocity.length() * delta / (_stride() * _height)
 	_phase = fposmod(_phase + advance, 1.0)
 	# Chân chạm đất ở hai chỗ, 0 và 0,5: nửa chu kỳ đổi tức là vừa đi qua một chỗ
 	var planted := (previous < 0.5) != (_phase < 0.5)
@@ -257,6 +309,7 @@ func _trail(local_velocity: Vector3, delta: float) -> void:
 	var back := Vector3(thigh_back * 0.85 + minf(_skirt.angle.x, 0.0) * 1.5, 0.0, _skirt.angle.y)
 	_skirt_front.rotation = _skirt_front_rest + front
 	_skirt_back.rotation = _skirt_back_rest + back
+	_cape.rotation = Vector3(minf(_skirt.angle.x, 0.0) * 1.8 - 0.04, 0.0, _skirt.angle.y)
 
 
 ## Góc đùi đưa ra trước, dương là phía trước. Không đọc rotation.x vì animation xoay cả ba trục.

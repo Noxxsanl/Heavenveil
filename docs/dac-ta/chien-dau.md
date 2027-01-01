@@ -152,8 +152,9 @@ Dòng thời gian một cú né thường:
 
 **Linh Lực**
 
-- Tối đa theo Thần Thức. Không tự hồi theo thời gian.
-- Hồi khi đánh trúng theo cột `mana_gain` của đòn; một nhát trúng mấy địch thì hồi bấy nhiêu lần. Hồi đầy ở Linh Đài.
+- Tối đa theo Thần Thức ([du-lieu.md](../du-lieu.md), mục 5.3).
+- Ngừng dùng 2 giây (`mana_regen_delay`) thì tự hồi 4 mỗi giây (`mana_regen`) (QĐ-050 trong [quyet-dinh.md](../quyet-dinh.md)).
+- Hồi thêm khi đánh trúng theo cột `mana_gain` của đòn; một nhát trúng mấy địch thì hồi bấy nhiêu lần. Hồi đầy ở Linh Đài.
 - Thiếu Linh Lực: nút không phản hồi, có âm báo và thanh nháy.
 - Ma Công đốt Khí Huyết theo `health_cost`, nhưng không làm người chơi chết (còn ít nhất 1).
 
@@ -238,7 +239,7 @@ Dòng thời gian một cú né thường:
 
 ## 14. Độ khó và trợ năng
 
-- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Chọn ở trang Xem lại lúc tạo nhân vật, đổi được bất cứ lúc nào trong Cài đặt (thiết kế); có tác dụng ngay, kể cả giữa trận. Màn hình ghi rõ mỗi mức đổi những gì, lấy số từ `BalanceConfig`. Thí Luyện và Đánh Hà Bá luôn là Tu Sĩ.
+- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Chọn lúc tạo nhân vật, đổi được bất cứ lúc nào trong Cài đặt (thiết kế); có tác dụng ngay, kể cả giữa trận. Màn hình ghi rõ mỗi mức đổi những gì, lấy số từ `BalanceConfig`. Thí Luyện và Đánh Hà Bá luôn là Tu Sĩ.
 - **S6** (đã làm 26/12/2026): đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`, mặc định F và RT) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
 - **S9** (đã làm 27/12/2026): vòng chọn có chế độ nhấn: nhấn để mở, nhấn lần nữa để đóng và dùng, không phải giữ nút nào.
 - **S12** (đã làm 01/01/2027): tốc độ game 70–100%; rung tay cầm và nút tắt; ẩn gợi ý nút. Tay cầm rung cùng lúc và cùng độ mạnh với màn hình, chỉ khi đang chơi bằng tay cầm (đề xuất (S12)).
@@ -255,7 +256,7 @@ Ngoài checklist cuối S3, S4, S5 và cổng M1 trong [kế hoạch sprint](../
 - [ ] Địch đứng lệch hướng đánh tới 30° mà không khóa mục tiêu: đòn vẫn xoay về và trúng (`test_targeting`).
 - [ ] Hai combo đủ phá Thế quái tinh anh, nhấn Đánh tiếp thì Đoạt Mệnh (`test_poise`).
 - [ ] Uống hồ lô bị đánh sau mốc 0,3 giây vẫn hồi đủ (`test_flask`).
-- [ ] Bí Kỹ, phép tốn đúng Linh Lực; đánh trúng thì hồi; thiếu thì không ra chiêu và có báo (`test_skills`).
+- [ ] Bí Kỹ, phép tốn đúng Linh Lực; đánh trúng thì hồi; ngừng dùng 2 giây thì tự hồi; thiếu thì không ra chiêu và có báo (`test_skills`).
 - [ ] Đứng hai bên trụ 2 m không chém trúng nhau; hai bên vách 1 m thì trúng (`test_skills`).
 
 ## 16. Câu hỏi mở

@@ -9,9 +9,10 @@
 
 | Đợt | Khi | Người chơi | Bản build | Câu hỏi chính |
 |---|---|---|---|---|
-| M1 | S6, 08–21/03/2027 | 3–5 người | Đấu trường 10 phút và boss mẫu Hà Bá, phiên bản `0.1.x` | Đánh có "đã tay" không? Thua có thấy công bằng không? |
-| M2 | S12, 31/05–13/06/2027 | 2–3 người mới, chưa chơi bản M1 | Bản đồ thử đủ hệ thống, phiên bản `0.2.x` | Người mới có tự đi hết một vòng được không? |
+| M1 | 18–24/01/2027 | 3–5 người | Đấu trường 10 phút và boss mẫu Hà Bá, trong bản sau S12C (QĐ-055) | Đánh có "đã tay" không? Thua có thấy công bằng không? |
+| M2 | 18–24/01/2027 | 2–3 người mới, chưa chơi bản M1 | Mở đầu và bản đồ thử đủ hệ thống, trong bản sau S12C | Người mới có tự đi hết một vòng được không? |
 | Tự chơi thử | Sau mỗi lần chỉnh số liệu (S6-04 trở đi) | Bạn | Bản build mới nhất | Chỗ vừa sửa có khá hơn không? |
+| Tự chơi thử, đã xong | 01/01/2027 | Bạn | 0.2.0 | Đồ họa ổn. Vướng: ngoại hình giống nhau, màn tạo nhân vật khó dùng, Linh Lực hết nhanh, ít chiêu, bản đồ bé, không biết đi đâu, chưa có Mở đầu, không rõ đâu là hết Hồi 1. Đã thành QĐ-048 đến QĐ-054 |
 
 ## 2. Chọn người chơi thử
 
@@ -22,9 +23,9 @@
 
 ## 3. Chuẩn bị
 
-- [ ] Bản build: `build/Heavenveil_v0.1.0_windows.zip`, đã kèm hướng dẫn ([huong-dan-choi-thu.txt](huong-dan-choi-thu.txt)) và giấy phép. Sửa game thì xuất lại theo [kiem-thu.md](kiem-thu.md), mục 7.
+- [ ] Bản build: bản sau S12C (QĐ-055), xuất và viết lại hướng dẫn lúc đó; bản cũ còn ở `build/Heavenveil_v0.1.0_windows.zip`, đã kèm hướng dẫn ([huong-dan-choi-thu.txt](huong-dan-choi-thu.txt)) và giấy phép. Sửa game thì xuất lại theo [kiem-thu.md](kiem-thu.md), mục 7.
 - [ ] Chạy thử chính file zip sẽ gửi, trên một máy khác nếu có.
-- [ ] Độ khó Tu Sĩ (checklist cổng M1). Bản 0.1.0 chỉ có mức này, không phải chọn.
+- [ ] Độ khó Tu Sĩ (checklist cổng M1). Mức này chọn sẵn khi tạo nhân vật; dặn người chơi đừng đổi.
 - [ ] Tay cầm đã cắm và nhận; âm thanh bật.
 - [ ] Phần mềm quay: Xbox Game Bar (`Win + Alt + R` bắt đầu và dừng quay, `Win + Alt + M` bật mic) hoặc OBS Studio. Quay màn hình và giọng nói, không quay mặt.
 - [ ] In hoặc mở sẵn bảng quan sát (mục 6) và phiếu hỏi (mục 7, mục 8).

@@ -27,6 +27,8 @@ const PERSONAL_SPACE := 1.3
 ## Đạn ra khỏi người ở độ cao này, trước mặt chừng này mét: qua được khối chặn nước 1 m.
 const MUZZLE_HEIGHT := 1.2
 const MUZZLE_AHEAD := 0.5
+## Dấu chỉ đường của nhiệm vụ treo ở độ cao này.
+const MARK_HEIGHT := 2.2
 
 @export var balance: BalanceConfig
 @export var data: EnemyData
@@ -63,6 +65,7 @@ var _repath_left := 0.0
 var _listen_left := 0.0
 var _noise_at := Vector3.ZERO
 var _ai_on := false
+var _mark: MapMark
 # Đạn của mình, tạo ở lần bắn đầu rồi dùng lại
 var _projectile: Projectile
 
@@ -90,6 +93,7 @@ func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_DISABLED
 		return
 	add_to_group(GROUP)
+	_mark = MapMark.attach(self, MapMark.HIDDEN, [data.id], MARK_HEIGHT)
 	home = global_position
 	home_facing = -global_basis.z
 	facing = home_facing
@@ -433,6 +437,7 @@ func die() -> void:
 	collision_mask = WORLD_MASK
 	remove_from_group(GROUP)
 	remove_from_group(ACTIVE_GROUP)
+	_mark.active = false
 	set_physics_process(false)
 	died.emit()
 	var player := _player()

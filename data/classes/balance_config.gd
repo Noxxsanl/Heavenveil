@@ -62,6 +62,12 @@ extends Resource
 ## Chờ sau lần tiêu cuối rồi mới hồi.
 @export var stamina_regen_delay: float
 
+@export_group("Linh Lực")
+## Hồi mỗi giây.
+@export var mana_regen: float
+## Chờ sau lần tiêu cuối rồi mới hồi.
+@export var mana_regen_delay: float
+
 @export_group("Hồ lô")
 ## Số lượt lúc mới chơi, và nhiều nhất.
 @export var flask_start: int

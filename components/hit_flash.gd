@@ -23,8 +23,9 @@ var _meshes: Array[GeometryInstance3D] = []
 
 
 func _ready() -> void:
-	for node: Node in root.find_children("*", "GeometryInstance3D", true, false):
-		_meshes.append(node as GeometryInstance3D)
+	_collect()
+	if root is HumanModel:
+		(root as HumanModel).parts_changed.connect(_collect)
 
 
 func _process(delta: float) -> void:
@@ -38,6 +39,12 @@ func _process(delta: float) -> void:
 func flash(color := Color.WHITE) -> void:
 	_time_left = duration
 	_apply(color)
+
+
+func _collect() -> void:
+	_meshes.clear()
+	for node: Node in root.find_children("*", "GeometryInstance3D", true, false):
+		_meshes.append(node as GeometryInstance3D)
 
 
 func _apply(color: Color) -> void:

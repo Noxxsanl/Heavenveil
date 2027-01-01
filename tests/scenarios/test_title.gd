@@ -37,15 +37,13 @@ func _test_first_time() -> void:
 	await _pad(JOY_BUTTON_A)
 	var menu := _title.get_node("%CharacterMenu") as CharacterMenu
 	check(menu.visible and not slots.visible, "chọn ô 2: sang màn tạo nhân vật")
-	for i: int in 3:
-		await _pad(JOY_BUTTON_A)
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	await _pad(JOY_BUTTON_A)
-	check(_focus() == "Start", "xem lại: đứng sẵn ở Bắt đầu")
-	check(_fits(menu.get_node("Columns/Panel") as Control), "màn tạo vừa màn hình")
-	await _pad(JOY_BUTTON_DPAD_UP)
+	check(_focus_text() == "Kiếm Khách", "đứng sẵn ở Kiếm Khách")
+	await ticks(2)
+	for column: String in ["Left", "Middle", "Right"]:
+		check(_fits(menu.get_node("Columns/" + column) as Control), "màn tạo vừa màn hình: cột %s %s" % [column, (menu.get_node("Columns/" + column) as Control).get_global_rect()])
+	(menu.get_node("%Difficulty") as Button).grab_focus()
 	var choice := root.gui_get_focus_owner() as ChoiceButton
-	check(choice != null and choice.text.contains("Tu Sĩ"), "lên: độ khó, mặc định %s" % (choice.text if choice != null else "?"))
+	check(choice != null and choice.text.contains("Tu Sĩ"), "độ khó, mặc định %s" % (choice.text if choice != null else "?"))
 	var note := menu.get_node("%DifficultyNote") as Label
 	check(note.text.contains("Mức chuẩn"), note.text)
 	await _pad(JOY_BUTTON_DPAD_LEFT)

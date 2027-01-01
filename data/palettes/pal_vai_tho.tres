@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_palette")
 id = &"pal_vai_tho"
-name = "Vải Thô"
+name = "Màu gốc"

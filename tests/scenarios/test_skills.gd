@@ -33,14 +33,18 @@ func run() -> void:
 
 
 func _check_mana_gain() -> void:
-	print("Linh Lực: không tự hồi, trúng đòn thì hồi theo từng đòn")
+	print("Linh Lực: ngừng tiêu 2 giây thì tự hồi, trúng đòn thì hồi theo từng đòn")
 	var elite := await _target(ELITE, Vector3(0, 0, 1.4))
 	await reset_player(Vector3.ZERO, Vector3.BACK)
 	player.mana.try_spend(60.0)
-	await game_time(2.0)
-	check(player.mana.current == 40.0, "2 giây sau vẫn %.0f" % player.mana.current)
+	await game_time(1.9)
+	check(player.mana.current == 90.0, "1,9 giây sau vẫn %.0f" % player.mana.current)
+	await game_time(1.1)
+	check(near(player.mana.current, 94.0, 0.2), "3 giây sau: %.1f, mỗi giây hồi 4" % player.mana.current)
+	# Tiêu thêm một chút để việc tự hồi đứng lại trong lúc đo từng nhát
+	player.mana.try_spend(player.mana.current - 90.0)
 	var gains: Array[float] = []
-	var before := 40.0
+	var before := 90.0
 	for i: int in 3:
 		send(&"attack", true)
 		await ticks(2)
@@ -54,7 +58,7 @@ func _check_mana_gain() -> void:
 	elite.global_position = Vector3(0, 0, 8)
 	await tap(&"attack")
 	await wait_state(["Idle"])
-	check(player.mana.current == before, "đánh hụt thì không hồi")
+	check(player.mana.current < before + 4.0, "đánh hụt thì chỉ có phần tự hồi")
 	await clear_enemies()
 
 
@@ -63,7 +67,7 @@ func _check_art() -> void:
 	await reset_player(Vector3(0, 0, -4), Vector3.BACK)
 	await tap(&"art", 1, "pad")
 	await wait_state(["Art"], 10)
-	check(state() == "Art" and player.mana.current == 80.0, "%s, Linh Lực %.0f" % [state(), player.mana.current])
+	check(state() == "Art" and player.mana.current == 130.0, "%s, Linh Lực %.0f" % [state(), player.mana.current])
 	var from := player.global_position
 	var first := -1
 	var last := -1
@@ -205,7 +209,7 @@ func _check_art_cancel() -> void:
 func _check_art_refused() -> void:
 	print("Thiếu Linh Lực: không ra chiêu, thanh nháy và có tiếng")
 	await reset_player(Vector3.ZERO, Vector3.BACK)
-	player.mana.try_spend(81.0)
+	player.mana.try_spend(131.0)
 	for action: StringName in [&"art", &"cast"]:
 		player.mana.restore(-player.mana.current + (14.0 if action == &"cast" else 19.0))
 		var before := player.mana.current
@@ -229,9 +233,9 @@ func _check_cast() -> void:
 	enemy.hurtbox.hit_received.connect(func(hit: DamageInfo) -> void: hits.append(hit))
 	await tap(&"cast", 1, "pad")
 	await wait_state(["Cast"], 10)
-	check(player.mana.current == 100.0, "lúc bấm chưa trừ")
-	await wait_until(func() -> bool: return player.mana.current < 100.0, 60)
-	check(player.mana.current == 85.0 and near(player.action.frame(), 21, 1), "trừ 15 ở khung %d" % player.action.frame())
+	check(player.mana.current == 150.0, "lúc bấm chưa trừ")
+	await wait_until(func() -> bool: return player.mana.current < 150.0, 60)
+	check(player.mana.current == 135.0 and near(player.action.frame(), 21, 1), "trừ 15 ở khung %d" % player.action.frame())
 	check(_bolts().size() == 1, "phép bay ra")
 	var released := 0
 	while hits.is_empty() and released < 90:
@@ -245,7 +249,7 @@ func _check_cast() -> void:
 	check(hits.size() == 1 and near(hits[0].amount, amount, 0.01) and hits[0].element == &"hoa" and hits[0].poise_damage == 15.0,
 			"mất %.1f máu, hệ %s" % [hits[0].amount, hits[0].element])
 	await wait_state(["Idle"])
-	check(player.mana.current == 85.0, "phép trúng không hồi Linh Lực")
+	check(player.mana.current == 135.0, "phép trúng không hồi Linh Lực")
 	await clear_enemies()
 	await reset_player(Vector3.ZERO, Vector3.BACK)
 	await tap(&"cast", 1, "pad")
@@ -292,7 +296,7 @@ func _check_cast_point_blank() -> void:
 		await wait_state(["Cast"], 10)
 		await wait_state(["Idle"])
 		await game_time(0.4)
-		check(enemy.health.current == full and player.mana.current == 85.0 and _bolts().is_empty(), "cách vách %.2f m: kẻ đứng sau vách không sao" % gap)
+		check(enemy.health.current == full and player.mana.current == 135.0 and _bolts().is_empty(), "cách vách %.2f m: kẻ đứng sau vách không sao" % gap)
 		await clear_enemies()
 
 
@@ -311,10 +315,10 @@ func _check_cast_range() -> void:
 	await wait_state(["Idle"])
 	# Niệm liên tiếp: viên trước còn bay thì tạo viên khác
 	await tap(&"cast", 1, "pad")
-	await wait_until(func() -> bool: return player.mana.current == 70.0, 60)
+	await wait_until(func() -> bool: return player.mana.current == 120.0, 60)
 	await wait_state(["Idle"])
 	await tap(&"cast", 1, "pad")
-	await wait_until(func() -> bool: return player.mana.current == 55.0, 60)
+	await wait_until(func() -> bool: return player.mana.current == 105.0, 60)
 	check(_bolts().size() == 2, "hai viên cùng bay")
 	await wait_until(func() -> bool: return _bolts().is_empty(), 120)
 
@@ -326,14 +330,14 @@ func _check_cast_interrupted() -> void:
 	await ticks(12)
 	player.hurtbox.receive(info(10.0))
 	await ticks(3)
-	check(state() == "Hurt" and player.mana.current == 100.0, "%s, Linh Lực %.0f" % [state(), player.mana.current])
+	check(state() == "Hurt" and player.mana.current == 150.0, "%s, Linh Lực %.0f" % [state(), player.mana.current])
 	await game_time(0.6)
 	check(_bolts().is_empty(), "không có viên nào bay ra")
 	await tap(&"cast", 1, "pad")
 	await wait_state(["Cast"], 10)
 	await tap(&"dodge", 2)
 	await wait_state(["Dodge", "Idle"], 90)
-	check(player.mana.current == 85.0, "bấm né lúc niệm: phép vẫn ra rồi mới né (%s)" % state())
+	check(player.mana.current == 135.0, "bấm né lúc niệm: phép vẫn ra rồi mới né (%s)" % state())
 	await wait_state(["Idle"])
 
 
@@ -342,7 +346,8 @@ func _check_cast_refused() -> void:
 	await reset_player(Vector3.ZERO, Vector3.BACK)
 	await tap(&"cast", 1, "pad")
 	await ticks(5)
-	player.mana.restore(-95.0)
+	# Tiêu chứ không trừ thẳng, để trong lúc chờ không tự hồi lại
+	player.mana.try_spend(145.0)
 	await wait_state(["Idle"])
 	check(player.mana.current == 5.0 and _bolts().is_empty(), "Linh Lực %.0f" % player.mana.current)
 

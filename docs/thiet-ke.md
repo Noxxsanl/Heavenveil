@@ -66,7 +66,7 @@ Kế hoạch giả định một người làm chính, bán thời gian; nếu k
 **Ngoài phạm vi bản 1.0**
 
 - Thế giới mở, multiplayer, lồng tiếng, bản mobile.
-- Giáp đổi ngoại hình nhân vật; chỉ vũ khí đổi hình và phát sáng theo phẩm.
+- Giáp đổi ngoại hình nhân vật. Vẻ ngoài theo xuất thân và giới tính; chỉ vũ khí đổi hình và phát sáng theo phẩm.
 - Màn chơi sinh ngẫu nhiên.
 - Nhánh truyện tách thành màn riêng; nhánh chỉ đổi mục tiêu, thoại và cảnh trên cùng bản đồ.
 - Nội dung Phần 2 "Ngoại Vực": bản 1.0 chỉ cài manh mối.
@@ -152,7 +152,7 @@ Truyện gồm Mở đầu + 5 Hồi; mỗi Hồi là một vùng mới, một c
 **Mở đầu — "Trảm Tiên Đài đầu rơi, đầm lau quan tài nổi"**
 
 1. Phim mở đầu 1–2 phút bằng tranh pixel và lời kể: cuộc chiến 108 sao, lời chiêu an, Trấn Tinh Bia. Câu cuối: "Ba nghìn năm sau, bia nứt."
-2. Tạo nhân vật: chọn xuất thân (tiền kiếp), tín vật, ngoại hình và tên.
+2. Tạo nhân vật: chọn xuất thân (tiền kiếp), nam hay nữ, màu áo, tín vật và tên. Mỗi xuất thân một vẻ ngoài riêng, đều rách rưới và còn đeo còng.
 3. Trảm Tiên Đài: Vô Danh là một trong các tử tù "nghịch thiên". Mưa sao làm đài rung chuyển; người chơi học đi, đánh, né trong lúc thoát khỏi lính canh.
 4. Boss **Đao Phủ Thiên Lao** rất mạnh. Thua là kịch bản bình thường: lưỡi đao rơi xuống. Thắng thì nhận một phần thưởng hiếm, nhưng vẫn bị đánh rơi khỏi đài. Một vì sao lao xuống, thanh đao gãy đôi.
 5. Vô Danh tỉnh dậy trong một quan tài trôi giữa đầm lau, nơi Thiên Đạo vứt xác tử tù; nửa lưỡi đao gãy nằm bên cạnh. **Đăng Nhi** cầm đèn lồng hiện ra: "Tên ngươi không có trên bia, nên trời không giết nổi ngươi." Linh Đài đầu tiên dạy cách thắp sao lên cấp.
@@ -253,7 +253,7 @@ Chiến đấu gói trong 5 nút: Đánh, Né, Bí Kỹ, Pháp, Hồ lô. Cách 
 **Tài nguyên trong trận**
 
 - **Khí Huyết:** máu.
-- **Linh Lực:** dùng cho Bí Kỹ và Pháp; hồi một ít mỗi khi đánh trúng.
+- **Linh Lực:** dùng cho Bí Kỹ và Pháp; hồi một ít mỗi khi đánh trúng, và tự hồi chậm khi ngừng dùng chiêu.
 - **Thể Lực:** chỉ tốn khi né và khi tụ lực; đánh thường không tốn, để người mới không bị "hết hơi".
 - **Hồ Lô Linh Tửu:** 3 lượt lúc đầu, tối đa 10 lượt; đầy lại ở Linh Đài.
 - **Thế** (chỉ boss và quái tinh anh có, hiện dưới thanh máu): tăng khi trúng đòn nặng, Bí Kỹ, phản kích sau Né Chuẩn hoặc hệ khắc. Đầy thì địch choáng; nhấn Đánh lúc đó để tung **Đoạt Mệnh**.
@@ -712,13 +712,14 @@ Mọi màn hình dùng được hoàn toàn bằng tay cầm hoặc bàn phím. 
 
 - Trên trái: Khí Huyết, Linh Lực, Thể Lực.
 - Dưới trái: hồ lô và món đang chọn của nút Pháp. Dưới phải: Bí Kỹ của vũ khí đang cầm.
-- Trên phải: Linh Thạch đang mang — số sẽ rơi nếu chết.
+- Trên phải: bản đồ nhỏ có chỗ cần tới; dưới đó là Linh Thạch đang mang — số sẽ rơi nếu chết — và nhiệm vụ đang theo dõi.
+- Dấu chỉ đường trên đích của nhiệm vụ; đích ở ngoài khung hình thì mũi tên kèm số mét.
 - Khi khóa mục tiêu: máu và thanh Thế của địch. Boss: thanh lớn ở đáy màn hình.
 - Gợi ý nút hiện trong trận cho người mới, tắt được.
 
 **Màn hình cần làm**
 
-- Tạo nhân vật: xuất thân, tín vật, ngoại hình (đổi bảng màu), tên.
+- Tạo nhân vật, tất cả trên một trang: xuất thân, nam hay nữ, màu, tín vật, độ khó, tên. Mọi thứ chọn sẵn, bấm Bắt đầu lúc nào cũng được.
 - Tinh Đồ: lên cấp bằng cách thắp sao; xem trước chỉ số thay đổi trước khi xác nhận.
 - Menu chính; Cài đặt (đồ họa, âm thanh, phím, độ khó, trợ năng, ngôn ngữ); Lưu / Tải (3 ô lưu, game tự lưu ở Linh Đài và các mốc quan trọng, không có nút lưu tay; độ khó theo từng ô lưu).
 - Túi Càn Khôn; Trang bị (hiện yêu cầu và bậc ăn theo thuộc tính); vòng chọn 8 ô của nút Pháp.

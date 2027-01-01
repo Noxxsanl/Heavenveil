@@ -25,13 +25,20 @@ func _physics_process(delta: float) -> void:
 	_model.update_motion(Vector3.ZERO, _facing, delta)
 
 
-func show_palette(palette: PaletteData) -> void:
+## Mặc vẻ ngoài của xuất thân này, rồi đổi sang bộ màu. Người khác thì quay mặt ra trước lại.
+func show_look(origin_id: StringName, gender: StringName, palette: PaletteData) -> void:
+	_model.wear(Outfit.of(origin_id, gender))
 	_model.recolor(palette.colors)
+	_face_front()
 
 
 func _on_visibility_changed() -> void:
 	set_physics_process(is_visible_in_tree())
 	if is_visible_in_tree():
-		_facing = Vector3.BACK
-		_front_left = FRONT_TIME
-		_model.snap_facing(_facing)
+		_face_front()
+
+
+func _face_front() -> void:
+	_facing = Vector3.BACK
+	_front_left = FRONT_TIME
+	_model.snap_facing(_facing)

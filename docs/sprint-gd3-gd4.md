@@ -1,17 +1,17 @@
 # Kế hoạch sprint từ Demo tới hết Hồi 5 — Thiên Mạc
 
-> **Phạm vi:** Giai đoạn 3 (Demo: Mở đầu và Hồi 1) và Giai đoạn 4 (4a: Hồi 2, 4b: Hồi 3, 4c: Hồi 4, 4d: Hồi 5). 37 sprint, S13 tới S49, nối tiếp [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
-> **Dùng khi:** mở một sprint từ S13 trở đi; xét cổng M3 tới M7; khi trễ và phải chọn cắt gì.
+> **Phạm vi:** Giai đoạn 3 (Demo: Mở đầu và Hồi 1) và Giai đoạn 4 (4a: Hồi 2, 4b: Hồi 3, 4c: Hồi 4, 4d: Hồi 5). 40 sprint: S12A, S12B, S12C, rồi S13 tới S49, nối tiếp [sprint-gd0-gd2.md](sprint-gd0-gd2.md).
+> **Dùng khi:** mở một sprint từ S12A trở đi; xét cổng M3 tới M7; khi trễ và phải chọn cắt gì.
 > **Giả định:** trợ lý AI viết code, dữ liệu, mô hình, thoại nháp; bạn duyệt, chơi thử và quyết. Mỗi sprint 1 tuần, cần bạn khoảng 5,75–11 giờ, trong 15–20 giờ bạn có mỗi tuần. Cách tính ở mục 1.3.
-> **Lịch:** S13 bắt đầu thứ Hai 25/01/2027, sau 3 tuần khép S12, cổng M1 và M2 (mục 2). Nghỉ Tết 01/02 – 14/02/2027 như QĐ-025. Bắt đầu ngày khác thì giữ thứ tự, chỉ dời ngày.
+> **Lịch:** ba sprint sửa nền sau buổi chơi thử 01/01/2027, rồi chơi thử M1 và M2 (mục 2); nghỉ Tết 01/02 – 14/02/2027 như QĐ-025; S13 bắt đầu thứ Hai 15/02/2027. Bắt đầu ngày khác thì giữ thứ tự, chỉ dời ngày.
 > **Nguồn:** [thiet-ke.md](thiet-ke.md); [quyet-dinh.md](quyet-dinh.md); lịch sử Git từ S1 tới S11; tài liệu Steamworks đọc ngày 31/12/2026.
-> **Trạng thái:** đề xuất (31/12/2026), chờ bạn duyệt.
-> **Cập nhật:** 31/12/2026
+> **Trạng thái:** S12A–S12C và thứ tự mới: bạn đã duyệt (01/01/2027). Từ S13 trở đi: đề xuất (31/12/2026), chờ bạn duyệt.
+> **Cập nhật:** 01/01/2027
 
 ## Mục lục
 
 1. [Các sprint lớn](#1-các-sprint-lớn)
-2. [Trước S13: khép S12, cổng M1 và M2](#2-trước-s13-khép-s12-cổng-m1-và-m2)
+2. [Trước S13: sửa nền, cổng M1 và M2](#2-trước-s13-sửa-nền-cổng-m1-và-m2)
 3. [Chi tiết từng sprint](#3-chi-tiết-từng-sprint)
 4. [Câu hỏi cần chốt](#4-câu-hỏi-cần-chốt)
 5. [Rủi ro lớn](#5-rủi-ro-lớn)
@@ -25,15 +25,19 @@
 
 | Sprint | Giai đoạn | Thời gian | Mục tiêu | Bản demo cuối sprint | Giờ của bạn |
 |---|---|---|---|---|---|
-| S13 | GĐ3 · Demo | 25/01 – 31/01/2027 | Kịch bản Hồi 1 và khối xám cả Demo | Đi bộ từ Trảm Tiên Đài tới Tàn Kỳ Nguyên bằng khối xám, có số phút của từng khu | 10 |
-| S14 | GĐ3 · Demo | 15/02 – 21/02/2027 | Kẻ địch Hồi 1, đại đao và côn | Thí Luyện chạy bằng 6 loài mới, đổi được kiếm, đại đao, côn | 7,25 |
-| S15 | GĐ3 · Demo | 22/02 – 28/02/2027 | Mở đầu: Trảm Tiên Đài và bãi tha ma | Từ phim mở đầu, tạo nhân vật, thoát Trảm Tiên Đài, tới ngôi sao đầu tiên ở Linh Đài | 7 |
-| S16 | GĐ3 · Demo | 01/03 – 07/03/2027 | Đầm Lạc Thủy và Tụ Nghĩa Trại | Từ bãi tha ma, được dân chài cứu, chiếm trại, mời đủ ba huynh đệ | 8,25 |
-| S17 | GĐ3 · Demo | 08/03 – 14/03/2027 | Lạc Sương, Hà Bá bản cuối, Thiên Kiếp I | Gặp Lạc Sương, hạ Hà Bá, vượt Thiên Kiếp I, chọn Thiên Phú | 7,5 |
-| S18 | GĐ3 · Demo | 15/03 – 21/03/2027 | Tàn Kỳ Nguyên, Lão Hòe và các chuỗi dài | Ban đêm ở Tàn Kỳ Nguyên, cắm cờ gọi chiến hồn, hạ Tàn Kỳ Tướng Quân, đem cổ vật cho Lão Hòe | 7,5 |
-| S19 | GĐ3 · Demo | 22/03 – 28/03/2027 | Giao diện, âm thanh, cân bằng Demo | Chơi trọn Demo lần đầu, bản đẹp, có nhạc thật | 8,25 |
-| S20 | GĐ3 · Demo | 29/03 – 04/04/2027 | Đóng gói Demo và trang Steam | Bản `0.3.0` chạy trên máy khác; trang Steam đã gửi duyệt | 9 |
-| Đệm | GĐ3 | 05/04 – 18/04/2027 | Chơi thử, vá lỗi, nghỉ | **Cổng M3:** Demo phát hành, 7/10 người chơi hết Hồi 1 | |
+| S12A | GĐ3 · Sửa nền | 01/01 – 03/01/2027 | Sửa chỗ vướng của buổi chơi thử | Tạo nhân vật trên một trang, mỗi xuất thân một vẻ ngoài; có bản đồ nhỏ và dấu chỉ đường | 2 |
+| S12B | GĐ3 · Sửa nền | 04/01 – 10/01/2027 | Chiêu thức: sách công pháp, đại đao, côn | Nhặt một cuốn sách, học chiêu mới, dùng hai chiêu trên một vũ khí, đổi tâm pháp | 6,75 |
+| S12C | GĐ3 · Sửa nền | 11/01 – 17/01/2027 | Mở đầu chơi được | Từ phim mở đầu, thoát Trảm Tiên Đài, tới Linh Đài đầu tiên; biết mình đang ở Hồi nào, bước mấy | 6,5 |
+| Chơi thử | GĐ1, GĐ2 | 18/01 – 31/01/2027 | Cổng M1 và M2, chỉnh số | Người mới tự chơi, bạn ngồi xem (mục 2) | |
+| S13 | GĐ3 · Demo | 15/02 – 21/02/2027 | Kịch bản Hồi 1 và khối xám cả Demo | Đi bộ từ Trảm Tiên Đài tới Tàn Kỳ Nguyên bằng khối xám, có số phút của từng khu | 9,25 |
+| S14 | GĐ3 · Demo | 22/02 – 28/02/2027 | Kẻ địch Hồi 1 | Thí Luyện chạy bằng 6 loài mới, đánh bằng kiếm, đại đao, côn | 5,75 |
+| S15 | GĐ3 · Demo | 01/03 – 07/03/2027 | Mở đầu bản đẹp | Mở đầu của S12C với khối, đồ vật, âm thanh thật, cả năm xuất thân đi qua được | 4,25 |
+| S16 | GĐ3 · Demo | 08/03 – 14/03/2027 | Đầm Lạc Thủy và Tụ Nghĩa Trại | Từ bãi tha ma, được dân chài cứu, chiếm trại, mời đủ ba huynh đệ | 8,25 |
+| S17 | GĐ3 · Demo | 15/03 – 21/03/2027 | Lạc Sương, Hà Bá bản cuối, Thiên Kiếp I | Gặp Lạc Sương, hạ Hà Bá, vượt Thiên Kiếp I, chọn Thiên Phú | 7,5 |
+| S18 | GĐ3 · Demo | 22/03 – 28/03/2027 | Tàn Kỳ Nguyên, Lão Hòe và các chuỗi dài | Ban đêm ở Tàn Kỳ Nguyên, cắm cờ gọi chiến hồn, hạ Tàn Kỳ Tướng Quân, đem cổ vật cho Lão Hòe | 7,5 |
+| S19 | GĐ3 · Demo | 29/03 – 04/04/2027 | Giao diện, âm thanh, cân bằng Demo | Chơi trọn Demo lần đầu, bản đẹp, có nhạc thật | 8,25 |
+| S20 | GĐ3 · Demo | 05/04 – 11/04/2027 | Đóng gói Demo và trang Steam | Bản `0.3.0` chạy trên máy khác; trang Steam đã gửi duyệt | 9 |
+| Đệm | GĐ3 | 12/04 – 25/04/2027 | Chơi thử, vá lỗi; tuần sau làm song song với S21 | **Cổng M3:** Demo phát hành, 7/10 người chơi hết Hồi 1 | |
 | S21 | GĐ4a · Hồi 2 | 19/04 – 25/04/2027 | Kịch bản Hồi 2, bộ khối thành, khối xám | Tải save cuối Demo, đi qua 7 khu của Hồi 2, xem cùng một góc phố lúc ngày, đêm, huyết nguyệt | 8,25 |
 | S22 | GĐ4a · Hồi 2 | 26/04 – 02/05/2027 | Kẻ địch Hồi 2, song đoản đao và thương | Thí Luyện với quái Hồi 2, chơi bằng Thợ Săn Yêu | 5,75 |
 | S23 | GĐ4a · Hồi 2 | 03/05 – 09/05/2027 | Thương Minh | Gửi Linh Thạch, thắng một món đấu giá, hộ tống một chuyến buôn, lên Bạc Bài | 6 |
@@ -68,11 +72,11 @@
 | S49 | GĐ4d · Hồi 5 | 13/12 – 19/12/2027 | Khép lại và chơi trọn | Bản đủ nội dung, từ phim mở đầu tới chữ chạy | 11 |
 | Đệm | GĐ4d | 20/12/2027 – 09/01/2028 | Chơi thử, vá lỗi, nghỉ | **Cổng M7:** đủ 5 Hồi, 4 kết cục | |
 
-**Tổng:** 291,75 giờ của bạn trong 37 sprint, trung bình 7,9 giờ mỗi tuần, chưa kể các chặng đệm. Phần còn lại của 15–20 giờ mỗi tuần để chơi lại sau khi sửa; định mức này chưa được đo lần nào.
+**Tổng:** 302 giờ của bạn trong 40 sprint, trung bình 7,6 giờ mỗi tuần, chưa kể các chặng đệm. Phần còn lại của 15–20 giờ mỗi tuần để chơi lại sau khi sửa; định mức này chưa được đo lần nào.
 
 ### 1.2 Năm cột mốc
 
-- **M3 — 18/04/2027:** Demo (Mở đầu và Hồi 1) phát hành, chơi liền mạch 1,5–2 giờ.
+- **M3 — 25/04/2027** (trước là 18/04): Demo (Mở đầu và Hồi 1) phát hành, chơi liền mạch 1,5–2 giờ.
 - **M4 — 27/06/2027:** chơi trọn từ Mở đầu tới hết Hồi 2.
 - **M5 — 29/08/2027:** hết Hồi 3, lời chiêu an rẽ được hai nhánh.
 - **M6 — 31/10/2027:** hết Hồi 4 trên cả hai nhánh.
@@ -136,6 +140,8 @@ Cột "Cả game" lấy từ [thiet-ke.md](thiet-ke.md), mục "Khối lượng 
 | Chân dung | 9 | 7 | 6 | 5 | 4 | 31 |
 | Thoại (nghìn chữ) | 12 | 28 | 25 | 25 | 20 | 110 |
 
+Hàng Bí Kỹ và Phép của Demo sẽ tăng, và có thêm hàng Tâm pháp, sau khi bạn duyệt danh sách ở S12B-01.
+
 15 trận boss cốt truyện gồm: Đao Phủ Thiên Lao, Lạc Sương lần 1, Hà Bá (Demo); Ngục Chủ Thiết Diện, Lạc Sương lần 2, Tri Phủ Huyết Nguyệt (Hồi 2); Lạc Sương lần 3, Tông Chủ và Kiếm Linh (Hồi 3); Huyết Ảnh Ma Tôn, Bia Linh Trấn Tinh (Hồi 4); bốn Thiên tướng, Đạo Tôn (Hồi 5).
 
 ### 1.5 Phụ thuộc chính
@@ -148,21 +154,24 @@ Cột "Cả game" lấy từ [thiet-ke.md](thiet-ke.md), mục "Khối lượng 
 
 ---
 
-## 2. Trước S13: khép S12, cổng M1 và M2
+## 2. Trước S13: sửa nền, cổng M1 và M2
 
-**04/01 – 24/01/2027 · 3 tuần · việc của kế hoạch cũ, không đặt mã việc mới**
+**01/01 – 14/02/2027**
 
-Đây là chặng quan trọng nhất của cả kế hoạch. Code đã đi trước tới S11, nhưng chưa người chơi nào chạm vào.
+Bạn chơi thử bản 0.2.0 ngày 01/01 và thấy năm chỗ phải làm lại trước khi dựng thêm nội dung: ngoại hình, màn tạo nhân vật, Linh Lực và chiêu thức, bản đồ bé và thiếu chỉ dẫn, thiếu Mở đầu (QĐ-048 đến QĐ-054 trong [quyet-dinh.md](quyet-dinh.md)). Vì vậy ba sprint S12A, S12B, S12C chen vào trước S13. Một phần việc của chúng kéo từ S13–S15 lên, nên M3 chỉ lùi một tuần và lịch từ S21 giữ nguyên.
 
 | Tuần | Việc | Ai | Xong khi |
 |---|---|---|---|
-| 04/01 – 10/01 | S12: lưu và tải, độ khó, menu, build tự động | Trợ lý, bạn duyệt | Lưu, thoát, tải lại giữ đúng mọi thứ |
-| 04/01 – 10/01 | Bạn chơi hết các mục "Việc bạn cần thử" của nhật ký S3–S11, có tay cầm thật | Bạn, khoảng 8 giờ | Mỗi việc "Chờ test" thành "Xong" hoặc thành một lỗi |
-| 11/01 – 17/01 | Chơi thử M1 và M2 với 3–5 người ([playtest.md](playtest.md)); người đã chơi phần M1 thì không dùng để đo M2 | Bạn, khoảng 8 giờ | Có phiếu hỏi và sổ ghi của từng người |
-| 18/01 – 24/01 | S6-03, S6-04: chỉnh số theo [can-bang.md](can-bang.md), mục 6.3; quyết hai cổng | Cả hai | Bạn ghi quyết định cổng M1, M2 vào nhật ký |
+| 01/01 – 03/01 | S12A: sửa nền | Trợ lý, bạn thử | Bạn chơi lại, không còn chỗ nào "không biết làm gì" ở Gò Hoang |
+| 04/01 – 10/01 | S12B: chiêu thức | Trợ lý; bạn duyệt tên trước | Có sách, có chiêu mới, ba vũ khí vung khác nhau |
+| 11/01 – 17/01 | S12C: Mở đầu | Trợ lý, bạn duyệt kịch bản | Chơi mới là vào Mở đầu |
+| 18/01 – 24/01 | Chơi thử M1 và M2 với 3–5 người ([playtest.md](playtest.md)); bạn chơi nốt các mục "Việc bạn cần thử" còn lại, có tay cầm thật | Bạn, khoảng 12 giờ | Có phiếu hỏi và sổ ghi của từng người |
+| 25/01 – 31/01 | S6-03, S6-04: chỉnh số theo [can-bang.md](can-bang.md), mục 6.3; quyết hai cổng. Làm sớm S13-08 (Steamworks) và S13-09 (hỏi giá nhạc), vì hai việc này chỉ chờ người khác | Cả hai | Bạn ghi quyết định cổng M1, M2 vào nhật ký |
+| 01/02 – 14/02 | Nghỉ Tết (QĐ-025) | | |
 
+- **Chơi thử bằng bản nào** (QĐ-055): cả hai cổng dùng bản sau S12C, không dùng bản 0.1.0 đã đóng gói. S12B đổi cách đánh, nên số đo trên bản cũ sẽ không còn nói được gì về game đang làm.
 - **M1 không đạt** (dưới 3/5 người muốn đánh tiếp): lùi S13 lại, chỉnh cảm giác đánh thêm một vòng. Mọi sprint sau đều dựng trên nhịp đánh này.
-- **Không đủ người chơi thử trước 17/01:** làm S13 trước, vì sprint này chỉ có kịch bản và khối xám; giữ S14 lại tới khi có kết quả M1.
+- **Không đủ người chơi thử trước Tết:** làm S13 trước, vì sprint này chỉ có kịch bản và khối xám; giữ S14 lại tới khi có kết quả M1.
 
 ---
 
@@ -176,9 +185,105 @@ Tên riêng, hành vi quái và con số chưa có trong `docs/` thì trợ lý 
 
 **Mục tiêu giai đoạn:** 1,5–2 giờ chơi từ Trảm Tiên Đài tới hết Thiên Kiếp I, đủ mọi hệ thống, đủ đẹp để mở trang Steam.
 
+### S12A — Sửa nền sau buổi chơi thử
+
+**01/01 – 03/01/2027 · GĐ3 · bạn 2 giờ**
+
+**Mục tiêu:** bỏ những chỗ làm người mới khựng lại ngay trong mười phút đầu.
+
+**Demo cuối sprint:** tạo nhân vật trên một trang, mỗi xuất thân một vẻ ngoài; vào Gò Hoang thấy bản đồ nhỏ và dấu chỉ đường.
+
+| ID | Việc | Loại | Bạn | Cần trước | Xong khi |
+|---|---|---|---|---|---|
+| S12A-01 | Linh Lực thêm 50 gốc, tự hồi 4 mỗi giây sau 2 giây (QĐ-050) | Code | 0 | — | Võ Phu dùng được năm Bí Kỹ liền, chờ nửa phút là đầy lại phần lớn |
+| S12A-02 | Màn tạo nhân vật một trang (QĐ-048) | Code | 0,25 | S12A-03 | Vào màn, bấm Bắt đầu ngay là vào game |
+| S12A-03 | Mười hai vẻ ngoài: sáu xuất thân, nam và nữ (QĐ-049) | Art | 0,5 | — | Nhìn bóng người là biết xuất thân nào |
+| S12A-04 | Bản đồ nhỏ, dấu chỉ đường (QĐ-051) | Code | 0,25 | — | Nhận việc xong không phải hỏi đi đâu |
+| S12A-05 | Cập nhật tài liệu, xếp lại kế hoạch | Thiết kế | 0,25 | — | Đặc tả khớp với game |
+| S12A-06 | Chơi lại bản sửa | Thiết kế | 0,75 | S12A-04 | Bạn ghi chỗ nào còn vướng |
+
+**Rủi ro:** mười hai vẻ ngoài dựng bằng khối có thể chưa vừa mắt bạn → nói bộ nào, chỗ nào; sửa một bộ không đụng tới mười một bộ kia.
+
+---
+
+### S12B — Chiêu thức: sách công pháp, đại đao, côn
+
+**04/01 – 10/01/2027 · GĐ3 · bạn 6,75 giờ**
+
+**Mục tiêu:** nhặt được một cuốn sách là cách đánh đổi khác, và ba loại vũ khí cầm lên thấy khác nhau ngay.
+
+**Demo cuối sprint:** nhặt một cuốn sách, học chiêu mới, dùng hai chiêu trên một vũ khí, đổi tâm pháp.
+
+| ID | Việc | Loại | Bạn | Cần trước | Xong khi |
+|---|---|---|---|---|---|
+| S12B-01 | Danh sách sách công pháp: tên, loại, tác dụng, con số, nhặt ở đâu | Thiết kế | 1 | — | **Bạn duyệt từng tên trước khi viết code**; tên đã vào `thuat-ngu.md` |
+| S12B-02 | Hệ sách: vật phẩm, đọc trong Túi Càn Khôn, học một lần là mãi, lưu vào ô | Code | 0,25 | S12B-01 | Đọc rồi, lưu, tải lại vẫn biết; nhặt trùng thì bán được |
+| S12B-03 | Hai chiêu trên một vũ khí: bấm nút Bí Kỹ ra chiêu 1, giữ ra chiêu 2; ô HUD và màn lắp theo | Code | 0,5 | — | Không bấm nhầm; có cách thay cho người không giữ nút được |
+| S12B-04 | Bí Kỹ mới cho kiếm, đại đao, côn | Code | 0,75 | S12B-01, S12B-07, S12B-08 | Mỗi chiêu một công dụng riêng, không phải cùng chiêu đổi số |
+| S12B-05 | Phép mới | Code | 0,5 | S12B-01 | Như trên |
+| S12B-06 | Tâm pháp: đổi lối đánh, mỗi lúc dùng một, đổi ở Linh Đài | Code | 0,5 | S12B-01 | Đổi tâm pháp là thấy khác ngay trong một trận |
+| S12B-07 | Bộ đòn đại đao: 3 đòn, tụ lực, phản kích, Đoạt Mệnh (từ S14-05) | Code | 0,75 | — | Nặng và chậm hơn kiếm thấy rõ; `test_combo` đạt |
+| S12B-08 | Bộ đòn côn (từ S14-06) | Code | 0,75 | — | Như trên |
+| S12B-09 | Đặt sách ở Gò Hoang: rương, người bán, tinh anh, boss; icon và âm | Code | 0,25 | S12B-02 | Trong nửa giờ nhặt được ít nhất ba cuốn |
+| S12B-10 | Bài thử; cân bằng bằng người chơi máy | Code | 0 | S12B-06 | Không chiêu nào hạ Hà Bá nhanh gấp đôi các chiêu khác |
+| S12B-11 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 1,5 | S12B-09 | Chơi Võ Phu, Tăng Nhân, Kiếm Khách, mỗi người 10 phút |
+
+**Ghi chú kỹ thuật**
+
+- Cả 10 vũ khí hiện dùng chung `moveset` là `kiem` (`data/csv/weapons.csv`). Thêm bộ đòn là thêm một file trong `actors/player/movesets/`, các dòng trong `attacks.csv`, rồi đổi cột `moveset`.
+- Bí Kỹ và phép đã có sẵn chỗ ghi "đã học" trong `GameState`. Tâm pháp là modifier của `StatsComponent` cộng hook như Thiên Phú, không phải hệ thống mới.
+- Đổi cấu trúc ô Bí Kỹ (một thành hai) thì viết hàm chuyển đổi cho ô lưu cũ.
+
+**Checklist cuối sprint**
+
+- [ ] Không có tên nào bạn chưa duyệt.
+- [ ] Ba vũ khí, mỗi loại một bộ đòn riêng; Võ Phu và Tăng Nhân dùng đúng bộ của vũ khí khởi đầu.
+- [ ] Mọi chiêu mới có báo thiếu Linh Lực, né hủy được, có bài thử.
+
+**Rủi ro:** quá nhiều việc trong một tuần → giữ đại đao, côn và sách; bớt số phép mới.
+
+---
+
+### S12C — Mở đầu chơi được
+
+**11/01 – 17/01/2027 · GĐ3 · bạn 6,5 giờ**
+
+**Mục tiêu:** người mở game lần đầu biết mình là ai, phải làm gì, và vừa chơi vừa học được nút.
+
+**Demo cuối sprint:** từ phim mở đầu, tạo nhân vật, thoát Trảm Tiên Đài, thua hoặc thắng Đao Phủ, tới ngôi sao đầu tiên ở Linh Đài.
+
+| ID | Việc | Loại | Bạn | Cần trước | Xong khi |
+|---|---|---|---|---|---|
+| S12C-01 | Kịch bản Mở đầu, từng cảnh (phần đầu của S13-01) | Thiết kế | 0,5 | — | Bạn duyệt từng cảnh, từng tên mới |
+| S12C-02 | Khung cảnh truyện: tranh, lời kể, thoại, chuyển cảnh; bỏ qua được (từ S13-06) | Code | 0,25 | — | Bỏ qua ở bất kỳ lúc nào cũng không kẹt |
+| S12C-03 | Phim mở đầu 1–2 phút: 5–6 tranh pixel và lời kể, kết bằng "Ba nghìn năm sau, bia nứt." (từ S15-02) | Art | 0,75 | S12C-02 | Xem liền mạch, bỏ qua được |
+| S12C-04 | Trảm Tiên Đài, khối bản đầu: học đi, đánh, né ngay trong lúc thoát lính canh; gợi ý nút theo thiết bị đang dùng (từ S15-03) | Code | 0,75 | S12C-01 | Người mới qua được mà không cần đọc hướng dẫn |
+| S12C-05 | Boss Đao Phủ Thiên Lao: thua là truyện đi tiếp, thắng thì có thưởng hiếm (từ S15-04) | Code | 1 | S12C-04 | Cả hai kết quả dẫn tới cùng một cảnh; không có màn "đã chết" |
+| S12C-06 | Tỉnh trong quan tài, gặp Đăng Nhi, Linh Đài đầu tiên: Phàm Thai lên Điểm Tinh, nhận Đoạn Kiếm (từ S15-05) | Code | 0,5 | S12C-05 | Lên được cấp đầu ngay tại đó |
+| S12C-07 | Thoại Mở đầu, khoảng 2.000 chữ; chân dung Đăng Nhi (từ S15-07) | Thiết kế | 0,75 | S12C-01 | Bạn đọc lại và sửa xong |
+| S12C-08 | Thẻ tên khi sang Hồi; nhật ký ghi Hồi mấy, chủ tuyến đang ở bước mấy trên mấy; câu báo hết Hồi | Code | 0,25 | — | Lúc nào cũng trả lời được "đang ở đâu, còn bao xa" |
+| S12C-09 | Chơi mới vào Mở đầu; xong thì sang Gò Hoang, ghi rõ là bản đồ thử | Code | 0,25 | S12C-06 | Không ai tưởng Gò Hoang là Hồi 1 |
+| S12C-10 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 1,5 | S12C-09 | Chơi từ phim mở đầu bằng 2 xuất thân |
+
+**Ghi chú kỹ thuật**
+
+- `Level` đang bắt mọi cái chết: tạo Tàn Niệm, màn tối, về Linh Đài. Trận Đao Phủ cần một đường riêng, nếu không người chơi sẽ rơi Linh Thạch ở khu không quay lại được.
+- `ControlHints` hiện là bảng ở mép trái. Trong Mở đầu, mỗi gợi ý gắn với một `AreaTrigger`, làm đúng thì tắt.
+- Nhân vật mới hiện bắt đầu ở Điểm Tinh. Có Mở đầu rồi thì bắt đầu ở Phàm Thai; ô lưu cũ giữ nguyên cảnh giới.
+
+**Checklist cuối sprint**
+
+- [ ] Thua và thắng Đao Phủ đều đi tiếp, lưu và tải đúng.
+- [ ] Đi hết Mở đầu bằng tay cầm.
+- [ ] Mở đầu dài 10–20 phút.
+
+**Rủi ro:** boss đầu tiên quá mạnh làm người mới bỏ game → cho thua trong vòng 60–90 giây, và không để người chơi phải đánh lại.
+
+---
+
 ### S13 — Kịch bản Hồi 1 và khối xám cả Demo
 
-**25/01 – 31/01/2027 · GĐ3 · bạn 10 giờ**
+**15/02 – 21/02/2027 · GĐ3 · bạn 9,25 giờ**
 
 **Mục tiêu:** biết chắc Demo có những khu nào và đi hết mất bao lâu, trước khi làm đẹp bất cứ thứ gì.
 
@@ -186,12 +291,12 @@ Tên riêng, hành vi quái và con số chưa có trong `docs/` thì trợ lý 
 
 | ID | Việc | Loại | Bạn | Cần trước | Xong khi |
 |---|---|---|---|---|---|
-| S13-01 | Kịch bản Mở đầu và Hồi 1: từng cảnh, chủ tuyến 5–7 bước, 3 huynh đệ, 3–5 phụ tuyến; mọi tên mới gom vào một danh sách | Thiết kế | 3 | — | Bạn duyệt từng cảnh; tên mới đã vào `thuat-ngu.md` |
-| S13-02 | Sơ đồ 8 khu: Trảm Tiên Đài, bãi tha ma, đầm ngoài, đầm trong có hang nước, chợ tán tu, Tụ Nghĩa Trại, thủy vực của Hà Bá, Tàn Kỳ Nguyên; đặt 4 Linh Đài, lối tắt, quái, rương | Thiết kế | 1 | S13-01 | Mỗi khu có sơ đồ ô và bảng đặt vật |
+| S13-01 | Kịch bản Hồi 1: từng cảnh, chủ tuyến 5–7 bước, 3 huynh đệ, 3–5 phụ tuyến; mọi tên mới gom vào một danh sách. Mở đầu đã có từ S12C-01 | Thiết kế | 2,5 | — | Bạn duyệt từng cảnh; tên mới đã vào `thuat-ngu.md` |
+| S13-02 | Sơ đồ 8 khu: Trảm Tiên Đài, bãi tha ma, đầm ngoài, đầm trong có hang nước, chợ tán tu, Tụ Nghĩa Trại, thủy vực của Hà Bá, Tàn Kỳ Nguyên; đặt 4 Linh Đài, lối tắt, quái, rương. Khu chính rộng khoảng 120 × 100 m (QĐ-054) | Thiết kế | 1 | S13-01 | Mỗi khu có sơ đồ ô và bảng đặt vật; từ chỗ nào cũng thấy một vật mốc |
 | S13-03 | Công cụ dựng khu: đọc sơ đồ chữ, đặt GridMap, chỗ quái, mốc, rồi nướng navmesh | Code | 0 | S13-02 | Đổi một ký tự trong sơ đồ, chạy lại thì khu đổi theo; `test_navigation` đi được mọi khu |
 | S13-04 | Khối xám cả 8 khu, nối bằng biển chỉ đường | Code | 1,5 | S13-03 | Đi hết không lọt sàn; tổng thời gian so được với 1,5–2 giờ |
 | S13-05 | Chụp ảnh theo điểm: bạn chạy một lệnh, game đi qua các góc đã đánh dấu và lưu PNG | Code | 0,5 | S13-04 | Một lệnh ra đủ ảnh của mọi khu; trợ lý mở ảnh ra soát được |
-| S13-06 | Khung cảnh truyện: tranh, lời kể, thoại, chuyển cảnh; bỏ qua được | Code | 0,25 | — | Bỏ qua ở bất kỳ lúc nào cũng không kẹt |
+| S13-06 | Khung cảnh truyện: đã kéo lên S12C-02 | — | 0 | — | — |
 | S13-07 | `StatusEffectComponent`: phá giáp, trúng độc, hàn băng, thiêu đốt, chấn động, chảy máu; thanh tích và kháng | Code | 0,75 | — | Mỗi hiệu ứng có bài thử; thanh tích thấy được trên địch và trên HUD |
 | S13-08 | Mở tài khoản Steamworks, nộp phí 100 USD cho game, gửi xác minh | Hạ tầng | 1 | — | Tài khoản được duyệt |
 | S13-09 | Hỏi giá nhạc Demo 4–5 bài: thuê, hoặc mua giấy phép; gửi moodboard | Âm thanh | 1 | — | Có ít nhất 2 phương án kèm giá (CQ-21) |
@@ -217,6 +322,8 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 ```
 
 - Khu mới lấy gốc `Level` như `test_systems.tscn`. Khu nào cũng nên có chỗ cao chỗ thấp: S11 cho thấy sân phẳng giấu lỗi tên bay và đường đi.
+- Khu rộng gấp năm Gò Hoang: đo lại thời gian vẽ nền bản đồ nhỏ (`MapImage`, 16–32 ms ở các khu hiện có), navmesh, số quái chạy AI cùng lúc. Vật nào người chơi cần tìm thì gắn `MapMark`.
+- Đích nhiệm vụ ở khu khác hiện chưa chỉ gì; nối xong 8 khu thì cho dấu chỉ tới biển sang khu đó.
 - S13-05 cần cửa sổ game, và 26/12 máy đã màn hình xanh lúc mở cửa sổ. Vì vậy lệnh này do bạn chạy, khi đã lưu hết việc khác.
 
 **Checklist cuối sprint**
@@ -226,17 +333,17 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 - [ ] Ảnh chụp của mọi khu nằm trong một thư mục.
 - [ ] Sáu hiệu ứng trạng thái có bài thử.
 
-**Rủi ro:** đi bằng khối xám đã quá 2 giờ → bỏ bớt khu ngay ở sprint này, đừng để tới lúc đã làm đẹp.
+**Rủi ro:** đứt mạch sau Tết → phiên đầu chỉ đọc bàn giao và chơi lại bản cũ 1 giờ, rồi mới duyệt việc mới. Khu rộng mà trống thì chán hơn khu bé → mỗi 15–20 giây chạy phải gặp một thứ đáng dừng lại. Đi bằng khối xám đã quá 2 giờ → bỏ bớt khu ngay ở sprint này, đừng để tới lúc đã làm đẹp.
 
 ---
 
-### S14 — Kẻ địch Hồi 1, đại đao và côn
+### S14 — Kẻ địch Hồi 1
 
-**15/02 – 21/02/2027 · GĐ3 · bạn 7,25 giờ**
+**22/02 – 28/02/2027 · GĐ3 · bạn 5,75 giờ**
 
-**Mục tiêu:** đủ 6 loài của Hồi 1, mỗi loài đọc ra được từ dáng; ba bộ đòn cho năm xuất thân của Demo.
+**Mục tiêu:** đủ 6 loài của Hồi 1, mỗi loài đọc ra được từ dáng.
 
-**Demo cuối sprint:** Thí Luyện chạy bằng 6 loài mới, đổi được kiếm, đại đao, côn.
+**Demo cuối sprint:** Thí Luyện chạy bằng 6 loài mới, đánh bằng kiếm, đại đao, côn.
 
 | ID | Việc | Loại | Bạn | Cần trước | Xong khi |
 |---|---|---|---|---|---|
@@ -244,67 +351,57 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 | S14-02 | Lau Lang, Độc Thiềm | Code | 0,5 | S14-01, S13-07 | Đánh được, có báo đòn; Độc Thiềm gây độc |
 | S14-03 | Thủy Mãng; Thủy Quỷ có mô hình và đòn riêng, thay bản tạm của S11 | Code | 0,5 | S14-01 | Không loài nào trùng dáng |
 | S14-04 | Tinh anh của 6 loài: đổi màu, thêm một chiêu, thanh Thế | Code | 0,5 | S14-02, S14-03 | Nhìn từ xa phân biệt được với con thường |
-| S14-05 | Bộ đòn đại đao: 3 đòn, tụ lực, phản kích, Đoạt Mệnh | Code | 0,75 | — | Nặng và chậm hơn kiếm thấy rõ; `test_combo` đạt |
-| S14-06 | Bộ đòn côn | Code | 0,75 | — | Như trên |
+| S14-05 | Bộ đòn đại đao: đã kéo lên S12B-07 | — | 0 | — | — |
+| S14-06 | Bộ đòn côn: đã kéo lên S12B-08 | — | 0 | — | — |
 | S14-07 | Số liệu 6 loài: chỉ số, bảng rơi, trang Vạn Thú Lục | Thiết kế | 0,5 | S14-04 | Người chơi máy hạ được ở cả ba tay nghề |
-| S14-08 | Âm của loài mới; tiếng vung đại đao, côn | Âm thanh | 0,5 | S14-05 | Nhắm mắt vẫn phân biệt được ba vũ khí |
+| S14-08 | Âm của loài mới; tiếng vung đại đao, côn | Âm thanh | 0,5 | S12B-07 | Nhắm mắt vẫn phân biệt được ba vũ khí |
 | S14-09 | Chốt nguồn nhạc (CQ-21), đặt hàng cho Demo | Âm thanh | 1 | S13-09 | Có ngày giao trước S19 |
 | S14-10 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 2 | S14-07 | Đánh qua 12 đợt bằng cả ba vũ khí |
 
 **Ghi chú kỹ thuật**
 
-- Cả 10 vũ khí hiện dùng chung `moveset` là `kiem` (`data/csv/weapons.csv`). Thêm bộ đòn là thêm một file trong `actors/player/movesets/`, các dòng trong `attacks.csv`, rồi đổi cột `moveset`.
 - Thư viện `actors/enemies/enemy_animations.tres` khóa góc khớp người; thú cần thư viện riêng như Hà Bá.
 
 **Checklist cuối sprint**
 
 - [ ] 6 loài và 6 tinh anh đều có báo đòn, đều có trang Vạn Thú Lục.
-- [ ] Võ Phu và Tăng Nhân dùng đúng bộ đòn của vũ khí khởi đầu.
 - [ ] 12 quái cùng lúc vẫn giữ mức khung hình của QĐ-024.
 
-**Rủi ro:** đứt mạch sau Tết → phiên đầu chỉ đọc bàn giao và chơi lại bản cũ 1 giờ, rồi mới duyệt việc mới.
+**Rủi ro:** sáu loài mới trong một tuần → làm trọn từng loài một, loài thứ sáu dời được sang S16.
 
 ---
 
-### S15 — Mở đầu: Trảm Tiên Đài và bãi tha ma
+### S15 — Mở đầu bản đẹp
 
-**22/02 – 28/02/2027 · GĐ3 · bạn 7 giờ**
+**01/03 – 07/03/2027 · GĐ3 · bạn 4,25 giờ**
 
-**Mục tiêu:** 15 phút đầu tiên của game, đủ để một người chưa biết gì học được đi, đánh, né và muốn chơi tiếp.
+**Mục tiêu:** 15 phút đầu tiên của game đủ đẹp và đủ gọn để người xem muốn chơi tiếp. Phần chơi đã có từ S12C.
 
-**Demo cuối sprint:** từ phim mở đầu, tạo nhân vật, thoát Trảm Tiên Đài, tới ngôi sao đầu tiên ở Linh Đài.
+**Demo cuối sprint:** Mở đầu của S12C với khối, đồ vật, âm thanh thật, cả năm xuất thân đi qua được.
 
 | ID | Việc | Loại | Bạn | Cần trước | Xong khi |
 |---|---|---|---|---|---|
 | S15-01 | Khối và đồ vật của Trảm Tiên Đài, bãi tha ma: đài đá, xiềng, quan tài, đèn lồng của Đăng Nhi | Art | 0,5 | S13-05 | Ảnh chụp "ra chất" ở cả hai khu |
-| S15-02 | Phim mở đầu 1–2 phút: 5–6 tranh pixel và lời kể, kết bằng "Ba nghìn năm sau, bia nứt." | Art | 0,75 | S13-06 | Xem liền mạch, bỏ qua được |
-| S15-03 | Trảm Tiên Đài: học đi, đánh, né ngay trong lúc thoát lính canh; gợi ý nút theo thiết bị đang dùng | Code | 0,75 | S15-01 | Người mới qua được mà không cần đọc hướng dẫn |
-| S15-04 | Boss Đao Phủ Thiên Lao: thua là truyện đi tiếp, thắng thì có thưởng hiếm | Code | 1 | S15-03 | Cả hai kết quả dẫn tới cùng một cảnh; không có màn "đã chết" |
-| S15-05 | Tỉnh trong quan tài, gặp Đăng Nhi, Linh Đài đầu tiên: Phàm Thai lên Điểm Tinh, nhận Đoạn Kiếm | Code | 0,5 | S15-04 | Lên được cấp đầu ngay tại đó |
-| S15-06 | Năm xuất thân của Demo, mỗi xuất thân chơi đúng vũ khí và phép khởi đầu; Thợ Săn Yêu hiện nhưng khóa | Code | 0,5 | S14-06 | Cả năm qua được Trảm Tiên Đài |
-| S15-07 | Thoại Mở đầu, khoảng 2.000 chữ; chân dung Đăng Nhi | Thiết kế | 0,75 | S13-01 | Bạn đọc lại và sửa xong |
+| S15-02 | Tranh phim mở đầu bản cuối | Art | 0,5 | S12C-03 | Bạn chịu cho vào trailer |
+| S15-03 | Sửa Mở đầu theo kết quả chơi thử M2 | Code | 0,5 | S12C-09 | Chỗ người chơi từng kẹt thì nay qua được |
+| S15-04, S15-05, S15-07 | Đao Phủ, Đăng Nhi và Linh Đài đầu tiên, thoại: đã kéo lên S12C | — | 0 | — | — |
+| S15-06 | Năm xuất thân của Demo, mỗi xuất thân chơi đúng vũ khí và phép khởi đầu; Thợ Săn Yêu hiện nhưng khóa | Code | 0,5 | S12B-08 | Cả năm qua được Trảm Tiên Đài |
 | S15-08 | Âm nền, SFX của hai khu | Âm thanh | 0,25 | S15-01 | Nghe khác hẳn nhau |
-| S15-09 | Đo nhịp ba sprint đầu: giờ của bạn, giờ của trợ lý, số việc còn "Chờ test"; chốt CQ-12 | Thiết kế | 0,5 | — | Nhịp 1 tuần hay 2 tuần đã ghi vào `quyet-dinh.md` |
-| S15-10 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 1,5 | S15-05 | Chơi từ phim mở đầu bằng 2 xuất thân |
-
-**Ghi chú kỹ thuật**
-
-- `Level` đang bắt mọi cái chết: tạo Tàn Niệm, màn tối, về Linh Đài. Trận Đao Phủ cần một đường riêng, nếu không người chơi sẽ rơi Linh Thạch ở khu không quay lại được.
-- `ControlHints` hiện là bảng ở mép phải. Trong Mở đầu, mỗi gợi ý gắn với một `AreaTrigger`, làm đúng thì tắt.
+| S15-09 | Đo nhịp các sprint nội dung đầu tiên: giờ của bạn, giờ của trợ lý, số việc còn "Chờ test"; chốt CQ-12 | Thiết kế | 0,5 | — | Nhịp 1 tuần hay 2 tuần đã ghi vào `quyet-dinh.md` |
+| S15-10 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 1,5 | S15-03 | Chơi từ phim mở đầu bằng 2 xuất thân |
 
 **Checklist cuối sprint**
 
-- [ ] Thua và thắng Đao Phủ đều đi tiếp, lưu và tải đúng.
-- [ ] Đi hết Mở đầu bằng tay cầm.
+- [ ] Đi hết Mở đầu bằng tay cầm, bằng cả năm xuất thân.
 - [ ] Mở đầu dài 15–20 phút.
 
-**Rủi ro:** boss đầu tiên quá mạnh làm người mới bỏ game → cho thua trong vòng 60–90 giây, và không để người chơi phải đánh lại.
+**Rủi ro:** sprint này nhẹ, dễ sa vào làm đẹp thêm → còn giờ thì bắt đầu sớm S16, khu rộng nhất của Demo.
 
 ---
 
 ### S16 — Đầm Lạc Thủy và Tụ Nghĩa Trại
 
-**01/03 – 07/03/2027 · GĐ3 · bạn 8,25 giờ**
+**08/03 – 14/03/2027 · GĐ3 · bạn 8,25 giờ**
 
 **Mục tiêu:** vùng chơi chính của Hồi 1 chạy trọn vòng: đánh, nhặt, về trại, mạnh lên, đi tiếp.
 
@@ -318,7 +415,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 | S16-04 | Chủ tuyến Hồi 1 từ lúc được cứu tới lúc chiếm trại | Thiết kế | 1 | S13-01 | Đi từ đầu tới cuối không phải hỏi "làm gì tiếp" |
 | S16-05 | Thiết Tý, Bách Thảo Ông, Phi Ngư: chiêu mộ, nhiệm vụ riêng, dịch vụ (Lò Rèn, Đan Phòng, Bến Thuyền) | Thiết kế | 1 | S16-03 | Cả ba lên trại, dịch vụ dùng được |
 | S16-06 | Đạp Thủy: chạy trên nước nông ở các lạch định sẵn | Code | 0,25 | S16-01 | Mở được một đường tắt ở khu đã qua |
-| S16-07 | Bản đồ từng Hồi: khu đã tới, Linh Đài; truyền tống chọn trên bản đồ (CQ-16) | Code | 0,5 | S16-01 | Dùng được bằng tay cầm |
+| S16-07 | Bản đồ từng Hồi (bản đồ nhỏ đã có từ S12A): khu đã tới, Linh Đài; truyền tống chọn trên bản đồ (CQ-16) | Code | 0,5 | S16-01 | Dùng được bằng tay cầm |
 | S16-08 | Thoại, khoảng 5.000 chữ | Thiết kế | 0,75 | S16-04 | Xưng hô nhất quán; `test_dialogue` đạt |
 | S16-09 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 2 | S16-05 | Chơi liền từ Mở đầu tới khi có ba huynh đệ |
 
@@ -339,7 +436,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 ### S17 — Lạc Sương, Hà Bá bản cuối, Thiên Kiếp I
 
-**08/03 – 14/03/2027 · GĐ3 · bạn 7,5 giờ**
+**15/03 – 21/03/2027 · GĐ3 · bạn 7,5 giờ**
 
 **Mục tiêu:** cao trào của Hồi 1, và lần đột phá đầu tiên là một trận đấu thật.
 
@@ -347,12 +444,12 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 | ID | Việc | Loại | Bạn | Cần trước | Xong khi |
 |---|---|---|---|---|---|
-| S17-01 | Lạc Sương lần 1: bộ chiêu băng kiếm; sống sót 60 giây, hoặc ép xuống nửa máu | Code | 1 | S14-05 | Hai cách qua dẫn tới hai cảnh khác nhau |
+| S17-01 | Lạc Sương lần 1: bộ chiêu băng kiếm; sống sót 60 giây, hoặc ép xuống nửa máu | Code | 1 | S13-04 | Hai cách qua dẫn tới hai cảnh khác nhau |
 | S17-02 | Hà Bá bản cuối: mô hình, đấu trường, cảnh vào trận; số đã chỉnh theo M1 | Code | 1 | S13-04 | Bạn thắng sau 3–6 lần thử ở mức Tu Sĩ |
 | S17-03 | Thiên Kiếp I: trận vượt sét thay hộp xác nhận; thua đánh lại ngay, thắng mới tiêu Tinh Hạch | Code | 0,75 | S17-02 | Thua 3 lần rồi thắng: Tinh Hạch chỉ mất một |
 | S17-04 | Thú vương: Hắc Lân Ngạc Vương, Lau Lang Vương | Code | 1 | S14-03 | Mỗi con thêm 2–3 chiêu so với loài gốc |
 | S17-05 | Triệu hồi huynh đệ: Lệnh Bài Tụ Nghĩa trong vòng chọn, ba chiêu đầu, 1 lần mỗi lượt nghỉ | Code | 0,5 | S16-05 | Gọi được giữa trận boss, xong thì rời sân |
-| S17-06 | Đoạn Kiếm lên Linh phẩm theo truyện, kiếm ý đầu tiên; viền sáng theo phẩm cho mọi vũ khí | Code | 0,5 | S15-05 | Nhìn vũ khí biết phẩm |
+| S17-06 | Đoạn Kiếm lên Linh phẩm theo truyện, kiếm ý đầu tiên; viền sáng theo phẩm cho mọi vũ khí | Code | 0,5 | S12C-06 | Nhìn vũ khí biết phẩm |
 | S17-07 | Cảnh kết Hồi 1; mở lối tới Tàn Kỳ Nguyên | Thiết kế | 0,25 | S17-03 | Thấy rõ còn chuyện phía sau |
 | S17-08 | Âm, nhạc trận tạm của Đao Phủ, Lạc Sương, Thiên Kiếp | Âm thanh | 0,5 | S17-01 | Mỗi trận một màu riêng |
 | S17-09 | Duyệt gom đầu sprint; chơi bản cuối sprint | Thiết kế | 2 | S17-07 | Đánh đủ 5 trận, ghi số lần thử |
@@ -374,7 +471,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 ### S18 — Tàn Kỳ Nguyên, Lão Hòe và các chuỗi dài
 
-**15/03 – 21/03/2027 · GĐ3 · bạn 7,5 giờ**
+**22/03 – 28/03/2027 · GĐ3 · bạn 7,5 giờ**
 
 **Mục tiêu:** di tích đầu tiên, và bốn hệ sưu tầm chạy suốt năm Hồi: cổ vật, Hồi Ức, Tinh Phách, đạo lộ.
 
@@ -387,7 +484,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 | S18-03 | Boss phụ Tàn Kỳ Tướng Quân | Code | 1 | S18-02 | Thắng được cả khi không gọi chiến hồn |
 | S18-04 | Cổ vật: dữ liệu, 8 món, dùng một lần (giám định, phục chế, bán); Cổ Vật Các ở trại | Code | 0,5 | S16-03 | Mỗi món chỉ dùng được một cách |
 | S18-05 | Lão Hòe mức 1: giám định, kể về muông thú, chỉ đường | Code | 0,5 | S18-04 | Cả ba việc làm được trong một lần nói chuyện |
-| S18-06 | Màn Hồi Ức và 3 tranh | Art | 0,75 | S13-06 | Mỗi Hồi Ức 30–60 giây, xem lại được |
+| S18-06 | Màn Hồi Ức và 3 tranh | Art | 0,75 | S12C-02 | Mỗi Hồi Ức 30–60 giây, xem lại được |
 | S18-07 | 20 Tinh Phách, bảng Thiên Cương, mốc thưởng 9 và 18 | Code | 0,5 | S16-02 | Nhặt đủ thì nhận thưởng, tải lại không nhận lần hai |
 | S18-08 | Bước đầu của Long Mạch (trứng rồng), Bách Gia (chợ tán tu); vết nứt trời đầu tiên | Thiết kế | 0,75 | S16-01 | Ba lối vào tìm được mà không cần chỉ |
 | S18-09 | "Tiếng Sáo Trong Lau" bản đủ và 2–4 phụ tuyến; thoại khoảng 5.000 chữ | Thiết kế | 1 | S14-03 | Có lựa chọn đổi Đạo Tâm |
@@ -410,7 +507,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 ### S19 — Giao diện, âm thanh, cân bằng Demo
 
-**22/03 – 28/03/2027 · GĐ3 · bạn 8,25 giờ**
+**29/03 – 04/04/2027 · GĐ3 · bạn 8,25 giờ**
 
 **Mục tiêu:** thay phần tạm mà người ngoài nhìn vào thấy ngay: icon, chân dung, nhạc, lời mô tả.
 
@@ -422,7 +519,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 | S19-02 | Khoảng 9 chân dung, mỗi người 2–3 biểu cảm | Art | 0,75 | S18-09 | Biểu cảm đổi theo câu thoại |
 | S19-03 | Ghép 4–5 bài nhạc; thay những SFX nghe giả nhất | Âm thanh | 1 | S14-09 | Không còn bài tạm nào trong Demo |
 | S19-04 | Cân bằng: năm xuất thân tới cấp khoảng 20 khi hết Hồi 1; ba mức độ khó | Thiết kế | 0,5 | S17-04 | Người chơi máy đi hết Hồi 1 với cả năm xuất thân |
-| S19-05 | VFX của phép và Bí Kỹ | Art | 0,5 | S14-06 | Mỗi chiêu nhận ra được mà không cần đọc tên |
+| S19-05 | VFX của phép và Bí Kỹ | Art | 0,5 | S12B-05 | Mỗi chiêu nhận ra được mà không cần đọc tên |
 | S19-06 | Soát trợ năng theo mục "Độ khó và trợ năng" của thiết kế | Code | 0,5 | — | Từng dòng của mục đó có câu trả lời |
 | S19-07 | Soát chính tả, xưng hô, thuật ngữ; chú thích từ Hán – Việt | Thiết kế | 1 | S18-09 | Không còn từ lạ nào thiếu chú thích |
 | S19-08 | Đủ 8 bộ giáp; lời mô tả cho vũ khí, giáp, ngọc bội, pháp khí còn trống | Thiết kế | 0,5 | — | Không món nào trống mô tả |
@@ -445,7 +542,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 ### S20 — Đóng gói Demo và trang Steam
 
-**29/03 – 04/04/2027 · GĐ3 · bạn 9 giờ**
+**05/04 – 11/04/2027 · GĐ3 · bạn 9 giờ**
 
 **Mục tiêu:** một bản build người lạ tải về chơi được, và một trang để họ bấm wishlist.
 
@@ -480,7 +577,7 @@ func lay_row(grid: GridMap, row: String, z: int) -> void:
 
 ### Đệm M3 — Chơi thử và phát hành Demo
 
-**05/04 – 18/04/2027 · 2 tuần**
+**12/04 – 25/04/2027 · 2 tuần, tuần sau trùng với S21.** S21 là kịch bản và khối xám của Hồi 2, không đụng tới Demo, nên chạy song song được.
 
 - Tuần 1: 8–10 người ngoài chơi. Bạn ngồi xem 3–4 người, số còn lại chơi từ xa và gửi sổ ghi. Xếp lỗi theo ba mức: phải sửa, nên sửa, để sau.
 - Tuần 2: vá, chơi lại, phát hành trên itch.io và Steam, đăng devlog. Nghỉ hẳn 2–3 ngày.

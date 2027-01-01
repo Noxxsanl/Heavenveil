@@ -1,6 +1,6 @@
 class_name ControlHints
 extends CanvasLayer
-## Bảng gợi ý phím ở mép phải cho người chơi lần đầu. Làm một việc đủ USES lần thì dòng của nó mờ đi;
+## Bảng gợi ý phím ở mép trái cho người chơi lần đầu. Làm một việc đủ USES lần thì dòng của nó mờ đi;
 ## làm hết thì cả bảng biến mất. Đã học ở cảnh trước thì cảnh sau không nhắc lại, tới khi thoát game. Tắt "Gợi ý
 ## nút" trong Cài đặt thì cả bảng ẩn đi.
 

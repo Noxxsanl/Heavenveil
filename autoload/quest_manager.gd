@@ -106,6 +106,21 @@ func goals(id: StringName) -> Array[Goal]:
 	return result
 
 
+## Việc đang dở để HUD hiện: mục tiêu bắt buộc đầu tiên chưa xong, hết thì tới mục tiêu phụ; null khi không có.
+func next_goal(id: StringName) -> Goal:
+	var extra: Goal = null
+	if id == &"":
+		return null
+	for goal: Goal in goals(id):
+		if goal.done:
+			continue
+		if not goal.objective.optional:
+			return goal
+		if extra == null:
+			extra = goal
+	return extra
+
+
 ## Nhận được chưa: chưa nhận lần nào, và đủ cờ, nhiệm vụ đi trước, Đạo Tâm.
 func can_start(id: StringName) -> bool:
 	var data := quest(id)

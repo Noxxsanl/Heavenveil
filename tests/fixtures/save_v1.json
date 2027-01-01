@@ -7,6 +7,7 @@
 	"player": {
 		"name": "Mộ Dung Tuyết",
 		"origin": "org_kiem_khach",
+		"gender": "nu",
 		"keepsake": "key_linh_qua_tu",
 		"palette": "pal_khoi_lam",
 		"attributes": {

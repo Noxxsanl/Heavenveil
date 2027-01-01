@@ -30,7 +30,7 @@
 | Cấp từ thuộc tính | Kiếm Khách; Vô Căn | 8; 1 |
 | Giá lên cấp C(L) | L = 1, 30, 60 | 302; 2.970; 9.270 |
 | Tổng giá lên cấp | 8 → 20 | 12.760 |
-| Chỉ số dẫn xuất | Kiếm Khách | Khí Huyết 510, Linh Lực 100, Thể Lực 106, Tải trọng 54 |
+| Chỉ số dẫn xuất | Kiếm Khách | Khí Huyết 510, Linh Lực 150, Thể Lực 106, Tải trọng 54 |
 | Đường cong ăn theo | 10, 16, 20, 30, 40, 60, 99 điểm | 0,25; 0,40; 0,50; 0,675; 0,85; 0,90; 1,00 |
 | Công vũ khí | Thanh Phong Kiếm Phàm +0, Thân Pháp 16, Lực Đạo 11 | 126,875 |
 | Công vũ khí | Cùng kiếm, Phàm +5; Linh +5 | 177,625; 261,625 |
@@ -63,7 +63,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_rules` | `InputBuffer`, `TimeScale`, công thức sát thương, thông số đòn khớp đặc tả; tên bus âm thanh trong mọi scene |
 | `test_stats` (nhanh) | Công thức của `StatScaling`, modifier cộng và gỡ, khắc hệ, kháng; thay đồ, khắc hệ trên người chơi thật trong trận |
 | `test_data` (nhanh) | CSV khớp `.tres`, `Database` có đủ, sáu xuất thân đúng cấp; nhập hai lần không đổi gì; sửa CSV rồi nhập thì số trong game đổi; ô, dòng, file sai thì báo đúng chỗ. Danh sách `WAITING` trong bài là ID còn chờ sprint sau: có dữ liệu thì bỏ khỏi đó |
-| `test_character` (nhanh) | Tạo nhân vật bằng bàn phím và tay cầm: sáu xuất thân đúng cấp và chỉ số, tín vật, bộ màu, tên tiếng Việt; lùi, hủy; vào trận đúng nhân vật; tô màu không lẫn sang người khác |
+| `test_character` (nhanh) | Tạo nhân vật trên một trang bằng bàn phím, tay cầm, chuột: bấm Bắt đầu ngay, sáu xuất thân đúng cấp và chỉ số, tín vật, bộ màu, tên tiếng Việt; lùi, hủy; mười hai vẻ ngoài đủ mảnh và khác nhau; vào trận đúng nhân vật; tô màu không lẫn sang người khác |
 | `test_progress` (nhanh) | Thắp sao, tẩy tủy, đột phá: giá, trần, hủy thì không đổi gì; sáu Thiên Phú đầu đo ngay trong trận; Linh Đài, HUD báo |
 | `test_inventory` (nhanh) | Túi đồ, ô trang bị, Bí Kỹ, Phú Linh, Tâm Khiếu, vòng chọn trong `GameState`: thêm, bớt, gộp chồng, tách phẩm, đổi chỗ, không mất và không nhân đôi món nào; ghi ra rồi đọc lại y nguyên; sáu xuất thân có đúng đồ |
 | `test_gear` (nhanh) | Đồ trên người thật: thiếu yêu cầu, bốn mức tải trọng, quãng né và khung bất tử từng kiểu, quá tải, Phú Linh, khắc hệ, tay không, đổi vũ khí, HUD |
@@ -78,6 +78,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_title` (nhanh) | Màn hình chính chỉ bằng tay cầm: Tiếp tục, Chơi mới, ghi đè, Tải, Xóa, ô hỏng, lưu không được, Ghi công |
 | `test_loop` (nhanh) | Trọn một vòng của cổng M2 bằng nút bấm: tạo nhân vật, nhận việc, đánh, dựng cờ, báo tin, lên cấp, mua đá, cường hóa, thoát, Tiếp tục, chết, tắt ngang, mở lại, nhặt Tàn Niệm |
 | `test_quest_log` (nhanh) | Nhật ký nhiệm vụ, màn truyền tống bấm bằng tay cầm và chuột; bố cục ở 1600×1080 và 1920×1080, cả khung thoại dài nhất |
+| `test_guide` (nhanh) | Dấu chỉ đường và bản đồ nhỏ ở Gò Hoang: đích đúng cho từng loại mục tiêu, dấu đổi thành mũi tên khi ra ngoài khung hình, số mét, ký hiệu của người, Linh Đài, trạm, Tàn Niệm; sang khu khác thì đổi bản đồ |
 | `test_sample_quests` (nhanh) | Ba nhiệm vụ mẫu chơi trọn như người chơi: đi bộ bằng phím, nói chuyện, chọn, hái mỏ, dựng cờ; làm theo thứ tự khác cũng xong. Quái thì hạ bằng một đòn cho sẵn |
 | `test_radial` (nhanh) | Vòng chọn bằng tay cầm và chuột: chạm, giữ, chế độ nhấn, thời gian chậm, trúng đòn, né, bấm Đánh, đang khóa mục tiêu; ô Pháp trên HUD |
 | `test_gear_menus` (nhanh) | Trang bị, Túi Càn Khôn, Tâm Khiếu, Bí Kỹ, Đột phá, Tẩy tủy bấm bằng tay cầm; vài thao tác bằng chuột; nút Y dùng đúng Bí Kỹ vừa lắp. Dùng cảnh `test_boss_ha_ba` |
@@ -92,7 +93,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_poise` (nhanh) | Thế tăng giảm, choáng, Đoạt Mệnh từ mọi phía, chết vì Đoạt Mệnh; hạ tinh anh từ đầy máu; chớp đỏ |
 | `test_navigation` (nhanh) | Hơn 100 đường đi trên navmesh của `test_arena` và `test_marsh` không quẹt vách; quái chạy qua, đánh tới người chơi ở các góc khó; có người đứng chắn đường về, đường tuần; người chơi ở bên kia nước |
 | `test_flask` (nhanh) | Hồ lô: mốc trừ lượt, hồi máu, hủy bằng né, bị đánh giữa chừng, hết lượt, nạp đầy |
-| `test_skills` (nhanh) | Linh Lực, Nhất Thiểm, Hỏa Phù: tiêu, hồi, thiếu; quãng lướt, xuyên qua địch, vướng vách thì tự lách ra, đạn, niệm sát vách; vách 1 m và trụ 2 m (QĐ-031) |
+| `test_skills` (nhanh) | Linh Lực, Nhất Thiểm, Hỏa Phù: tiêu, hồi khi đánh trúng, tự hồi, thiếu; quãng lướt, xuyên qua địch, vướng vách thì tự lách ra, đạn, niệm sát vách; vách 1 m và trụ 2 m (QĐ-031) |
 | `test_linh_dai` (nhanh) | Thắp, nghỉ, menu, quái hồi sinh; chết, hồi sinh, Tàn Niệm cả ba trường hợp. Dùng cảnh `test_boss_ha_ba` |
 | `test_boss_attacks` (nhanh) | Từng chiêu của Hà Bá: khớp bảng số, mốc chớp, sát thương, cách né, chạy vòng quanh thì vẫn trúng vồ cắn, bị cắt ngang thì dọn sạch |
 | `test_boss_flow` (nhanh) | Trận Hà Bá từ lúc vào tới lúc thắng hoặc thua: cửa sương, chọn chiêu, khoảng thở cả khi bị áp sát, đổi phase, nước sâu, choáng, Đoạt Mệnh, "Ở lại" trên bảng kết quả |
@@ -225,7 +226,7 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 | Kẻ địch, boss | [dac-ta/ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 8 | Đổi level mà quên nướng lại navmesh; sửa `enemy_base.tscn` |
 | Nhân vật, Linh Đài | [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 9 | Sửa `StatsComponent`, modifier |
 | Trang bị, chế tạo | [dac-ta/trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 14 | Nhập lại CSV, đổi công thức |
-| Nhiệm vụ, hội thoại | [dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 | Đổi tên ID, sửa file thoại |
+| Nhiệm vụ, hội thoại | [dac-ta/nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 13 | Đổi tên ID, sửa file thoại |
 | Lưu game, cài đặt | [dac-ta/luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md), mục 10 | Thêm hoặc đổi trường trong `GameState` |
 | Animation đòn đánh | [kien-truc.md](kien-truc.md), mục 8 | Đổi số khung trong `AttackData` mà quên sửa animation; sửa một bên của cặp `execution`, `executed` |
 

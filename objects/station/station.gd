@@ -23,6 +23,7 @@ func _ready() -> void:
 	if kind == SHOP and not Database.has_data(vendor_id):
 		push_error("%s: chưa gán vendor_id" % get_path())
 	_interactable.interacted.connect(func(by: Player) -> void: by.open_station(self))
+	MapMark.attach(self, MapMark.STATION, [vendor_id if kind == SHOP else kind], 2.0)
 	set_physics_process(keeper != null)
 	if keeper != null:
 		keeper.snap_facing(keeper.global_basis * Vector3.FORWARD)

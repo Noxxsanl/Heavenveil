@@ -161,7 +161,7 @@ func _check_player_view() -> void:
 	for node: Node in _keys.get_children():
 		if node is PlayerView:
 			label = node.get_child(0) as Label
-	check(label != null and label.text.contains("Linh Lực 100"), "bảng F2 ghi Linh Lực")
+	check(label != null and label.text.contains("Linh Lực 150"), "bảng F2 ghi Linh Lực")
 	var expected := "Cấp %d · Công %.1f · Phòng ngự %d" % [
 		player.stats.level(), player.attack_power(), roundi(player.stats.value(&"defense")),
 	]

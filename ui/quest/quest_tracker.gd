@@ -28,11 +28,8 @@ func _show() -> void:
 	if not visible:
 		return
 	_title.text = tr(QuestManager.quest(id).title)
-	var text := ""
-	for goal: QuestManager.Goal in QuestManager.goals(id):
-		if not goal.done and (text == "" or not goal.objective.optional):
-			text = QuestText.goal(goal)
-			break
+	var goal := QuestManager.next_goal(id)
+	var text := QuestText.goal(goal) if goal != null else ""
 	if text == _goal.text:
 		return
 	_goal.text = text

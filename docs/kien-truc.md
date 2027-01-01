@@ -35,7 +35,7 @@ res://
 │     factions/ npcs/ quests/
 ├─ dialogue/         # file .dialogue theo khu vực
 ├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
-│  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019)
+│  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019); outfits/: vẻ ngoài của từng xuất thân (Outfit)
 │  ├─ player/        # player.tscn, player.gd, Loadout (đồ đang dùng), SkillUser (phép, pháp bảo),
 │  │                 # RadialSelector (vòng chọn), states/, movesets/ (bộ đòn kiếm, tay không)
 │  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
@@ -44,7 +44,7 @@ res://
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
 ├─ components/       # Health, Stamina, Mana, Poise, Stats, Talents, Effects, Hitbox, Hurtbox, HitFlash,
-│                    # StateMachine, Interactable, Interactor, PersistentObject…
+│                    # StateMachine, Interactable, Interactor, PersistentObject, MapMark…
 ├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
 │                    # là phép Hỏa Phù), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường), loot_drop/ (đồ rơi),
@@ -56,7 +56,7 @@ res://
 │                    # WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
 │                    # (EnemyPost: chỗ đứng của quái trong sân thử, tự dựng lại không cần nghỉ; Trial: ghi
 │                    # lại một buổi chơi thử), sau này prologue/, ch1_lac_thuy/, hub_tu_nghia/
-├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints), menus/
+├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints, Minimap, GoalMarker, QuestGuide), menus/
 │                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); star_chart/ (Tinh Đồ),
@@ -91,7 +91,7 @@ Main (Node)                   main.gd
 ├─ LevelRoot (Node3D)         level đang chơi được gắn vào đây
 ├─ Player                     instance actors/player/player.tscn
 ├─ CameraRig                  bám theo Player
-├─ HUD, ControlHints          thanh máu, nhiệm vụ đang theo dõi; bảng gợi ý phím
+├─ HUD, ControlHints          thanh máu, bản đồ nhỏ, nhiệm vụ đang theo dõi, dấu chỉ đường; bảng gợi ý phím
 ├─ DialogueBox                khung thoại
 ├─ RestMenu, CraftingMenus,
 │  PauseMenu                  mỗi menu là một CanvasLayer riêng, nghe signal của Player
@@ -239,7 +239,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `HitFlash` | Player, Enemy | Các mesh cần chớp; màu ánh giữ lâu (F2) | — | S3 |
 | `PoiseComponent` | Enemy; quái thường để Thế tối đa bằng 0 | Thế tối đa, hiện tại, giảm dần; đang choáng còn bao lâu | `changed`, `broken`, `recovered` | S4 |
 | `Targeting` (`combat/`) | Player | Hướng tự nhắm mềm; mục tiêu đang khóa. Mục tiêu là `Hurtbox`, nên vật nào đánh được thì nhắm được | `target_changed(target)` | S4 |
-| `ManaComponent` | Player | Linh Lực; chỉ hồi khi đánh trúng và khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
+| `ManaComponent` | Player | Linh Lực, tốc độ hồi, độ trễ hồi; hồi thêm khi đánh trúng, đầy khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
 | `StatsComponent` | Player | 8 thuộc tính, modifier theo nguồn, chỉ số dẫn xuất; `value(tên)` cho giá trị cuối | `stats_changed` | S7 |
 | `TalentsComponent` | Player | Thiên Phú đang có: modifier đưa vào `StatsComponent`, hook thì nghe `EventBus` rồi tự làm; `apply(danh_sách)` thay cả danh sách | — | S8 |
 | `EffectsComponent` | Player | Hiệu ứng có thời hạn từ phép, đan, pháp bảo: buff chỉ số (modifier nguồn `buff:<id>`), hồi dần, ẩn thân, đỡ chết. Dùng lại thì tính lại giờ, không cộng dồn | `changed` | S9 |
@@ -249,6 +249,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `Interactable` (Area3D) | Linh Đài, rương, NPC, cửa | Chữ nhắc, bật tắt | `interacted(by)` | S5 |
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết. Vật bị xóa lúc đang đứng cạnh cũng báo `target_changed(null)` | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`, cũng là tên cờ trong `GameState`; `is_done()`, `mark_done()`. Hai vật trùng `uid` thì báo lỗi | `changed(done)` | S11 |
+| `MapMark` (Node3D) | NPC, Linh Đài, trạm, biển chỉ đường, Tàn Niệm, cột cờ, điểm hái, vùng, quái | Loại ký hiệu trên bản đồ nhỏ, các ID mà mục tiêu nhiệm vụ nhắm tới, `active`. Vật tự gắn bằng `MapMark.attach()`; nhóm `map_marks` | — | S12A |
 | `StatusEffectComponent` | Player, Enemy | Thanh tích hiệu ứng ngũ hành | `status_triggered(id)` | Giai đoạn 3 |
 
 **Quy tắc**
@@ -471,6 +472,7 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - **Trạm** (`objects/station/`): tương tác thì `Station` gọi `player.open_station()`, người chơi phát `station_opened(station)`; node `CraftingMenus` trong level nghe, mở đúng màn và dừng game. Trạm không biết màn nào, nên level nào cũng đặt được. Màn hồ lô là menu con của menu Linh Đài, Vạn Thú Lục là menu con của menu tạm dừng.
 - **Món đồ trên màn hình** (`ui/inventory/`): `ItemSlot` là ô vuông có hình, số lượng, dấu đang mặc; `ItemRow` là một dòng trong danh sách; `ItemDetails` là phần xem kỹ. Chữ của món đồ (loại, phẩm, yêu cầu, bậc ăn theo) lấy từ `ItemText`, của chỉ số từ `StatText`; màn mới dùng lại chứ không tự viết.
 - **Khung thoại** (S11, `ui/dialogue/dialogue_box.tscn`): nghe `player.talk_started`, chạy file thoại bằng `DialogueManager.get_next_dialogue_line()`, hết lời thì gọi `player.end_talk()`. Không dùng khung mẫu của addon. Game không dừng; HUD ẩn phần góc và để dành thông báo tới khi nói xong.
+- **Bản đồ nhỏ và dấu chỉ đường** (S12A): `QuestGuide` trong HUD, mỗi 0,25 giây dò nhóm `map_marks` tìm đích của mục tiêu đang theo dõi, hỏi navmesh lấy đường đi; `Minimap` và `GoalMarker` chỉ vẽ lại kết quả đó. Nền bản đồ là `MapImage.of(level)`, vẽ một lần khi vào khu. Không có signal hay autoload mới. Dấu của khu vừa bỏ còn sót một nhịp, nên hỏi `MapMark.is_here()` trước khi dùng.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 
 ## 16. Ngân sách hiệu năng

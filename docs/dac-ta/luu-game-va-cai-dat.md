@@ -20,7 +20,7 @@
 
 | Nhóm | Nội dung |
 |---|---|
-| Nhân vật | Tên, xuất thân, tín vật, bộ màu, 8 thuộc tính (không lưu cấp, vì cấp tính từ thuộc tính), cảnh giới, Thiên Phú đã chọn |
+| Nhân vật | Tên, xuất thân, giới tính, tín vật, bộ màu, 8 thuộc tính (không lưu cấp, vì cấp tính từ thuộc tính), cảnh giới, Thiên Phú đã chọn |
 | Trang bị | Ô trang bị (theo `uid`), vũ khí đang cầm, phép trong Tâm Khiếu, 8 ô vòng chọn (theo ID) và ô đang chọn, hồ lô (lượt tối đa, số Linh Lộ đã dùng, 2 dược dẫn) |
 | Tài sản | Linh Thạch đang mang, túi đồ, `next_item_uid` |
 | Thế giới | Linh Đài đã thắp và Linh Đài nghỉ gần nhất, Tàn Niệm (level, vị trí, số Linh Thạch), cờ (rương, lối tắt, boss, huynh đệ, cờ truyện), điểm thu thập tạm, hàng còn lại của người bán, Vạn Thú Lục, vật phẩm truyện còn nằm dưới đất |
@@ -28,7 +28,7 @@
 | Nhiệm vụ | Trạng thái, bước, tiến độ từng mục tiêu; nhiệm vụ đang theo dõi |
 | Khác | Độ khó, thời gian chơi, phiên bản game lúc lưu, thời điểm lưu |
 
-Độ khó lưu theo ô lưu, không nằm trong cài đặt chung: mỗi nhân vật một độ khó, chọn ở trang Xem lại lúc tạo nhân vật, đổi được trong menu Cài đặt khi đang chơi (đề xuất (S12)). Ba mức và các số của chúng: [chien-dau.md](chien-dau.md) và [du-lieu.md](../du-lieu.md), các khóa `difficulty_*`.
+Độ khó lưu theo ô lưu, không nằm trong cài đặt chung: mỗi nhân vật một độ khó, chọn lúc tạo nhân vật, đổi được trong menu Cài đặt khi đang chơi (đề xuất (S12)). Ba mức và các số của chúng: [chien-dau.md](chien-dau.md) và [du-lieu.md](../du-lieu.md), các khóa `difficulty_*`.
 
 ## 3. Cấu trúc file
 
@@ -44,6 +44,7 @@
 	"player": {
 		"name": "Vô Danh",
 		"origin": "org_kiem_khach",
+		"gender": "nu",
 		"keepsake": "key_linh_qua_tu",
 		"palette": "pal_khoi_lam",
 		"attributes": {"can_cot": 14, "than_thuc": 10, "nai_luc": 12, "luc_dao": 11, "than_phap": 20, "ngo_tinh": 9, "tin_niem": 8, "co_duyen": 9},

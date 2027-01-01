@@ -1,21 +1,34 @@
 class_name ManaComponent
 extends Node
-## Linh Lực: tiêu cho Bí Kỹ và Pháp. Không tự hồi theo thời gian, chỉ hồi khi đánh trúng và khi nghỉ ở
-## Linh Đài (docs/dac-ta/chien-dau.md, mục 7 và 10).
+## Linh Lực: tiêu cho Bí Kỹ và Pháp. Đánh trúng thì hồi ngay một ít; ngừng tiêu một lúc thì tự hồi chậm;
+## nghỉ ở Linh Đài thì đầy (docs/dac-ta/chien-dau.md, mục 7 và 10).
 
 signal changed(current: float, maximum: float)
 ## Muốn tiêu mà không đủ. Thanh Linh Lực nháy và có âm báo.
 signal refused
 
+@export var balance: BalanceConfig
+
 ## Linh Lực tối đa. Đổi qua setup() hoặc set_maximum().
 var max_mana := 1.0
 var current := 1.0
+
+var _regen_wait := 0.0
+
+
+func _physics_process(delta: float) -> void:
+	if _regen_wait > 0.0:
+		_regen_wait -= delta
+		return
+	if current < max_mana:
+		_set_current(current + balance.mana_regen * delta)
 
 
 ## Đặt Linh Lực tối đa và hồi đầy.
 func setup(maximum: float) -> void:
 	max_mana = maxf(maximum, 1.0)
 	current = max_mana
+	_regen_wait = 0.0
 	changed.emit(current, max_mana)
 
 
@@ -36,6 +49,7 @@ func try_spend(amount: float) -> bool:
 		refuse()
 		return false
 	_set_current(current - amount)
+	_regen_wait = balance.mana_regen_delay
 	return true
 
 

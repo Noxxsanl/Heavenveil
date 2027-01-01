@@ -207,6 +207,11 @@ func _test_fixtures() -> void:
 		if version == SaveManager.SAVE_VERSION:
 			# Trường nào mới thêm mà quên ghi vào file mẫu thì hiện ra ở đây
 			_same(JSON.parse_string(text), SaveManager.snapshot(), "", ["saved_at", "game_version"])
+		# Ô lưu từ trước S12A chưa có giới tính
+		var old: Dictionary = JSON.parse_string(text)
+		(old["player"] as Dictionary).erase("gender")
+		_put(1, old)
+		check(SaveManager.load_slot(1) and GameState.gender == &"nam" and GameState.player_name == "Mộ Dung Tuyết", "file chưa ghi giới tính: nam, mọi thứ khác như cũ")
 	_clean(1)
 
 
@@ -360,7 +365,7 @@ func _test_quick_save() -> void:
 
 ## Nhân vật có đủ mọi thứ cần lưu.
 func _build_rich_character() -> void:
-	GameState.start_new(&"org_kiem_khach", &"key_linh_qua_tu", &"pal_khoi_lam", "Mộ Dung Tuyết", &"nghich_thien")
+	GameState.start_new(&"org_kiem_khach", &"key_linh_qua_tu", &"pal_khoi_lam", "Mộ Dung Tuyết", &"nghich_thien", &"nu")
 	check(GameState.advance_realm(GameState.talent_options(GameState.next_realm())[0]), "đột phá")
 	for attribute: StringName in [&"luc_dao", &"than_thuc", &"ngo_tinh"]:
 		GameState.set_attribute(attribute, 20)

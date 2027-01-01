@@ -3,7 +3,7 @@
 > **Mục đích:** khung bảng cân bằng của S1-11, viết bằng markdown thay cho Google Sheets ([quyet-dinh.md](quyet-dinh.md), QĐ-018): thuộc tính và chỉ số dẫn xuất, giá lên cấp C(L), Linh Thạch theo Hồi. Từ S5 thêm nhịp chiêu và thời lượng trận của boss mẫu Hà Bá, từ S6 thêm Thí Luyện và cách chỉnh số theo lời người chơi thử.
 > **Dùng khi:** tra nhanh một con số lúc chơi thử hoặc chỉnh cân bằng; viết test cho công thức (S7); tra kết quả mong đợi của bảng tính.
 > **Nguồn:** công thức và số gốc ở [du-lieu.md](du-lieu.md), mục 5 và 7; tên thuộc tính ở [thuat-ngu.md](thuat-ngu.md), mục 3; thuộc tính khởi đầu của xuất thân ở [thiet-ke.md](thiet-ke.md), mục "Xây dựng nhân vật kiểu Elden Ring".
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 01/01/2027
 
 File này không đặt số mới: bảng ở mục 1–3 tính ra từ công thức của [du-lieu.md](du-lieu.md), bảng ở mục 4 và 6 tính và đo từ dữ liệu của game. Đổi công thức hoặc số gốc thì sửa ở nguồn trước, rồi tính lại bảng ở đây. Số ghi "v0" là bản đề xuất, sẽ chỉnh qua playtest.
 
@@ -33,7 +33,7 @@ Công thức và hệ số: [du-lieu.md](du-lieu.md), mục 5.3. Qua mỗi mốc
 | Điểm thuộc tính | 10 | 15 | 20 | 25 | 30 | 40 | 45 | 50 | 60 | 70 | 99 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Khí Huyết (theo Căn Cốt) | 450 | 600 | 750 | 900 | 1.000 | 1.200 | 1.300 | 1.325 | 1.375 | 1.425 | 1.570 |
-| Linh Lực (theo Thần Thức) | 100 | 125 | 150 | 165 | 180 | 210 | 215 | 220 | 230 | 240 | 269 |
+| Linh Lực (theo Thần Thức) | 150 | 175 | 200 | 215 | 230 | 260 | 265 | 270 | 280 | 290 | 319 |
 | Thể Lực (theo Nại Lực) | 100 | 115 | 130 | 137,5 | 145 | 160 | 162,5 | 165 | 170 | 175 | 189,5 |
 | Tải trọng tối đa (theo Nại Lực) | 50 | 60 | 70 | 76 | 82 | 94 | 96 | 98 | 102 | 106 | 117,6 |
 
@@ -47,12 +47,12 @@ Cấp = tổng 8 thuộc tính − 79 ([du-lieu.md](du-lieu.md), mục 5.1). C�
 
 | Xuất thân | Căn Cốt | Thần Thức | Nại Lực | Lực Đạo | Thân Pháp | Ngộ Tính | Tín Niệm | Cơ Duyên | Tổng | Cấp | Khí Huyết | Linh Lực | Thể Lực | Tải trọng |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kiếm Khách | 12 | 10 | 12 | 11 | 16 | 9 | 8 | 9 | 87 | 8 | 510 | 100 | 106 | 54 |
-| Võ Phu | 15 | 8 | 13 | 16 | 11 | 7 | 8 | 10 | 88 | 9 | 600 | 90 | 109 | 56 |
-| Đạo Sĩ | 9 | 15 | 9 | 8 | 11 | 16 | 7 | 10 | 85 | 6 | 420 | 125 | 97 | 48 |
-| Tăng Nhân | 13 | 13 | 11 | 12 | 9 | 7 | 15 | 6 | 86 | 7 | 540 | 115 | 103 | 52 |
-| Thợ Săn Yêu | 10 | 10 | 10 | 9 | 13 | 9 | 8 | 15 | 84 | 5 | 450 | 100 | 100 | 50 |
-| Vô Căn | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 80 | 1 | 450 | 100 | 100 | 50 |
+| Kiếm Khách | 12 | 10 | 12 | 11 | 16 | 9 | 8 | 9 | 87 | 8 | 510 | 150 | 106 | 54 |
+| Võ Phu | 15 | 8 | 13 | 16 | 11 | 7 | 8 | 10 | 88 | 9 | 600 | 140 | 109 | 56 |
+| Đạo Sĩ | 9 | 15 | 9 | 8 | 11 | 16 | 7 | 10 | 85 | 6 | 420 | 175 | 97 | 48 |
+| Tăng Nhân | 13 | 13 | 11 | 12 | 9 | 7 | 15 | 6 | 86 | 7 | 540 | 165 | 103 | 52 |
+| Thợ Săn Yêu | 10 | 10 | 10 | 9 | 13 | 9 | 8 | 15 | 84 | 5 | 450 | 150 | 100 | 50 |
+| Vô Căn | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 80 | 1 | 450 | 150 | 100 | 50 |
 
 ## 2. Giá lên cấp
 

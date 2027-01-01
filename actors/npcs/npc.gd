@@ -8,6 +8,8 @@ extends Node3D
 ## chéo khung hình là khoảng 13 m.
 const SIGHT := 15.0
 const FADE_TIME := 0.5
+## Dấu chỉ đường treo ở độ cao này.
+const HEAD_HEIGHT := 2.1
 
 ## ID trong bảng npcs.
 @export var npc_id: StringName
@@ -27,6 +29,7 @@ var _is_talking := false
 var _home := Vector3.FORWARD
 var _facing := Vector3.ZERO
 var _fade_tween: Tween
+var _mark: MapMark
 
 @onready var _model: HumanModel = %Model
 @onready var _interactable: Interactable = %Interactable
@@ -42,6 +45,7 @@ func _ready() -> void:
 	if not colors.is_empty():
 		_model.recolor(colors)
 	_interactable.interacted.connect(_on_interacted)
+	_mark = MapMark.attach(self, MapMark.NPC, [npc_id], HEAD_HEIGHT)
 	if appears == null:
 		return
 	EventBus.linh_dai_rested.connect(func(_id: StringName) -> void: _set_present(appears.is_met()))
@@ -103,6 +107,7 @@ func _is_unseen() -> bool:
 ## Có mặt hay vắng mặt ngay lập tức; muốn thấy hiện dần thì gọi thêm _fade().
 func _set_present(on: bool) -> void:
 	_present = on
+	_mark.active = on
 	visible = on
 	if _fade_tween != null:
 		_fade_tween.kill()

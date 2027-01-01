@@ -2,7 +2,7 @@
 
 > **Mục đích:** mục lục mọi tài liệu; đọc gì trước; sprint nào cần mở tài liệu nào.
 > **Dùng khi:** mới vào dự án; đầu mỗi sprint; khi không nhớ một quy tắc nằm ở đâu.
-> **Cập nhật:** 28/12/2026
+> **Cập nhật:** 01/01/2027
 
 ## 1. Danh sách tài liệu
 
@@ -12,7 +12,7 @@
 |---|---|
 | [thiet-ke.md](thiet-ke.md) | Tài liệu thiết kế game: tầm nhìn, thế giới, các Hồi, chiến đấu, xây dựng nhân vật, vật phẩm, kỹ thuật; kế hoạch tới hết Hồi 2 |
 | [sprint-gd0-gd2.md](sprint-gd0-gd2.md) | Kế hoạch 12 sprint S1–S12 (14/12/2026 – 13/06/2027), cổng M0, M1, M2; phụ lục quy ước, định nghĩa "xong", mẫu review, thứ tự cắt giảm |
-| [sprint-gd3-gd4.md](sprint-gd3-gd4.md) | Kế hoạch 37 sprint S13–S49 (25/01/2027 – 09/01/2028), từ Demo tới hết Hồi 5, cổng M3 tới M7; câu hỏi CQ-12 tới CQ-22; thứ tự cắt giảm. Đề xuất, chờ duyệt |
+| [sprint-gd3-gd4.md](sprint-gd3-gd4.md) | Kế hoạch 40 sprint (01/01/2027 – 09/01/2028): S12A–S12C sửa nền sau chơi thử, rồi S13–S49 từ Demo tới hết Hồi 5, cổng M3 tới M7; câu hỏi CQ-12 tới CQ-22; thứ tự cắt giảm. Đề xuất, chờ duyệt |
 
 **Nền tảng**
 
@@ -98,6 +98,9 @@ Lệnh `spec` của `context.gd` đọc bảng này, nên ghi đúng số mục 
 | S10 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 7–14 |
 | S11 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md) |
 | S12 | [luu-game-va-cai-dat.md](dac-ta/luu-game-va-cai-dat.md); [kiem-thu.md](kiem-thu.md), mục 5–9; [playtest.md](playtest.md), mục 8 |
+| S12A | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1–2; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12; [phong-cach-art.md](phong-cach-art.md), mục 3, 7 |
+| S12B | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 4–6, 13; [chien-dau.md](dac-ta/chien-dau.md), mục 2, 4, 7, 10; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 7 |
+| S12C | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1, 3–6; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 5–7, 10, 12; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1, 3, 5 |
 
 ## 4. Viết và sửa tài liệu
 

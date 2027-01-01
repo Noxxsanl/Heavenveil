@@ -4,6 +4,21 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
+Sửa nền sau buổi chơi thử 01/01/2027 (S12A).
+
+### Thêm
+
+- 01/01/2027: mỗi xuất thân một vẻ ngoài riêng, có bản nam và bản nữ (S12A-03).
+- 01/01/2027: bản đồ nhỏ ở góc phải trên; dấu chỉ đường tới mục tiêu của nhiệm vụ đang theo dõi, kèm số mét (S12A-04).
+- 01/01/2027: bài thử `test_guide`.
+
+### Đổi
+
+- 01/01/2027: tạo nhân vật trên một trang, mọi thứ chọn sẵn nên bấm Bắt đầu lúc nào cũng được (S12A-02). Hai tín vật chưa có tác dụng không còn trong danh sách.
+- 01/01/2027: mọi người thêm 50 Linh Lực; ngừng dùng chiêu 2 giây thì tự hồi 4 mỗi giây (S12A-01).
+- 01/01/2027: bảng gợi ý phím sang mép trái; Linh Thạch và nhiệm vụ nằm dưới bản đồ nhỏ. Bộ màu "Vải Thô" đổi tên thành "Màu gốc".
+- 01/01/2027: kế hoạch thêm S12B (chiêu thức) và S12C (Mở đầu) trước S13; cổng M3 dời từ 18/04 sang 25/04.
+
 ## [0.2.0] — 01/01/2027
 
 Bản ứng viên của cổng M2, gồm việc của S7 đến S12. Chưa gắn tag.

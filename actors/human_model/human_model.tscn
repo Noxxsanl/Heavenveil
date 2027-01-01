@@ -377,6 +377,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0.27, -0.121)
 material_override = SubResource("ShaderMaterial_ksw2j")
 mesh = SubResource("SphereMesh_oyxq7")
 
+[node name="Cape" type="Node3D" parent="Hips/Spine"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, 0.1)
+
 [node name="Neck" type="Node3D" parent="Hips/Spine" unique_id=876997157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
 

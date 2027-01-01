@@ -24,12 +24,15 @@ const WEAPON_SLOTS: Array[StringName] = [&"weapon_1", &"weapon_2"]
 ## Số ô dược dẫn của hồ lô.
 const ADDITIVE_SLOTS := 2
 const DEFAULT_DIFFICULTY := &"tu_si"
+const GENDERS: Array[StringName] = [&"nam", &"nu"]
 ## Trong file lưu, ô trang bị trống ghi số này.
 const NO_ITEM := -1
 
-## Nhân vật: tên, và ID của xuất thân, tín vật (rỗng là không chọn), bộ màu.
+## Nhân vật: tên, và ID của xuất thân, tín vật (rỗng là không chọn), bộ màu. gender là một trong GENDERS, chỉ đổi
+## vẻ ngoài.
 var player_name := DEFAULT_NAME
 var origin_id := DEFAULT_ORIGIN
+var gender := GENDERS[0]
 var keepsake: StringName = &""
 var palette_id := DEFAULT_PALETTE
 ## Một trong StatNames.DIFFICULTIES; mỗi nhân vật một độ khó, đổi được lúc đang chơi.
@@ -107,7 +110,7 @@ func reset() -> void:
 ## Chơi mới với nhân vật vừa tạo.
 func start_new(
 		new_origin: StringName, new_keepsake: StringName, palette: StringName, text: String,
-		new_difficulty := DEFAULT_DIFFICULTY
+		new_difficulty := DEFAULT_DIFFICULTY, new_gender := GENDERS[0]
 ) -> void:
 	var data := Database.get_data(new_origin) as OriginData
 	if data == null:
@@ -116,6 +119,7 @@ func start_new(
 	EventBus.world_reset.emit()
 	player_name = clean_name(text)
 	origin_id = new_origin
+	gender = new_gender
 	keepsake = new_keepsake
 	palette_id = palette
 	play_time = 0.0
@@ -982,7 +986,7 @@ func to_dict() -> Dictionary:
 		"play_time": play_time,
 		"difficulty": String(difficulty),
 		"player": {
-			"name": player_name, "origin": String(origin_id), "keepsake": String(keepsake),
+			"name": player_name, "origin": String(origin_id), "gender": String(gender), "keepsake": String(keepsake),
 			"palette": String(palette_id), "attributes": points, "realm": String(realm_id),
 			"talents": _as_texts(talents), "linh_thach": linh_thach, "equipment": worn,
 			"active_weapon": WEAPON_SLOTS.find(active_weapon) + 1, "spells": _as_texts(spells),
@@ -1036,6 +1040,8 @@ func from_dict(data: Dictionary) -> bool:
 func _read_hero(hero: SaveReader) -> void:
 	player_name = clean_name(hero.text("name"))
 	origin_id = hero.id("origin")
+	# Save trước bản 0.2.1 chưa có
+	gender = hero.id("gender") if GENDERS.has(hero.id("gender")) else GENDERS[0]
 	keepsake = hero.id("keepsake")
 	palette_id = hero.id("palette") if _is_data(hero.id("palette"), PaletteData) else DEFAULT_PALETTE
 	realm_id = hero.id("realm") if _is_data(hero.id("realm"), RealmData) else START_REALM

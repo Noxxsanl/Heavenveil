@@ -539,11 +539,12 @@ func set_invincible(on: bool) -> void:
 	hurtbox.invulnerable = on or health.is_dead()
 
 
-## Lấy thuộc tính, Thiên Phú, đồ đang mặc, bộ màu của nhân vật từ GameState.
+## Lấy thuộc tính, Thiên Phú, đồ đang mặc, vẻ ngoài của nhân vật từ GameState.
 func _sync_character() -> void:
 	stats.setup(GameState.attributes)
 	talents.apply(GameState.talents)
 	loadout.refresh()
+	model.wear(Outfit.of(GameState.origin_id, GameState.gender))
 	var palette := Database.get_data(GameState.palette_id) as PaletteData
 	if palette != null:
 		model.recolor(palette.colors)

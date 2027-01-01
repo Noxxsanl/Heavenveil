@@ -146,6 +146,7 @@ balance = ExtResource("2_lsqbn")
 [node name="Mana" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("44_mana")
+balance = ExtResource("2_lsqbn")
 
 [node name="Loadout" type="Node" parent="." node_paths=PackedStringArray("stats", "racks")]
 unique_name_in_owner = true

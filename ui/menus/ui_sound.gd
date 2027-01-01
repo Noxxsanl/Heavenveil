@@ -3,7 +3,7 @@ extends RefCounted
 ## Âm của menu (docs/am-thanh.md, mục 10): gắn một lần cho cả một nhánh giao diện, các nút trong đó tự
 ## kêu khi con trỏ đi qua và khi bấm. Chuột rê vào nút nào thì nút đó nhận focus, nên chuột và tay cầm
 ## dùng chung một dấu chọn. Ô gõ chữ thì khác: phải bấm vào mới gõ, và đang gõ thì chuột nhích không cướp
-## mất ô.
+## mất ô. Nút trong một ButtonGroup cũng phải bấm, vì focus tới đó là đã chọn nó.
 
 const MOVE := preload("res://audio/sfx/ui_di_chuyen.wav")
 const ACCEPT := preload("res://audio/sfx/ui_chon.wav")
@@ -35,5 +35,7 @@ static func _follow_mouse(control: Control) -> void:
 	var focused := control.get_viewport().gui_get_focus_owner()
 	var line := focused as LineEdit
 	var typing := focused is TextEdit or (line != null and line.is_editing())
-	if not typing and not (control is LineEdit or control is TextEdit):
+	var button := control as BaseButton
+	var must_click := control is LineEdit or control is TextEdit or (button != null and button.button_group != null)
+	if not typing and not must_click:
 		control.grab_focus()

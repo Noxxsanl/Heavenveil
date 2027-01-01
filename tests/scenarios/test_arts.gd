@@ -33,7 +33,7 @@ func _check_heavy_arts() -> void:
 	var target := await _target(ELITE, Vector3(0, 0, 2.2))
 	var hits := _hits_on(target)
 	await _use_art()
-	check(hits.size() == 1 and hits[0].attack.id == &"atk_ba_dao_tram" and player.mana.current == 75.0, "Bá Đao Trảm trúng %d nhát, tốn 25" % hits.size())
+	check(hits.size() == 1 and hits[0].attack.id == &"atk_ba_dao_tram" and player.mana.current == 125.0, "Bá Đao Trảm trúng %d nhát, tốn 25" % hits.size())
 	check(near(hits[0].amount, DamageCalculator.after_defense(player.attack_power() * 2.0, target.data.defense), 0.01) and hits[0].poise_damage == 60.0, "hệ số 2,0, Thế 60")
 	await clear_enemies()
 	await _hold(&"wpn_hoang_tho_con")
@@ -44,7 +44,7 @@ func _check_heavy_arts() -> void:
 		enemy.hurtbox.hit_received.connect(func(_hit: DamageInfo) -> void: count[0] += 1)
 		around.append(enemy)
 	await _use_art()
-	check(count[0] == 3 and player.mana.current == 78.0, "Kim Cang Quyền trúng %d kẻ quanh người, kẻ ở 3,4 m thì không" % count[0])
+	check(count[0] == 3 and player.mana.current == 128.0, "Kim Cang Quyền trúng %d kẻ quanh người, kẻ ở 3,4 m thì không" % count[0])
 	await clear_enemies()
 
 
@@ -54,7 +54,7 @@ func _check_flurry() -> void:
 	var target := await _target(ELITE, Vector3(0, 0, 1.6))
 	var hits := _hits_on(target)
 	await _use_art()
-	check(hits.size() == 4 and player.mana.current == 82.0, "trúng %d nhát" % hits.size())
+	check(hits.size() == 4 and player.mana.current == 132.0, "trúng %d nhát" % hits.size())
 	check(hits.all(func(hit: DamageInfo) -> bool: return is_equal_approx(hit.amount, hits[0].amount) and hit.poise_damage == 10.0), "nhát nào cũng bằng nhau")
 	await clear_enemies()
 
@@ -70,7 +70,7 @@ func _check_backstep() -> void:
 		safe += int(player.hurtbox.iframes)
 		await physics_frame
 	check(near(player.global_position.z, -3.0, 0.1) and player.facing.is_equal_approx(Vector3.BACK), "lùi %.2f m, mặt vẫn nhìn phía trước" % -player.global_position.z)
-	check(near(safe, 15, 1) and not player.hurtbox.iframes and player.mana.current == 90.0, "bất tử %d nhịp" % safe)
+	check(near(safe, 15, 1) and not player.hurtbox.iframes and player.mana.current == 140.0, "bất tử %d nhịp" % safe)
 
 
 func _check_sword_waves() -> void:
@@ -119,11 +119,11 @@ func _check_lightning() -> void:
 	await _use_item()
 	await game_time(0.5)
 	check(hits.size() == 1 and hits[0].element == &"kim" and near(hits[0].amount, DamageCalculator.after_defense(power * 1.3, target.data.defense), 0.01), "trúng một lần, hệ %s, %.1f máu" % [hits[0].element, hits[0].amount])
-	check(player.mana.current == 72.0, "tốn 28")
+	check(player.mana.current == 122.0, "tốn 28")
 	await clear_enemies()
 	await _use_item()
 	await game_time(0.5)
-	check(player.mana.current == 44.0, "không có ai vẫn đánh xuống trước mặt")
+	check(player.mana.current == 94.0, "không có ai vẫn đánh xuống trước mặt")
 
 
 func _check_buffs() -> void:
@@ -182,7 +182,7 @@ func _check_claw() -> void:
 	await _use_item()
 	check(hits.size() == 1 and hits[0].element == &"huyet", "trúng %d nhát" % hits.size())
 	check(near(player.health.current, before - full * 0.05 + hits[0].amount * 0.2, 0.1), "Khí Huyết %.1f → %.1f" % [before, player.health.current])
-	check(player.mana.current == 100.0, "không tốn Linh Lực")
+	check(player.mana.current == 150.0, "không tốn Linh Lực")
 	await wait_state(["Idle"])
 	player.health.current = full * 0.04
 	var texts := _refusals()
@@ -199,7 +199,7 @@ func _check_darts() -> void:
 	var hits := _hits_on(target)
 	await _use_item()
 	await wait_until(func() -> bool: return _flying().is_empty(), 120)
-	check(hits.size() >= 1 and hits[0].element == &"vat_ly" and player.mana.current == 92.0, "sát mặt trúng %d chiếc, tốn 8" % hits.size())
+	check(hits.size() >= 1 and hits[0].element == &"vat_ly" and player.mana.current == 142.0, "sát mặt trúng %d chiếc, tốn 8" % hits.size())
 	await clear_enemies()
 
 
@@ -228,7 +228,7 @@ func _check_requirements() -> void:
 	await ticks(3)
 	var label := arena.get_node("HUD/%Refusal") as Label
 	check(state() == "Idle" and texts == (["Chưa đủ Ngộ Tính"] as Array[String]) and label.text == texts[0] and label.modulate.a > 0.9, "HUD ghi \"%s\"" % label.text)
-	check(player.mana.current == 100.0, "không mất Linh Lực")
+	check(player.mana.current == 150.0, "không mất Linh Lực")
 	GameState.set_attribute(&"ngo_tinh", 12)
 
 
@@ -324,7 +324,7 @@ func _check_pills() -> void:
 	await game_time(10.0)
 	check(near(player.health.current - before, player.health.max_health * 0.2, 1.0), "hồi %.0f trong 10 giây" % (player.health.current - before))
 	_pick(&"con_tu_linh_dan")
-	player.mana.try_spend(80.0)
+	player.mana.try_spend(130.0)
 	await _use_item()
 	check(player.mana.current == 60.0 and GameState.selected_item().id == &"con_tu_linh_dan" and not GameState.has_item(&"con_tu_linh_dan"), "Tụ Linh Đan hồi 40 Linh Lực; ô vẫn nhớ món")
 	var texts := _refusals()

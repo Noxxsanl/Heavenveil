@@ -34,6 +34,7 @@ next_stage = &"s3"
 script = ExtResource("3_xu6a4")
 type = &"choice"
 target = &"tieng_sao_"
+place = &"npc_hon_co_gai"
 hint = "Định đoạt hồn cô gái"
 
 [sub_resource type="Resource" id="Resource_oe3tq"]
