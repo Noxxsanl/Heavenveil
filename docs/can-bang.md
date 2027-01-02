@@ -238,36 +238,47 @@ Khí Huyết 4.000, phòng ngự 60, Thế 300 giữ đúng số đã duyệt. C
 
 ### 6.1 Bảng đợt
 
-TT là Thủy tặc, CP là lính Chấp Pháp, TA là Thủy tặc tinh anh. Hết đợt 12 thì quay lại đợt 7. Có 10 giây trước đợt đầu, 6 giây nghỉ giữa hai đợt.
+Viết lại ở S14 để đủ sáu loài và sáu tinh anh của Hồi 1 (đề xuất). Hết đợt 12 thì quay lại đợt 7. Có 10 giây trước đợt đầu, 6 giây nghỉ giữa hai đợt. *Nghiêng* là tinh anh.
 
-| Đợt | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TT | 1 | 2 | 1 | 3 | 2 | 1 | 4 | 3 | | 4 | 3 | 8 |
-| CP | | | 1 | | 2 | | 1 | 2 | | 3 | 2 | 4 |
-| TA | | | | | | 1 | | | 2 | | 1 | |
-
-Mỗi đợt đầu dạy một thứ: đợt 1 đánh một con, đợt 3 có tên bay, đợt 6 có thanh Thế. Đợt 12 có 12 con, bằng giới hạn hiệu năng của một khu.
+| Đợt | Quái | Số con | Đợt này dạy gì |
+|---|---|---|---|
+| 1 | Thủy tặc | 1 | Đánh một con |
+| 2 | 2 Lau Lang | 2 | Con nhanh, lao vào từ xa |
+| 3 | Thủy tặc, lính Chấp Pháp | 2 | Có tên bay |
+| 4 | Độc Thiềm, Thủy tặc | 2 | Thanh độc |
+| 5 | Thủy Mãng, Thủy tặc | 2 | Con lì, quét cả hai bên hông |
+| 6 | *Thủy tặc tinh anh*, Thủy tặc | 2 | Thanh Thế |
+| 7 | 2 Thủy quỷ, lính Chấp Pháp | 3 | Con tự hồi máu |
+| 8 | *Lau Lang đầu đàn*, 2 Lau Lang | 3 | Chiêu hai nhát |
+| 9 | *Lão Độc Thiềm*, *Chấp Pháp Sứ* | 2 | Hai tinh anh đánh xa cùng lúc |
+| 10 | Thủy tặc, Lau Lang, Độc Thiềm, Thủy Mãng, Thủy quỷ, 2 lính Chấp Pháp | 7 | Chọn con nào hạ trước |
+| 11 | *Thủy Mãng vảy đen*, *Thủy quỷ thổi sáo*, Lau Lang | 3 | Hàn băng, vòng đỏ 4 m |
+| 12 | Mỗi loài một cặp | 12 | Đông nhất, bằng giới hạn hiệu năng của một khu |
 
 ### 6.2 Đo bằng người chơi máy
 
-Ngày 26/12/2026, bài `test_waves`, mỗi hàng là trung bình hai lượt. Ô ghi số giây đánh, số nhát trúng, và số lần chết nếu có.
+Ngày 02/01/2027, bài `test_waves`: ba tay nghề × ba vũ khí (kiếm, đại đao, côn) × hai hạt ngẫu nhiên, cả thảy 18 lượt. **Lượt nào cũng qua đủ 12 đợt.** Mỗi ô là trung bình của sáu lượt: số giây đánh, số nhát trúng, và cả sáu lượt chết mấy lần.
 
 | Đợt | Mới chơi (0,4) | Vừa (0,6) | Giỏi (0,9) |
 |---|---|---|---|
-| 1–4 | 5–13 giây, 0–3 nhát | 4–13 giây, 0–4 nhát | 4–12 giây, 0–2 nhát |
-| 5 | 28 giây, 4 nhát | 24 giây, 7 nhát | 18 giây, 3 nhát |
-| 6 | 12 giây, 3 nhát | 9 giây, 1 nhát | 13 giây, 3 nhát |
-| 7 | 22 giây, 8 nhát | 20 giây, 5 nhát | 15 giây, 2 nhát |
-| 8 | 21 giây, 7 nhát | 26 giây, 3 nhát | 28 giây, 6 nhát, chết 0,5 |
-| 9 | 14 giây, 3 nhát | 15 giây, 4 nhát | 9 giây, 0 nhát |
-| 10 | 73 giây, 26 nhát, chết 1,5 | 32 giây, 4 nhát | 21 giây, 3 nhát |
-| 11 | 39 giây, 9 nhát, chết 0,5 | 21 giây, 6 nhát | 30 giây, 5 nhát |
-| 12 | 74 giây, 25 nhát, chết 1 | 49 giây, 13 nhát, chết 0,5 | 34 giây, 9 nhát |
-| **Cả 12 đợt** | **5,3 phút đánh, chết 3 lần** | **3,8 phút, chết 0,5 lần** | **3,3 phút, chết 0,5 lần** |
+| 1–7 | 6–14 giây, 1–3 nhát | 5–14 giây, 1–5 nhát | 4–14 giây, 1–3 nhát |
+| 8 | 16 giây, 7 nhát, chết 1 | 10 giây, 3 nhát | 8 giây, 2 nhát |
+| 9 | 25 giây, 6 nhát | 28 giây, 7 nhát | 21 giây, 4 nhát |
+| 10 | 34 giây, 11 nhát, chết 1 | 38 giây, 12 nhát | 31 giây, 7 nhát |
+| 11 | 22 giây, 7 nhát, chết 2 | 18 giây, 7 nhát | 14 giây, 4 nhát |
+| 12 | 56 giây, 21 nhát, chết 3 | 62 giây, 26 nhát, chết 4 | 56 giây, 19 nhát, chết 2 |
+| **Cả 12 đợt** | **3,7 phút, chết 7 lần trong 6 lượt** | **3,7 phút, chết 4 lần** | **3,2 phút, chết 2 lần** |
 
-- Cộng giờ nghỉ thì cả ba tay nghề đều qua đợt 12 trước phút thứ 7, rồi gặp lại đợt 7–12 tới hết giờ.
-- Bộ đợt đầu tiên nhẹ hơn và nghỉ 8 giây: máy tay nghề 0,4 không chết lần nào tới đợt 11, nên đã tăng quái ở đợt 7 trở đi và rút giờ nghỉ.
-- Hai lượt mỗi hàng là ít: đọc như cỡ của con số, đừng so chênh lệch vài giây.
+| Vũ khí | Cả 12 đợt | Chết trong 6 lượt |
+|---|---|---|
+| Kiếm (Kiếm Khách) | 3,4 phút | 2 |
+| Côn (Tăng Nhân) | 4,0 phút | 8 |
+| Đại đao (Võ Phu) | 3,2 phút | 3 |
+
+- Cả ba vũ khí đều qua được. Côn chậm hơn đại đao khoảng một phần tư và chết nhiều nhất; lượt đo trước đó một giờ thì côn chết 3, kiếm chết 5, nên sáu lượt chưa đủ để nói côn yếu. Để ý khi bạn chơi thử.
+- **Tay nghề làm số đo khác đi ít hơn mong đợi:** số lần chết giảm dần 7, 4, 2, nhưng thời gian và số nhát trúng gần nhau. Mỗi lượt có khoảng 55–65 lần máy cần né mà đang né dở hoặc hết Thể Lực, ở tay nghề nào cũng vậy: đánh với đám đông thì nghẽn ở đó, không phải ở chỗ bấm đúng lúc. Đừng dùng bảng này để đoán người mới thấy khó hay dễ; nó chỉ cho biết mọi đợt đều qua được.
+- Chênh giữa hai hạt ngẫu nhiên lớn hơn chênh giữa hai tay nghề: đọc như cỡ của con số.
+- Bảng đo ngày 26/12/2026 (S6) là của bộ đợt cũ, chỉ có hai loài, nên đã thay. Ai đã chạy `test_waves` trong khoảng S9 tới S13 thì bỏ số đó đi: từ S9 bài thử đọc nhầm "đánh tới đợt mấy" thành phần tải trọng, người chơi máy bị quá tải và không né được lần nào. Đã sửa ở S14.
 
 ### 6.3 Người chơi thử nói gì thì chỉnh số nào
 

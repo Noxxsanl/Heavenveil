@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_4be8r"]
+
+[resource]
+script = ExtResource("1_4be8r")
+id = &"atk_thuy_quy_nhao"
+owner = &"enm_thuy_quy"
+animation = &"thuy_quy/nhao"
+startup_f = 48
+active_f = 8
+recovery_f = 54
+motion_value = 1.2
+element = &"thuy"
+hit_range = 1.7
+hit_arc = 70.0
+lunge = 3.2
+lunge_stop = 1.1
+knockback = 0.8
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_min = 2.3
+range_max = 5.0
+weight = 2.0
+cooldown = 3.5

@@ -248,6 +248,38 @@ const ICONS: Dictionary[StringName, Array] = {
 		"......R", ".....RR", "....SSS", "..sSSSS", ".sSSSSS", ".sSSSyy", ".ddddyy",
 		".dFFFFF", ".dFkkFF", ".dFFWFF", ".dfFFFh", "..dfFFr", "...ssss", ".SSWWWW",
 	],
+	&"linh_chap_phap_tinh_anh": [
+		"......R", ".....RR", "....YYY", "..yYYYY", ".yYYYYY", ".yYYYyy", ".mmmmyy",
+		".mFFFFF", ".mFkkFF", ".mFFRFF", ".mfFFFh", "..mfFFr", "...yyyy", ".YYRRRR",
+	],
+	&"lau_lang": [
+		"O......", "OO.....", "OoO....", ".OoO..o", ".OOoooo", ".OOOooo", "OOkkOoo",
+		"OOYYkOo", ".OOOoow", "..OOoww", "...Ooww", "...Oowk", "....rkk", "....W.r",
+	],
+	&"lau_lang_tinh_anh": [
+		"d......", "dd.....", "dSd....", ".dSd..S", ".ddSSSS", ".dddSSS", "ddkkdSS",
+		"ddRRkdS", ".dddSSW", "..ddSWW", "...dSWW", "...dSWk", "....rkk", "....W.r",
+	],
+	&"doc_thiem": [
+		"..gg...", ".gYYg..", ".gYkg..", ".gYYg.g", "ggggGGG", "gGGGGGG", "gGpGGGG",
+		"gGGGGGk", "gGGGGGG", "rrrrrrr", ".rwwwww", "..wWWWW", "..wwWWW", "....www",
+	],
+	&"doc_thiem_tinh_anh": [
+		"..pp...", ".pYYp..", ".pYkp..", ".pYYp.p", "ppppPPP", "pPPPPPP", "pPYPPPP",
+		"pPPPPPk", "pPPPPPP", "rrrrrrr", ".rwwwww", "..wWWWW", "..wwWWW", "....www",
+	],
+	&"thuy_mang": [
+		".......", ".....mm", "...mmnn", "..mnnnb", "R.nnnbb", "RRnnnnb", ".RkkBnn",
+		"RrnkYnn", ".Rnnnnn", "..rnnnn", "...nnnn", "...wrrr", "...W.ww", "...W...",
+	],
+	&"thuy_mang_tinh_anh": [
+		".......", ".....kk", "...kkdd", "..kddds", "Y.dddss", "YYdddds", ".YkkRdd",
+		"YydkYdd", ".Yddddd", "..ydddd", "...dddd", "...wyyy", "...W.ww", "...W...",
+	],
+	&"thuy_quy_tinh_anh": [
+		".......", "....kkk", "..kkrrr", ".kkrrrr", ".krrrrr", "kkrBBBr", "krBBBBB",
+		"krBkkBB", "krBkRBB", "kkBBBBB", ".krBBkk", ".kr.BBB", "k.r..bR", "..k.b.b",
+	],
 	&"ha_ba": [
 		"S......", "SS...nn", ".SSnnnn", "..nnbbb", ".nnbbbb", ".nbYYbb", ".nbYRbb",
 		"nnbbbbb", "nnbbbbn", ".nbrrrr", ".nbrWrW", "..nbrrr", "...nnbb", "....nnn",

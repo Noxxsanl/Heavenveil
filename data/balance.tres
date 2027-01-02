@@ -64,6 +64,7 @@ spell_lock_range = 12.0
 lock_on_range = 15.0
 lock_break_time = 1.5
 enemy_hitstun = 0.3
+ma_thu_heal = 0.06
 enemy_view_angle = 120.0
 enemy_aim_angle = 70.0
 enemy_patrol_rest = 2.5

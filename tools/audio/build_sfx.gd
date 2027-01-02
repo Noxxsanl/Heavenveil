@@ -4,6 +4,7 @@ extends SceneTree
 ##     <godot> --headless --path . --script tools/audio/build_sfx.gd -- wav
 ##     <godot> --headless --path . --import
 ##     <godot> --headless --path . --script tools/audio/build_sfx.gd -- gom
+## Chỉ muốn dựng lại âm của S14 thì thay wav bằng wav-s14.
 ## Bước wav dựng lại vẫn ra đúng file cũ, vì hạt ngẫu nhiên cố định. Bước gom gom các biến thể
 ## thành AudioStreamRandomizer và dựng bố cục bus; file nào đã đủ thì giữ nguyên, muốn dựng lại thì
 ## xóa file đó trước. Đã thay một âm bằng bản thu thật thì xóa dòng của nó trong _write_all() trước
@@ -21,6 +22,9 @@ const VARIANTS: Dictionary[String, int] = {
 	"sfx_dich_phat_hien": 2, "sfx_dich_vung": 2, "sfx_ten_ban": 2, "sfx_dich_chet": 2,
 	"sfx_buoc_chan_co": 4, "sfx_buoc_chan_go": 4, "sfx_buoc_chan_da": 4, "sfx_buoc_chan_nuoc": 4,
 	"sfx_ha_ba_gam": 2, "sfx_ha_ba_dap": 2, "sfx_ren": 2,
+	"sfx_dai_dao_vung": 3, "sfx_con_vung": 3,
+	"sfx_lau_lang_gam_gu": 2, "sfx_lau_lang_chet": 2, "sfx_doc_thiem_keu": 2, "sfx_doc_thiem_nhay": 3,
+	"sfx_thuy_mang_khe": 2, "sfx_thuy_quy_ren": 2, "sfx_thuy_quy_cao": 2,
 }
 
 var _failed := false
@@ -30,6 +34,9 @@ func _initialize() -> void:
 	match "".join(OS.get_cmdline_user_args()):
 		"wav":
 			_write_all()
+			_write_beasts()
+		"wav-s14":
+			_write_beasts()
 		"gom":
 			_build_randomizers()
 			_build_bus_layout()
@@ -138,6 +145,301 @@ func _write_all() -> void:
 	_report(_menu_refused().save(FOLDER + "ui_khong_duoc.wav", 0.34), "ui_khong_duoc")
 	_report(_menu_page(true).save(FOLDER + "ui_mo_menu.wav", 0.34), "ui_mo_menu")
 	_report(_menu_page(false).save(FOLDER + "ui_dong_menu.wav", 0.3), "ui_dong_menu")
+
+
+## S14: tiếng vung của đại đao, côn; tiếng kêu và đòn của bốn loài mới.
+func _write_beasts() -> void:
+	for i: int in 3:
+		_save(_glaive_swing(i), "sfx_dai_dao_vung", i, 0.72, 0.9)
+		_save(_staff_swing(i), "sfx_con_vung", i, 0.55)
+		_save(_toad_hop(i), "sfx_doc_thiem_nhay", i, 0.4)
+	for i: int in 2:
+		_save(_wolf_growl(i), "sfx_lau_lang_gam_gu", i, 0.65, 1.2)
+		_save(_wolf_death(i), "sfx_lau_lang_chet", i, 0.6)
+		_save(_toad_croak(i), "sfx_doc_thiem_keu", i, 0.65, 0.8)
+		_save(_serpent_hiss(i), "sfx_thuy_mang_khe", i, 0.5)
+		_save(_ghoul_moan(i), "sfx_thuy_quy_ren", i, 0.5)
+		_save(_ghoul_claw(i), "sfx_thuy_quy_cao", i, 0.55)
+	_report(_wolf_bite().save(FOLDER + "sfx_lau_lang_can.wav", 0.6), "sfx_lau_lang_can")
+	_report(_wolf_leap().save(FOLDER + "sfx_lau_lang_vo.wav", 0.6, 0.8), "sfx_lau_lang_vo")
+	_report(_toad_swell().save(FOLDER + "sfx_doc_thiem_phong.wav", 0.45), "sfx_doc_thiem_phong")
+	_report(_toad_spit().save(FOLDER + "sfx_doc_thiem_phun.wav", 0.65, 0.8), "sfx_doc_thiem_phun")
+	_report(_toad_tongue().save(FOLDER + "sfx_doc_thiem_luoi.wav", 0.6), "sfx_doc_thiem_luoi")
+	_report(_toad_burst().save(FOLDER + "sfx_doc_thiem_no.wav", 0.85, 1.3, 0.15), "sfx_doc_thiem_no")
+	_report(_toad_death().save(FOLDER + "sfx_doc_thiem_chet.wav", 0.6, 0.8), "sfx_doc_thiem_chet")
+	_report(_venom_splash().save(FOLDER + "sfx_noc_doc_no.wav", 0.6, 0.6, 0.1), "sfx_noc_doc_no")
+	_report(_serpent_strike().save(FOLDER + "sfx_thuy_mang_mo.wav", 0.6), "sfx_thuy_mang_mo")
+	_report(_serpent_tail().save(FOLDER + "sfx_thuy_mang_quat.wav", 0.75, 1.0), "sfx_thuy_mang_quat")
+	_report(_serpent_spit().save(FOLDER + "sfx_thuy_mang_phun.wav", 0.6, 0.0, 0.1), "sfx_thuy_mang_phun")
+	_report(_serpent_death().save(FOLDER + "sfx_thuy_mang_chet.wav", 0.7, 0.8, 0.1), "sfx_thuy_mang_chet")
+	_report(_serpent_slide().save(FOLDER + "sfx_thuy_mang_truon.wav", 0.26), "sfx_thuy_mang_truon")
+	_report(_ice_splash().save(FOLDER + "sfx_han_thuy_no.wav", 0.6, 0.0, 0.15), "sfx_han_thuy_no")
+	_report(_ghoul_dive().save(FOLDER + "sfx_thuy_quy_nhao.wav", 0.65, 0.6), "sfx_thuy_quy_nhao")
+	_report(_ghoul_flute().save(FOLDER + "sfx_thuy_quy_sao.wav", 0.55, 0.0, 0.1), "sfx_thuy_quy_sao")
+	_report(_ghoul_scream().save(FOLDER + "sfx_thuy_quy_thet.wav", 0.8, 1.2, 0.3), "sfx_thuy_quy_thet")
+	_report(_ghoul_death().save(FOLDER + "sfx_thuy_quy_chet.wav", 0.6, 0.0, 0.3), "sfx_thuy_quy_chet")
+
+
+## Đại đao: bản thép to, gió trầm kéo dài, cuối nhát rung nhẹ một tiếng thép.
+func _glaive_swing(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.56, 1400 + i)
+	var tone: float = [1.0, 0.92, 1.07][i]
+	kit.add_whoosh(0.0, 0.52, Vector3(190, 680, 230) * tone, 0.55, 0.42, 1.0)
+	kit.add_whoosh(0.05, 0.36, Vector3(520, 1500, 560) * tone, 0.6, 0.45, 0.4)
+	kit.add_thump(0.1, 130.0 * tone, 80.0, 0.09, 0.1)
+	kit.add_partials(0.17, [Vector3(520.0 * tone, 0.09, 0.5), Vector3(1390.0 * tone, 0.07, 0.3)], 0.04)
+	return kit
+
+
+## Côn: gỗ tròn quay nhanh, hai tiếng vù rỗng liền nhau vì cả hai đầu gậy cùng quét qua.
+func _staff_swing(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.32, 1410 + i)
+	var tone: float = [1.0, 1.1, 0.93][i]
+	kit.add_whoosh(0.0, 0.13, Vector3(620, 1250, 700) * tone, 0.22, 0.5, 0.8)
+	kit.add_whoosh(0.15, 0.16, Vector3(760, 1650, 720) * tone, 0.2, 0.4, 1.0)
+	return kit
+
+
+## Lau Lang gầm gừ: giọng khàn, rung nhanh, rồi sủa một tiếng.
+func _wolf_growl(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.62, 1420 + i)
+	var tone: float = [1.0, 1.14][i]
+	kit.add_roar(0.0, 0.4, Vector3(92, 120, 104) * tone, 0.55)
+	kit.add_grunt(0.3, 0.26, Vector2(330, 190) * tone, 0.5)
+	kit.add_whoosh(0.28, 0.2, Vector3(700, 1900, 900), 0.8, 0.2, 0.3)
+	return kit
+
+
+## Cắn: hơi thở rít qua răng rồi hai hàm đập vào nhau.
+func _wolf_bite() -> SoundKit:
+	var kit := SoundKit.new(0.26, 1425)
+	kit.add_whoosh(0.0, 0.12, Vector3(500, 1700, 1200), 0.8, 0.6, 0.6)
+	for snap: int in 2:
+		kit.add_burst(0.085 + snap * 0.018, 0.005, 2300.0 - snap * 500.0, 0.7, 1.0)
+	kit.add_partials(0.09, [Vector3(820, 0.014, 1.0), Vector3(1540, 0.01, 0.6)], 0.5)
+	return kit
+
+
+## Vồ: gằn một tiếng lúc bật lên, gió theo thân bay qua.
+func _wolf_leap() -> SoundKit:
+	var kit := SoundKit.new(0.5, 1426)
+	kit.add_grunt(0.0, 0.3, Vector2(260, 150), 0.5)
+	kit.add_roar(0.0, 0.3, Vector3(110, 150, 120), 0.3)
+	kit.add_whoosh(0.02, 0.4, Vector3(300, 1200, 420), 0.7, 0.4, 0.8)
+	return kit
+
+
+## Ăng ẳng rồi đổ xuống bụi lau.
+func _wolf_death(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.75, 1427 + i)
+	var tone: float = [1.0, 0.9][i]
+	kit.add_grunt(0.0, 0.2, Vector2(620, 420) * tone, 0.4)
+	kit.add_grunt(0.15, 0.26, Vector2(480, 250) * tone, 0.35)
+	kit.add_thump(0.36, 130.0, 48.0, 0.07, 0.9)
+	kit.add_whoosh(0.34, 0.34, Vector3(1800, 3200, 1400), 0.9, 0.2, 0.45)
+	return kit
+
+
+## Cóc kêu: hai tiếng "ộp" trầm, rỗng như gõ chum.
+func _toad_croak(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.56, 1430 + i)
+	var tone: float = [1.0, 0.88][i]
+	for beat: int in 2:
+		var start := beat * 0.24
+		kit.add_roar(start, 0.2, Vector3(70, 96, 64) * tone, 0.7)
+		kit.add_partials(start, [Vector3(182.0 * tone, 0.05, 1.0), Vector3(365.0 * tone, 0.03, 0.5)], 0.55)
+	return kit
+
+
+func _toad_hop(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.24, 1434 + i)
+	var tone: float = [1.0, 1.1, 0.9][i]
+	kit.add_thump(0.0, 130.0 * tone, 52.0, 0.045, 1.0)
+	kit.add_burst(0.0, 0.022, 480.0 * tone, 1.0, 0.8)
+	kit.add_whoosh(0.03, 0.14, Vector3(700, 380, 260) * tone, 0.5, 0.2, 0.4)
+	return kit
+
+
+## Họng phồng lên: tiếng da căng, cao dần.
+func _toad_swell() -> SoundKit:
+	var kit := SoundKit.new(0.62, 1437)
+	kit.add_whoosh(0.0, 0.6, Vector3(180, 420, 760), 0.35, 0.8, 0.9)
+	for creak: int in 7:
+		kit.add_partials(creak * 0.078, [Vector3(150.0 + creak * 26.0, 0.022, 1.0)], 0.4)
+	return kit
+
+
+## Nhổ: bật hơi, kèm nước nhớt.
+func _toad_spit() -> SoundKit:
+	var kit := SoundKit.new(0.36, 1438)
+	kit.add_thump(0.0, 260.0, 90.0, 0.035, 1.0)
+	kit.add_burst(0.0, 0.03, 900.0, 0.8, 0.9)
+	kit.add_whoosh(0.02, 0.3, Vector3(1500, 800, 420), 0.5, 0.12, 0.7)
+	for drop: int in 4:
+		kit.add_partials(0.05 + drop * 0.03, [Vector3(420.0 + drop * 130.0, 0.012, 0.4)], 0.5)
+	return kit
+
+
+## Lưỡi phóng ra kêu như roi ướt, cuối đường quất một tiếng đét.
+func _toad_tongue() -> SoundKit:
+	var kit := SoundKit.new(0.34, 1439)
+	kit.add_whoosh(0.0, 0.14, Vector3(500, 2600, 3400), 0.3, 0.8, 0.9)
+	kit.add_burst(0.1, 0.009, 2800.0, 0.8, 1.0)
+	kit.add_burst(0.1, 0.03, 700.0, 0.8, 0.7)
+	kit.add_whoosh(0.15, 0.18, Vector3(900, 600, 380), 0.4, 0.2, 0.35)
+	return kit
+
+
+## Nổ Độc: bục một tiếng trầm rồi khí độc xì ra.
+func _toad_burst() -> SoundKit:
+	var kit := SoundKit.new(1.0, 1440)
+	kit.add_thump(0.0, 150.0, 36.0, 0.16, 1.2)
+	kit.add_burst(0.0, 0.06, 520.0, 1.0, 1.0)
+	kit.add_whoosh(0.03, 0.9, Vector3(2400, 1500, 700), 0.9, 0.12, 0.7)
+	for drop: int in 9:
+		kit.add_partials(0.1 + drop * 0.06, [Vector3(300.0 + ((drop * 5) % 7) * 110.0, 0.02, 0.4)], 0.5)
+	return kit
+
+
+func _toad_death() -> SoundKit:
+	var kit := SoundKit.new(0.8, 1441)
+	kit.add_roar(0.0, 0.5, Vector3(98, 74, 42), 0.8)
+	kit.add_whoosh(0.1, 0.5, Vector3(900, 600, 240), 0.5, 0.2, 0.5)
+	kit.add_thump(0.38, 110.0, 42.0, 0.08, 1.0)
+	return kit
+
+
+func _venom_splash() -> SoundKit:
+	var kit := SoundKit.new(0.6, 1442)
+	kit.add_burst(0.0, 0.03, 1100.0, 0.9, 1.0)
+	kit.add_thump(0.0, 180.0, 70.0, 0.04, 0.6)
+	# Nọc sôi lèo xèo trên đất
+	kit.add_whoosh(0.03, 0.55, Vector3(5200, 4200, 2800), 0.7, 0.15, 0.4)
+	return kit
+
+
+## Thủy Mãng khè: hơi rít dài, đuôi rung lách cách.
+func _serpent_hiss(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.8, 1450 + i)
+	var tone: float = [1.0, 0.9][i]
+	kit.add_whoosh(0.0, 0.78, Vector3(3200, 5600, 3000) * tone, 0.6, 0.3, 1.0)
+	kit.add_whoosh(0.0, 0.5, Vector3(900, 1500, 800) * tone, 0.5, 0.3, 0.35)
+	for tick: int in 9:
+		kit.add_burst(0.12 + tick * 0.042, 0.004, 3600.0, 0.6, 0.3)
+	return kit
+
+
+func _serpent_strike() -> SoundKit:
+	var kit := SoundKit.new(0.34, 1452)
+	kit.add_whoosh(0.0, 0.2, Vector3(1400, 4600, 2600), 0.5, 0.5, 1.0)
+	kit.add_burst(0.13, 0.008, 1900.0, 0.8, 0.9)
+	kit.add_thump(0.13, 160.0, 70.0, 0.03, 0.5)
+	return kit
+
+
+## Quất đuôi: khối thịt nặng quét ngang mặt bùn.
+func _serpent_tail() -> SoundKit:
+	var kit := SoundKit.new(0.66, 1453)
+	kit.add_whoosh(0.0, 0.5, Vector3(140, 620, 200), 0.8, 0.4, 1.0)
+	kit.add_whoosh(0.05, 0.45, Vector3(900, 1900, 700), 0.9, 0.4, 0.45)
+	kit.add_thump(0.16, 105.0, 40.0, 0.12, 0.6)
+	return kit
+
+
+func _serpent_spit() -> SoundKit:
+	var kit := SoundKit.new(0.6, 1454)
+	kit.add_whoosh(0.0, 0.55, Vector3(2600, 4800, 1800), 0.5, 0.18, 0.8)
+	kit.add_burst(0.0, 0.04, 1300.0, 0.8, 0.8)
+	kit.add_partials(0.03, [Vector3(1860, 0.12, 0.5), Vector3(2790, 0.09, 0.35)], 0.2)
+	return kit
+
+
+func _serpent_death() -> SoundKit:
+	var kit := SoundKit.new(1.0, 1455)
+	kit.add_whoosh(0.0, 0.7, Vector3(4200, 2600, 700), 0.6, 0.12, 0.8)
+	kit.add_thump(0.3, 120.0, 42.0, 0.11, 1.1)
+	kit.add_burst(0.3, 0.05, 420.0, 1.0, 0.9)
+	kit.add_thump(0.52, 95.0, 44.0, 0.06, 0.6)
+	return kit
+
+
+## Vảy cạ trên cỏ và bùn.
+func _serpent_slide() -> SoundKit:
+	var kit := SoundKit.new(0.5, 1456)
+	kit.add_whoosh(0.0, 0.48, Vector3(1100, 1700, 900), 0.9, 0.45, 1.0)
+	kit.add_whoosh(0.1, 0.3, Vector3(300, 420, 260), 0.7, 0.4, 0.5)
+	return kit
+
+
+func _ice_splash() -> SoundKit:
+	var kit := SoundKit.new(0.7, 1457)
+	kit.add_whoosh(0.0, 0.4, Vector3(1500, 2900, 1000), 0.9, 0.1, 0.8)
+	kit.add_partials(0.0, [Vector3(2350, 0.1, 0.6), Vector3(3170, 0.08, 0.5), Vector3(4480, 0.05, 0.3)], 0.35)
+	kit.add_thump(0.0, 150.0, 70.0, 0.04, 0.5)
+	return kit
+
+
+## Thủy quỷ rên: hơi thở ướt, giọng người ở rất xa dưới nước.
+func _ghoul_moan(i: int) -> SoundKit:
+	var kit := SoundKit.new(1.0, 1460 + i)
+	var tone: float = [1.0, 1.12][i]
+	kit.add_tone(0.0, 233.0 * tone, 0.9, [1.0, 0.5, 0.3, 0.12] as Array[float], 0.03, 0.45)
+	kit.add_tone(0.06, 247.0 * tone, 0.8, [1.0, 0.4, 0.2] as Array[float], 0.045, 0.35)
+	kit.add_whoosh(0.0, 0.9, Vector3(480, 820, 360), 0.4, 0.4, 0.6)
+	kit.add_room(0.7, 0.5)
+	return kit
+
+
+## Năm móng tay xé gió, rít hơn tiếng đao.
+func _ghoul_claw(i: int) -> SoundKit:
+	var kit := SoundKit.new(0.32, 1462 + i)
+	var tone: float = [1.0, 0.91][i]
+	for nail: int in 4:
+		kit.add_whoosh(nail * 0.016, 0.22, Vector3(1500, 3900, 1900) * tone * (1.0 + nail * 0.12), 0.25, 0.35, 0.5)
+	kit.add_whoosh(0.0, 0.28, Vector3(420, 980, 420) * tone, 0.7, 0.35, 0.6)
+	return kit
+
+
+## Nhào tới: nước trào lên rồi cả thân lao theo.
+func _ghoul_dive() -> SoundKit:
+	var kit := SoundKit.new(0.7, 1464)
+	kit.add_whoosh(0.0, 0.5, Vector3(420, 1500, 520), 0.9, 0.3, 1.0)
+	kit.add_tone(0.0, 311.0, 0.45, [1.0, 0.6, 0.4, 0.3] as Array[float], 0.02, 0.35)
+	for drop: int in 5:
+		kit.add_partials(0.22 + drop * 0.06, [Vector3(460.0 + ((drop * 3) % 5) * 150.0, 0.016, 0.4)], 0.5)
+	return kit
+
+
+## Ba nốt sáo lạc điệu, dài đúng khoảng báo đòn của Tiếng Sáo Gọi Hồn.
+func _ghoul_flute() -> SoundKit:
+	var kit := SoundKit.new(1.15, 1465)
+	var notes: Array[float] = [587.0, 698.0, 554.0]
+	for i: int in notes.size():
+		kit.add_tone(i * 0.33, notes[i], 0.46, [1.0, 0.28, 0.12, 0.05] as Array[float], 0.02, 0.8)
+		kit.add_whoosh(i * 0.33, 0.4, Vector3(2200, 3000, 2200), 0.5, 0.3, 0.12)
+	kit.add_room(0.8, 0.5)
+	return kit
+
+
+## Tiếng thét đẩy nước ra thành vòng.
+func _ghoul_scream() -> SoundKit:
+	var kit := SoundKit.new(1.1, 1466)
+	kit.add_tone(0.0, 740.0, 0.7, [1.0, 0.8, 0.6, 0.45, 0.3] as Array[float], 0.05, 0.5)
+	kit.add_tone(0.0, 783.0, 0.6, [0.8, 0.7, 0.5] as Array[float], 0.07, 0.4)
+	kit.add_thump(0.0, 140.0, 40.0, 0.14, 1.0)
+	kit.add_whoosh(0.0, 0.8, Vector3(900, 2100, 500), 0.9, 0.12, 0.9)
+	kit.add_room(0.8, 0.45)
+	return kit
+
+
+func _ghoul_death() -> SoundKit:
+	var kit := SoundKit.new(1.2, 1467)
+	kit.add_tone(0.0, 294.0, 0.8, [1.0, 0.4, 0.2] as Array[float], 0.03, 0.5)
+	kit.add_whoosh(0.1, 0.9, Vector3(1300, 700, 260), 0.8, 0.25, 0.8)
+	for drop: int in 7:
+		kit.add_partials(0.3 + drop * 0.09, [Vector3(760.0 - drop * 70.0, 0.02, 0.4)], 0.5)
+	kit.add_room(0.7, 0.4)
+	return kit
 
 
 ## Gõ nhẹ lên gỗ, cho con trỏ đi qua từng dòng của menu.

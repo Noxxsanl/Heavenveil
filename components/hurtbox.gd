@@ -77,6 +77,7 @@ func receive(info: DamageInfo) -> bool:
 		return false
 	if parrying and not info.red:
 		# Với kẻ đánh thì đòn đã trúng: nó dừng bước, tên thì mất
+		info.parried = true
 		parried.emit(info)
 		return true
 	hit_received.emit(info)

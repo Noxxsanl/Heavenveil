@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/warning_ring.gd" id="1_ring"]
+[ext_resource type="Shader" path="res://shaders/ground_ring.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 1
+shader = ExtResource("2_shader")
+shader_parameter/line_color = Color(0.95, 0.86, 0.72, 0.9)
+shader_parameter/fill_color = Color(0.16, 0.05, 0.04, 0.5)
+shader_parameter/strike_color = Color(0.95, 0.86, 0.72, 0.9)
+
+[node name="WarningRing" type="MeshInstance3D"]
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+script = ExtResource("1_ring")

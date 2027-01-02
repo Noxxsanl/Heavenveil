@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_peu5d"]
+
+[resource]
+script = ExtResource("1_peu5d")
+id = &"atk_thuy_quy_sao"
+owner = &"enm_thuy_quy_tinh_anh"
+animation = &"thuy_quy/sao"
+startup_f = 72
+active_f = 6
+recovery_f = 62
+motion_value = 1.1
+element = &"thuy"
+status_mult = 2.0
+hit_range = 4.0
+hit_arc = 360.0
+knockback = 1.0
+hitstop = 0.06
+shake = 0.35
+red = true
+flash_before_f = 24
+tracking_stop_f = 9
+range_max = 4.2
+weight = 5.0
+cooldown = 10.0

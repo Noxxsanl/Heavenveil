@@ -4,7 +4,9 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_kiem_vung_nang.tres" id="2_kv0ph"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_dich_vung.tres" id="3_1swyf"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ne.tres" id="3_7e4bk"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_dai_dao_vung.tres" id="3_t3d6h"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_ho_lo_uong.wav" id="4_7e4bk"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_con_vung.tres" id="4_hhlop"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_nhat_thiem.wav" id="4_kv0ph"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_thu_thap.wav" id="6_3q5ve"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sfx_dat_nut.wav" id="7_1l8h8"]
@@ -751,7 +753,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.3)
 }
@@ -912,23 +914,23 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.13333334, 0.43333334, 0.73333335, 1.0333333, 1.3333334)
 }
@@ -1674,7 +1676,7 @@ tracks/18/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.11666667)
 }
@@ -1837,7 +1839,7 @@ tracks/18/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.1)
 }
@@ -1986,7 +1988,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_1swyf")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.2)
 }
@@ -2188,7 +2190,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.1)
 }
@@ -2351,7 +2353,7 @@ tracks/18/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.05)
 }
@@ -2500,7 +2502,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.15)
 }
@@ -2827,7 +2829,7 @@ tracks/18/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.18333334)
 }
@@ -2990,7 +2992,7 @@ tracks/18/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.2)
 }
@@ -3138,7 +3140,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.31666666)
 }
@@ -3340,7 +3342,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.15)
 }
@@ -3503,7 +3505,7 @@ tracks/18/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.083333336)
 }
@@ -3652,7 +3654,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.15)
 }
@@ -5570,7 +5572,7 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("4_hhlop")
 }],
 "times": PackedFloat32Array(0.38333333)
 }
@@ -6398,19 +6400,19 @@ tracks/17/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("2_kv0ph")
+"stream": ExtResource("3_t3d6h")
 }],
 "times": PackedFloat32Array(0.15, 0.45, 0.75, 1.05)
 }

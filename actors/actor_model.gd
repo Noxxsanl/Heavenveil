@@ -18,6 +18,8 @@ signal foot_planted
 ## Đổi màu mà vẫn dùng chung mô hình: tên vật liệu gốc (resource_name: robe, skin, hair…) → vật
 ## liệu thay cho nó.
 @export var materials: Dictionary[StringName, Material] = {}
+## Chỉ đổi màu, giữ nguyên vật liệu: tên vật liệu gốc → màu. Dùng cho tinh anh.
+@export var tints: Dictionary[StringName, Color] = {}
 
 ## Bật khi mặt giữ một hướng mà người đi hướng khác (tụ lực, khóa mục tiêu).
 var strafing := false
@@ -39,6 +41,8 @@ var _original_materials: Dictionary[MeshInstance3D, ShaderMaterial] = {}
 func _ready() -> void:
 	_yaw = global_rotation.y
 	_apply_materials()
+	if not tints.is_empty():
+		recolor(tints)
 
 
 ## Gọi mỗi nhịp vật lý. velocity: vận tốc thật của nhân vật, chỉ dùng phần nằm ngang. facing:
@@ -101,7 +105,9 @@ func recolor(colors: Dictionary[StringName, Color]) -> void:
 			continue
 		if not tinted.has(original):
 			tinted[original] = original.duplicate() as ShaderMaterial
-			tinted[original].set_shader_parameter(&"albedo", colors[material_name])
+			# Mắt, tuyến độc phát sáng dùng shaders/star_glow.gdshader, màu tên là color
+			var glows := original.get_shader_parameter(&"color") != null
+			tinted[original].set_shader_parameter(&"color" if glows else &"albedo", colors[material_name])
 		part.material_override = tinted[original]
 
 

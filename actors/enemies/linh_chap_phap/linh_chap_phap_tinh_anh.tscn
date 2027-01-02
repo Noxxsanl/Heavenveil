@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/enm_linh_chap_phap_tinh_anh.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/linh_chap_phap/linh_chap_phap_tinh_anh_animations.tres" id="4_anims"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_can_co"]
+resource_name = "can_co"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.3, 0.2, 0.16, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_co_lenh"]
+resource_name = "co_lenh"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.74, 0.18, 0.17, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vien_co"]
+resource_name = "vien_co"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.9, 0.76, 0.42, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_can_co"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_co"]
+size = Vector3(0.34, 0.44, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vien"]
+size = Vector3(0.36, 0.05, 0.016)
+
+[node name="LinhChapPhapTinhAnh" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+tints = Dictionary[StringName, Color]({
+&"coat": Color(0.13, 0.15, 0.34, 1),
+&"coat_dark": Color(0.08, 0.09, 0.2, 1),
+&"gold": Color(0.9, 0.76, 0.42, 1),
+&"plume": Color(0.76, 0.2, 0.18, 1),
+&"steel": Color(0.76, 0.6, 0.28, 1)
+})
+
+[node name="CanCo" type="MeshInstance3D" parent="Model/Hips/Spine"]
+transform = Transform3D(0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 0, 0, 1, -0.11, 0.62, 0.2)
+material_override = SubResource("ShaderMaterial_can_co")
+mesh = SubResource("CylinderMesh_can_co")
+
+[node name="CoLenh" type="MeshInstance3D" parent="Model/Hips/Spine/CanCo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.24, 0)
+material_override = SubResource("ShaderMaterial_co_lenh")
+mesh = SubResource("BoxMesh_co")
+
+[node name="VienCo" type="MeshInstance3D" parent="Model/Hips/Spine/CanCo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0, 0)
+material_override = SubResource("ShaderMaterial_vien_co")
+mesh = SubResource("BoxMesh_vien")
+
+[node name="ActionPlayer" parent="."]
+libraries/linh_chap_phap_tinh_anh = ExtResource("4_anims")
+
+[node name="EnemyBars" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+
+[node name="DamageNumbers" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+
+[editable path="Model"]

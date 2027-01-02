@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_5lhlf"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_mang_mo.tres" id="2_a47hu"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_mang_quat.tres" id="3_4mx4m"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_mang_han_thuy.tres" id="4_iwnb3"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_thuy_mang_tinh_anh.png" id="5_85wwt"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="6_4dlc2"]
+
+[resource]
+script = ExtResource("6_4dlc2")
+id = &"enm_thuy_mang_tinh_anh"
+name = "Thủy Mãng vảy đen"
+icon = ExtResource("5_85wwt")
+family = &"yeu_thu"
+role = &"tinh_anh"
+weakness = &"tho"
+loot_table = &"loot_thuy_mang_tinh_anh"
+bestiary_text = "Nuốt linh khí đáy đầm nhiều năm nên hơi thở lạnh tới mức nước quanh nó đóng váng. Kẻ bị nó phun trúng thì chạy không nổi nữa."
+health = 1400.0
+defense = 45.0
+attack_power = 143.0
+poise = 110.0
+resists = Dictionary[StringName, float]({
+&"thuy": 0.5
+})
+walk_speed = 2.0
+run_speed = 3.8
+detect_range = 8.0
+leash_range = 20.0
+attacks = Array[ExtResource("1_5lhlf")]([ExtResource("2_a47hu"), ExtResource("3_4mx4m"), ExtResource("4_iwnb3")])

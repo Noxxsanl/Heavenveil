@@ -20,7 +20,7 @@ next_stage = &"s2"
 [sub_resource type="Resource" id="Resource_2hdpq"]
 script = ExtResource("3_xu6a4")
 type = &"kill"
-target = &"enm_thuy_quy"
+target = &"enm_thuy_quy_tinh_anh"
 hint = "Hạ thủy quỷ"
 
 [sub_resource type="Resource" id="Resource_kev0k"]

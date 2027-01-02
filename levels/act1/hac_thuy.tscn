@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://actors/enemies/enemy_spawner.gd" id="1_enemy_spawner"]
-[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac.tscn" id="2_thuy_tac"]
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_mang/thuy_mang.tscn" id="2_thuy_mang"]
 [ext_resource type="PackedScene" path="res://actors/enemies/thuy_quy/thuy_quy.tscn" id="3_thuy_quy"]
 [ext_resource type="PackedScene" path="res://objects/gather_point/mo_sat.tscn" id="4_mo_sat"]
 [ext_resource type="PackedScene" path="res://objects/gather_point/linh_chi.tscn" id="5_linh_chi"]
@@ -135,12 +135,12 @@ balance = ExtResource("20_balance")
 [node name="ThuyMang" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1.0, 0, -0.707107, 0, 0.707107, -11.0, 0, 24.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("2_thuy_mang")
 
 [node name="ThuyMang02" type="Node3D" parent="Spawns"]
 transform = Transform3D(-0.5, 0, 0.866025, 0, 1.0, 0, -0.866025, 0, -0.5, 3.0, 0, 24.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("2_thuy_mang")
 
 [node name="ThuyQuy" type="Node3D" parent="Spawns"]
 transform = Transform3D(-0.965926, 0, -0.258819, 0, 1.0, 0, 0.258819, 0, -0.965926, 7.0, 0, 16.0)

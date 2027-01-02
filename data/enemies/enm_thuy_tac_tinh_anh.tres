@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_attack"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_chem.tres" id="3_chem"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_lien_hoan.tres" id="4_2jt60"]
 [ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_dam.tres" id="4_dam"]
 [ext_resource type="Texture2D" path="res://art/ui/icon_thuy_tac_tinh_anh.png" id="4_uurmi"]
 
@@ -23,4 +24,4 @@ walk_speed = 2.5
 run_speed = 4.2
 detect_range = 8.0
 leash_range = 20.0
-attacks = Array[ExtResource("2_attack")]([ExtResource("3_chem"), ExtResource("4_dam")])
+attacks = Array[ExtResource("2_attack")]([ExtResource("3_chem"), ExtResource("4_dam"), ExtResource("4_2jt60")])

@@ -1,6 +1,6 @@
 # Đặc tả: Kẻ địch và boss
 
-> **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh; S12C (Ngục Tốt, Đao Phủ Thiên Lao: bảng số và chiêu ở [mo-dau.md](mo-dau.md), mục 3, 4).
+> **Phạm vi:** S4 (EnemyBase, Thủy tặc, lính Chấp Pháp), S5 (BossBase, Hà Bá bản khối xám), khung cho quái tinh anh; S12C (Ngục Tốt, Đao Phủ Thiên Lao: bảng số và chiêu ở [mo-dau.md](mo-dau.md), mục 3, 4); S14 (bốn loài mới của Hồi 1, tinh anh sáu loài).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu" và "Quái, yêu thú & ma thú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S4–S5.
 > **Số liệu:** v0 đề xuất. Cột dữ liệu: `EnemyData` và `AttackData` ở [du-lieu.md](../du-lieu.md), mục 4.11–4.12.
 > **Cập nhật:** 02/01/2027
@@ -54,7 +54,9 @@
 - Khi `EventBus.linh_dai_rested`: xóa quái còn sống, tạo lại toàn bộ. Boss không đi qua `EnemySpawner`: `BossArena` tạo nó, và không tạo nếu `GameState` có cờ đã hạ.
 - `test_arena` vẫn dùng `EnemyPost` (chết 3 giây và người chơi đi xa thì dựng lại), vì sân thử không có Linh Đài.
 
-## 3. Kẻ địch Giai đoạn 1 (S4-05)
+## 3. Sáu loài của Hồi 1
+
+### 3.1 Thủy tặc, lính Chấp Pháp (S4-05)
 
 | | Thủy tặc `enm_thuy_tac` | Lính Chấp Pháp `enm_linh_chap_phap` |
 |---|---|---|
@@ -96,11 +98,88 @@ Tên của `atk_chap_phap_ban` bay ngang ở độ cao 1,2 m nên qua được m
 
 **Ngục Tốt** `enm_nguc_tot` (S12C) là quái dễ nhất: một đòn bổ côn báo trước 0,7 giây, chỉ gặp ở Mở đầu, không có bảng rơi đồ.
 
-## 4. Quái tinh anh (khung từ S4, nội dung ở Giai đoạn 3)
+### 3.2 Bốn loài của S14
 
-- Dùng lại scene của quái thường; đổi màu bằng shader; thêm 1 chiêu và thanh Thế (thiết kế).
-- v0: Khí Huyết ×2,5, sức công ×1,3, Linh Thạch ×5.
-- **Bản thử của S4** (QĐ-030): Thủy tặc tinh anh `enm_thuy_tac_tinh_anh` (scene `thuy_tac_tinh_anh.tscn`, kế thừa `thuy_tac.tscn`), đổi màu, to hơn một chút và có thanh Thế, chưa thêm chiêu. Khí Huyết 1.125, sức công 130, Thế 80. Hai combo đủ gây 94 Thế và khoảng 688 sát thương, Đoạt Mệnh khoảng 470, tổng 1.158: đánh đúng bài thì vừa đủ hạ.
+Mọi con số ở mục này là đề xuất (S14). Linh Thạch để trống trong bảng tính nên tính theo công thức chung: 40 mỗi con ở Hồi 1, tinh anh gấp 5.
+
+| | Lau Lang `enm_lau_lang` | Độc Thiềm `enm_doc_thiem` | Thủy Mãng `enm_thuy_mang` | Thủy quỷ `enm_thuy_quy` |
+|---|---|---|---|---|
+| Nhóm | Yêu thú | Yêu thú | Yêu thú | Ma thú |
+| Vai trò | Nhanh, lao vào rồi lùi ra | Đánh xa, gây độc | Chậm, lì, quét rộng | Áp sát, tự hồi máu |
+| Khí Huyết | 380 | 420 | 560 | 480 |
+| Phòng ngự | 25 | 30 | 45 | 30 |
+| Sức công | 100 | 90 | 110 | 105 |
+| Đi / chạy (m/giây) | 2,8 / 5,5 | 1,6 / 3,0 | 2,0 / 3,8 | 2,2 / 4,4 |
+| Tầm phát hiện / rời chỗ tối đa | 10 m / 22 m | 10 m / 18 m | 8 m / 20 m | 9 m / 20 m |
+| Điểm yếu | Kim | Kim | Thổ | Thổ |
+| Kháng (sát thương hệ đó còn) | — | Mộc 0,5 | Thủy 0,5 | Thủy 0,5 |
+| Bảng rơi đồ | `loot_lau_lang` | `loot_doc_thiem` | `loot_thuy_mang` | `loot_thuy_quy` |
+
+| ID | Đòn | Khoảng cách | Báo đòn | Hiệu lực | Hồi | Hệ số đòn | Vùng | Lao tới | Trọng số | Hồi chiêu |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `atk_lau_lang_can` | Cắn | 0–2,0 m | 0,47 giây | 0,08 giây | 0,57 giây | 0,9 | 1,9 m, 80° | 0,7 m | 3 | 1,3 giây |
+| `atk_lau_lang_vo` | Vồ: chồm lên từ xa | 2,5–5,5 m | 0,70 giây | 0,18 giây | 0,83 giây | 1,3 | 1,6 m, 70° | 3,9 m | 2 | 4 giây |
+| `atk_doc_thiem_phun` | Phun Nọc | 3,5–10 m | 0,80 giây | — | 0,70 giây | 0,7 | Đạn 11 m/giây, độc ×2 | — | 3 | 3 giây |
+| `atk_doc_thiem_luoi` | Quất Lưỡi: dài mà hẹp | 0–3,1 m | 0,50 giây | 0,10 giây | 0,73 giây | 0,8 | 3,2 m, 30° | — | 3 | 2 giây |
+| `atk_thuy_mang_mo` | Mổ: thu cổ rồi phóng tới | 1,4–3,4 m | 0,53 giây | 0,08 giây | 0,70 giây | 1,1 | 2,1 m, 50° | 1,4 m | 3 | 1,6 giây |
+| `atk_thuy_mang_quat` | Quất Đuôi | 0–2,5 m | 0,73 giây | 0,17 giây | 0,77 giây | 0,9 | 2,7 m, 220° | — | 2 | 3,5 giây |
+| `atk_thuy_quy_cao` | Cào | 0–2,1 m | 0,50 giây | 0,10 giây | 0,60 giây | 0,9 | 2,0 m, 130° | 0,5 m | 3 | 1,5 giây |
+| `atk_thuy_quy_nhao` | Nhào Tới: chìm người xuống rồi vươn hai tay | 2,3–5,0 m | 0,80 giây | 0,13 giây | 0,90 giây | 1,2 | 1,7 m, 70°, hàn băng | 3,2 m | 2 | 3,5 giây |
+
+**Hành vi riêng**
+
+- **Lau Lang:** chạy 5,5 m/giây, nhanh hơn người chơi (5 m/giây), nên quay lưng chạy là bị đuổi kịp. Đòn vồ dừng lại khi còn cách người 1,1 m (`lunge_stop`), không vọt qua dù người chơi né được, và hồi 0,83 giây: đó là lúc đánh trả.
+- **Độc Thiềm:** giữ khoảng cách 5–8 m. Người chơi vào trong 3 m thì nhảy lùi, chỉ một lần rồi phải quất lưỡi. Mỗi bãi nọc dồn 28 điểm độc, nên trúng ba bãi liền là trúng độc (ngưỡng 60, ở [chien-dau.md](chien-dau.md), mục 16). Nọc bay ra từ miệng rồi dâng lên ngang ngực.
+- **Thủy Mãng:** Quất Đuôi quét cả hai bên hông và sát sau lưng, nên vòng nửa chừng là vẫn trúng; phải ra hẳn sau lưng, xa hơn khoảng 1,2 m. Cách né dễ nhất là lùi ra.
+- **Thủy quỷ:** **mọi ma thú** đánh trúng người chơi thì hồi 6% Khí Huyết tối đa của nó (`ma_thu_heal`). Né được hoặc đỡ được đòn thì nó không hồi. Thiết kế ghi ma thú "hút máu", con số là đề xuất.
+
+**Ước lượng với Kiếm Khách cấp 8** (công 127, đòn hệ số 1): 4 nhát hạ Lau Lang, 5 nhát hạ Độc Thiềm hoặc Thủy quỷ, 6 nhát hạ Thủy Mãng.
+
+**Mô hình:** Lau Lang và Độc Thiềm dùng khung bốn chân `BeastModel`, Thủy Mãng dùng khung thân rắn `SerpentModel`, Thủy quỷ là người đi còng lưng `GhoulModel` ([phong-cach-art.md](../phong-cach-art.md), mục 3; [kien-truc.md](../kien-truc.md), mục 2). Cả bốn kế thừa `beast_base.tscn` hoặc `enemy_base.tscn`, nên trạng thái, vé, nhận biết người chơi giống hệt Thủy tặc.
+
+### 3.3 Bảng rơi của sáu loài
+
+Ô ghi cơ hội, rồi số lượng nếu hơn 1. Vật phẩm, giá ở [du-lieu.md](../du-lieu.md).
+
+| Loài | Quái thường | Tinh anh |
+|---|---|---|
+| Thủy tặc | Hắc Thiết 30%, Cường Hóa Thạch 15%, Hồi Xuân Đan 5% | Cường Hóa Thạch 100% (1–2), Hắc Thiết 60% (1–2), Hồi Xuân Đan 25%; một trong ba sách chiêu |
+| Lính Chấp Pháp | Cường Hóa Thạch 20%; áo giáp Chấp Pháp, mỗi món 2–3% | Cường Hóa Thạch 100% (1–2), Hồi Xuân Đan 25%; áo giáp Chấp Pháp, mỗi món 8–12% |
+| Lau Lang | Yêu Đan 20%, Huyết Sâm 10% | Yêu Đan 100% (1–2), Cường Hóa Thạch 60% |
+| Độc Thiềm | Yêu Đan 20%, Linh Chi 15% | Yêu Đan 100% (1–2), Linh Chi 100% (1–2) |
+| Thủy Mãng | Yêu Đan 30%, Cường Hóa Thạch 15% | Yêu Đan 100% (1–2), Hồn Thạch hệ Thủy 30% |
+| Thủy quỷ | Yêu Đan 20%, Hồn Thạch hệ Thủy 5% | Cường Hóa Thạch 100% (1–2), Yêu Đan 50%; sách Nhiên Huyết 100% |
+
+## 4. Quái tinh anh (khung từ S4, đủ sáu loài ở S14)
+
+- Dùng lại scene của quái thường; đổi màu bằng vật liệu, thêm một món nhận ra từ xa; thêm 1 chiêu và thanh Thế (thiết kế).
+- Khí Huyết ×2,5, sức công ×1,3, Linh Thạch ×5. Phòng ngự, tốc độ, tầm phát hiện, kháng, điểm yếu giữ như quái thường.
+- Chiêu thêm dạy một điều mới về cách né con đó. Mọi con số và tên ở bảng dưới là đề xuất (S14), trừ Thủy tặc tinh anh (QĐ-030).
+
+| Tinh anh | Khí Huyết / công / Thế | Nhận ra bằng | Chiêu thêm |
+|---|---|---|---|
+| Thủy tặc tinh anh `enm_thuy_tac_tinh_anh` | 1.125 / 130 / 80 | Áo tím sẫm, khăn hổ phách | **Liên Hoàn Đao:** hai nhát liền, nhát sau ngược chiều |
+| Chấp Pháp Sứ `enm_linh_chap_phap_tinh_anh` | 750 / 117 / 60 | Giáp viền vàng, lá cờ lệnh đỏ sau lưng | **Tam Liên Tiễn:** ba mũi xòe quạt 36° |
+| Lau Lang đầu đàn `enm_lau_lang_tinh_anh` | 950 / 130 / 70 | Lông bạc, ba gai xương trên lưng | **Liên Vồ:** hai cú vồ liền |
+| Lão Độc Thiềm `enm_doc_thiem_tinh_anh` | 1.050 / 117 / 90 | Da tím, nốt vàng, sừng | **Nổ Độc:** nổ quanh mình |
+| Thủy Mãng vảy đen `enm_thuy_mang_tinh_anh` | 1.400 / 143 / 110 | Vảy đen, vây vàng, một sừng | **Phun Hàn Thủy:** đạn dồn hàn băng ×3 |
+| Thủy quỷ thổi sáo `enm_thuy_quy_tinh_anh` | 1.200 / 136 / 120 | Áo đỏ sẫm, cây sáo xương | **Tiếng Sáo Gọi Hồn:** vòng quanh mình, dồn hàn băng ×2 |
+
+| ID | Khoảng cách | Báo đòn | Hiệu lực | Hồi | Hệ số đòn | Vùng | Lao tới | Trọng số | Hồi chiêu | Chớp | Cách né |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `atk_thuy_tac_lien_hoan`, `_2` | 0–2,6 m | 0,57; 0,47 giây | 0,10 giây | 0,80 giây sau nhát hai | 0,9; 1,2 | 2,3 m, 130°; 2,4 m, 140° | 0,9 m mỗi nhát | 3 | 6 giây | Trắng ×2 | Né hai lần, hoặc lùi hẳn ra |
+| `atk_chap_phap_tam_tien` | 4–12 m | 0,80 giây | — | 0,50 giây | 0,8 | Ba mũi 18 m/giây, hai mũi bên lệch 18° | — | 4 | 6 giây | Trắng | Né ngang qua khe giữa hai mũi. Cả loạt chỉ trúng một lần, kể cả khi áp sát |
+| `atk_lau_lang_lien_vo`, `_2` | 2,2–5,5 m | 0,70; 0,57 giây | 0,18 giây | 0,97 giây sau cú hai | 1,1; 1,3 | 1,7 m, 80° | 3,2; 3,4 m | 3 | 7 giây | Trắng ×2 | Né ngang hai lần |
+| `atk_doc_thiem_no_doc` | 0–3,2 m | 1,10 giây | 0,13 giây | 1,10 giây | 1,2 | Tròn 3 m, độc ×2,5 | — | 5 | 9 giây | Đỏ | Chạy hoặc né ra ngoài vòng |
+| `atk_thuy_mang_han_thuy` | 3,6–9 m | 0,77 giây | — | 0,73 giây | 0,8 | Đạn 13 m/giây, hàn băng ×3 | — | 4 | 6 giây | Trắng | Né ngang |
+| `atk_thuy_quy_sao` | 0–4,2 m | 1,20 giây | 0,10 giây | 1,03 giây | 1,1 | Tròn 4 m, hàn băng ×2 | — | 5 | 10 giây | Đỏ | Chạy hoặc né ra ngoài vòng |
+
+- **Đòn đỏ quét cả vòng quanh mình** có vòng báo trên đất, đầy dần từ giữa ra và chạm mép đúng lúc đánh (`vfx/warning_ring.tscn`). Quái đang chạy thì đứng hẳn lại lúc bắt đầu giơ tay, để vòng không lệch khỏi vùng đánh. Dùng chung với các chiêu đỏ của boss.
+- **Điểm hiệu ứng mỗi nhát** (người chơi đầy ở 60): Nổ Độc 60, nên trúng một lần là trúng độc; Phun Hàn Thủy 48, Tiếng Sáo Gọi Hồn 44, Nhào Tới 24.
+- **Chiêu hai nhát** là hai `AttackData` nối nhau bằng `chain_next`, như combo của Hà Bá. Mỗi nhát chớp báo riêng; giữa hai nhát quái vẫn xoay theo người chơi cho tới 0,15 giây trước nhát sau.
+- Thế đầy thì choáng và Đoạt Mệnh được, cả với mô hình bốn chân và thân rắn.
+- Ước lượng của S4 với Thủy tặc tinh anh: hai combo kiếm gây 94 Thế và khoảng 688 sát thương, Đoạt Mệnh khoảng 470, tổng 1.158, vừa đủ hạ.
+- **Đặt ở đâu:** mới có trong Thí Luyện và lệnh `spawn`. Trong sáu khu Hồi 1 chỉ có những con đã vẽ trên sơ đồ S13; đặt thêm là việc của S16.
 
 ## 5. BossBase (S5-01)
 
@@ -205,6 +284,8 @@ Ngoài checklist cuối S4 và S5 trong [kế hoạch sprint](../sprint-gd0-gd2.
 - [ ] Hà Bá: mỗi chiêu đều có cách né rõ ràng (không có đòn "không thể né") (`test_boss_attacks`); chuyển phase đúng ở 50% (`test_boss_flow`).
 - [ ] Sau mỗi chuỗi đòn của Hà Bá có khoảng thở đủ uống hồ lô (`test_boss_flow`).
 - [ ] Boss không dùng một chiêu quá hai lần liền; quái thường hồi sinh khi nghỉ, boss đã hạ thì không (`test_boss_flow`, `test_linh_dai`).
+- [ ] Sáu loài và sáu tinh anh của Hồi 1: đòn nào cũng chớp báo đúng mốc và trúng đúng khung trong bảng; tinh anh choáng được, Đoạt Mệnh được (`test_act1_enemies`).
+- [ ] Chân thú không trượt trên đất ở mọi tốc độ, kể cả lúc rẽ và lùi (`test_beasts`).
 - [ ] Đao Phủ: thua hay thắng đều sang Phù Quan Trạch (`test_prologue`, `test_prologue_ends`).
 
 ## 9. Câu hỏi mở

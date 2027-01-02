@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_gpp31"]
+[ext_resource type="Resource" path="res://data/attacks/atk_lau_lang_can.tres" id="2_0acll"]
+[ext_resource type="Resource" path="res://data/attacks/atk_lau_lang_vo.tres" id="3_oteu3"]
+[ext_resource type="Resource" path="res://data/attacks/atk_lau_lang_lien_vo.tres" id="4_24sa5"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_lau_lang_tinh_anh.png" id="5_ekcuw"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="6_juxf1"]
+
+[resource]
+script = ExtResource("6_juxf1")
+id = &"enm_lau_lang_tinh_anh"
+name = "Lau Lang đầu đàn"
+icon = ExtResource("5_ekcuw")
+family = &"yeu_thu"
+role = &"tinh_anh"
+weakness = &"kim"
+loot_table = &"loot_lau_lang_tinh_anh"
+bestiary_text = "Lông bạc như lau cuối mùa, sẹo chằng trên vai. Cú vồ đầu là để ngươi né, cú thứ hai mới là thật."
+health = 950.0
+defense = 25.0
+attack_power = 130.0
+poise = 70.0
+walk_speed = 2.8
+run_speed = 5.5
+detect_range = 10.0
+leash_range = 22.0
+attacks = Array[ExtResource("1_gpp31")]([ExtResource("2_0acll"), ExtResource("3_oteu3"), ExtResource("4_24sa5")])

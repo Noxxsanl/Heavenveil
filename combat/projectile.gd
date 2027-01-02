@@ -15,6 +15,8 @@ const WORLD_MASK := 1
 const GROUND_REACH := 3.0
 ## Người bắn và kẻ bị nhắm đứng chênh nhau quá chừng này mét thì đạn bay chếch.
 const LEVEL_GAP := 0.2
+## Đạn ra khỏi miệng thú thì nhập vào đường bay sau chừng này mét.
+const RISE_DISTANCE := 1.6
 ## Cắm trên vách chừng này giây rồi mất.
 const STICK_TIME := 1.2
 ## Nổ xong thì chờ hạt tan chừng này giây.
@@ -26,6 +28,9 @@ const BURST_TIME := 0.6
 @export var burst_sound: AudioStream
 ## Hình của đạn chạy sát mặt đất; vùng gây đòn vẫn bay ngang ngực.
 @export var hugs_ground := false
+## Hình của đạn bắt đầu thấp hơn đường bay chừng này mét: miệng cóc, đầu rắn ở thấp hơn ngực người. Vùng gây
+## đòn thì bay ngang ngực ngay từ đầu.
+@export_range(0.0, 2.0, 0.05, "suffix:m") var rises_from := 0.0
 
 var _attack: AttackData
 var _direction := Vector3.FORWARD
@@ -65,6 +70,7 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position += _direction * step
 	_distance_left -= step
+	_lift_streak()
 	if _distance_left <= 0.0 or (hugs_ground and not _lay_on_ground()):
 		_finish()
 
@@ -92,9 +98,15 @@ func launch(
 	set_physics_process(true)
 	if hugs_ground:
 		_lay_on_ground()
+	_lift_streak()
 	if _trail != null:
 		_trail.restart()
 	_hits_wall(Vector3(source.global_position.x, from.y, source.global_position.z), _tip.global_position)
+
+
+## Bay cùng loạt với viên kia: ai đã trúng một viên thì các viên còn lại bay qua. Gọi sau launch().
+func join_volley(other: Projectile) -> void:
+	_hitbox.share_struck(other._hitbox)
 
 
 func is_flying() -> bool:
@@ -146,6 +158,12 @@ func _lay_on_ground() -> bool:
 		if part != null:
 			part.global_position.y = height
 	return true
+
+
+func _lift_streak() -> void:
+	if rises_from > 0.0:
+		var flown := _attack.projectile_range - _distance_left
+		_streak.position.y = -rises_from * (1.0 - smoothstep(0.0, RISE_DISTANCE, flown))
 
 
 ## Hết đường bay.

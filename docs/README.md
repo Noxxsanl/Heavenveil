@@ -39,7 +39,7 @@
 | File | Sprint | Nội dung |
 |---|---|---|
 | [chien-dau.md](dac-ta/chien-dau.md) | S3–S6, S13 | Trạng thái người chơi, bộ đệm phím, thông số đòn kiếm, né, Né Chuẩn, Thể Lực, Thế, hồ lô, nhắm mục tiêu, phản hồi trúng đòn, báo đòn, hiệu ứng trạng thái |
-| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md) | S4–S5 | EnemyBase, 2 quái đầu, quái tinh anh, BossBase, Hà Bá bản khối xám |
+| [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md) | S4–S5, S14 | EnemyBase, sáu loài của Hồi 1 và bảng rơi, sáu tinh anh, BossBase, Hà Bá bản khối xám |
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md) | S5, S8 | Tạo nhân vật, Linh Đài, Tàn Niệm, Tinh Đồ, cảnh giới, Thiên Phú, Tẩy Tủy Đan |
 | [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md) | S9–S10 | Túi đồ, ô trang bị, tải trọng, Bí Kỹ, Phú Linh, vòng chọn, Lò Rèn, Đan Phòng, cửa hàng, rơi đồ, Vạn Thú Lục, dữ liệu thử |
 | [mo-dau.md](dac-ta/mo-dau.md) | S12C | Kịch bản và cách chạy của Mở đầu: phim, Trảm Tiên Đài, Đao Phủ, Phù Quan Trạch, thoại, nhiệm vụ, cờ |
@@ -60,7 +60,7 @@
 | [nhac-demo.md](nhac-demo.md) | Nhạc cho Demo: năm bài cần có, yêu cầu, bốn phương án kèm giá, thư hỏi giá tiếng Việt và tiếng Anh |
 | [phat-hanh-demo.md](phat-hanh-demo.md) | Phát hành Demo: mở Steamworks, phí, thuế, trang cửa hàng, itch.io, trailer, mốc tính ngược |
 
-**Nhật ký** (`nhat-ky/`): mỗi sprint một file: [S1](nhat-ky/sprint-S01.md), [S2](nhat-ky/sprint-S02.md), [S3](nhat-ky/sprint-S03.md), [S4](nhat-ky/sprint-S04.md), [S5](nhat-ky/sprint-S05.md), [S6](nhat-ky/sprint-S06.md), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md), [S11](nhat-ky/sprint-S11.md), [S12](nhat-ky/sprint-S12.md), [S12A](nhat-ky/sprint-S12A.md), [S12B](nhat-ky/sprint-S12B.md), [S12C](nhat-ky/sprint-S12C.md), [S13](nhat-ky/sprint-S13.md); kết quả chơi thử ghi vào [playtest-M1.md](nhat-ky/playtest-M1.md) (đã có mẫu), `playtest-M2.md`.
+**Nhật ký** (`nhat-ky/`): mỗi sprint một file: [S1](nhat-ky/sprint-S01.md), [S2](nhat-ky/sprint-S02.md), [S3](nhat-ky/sprint-S03.md), [S4](nhat-ky/sprint-S04.md), [S5](nhat-ky/sprint-S05.md), [S6](nhat-ky/sprint-S06.md), [S7](nhat-ky/sprint-S07.md), [S8](nhat-ky/sprint-S08.md), [S9](nhat-ky/sprint-S09.md), [S10](nhat-ky/sprint-S10.md), [S11](nhat-ky/sprint-S11.md), [S12](nhat-ky/sprint-S12.md), [S12A](nhat-ky/sprint-S12A.md), [S12B](nhat-ky/sprint-S12B.md), [S12C](nhat-ky/sprint-S12C.md), [S13](nhat-ky/sprint-S13.md), [S14](nhat-ky/sprint-S14.md); kết quả chơi thử ghi vào [playtest-M1.md](nhat-ky/playtest-M1.md) (đã có mẫu), `playtest-M2.md`.
 
 **Devlog** (`devlog/`): bài viết cho người theo dõi dự án, đăng ra ngoài; [devlog-00.md](devlog/devlog-00.md), [devlog-01.md](devlog/devlog-01.md). Ảnh dùng trong tài liệu nằm ở `anh/`.
 
@@ -108,6 +108,7 @@ Lệnh `spec` của `context.gd` đọc bảng này, nên ghi đúng số mục 
 | S12B | [cong-phap.md](dac-ta/cong-phap.md), mục 1–7; [trang-bi-va-che-tao.md](dac-ta/trang-bi-va-che-tao.md), mục 4–6, 13; [chien-dau.md](dac-ta/chien-dau.md), mục 4, 7, 10; [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 7 |
 | S12C | [mo-dau.md](dac-ta/mo-dau.md); [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1, 3–6; [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 5–7, 10, 12; [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1, 3, 5 |
 | S13 | [hoi-1.md](dac-ta/hoi-1.md), mục 1, 3, 8; [khu-hoi-1.md](dac-ta/khu-hoi-1.md), mục 1–3; [chien-dau.md](dac-ta/chien-dau.md), mục 16; [du-lieu.md](du-lieu.md); [kiem-thu.md](kiem-thu.md); [phat-hanh-demo.md](phat-hanh-demo.md); [nhac-demo.md](nhac-demo.md) |
+| S14 | [ke-dich-va-boss.md](dac-ta/ke-dich-va-boss.md), mục 1–4; [chien-dau.md](dac-ta/chien-dau.md), mục 13, 16; [can-bang.md](can-bang.md), mục 6; [phong-cach-art.md](phong-cach-art.md), mục 3, 4; [am-thanh.md](am-thanh.md), mục 10, 13; [nhac-demo.md](nhac-demo.md), mục 4, 5 |
 
 ## 4. Viết và sửa tài liệu
 

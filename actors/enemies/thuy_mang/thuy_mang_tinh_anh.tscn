@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_mang/thuy_mang.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/enm_thuy_mang_tinh_anh.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sung"]
+resource_name = "sung"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.9, 0.74, 0.4, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sung"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[node name="ThuyMangTinhAnh" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+tints = Dictionary[StringName, Color]({
+&"belly": Color(0.6, 0.52, 0.44, 1),
+&"fin": Color(0.86, 0.63, 0.2, 1),
+&"glow_eye": Color(1, 0.35, 0.18, 1),
+&"scale": Color(0.13, 0.13, 0.17, 1),
+&"scale_dark": Color(0.06, 0.06, 0.09, 1)
+})
+
+[node name="Sung" type="MeshInstance3D" parent="Model/Body/Neck1/Neck2/Neck3/Head"]
+transform = Transform3D(1, 0, 0, 0, 0.7431, -0.6691, 0, 0.6691, 0.7431, 0, 0.27, -0.02)
+material_override = SubResource("ShaderMaterial_sung")
+mesh = SubResource("CylinderMesh_sung")
+
+[node name="EnemyBars" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+
+[node name="DamageNumbers" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+
+[editable path="Model"]

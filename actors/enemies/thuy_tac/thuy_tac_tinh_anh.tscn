@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac.tscn" id="1_thuy_tac"]
 [ext_resource type="Resource" path="res://data/enemies/enm_thuy_tac_tinh_anh.tres" id="2_data"]
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/thuy_tac/thuy_tac_tinh_anh_animations.tres" id="4_anims"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vest"]
 resource_name = "elite_vest"
@@ -60,6 +61,9 @@ materials = Dictionary[StringName, Material]({
 &"skin_tan": SubResource("ShaderMaterial_skin"),
 &"vest_dark": SubResource("ShaderMaterial_dark")
 })
+
+[node name="ActionPlayer" parent="."]
+libraries/thuy_tac_tinh_anh = ExtResource("4_anims")
 
 [node name="EnemyBars" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)

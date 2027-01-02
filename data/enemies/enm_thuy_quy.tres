@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_7jd53"]
-[ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_chem.tres" id="2_a1uoe"]
-[ext_resource type="Resource" path="res://data/attacks/atk_thuy_tac_dam.tres" id="3_scfxk"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_quy_cao.tres" id="2_7jd53"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_quy_nhao.tres" id="3_a1uoe"]
 [ext_resource type="Texture2D" path="res://art/ui/icon_thuy_quy.png" id="4_5ta6y"]
 [ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="5_p5sar"]
 
@@ -11,16 +11,18 @@ script = ExtResource("5_p5sar")
 id = &"enm_thuy_quy"
 name = "Thủy quỷ"
 icon = ExtResource("4_5ta6y")
-family = &"quai"
-role = &"tinh_anh"
+family = &"ma_thu"
+weakness = &"tho"
 loot_table = &"loot_thuy_quy"
-bestiary_text = "Người chết đuối không ai vớt thì ở lại dưới nước, đợi kẻ khác xuống thay. Nó thổi sáo gọi người, tiếng sáo ấy vốn là của ai khác."
-health = 1125.0
-defense = 40.0
-attack_power = 130.0
-poise = 120.0
-walk_speed = 2.5
-run_speed = 4.2
-detect_range = 8.0
+bestiary_text = "Người chết đuối không ai vớt thì ở lại dưới nước, đợi kẻ khác xuống thay. Cào trúng ai thì da nó hồng lên một chút, như vừa nhớ ra mình từng sống."
+health = 480.0
+defense = 30.0
+attack_power = 105.0
+resists = Dictionary[StringName, float]({
+&"thuy": 0.5
+})
+walk_speed = 2.2
+run_speed = 4.4
+detect_range = 9.0
 leash_range = 20.0
-attacks = Array[ExtResource("1_7jd53")]([ExtResource("2_a1uoe"), ExtResource("3_scfxk")])
+attacks = Array[ExtResource("1_7jd53")]([ExtResource("2_7jd53"), ExtResource("3_a1uoe")])

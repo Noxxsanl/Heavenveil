@@ -139,28 +139,35 @@ func pack(title: String, height: float, joints: Dictionary[StringName, Vector3])
 	outfit.name = title
 	outfit.height = height
 	outfit.joints = joints
+	for key: String in _pieces:
+		var joint := key.get_slice("/", 0)
+		if outfit.has_node(joint):
+			continue
+		var holder := Node3D.new()
+		holder.name = joint
+		outfit.add_child(holder)
+		holder.owner = outfit
+	attach(outfit)
+	var scene := PackedScene.new()
+	scene.pack(outfit)
+	outfit.free()
+	return scene
+
+
+## Gắn các mảnh vào những node đã có sẵn dưới root, mỗi node trùng tên một khớp. Sau đó có thể đóng gói root.
+func attach(root: Node) -> void:
 	var materials: Dictionary[StringName, ShaderMaterial] = {}
 	for key: String in _pieces:
 		var joint := key.get_slice("/", 0)
 		var material := StringName(key.get_slice("/", 1))
 		if not materials.has(material):
 			materials[material] = _material(material)
-		var holder := outfit.get_node_or_null(joint) as Node3D
-		if holder == null:
-			holder = Node3D.new()
-			holder.name = joint
-			outfit.add_child(holder)
-			holder.owner = outfit
 		var part := MeshInstance3D.new()
 		part.name = String(material).to_pascal_case()
 		part.mesh = _mesh(_pieces[key], "%s_%s" % [joint, material])
 		part.material_override = materials[material]
-		holder.add_child(part)
-		part.owner = outfit
-	var scene := PackedScene.new()
-	scene.pack(outfit)
-	outfit.free()
-	return scene
+		root.find_child(joint).add_child(part)
+		part.owner = root
 
 
 func _material(material: StringName) -> ShaderMaterial:
@@ -169,6 +176,12 @@ func _material(material: StringName) -> ShaderMaterial:
 	result.resource_scene_unique_id = "ShaderMaterial_" + material
 	if material == &"star":
 		result.shader = STAR
+		return result
+	# Vật liệu tên glow_…: mắt, tuyến độc phát sáng
+	if material.begins_with("glow"):
+		result.shader = STAR
+		result.set_shader_parameter(&"color", _colors[material])
+		result.set_shader_parameter(&"intensity", 1.6)
 		return result
 	result.shader = TOON
 	result.set_shader_parameter(&"band_high", 0.45)

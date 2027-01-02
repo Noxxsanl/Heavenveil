@@ -37,10 +37,18 @@ const HELP: Dictionary[String, String] = {
 }
 ## ID quái → scene của nó. Boss không có ở đây vì cần đấu trường riêng.
 const SPAWNABLE: Dictionary[StringName, String] = {
+	&"enm_linh_chap_phap": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
+	&"enm_linh_chap_phap_tinh_anh": "res://actors/enemies/linh_chap_phap/linh_chap_phap_tinh_anh.tscn",
 	&"enm_thuy_tac": "res://actors/enemies/thuy_tac/thuy_tac.tscn",
 	&"enm_thuy_tac_tinh_anh": "res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn",
-	&"enm_linh_chap_phap": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
+	&"enm_lau_lang": "res://actors/enemies/lau_lang/lau_lang.tscn",
+	&"enm_lau_lang_tinh_anh": "res://actors/enemies/lau_lang/lau_lang_tinh_anh.tscn",
+	&"enm_doc_thiem": "res://actors/enemies/doc_thiem/doc_thiem.tscn",
+	&"enm_doc_thiem_tinh_anh": "res://actors/enemies/doc_thiem/doc_thiem_tinh_anh.tscn",
+	&"enm_thuy_mang": "res://actors/enemies/thuy_mang/thuy_mang.tscn",
+	&"enm_thuy_mang_tinh_anh": "res://actors/enemies/thuy_mang/thuy_mang_tinh_anh.tscn",
 	&"enm_thuy_quy": "res://actors/enemies/thuy_quy/thuy_quy.tscn",
+	&"enm_thuy_quy_tinh_anh": "res://actors/enemies/thuy_quy/thuy_quy_tinh_anh.tscn",
 }
 ## Quái tạo bằng lệnh spawn đứng cách người chơi chừng này mét.
 const SPAWN_DISTANCE := 3.0

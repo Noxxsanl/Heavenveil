@@ -308,7 +308,7 @@ Mọi con số ở mục này là đề xuất (S13). Dữ liệu: [du-lieu.md](
 
 - Đòn của người chơi lấy hệ từ Phú Linh của vũ khí, phép lấy hệ của phép. Hệ vật lý và hệ Thánh không gây hiệu ứng nào.
 - Hai Bí Kỹ gây hiệu ứng dù vũ khí không mang hệ: **Huyết Ảnh** gây chảy máu, **Kim Cang Quyền** gây chấn động (theo thiết kế).
-- Đòn của mọi kẻ địch hiện có là vật lý. Cột `element` của tab `attacks` đã sẵn cho loài mới ở S14.
+- Đòn của kẻ địch mặc định là vật lý. Từ S14, Độc Thiềm gây độc (Mộc), Thủy Mãng vảy đen và Thủy quỷ gây hàn băng (Thủy); điểm tích mỗi nhát ở [ke-dich-va-boss.md](ke-dich-va-boss.md), mục 3.2 và 4.
 
 **Thanh tích**
 

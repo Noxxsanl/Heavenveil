@@ -4,10 +4,16 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
-Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B), Mở đầu (S12C), khối xám Hồi 1 và hiệu ứng trạng thái (S13).
+Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B), Mở đầu (S12C), khối xám Hồi 1 và hiệu ứng trạng thái (S13), sáu loài của Hồi 1 (S14).
 
 ### Thêm
 
+- 02/01/2027: bốn loài mới của Hồi 1 (S14-02, S14-03): Lau Lang chồm lên từ xa, Độc Thiềm phun nọc gây độc, Thủy Mãng quất đuôi ra cả hai bên, Thủy quỷ đánh trúng thì hồi máu. Mỗi loài một dáng, một bộ đòn, một bộ âm.
+- 02/01/2027: đủ tinh anh cho sáu loài (S14-04), mỗi con một chiêu riêng và thanh Thế: Liên Hoàn Đao, Tam Liên Tiễn, Liên Vồ, Nổ Độc, Phun Hàn Thủy, Tiếng Sáo Gọi Hồn.
+- 02/01/2027: khung mô hình thú bốn chân và thân rắn, bàn chân không trượt ở mọi tốc độ (S14-01).
+- 02/01/2027: tám trang Vạn Thú Lục, bảng rơi cho loài mới (S14-07).
+- 02/01/2027: tiếng vung riêng cho đại đao và côn (S14-08).
+- 02/01/2027: ba bài thử `test_beasts`, `test_act1_enemies`, `test_crowd`; công cụ vẽ dáng ra ảnh không cần mở cửa sổ `tools/art/pose_sheet.gd`.
 - 02/01/2027: sáu hiệu ứng trạng thái (S13-07): phá giáp, trúng độc, hàn băng, thiêu đốt, chấn động, chảy máu. Vũ khí đã phú linh, phép, Huyết Ảnh và Kim Cang Quyền dồn thanh tích, đầy thì phát tác; thanh hiện trên đầu quái, cạnh thanh máu boss và ở góc HUD.
 - 02/01/2027: sáu khu khối xám của Hồi 1 (S13-04): Ngoại Trạch, Thảo Thị, Tụ Nghĩa Trại, Nội Trạch, Hắc Thủy Vực, Tàn Kỳ Nguyên; chỉ vào được ở bản debug.
 - 02/01/2027: dấu chỉ đường dẫn tới biển sang khu khác khi mục tiêu không nằm trong khu đang đứng (S13-04).
@@ -34,6 +40,10 @@ Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B)
 
 ### Đổi
 
+- 02/01/2027: mười hai đợt Thí Luyện viết lại, gặp đủ sáu loài và sáu tinh anh (S14-07).
+- 02/01/2027: Thủy quỷ giờ là quái thường có mô hình riêng; con giữ hồn cô gái ở nhiệm vụ "Tiếng sáo trong lau" là Thủy quỷ thổi sáo, rơi Nhiên Huyết (S14-03).
+- 02/01/2027: Thủy tặc tinh anh có thêm chiêu hai nhát liền (S14-04).
+- 02/01/2027: sáu khu khối xám đặt đúng loài, không còn quái đứng thay, trừ Chiến Hồn (S18).
 - 02/01/2027: trong trận boss, người chơi gục trước thì trận đó thua: lửa, độc trên mình boss hay phép còn đang bay không hạ được nó nữa (S13-07).
 - 02/01/2027: Chơi mới vào thẳng Mở đầu, nhân vật mới bắt đầu ở Phàm Thai, tay không. Đã qua Mở đầu một lần thì nhân vật sau được chọn đi thẳng tới Gò Hoang (S12C-09). Nhân vật cũ giữ nguyên.
 - 02/01/2027: nhật ký ghi ba nhiệm vụ ở Gò Hoang là "Bản đồ thử", không tính vào Hồi 1 (S12C-09).

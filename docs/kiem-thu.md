@@ -104,6 +104,9 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_targeting` (nhanh) | Hình nón tự nhắm, thứ tự ưu tiên, vách che; khóa, đổi, nhả mục tiêu bằng chuột và tay cầm; chạy và né khi đang khóa |
 | `test_enemies` (nhanh) | Tầm nhìn, nghe, báo tin; tắt AI khi ở xa; mốc chớp báo, hitbox và sát thương của Thủy tặc; khựng; vé tấn công với ba con; mất dấu, quay về, chết, dựng lại |
 | `test_archer` (nhanh) | Mũi tên: tốc độ, sát thương, né chuẩn, vách; lính Chấp Pháp giữ khoảng cách, lùi, đá, tìm đường bắn |
+| `test_act1_enemies` (nhanh) | Sáu loài và sáu tinh anh của Hồi 1 (S14): từng đòn chớp báo, trúng đúng khung, đủ sát thương; đạn độc, chuỗi hai nhát, ba mũi xòe quạt, vòng báo trên đất; đòn lao tới nơi ở cả hai đầu quãng dùng đòn; ma thú hồi máu; tinh anh choáng và Đoạt Mệnh được |
+| `test_beasts` (nhanh) | Mô hình thú: bàn chân không trượt ở mọi tốc độ, lúc rẽ, lùi, bị đẩy; thân rắn không trượt ngang; các loài không trùng dáng |
+| `test_crowd` (nhanh) | Chỉ để đo, chạy một mình: bộ xử lý tốn bao nhiêu mili giây mỗi khung khi 12 quái cùng đánh; số lưới, số tam giác mỗi loài. FPS thật xem bằng F10 |
 | `test_poise` (nhanh) | Thế tăng giảm, choáng, Đoạt Mệnh từ mọi phía, chết vì Đoạt Mệnh; hạ tinh anh từ đầy máu; chớp đỏ |
 | `test_navigation` (nhanh) | Hơn 100 đường đi trên navmesh của `test_arena`, `test_marsh` và từng khu Hồi 1 không quẹt vách; quái chạy qua, đánh tới người chơi ở các góc khó; có người đứng chắn đường về, đường tuần; người chơi ở bên kia nước |
 | `test_flask` (nhanh) | Hồ lô: mốc trừ lượt, hồi máu, hủy bằng né, bị đánh giữa chừng, hết lượt, nạp đầy |
@@ -114,7 +117,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_debug` (nhanh) | F6, console và từng lệnh, F2 |
 | `test_duel` (nhanh) | Không phải bài đạt hay hỏng: người chơi máy đánh trọn trận Hà Bá rồi in thời lượng, số lần gục, máu mất theo chiêu. Bốn số sau tên bài: tay nghề né 0–1, số nhát mỗi lần boss hở, số ngẫu nhiên, phần tải trọng (0,1 né nhanh, 0,5 né thường, 0,9 né nặng). Ví dụ `-- test_duel 0.4 1.5 1 0.9`. Số thứ năm là ID một chiêu thì máy chỉ dùng chiêu đó, để so các chiêu: `-- test_duel 0.6 2.5 1 0.5 art_xuat_phong` |
 | `test_duel_headsman` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Đao Phủ Thiên Lao, in gục lần đầu sau mấy giây, hạ trong bao lâu. Số sau tên bài như `test_duel`, số thứ năm là ID xuất thân. Ví dụ `-- test_duel_headsman 0.4 1.5 1 0.1 org_vo_phu` |
-| `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy. Ví dụ `-- test_waves 0.4 2 1 12` |
+| `test_waves` (nhanh) | Cũng chỉ để đo: người chơi máy đánh Thí Luyện, in từng đợt mất bao lâu, trúng mấy nhát, chết mấy lần. Bốn số sau tên bài: tay nghề né 0–1, số nhát liền nhau, số ngẫu nhiên, đánh tới đợt mấy; thứ năm là ID xuất thân để đổi vũ khí (`org_kiem_khach` kiếm, `org_vo_phu` đại đao, `org_tang_nhan` côn). `--wave=10` thì đánh ngay từ đợt đó. Ví dụ `-- test_waves 0.4 3 5 12 org_vo_phu` |
 | `test_settings` (nhanh) | Ghi, đọc lại, file hỏng; đổi phím có hiệu lực ngay, đổi chỗ, khôi phục; đòn nặng ở nút riêng; cò tay cầm bóp một lần chỉ ra một nhát |
 | `test_menus` (nhanh) | Tạm dừng, Cài đặt, Đổi phím, màn hình chính bằng bàn phím và tay cầm; độ tương phản của chữ trên khung giấy và Tinh Đồ; gạt cần đổi đúng một nấc; đứng dậy khỏi Linh Đài bằng nút tay cầm |
 | `test_bug_report` (nhanh) | F8: nội dung báo cáo, không lộ tên người dùng Windows; mở đè lên Tạm dừng, console rồi đóng theo mọi thứ tự thì game vẫn chạy lại |

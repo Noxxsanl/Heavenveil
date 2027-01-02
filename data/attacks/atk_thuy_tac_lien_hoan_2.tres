@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_1ysdq"]
+
+[resource]
+script = ExtResource("1_1ysdq")
+id = &"atk_thuy_tac_lien_hoan_2"
+owner = &"enm_thuy_tac_tinh_anh"
+animation = &"thuy_tac_tinh_anh/lien_hoan_2"
+startup_f = 28
+active_f = 6
+recovery_f = 48
+motion_value = 1.2
+hit_range = 2.4
+hit_arc = 140.0
+lunge = 0.9
+lunge_stop = 1.0
+knockback = 1.0
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 2.6
+weight = 0.0

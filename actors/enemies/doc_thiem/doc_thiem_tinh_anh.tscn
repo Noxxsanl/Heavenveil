@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/doc_thiem/doc_thiem.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/enemies/enm_doc_thiem_tinh_anh.tres" id="2_data"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sung"]
+resource_name = "sung"
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.86, 0.76, 0.52, 1)
+shader_parameter/band_high = 0.45
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sung"]
+top_radius = 0.0
+bottom_radius = 0.06
+height = 0.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gai"]
+top_radius = 0.0
+bottom_radius = 0.07
+height = 0.34
+radial_segments = 6
+rings = 1
+
+[node name="DocThiemTinhAnh" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Model" parent="."]
+transform = Transform3D(1.22, 0, 0, 0, 1.22, 0, 0, 0, 1.22, 0, 0, 0)
+tints = Dictionary[StringName, Color]({
+&"belly": Color(0.74, 0.6, 0.5, 1),
+&"glow_eye": Color(1, 0.32, 0.2, 1),
+&"glow_wart": Color(1, 0.78, 0.2, 1),
+&"hide": Color(0.33, 0.2, 0.36, 1),
+&"hide_dark": Color(0.19, 0.11, 0.23, 1),
+&"wart": Color(0.72, 0.5, 0.18, 1)
+})
+
+[node name="SungL" type="MeshInstance3D" parent="Model/Body/Neck/Head"]
+transform = Transform3D(0.9511, -0.309, 0, 0.2728, 0.8397, -0.4695, 0.1451, 0.4465, 0.8829, -0.26, 0.38, -0.02)
+material_override = SubResource("ShaderMaterial_sung")
+mesh = SubResource("CylinderMesh_sung")
+
+[node name="SungR" type="MeshInstance3D" parent="Model/Body/Neck/Head"]
+transform = Transform3D(0.9511, 0.309, 0, -0.2728, 0.8397, -0.4695, -0.1451, 0.4465, 0.8829, 0.26, 0.38, -0.02)
+material_override = SubResource("ShaderMaterial_sung")
+mesh = SubResource("CylinderMesh_sung")
+
+[node name="Gai1" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.9135, -0.4067, 0, 0.4067, 0.9135, 0, 0.42, -0.06)
+material_override = SubResource("ShaderMaterial_sung")
+mesh = SubResource("CylinderMesh_gai")
+
+[node name="Gai2" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.809, -0.5878, 0, 0.5878, 0.809, 0, 0.385, 0.14)
+material_override = SubResource("ShaderMaterial_sung")
+mesh = SubResource("CylinderMesh_gai")
+
+[node name="Gai3" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.6691, -0.7431, 0, 0.7431, 0.6691, 0, 0.35, 0.34)
+material_override = SubResource("ShaderMaterial_sung")
+mesh = SubResource("CylinderMesh_gai")
+
+[node name="EnemyBars" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="DamageNumbers" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[editable path="Model"]

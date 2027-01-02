@@ -76,9 +76,15 @@ func begin(attack: AttackData, attack_power: float, charge := 0.0) -> void:
 	_charge = charge
 	_last_attack_id += 1
 	_attack_id = _last_attack_id
-	_struck.clear()
+	# Danh sách mới, vì danh sách cũ có thể đang dùng chung với viên đạn khác trong loạt
+	_struck = []
 	if attack.hit_range > 0.0:
 		_shape_as_fan(attack.hit_range, attack.hit_arc)
+
+
+## Dùng chung danh sách kẻ đã trúng với vùng kia, tới lần begin() sau: nhiều viên đạn mà chỉ tính một lần trúng.
+func share_struck(other: Hitbox) -> void:
+	_struck = other._struck
 
 
 ## Tắt ngay, khi đòn xong hoặc bị cắt ngang. Bên nghe signal hit cũng gọi được, để đòn chỉ trúng một kẻ.

@@ -33,14 +33,19 @@ const RISE := 1.19
 const MARK_KINDS: Array[String] = ["landmark", "linh_dai", "exit", "banner", "station"]
 
 const ENEMY_SCENES: Dictionary[String, String] = {
+	"enm_linh_chap_phap": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
+	"enm_linh_chap_phap_tinh_anh": "res://actors/enemies/linh_chap_phap/linh_chap_phap_tinh_anh.tscn",
 	"enm_thuy_tac": "res://actors/enemies/thuy_tac/thuy_tac.tscn",
 	"enm_thuy_tac_tinh_anh": "res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn",
-	"enm_linh_chap_phap": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
+	"enm_lau_lang": "res://actors/enemies/lau_lang/lau_lang.tscn",
+	"enm_lau_lang_tinh_anh": "res://actors/enemies/lau_lang/lau_lang_tinh_anh.tscn",
+	"enm_doc_thiem": "res://actors/enemies/doc_thiem/doc_thiem.tscn",
+	"enm_doc_thiem_tinh_anh": "res://actors/enemies/doc_thiem/doc_thiem_tinh_anh.tscn",
+	"enm_thuy_mang": "res://actors/enemies/thuy_mang/thuy_mang.tscn",
+	"enm_thuy_mang_tinh_anh": "res://actors/enemies/thuy_mang/thuy_mang_tinh_anh.tscn",
 	"enm_thuy_quy": "res://actors/enemies/thuy_quy/thuy_quy.tscn",
-	# Chưa có mô hình: đứng thay bằng loài gần giống nhất. S14, S18 làm xong loài nào thì sửa dòng của nó
-	"enm_lau_lang": "res://actors/enemies/thuy_tac/thuy_tac.tscn",
-	"enm_doc_thiem": "res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn",
-	"enm_thuy_mang": "res://actors/enemies/thuy_tac/thuy_tac.tscn",
+	"enm_thuy_quy_tinh_anh": "res://actors/enemies/thuy_quy/thuy_quy_tinh_anh.tscn",
+	# Chưa có mô hình: Ngục Tốt đứng thay. S18 làm xong thì sửa dòng này
 	"enm_chien_hon": "res://actors/enemies/nguc_tot/nguc_tot.tscn",
 }
 const SCENES: Dictionary[String, String] = {

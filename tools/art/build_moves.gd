@@ -7,8 +7,8 @@ extends SceneTree
 const MoveKit := preload("res://tools/art/move_kit.gd")
 const LIBRARY := "res://actors/player/player_animations.tres"
 const ATTACKS := "res://data/attacks/%s.tres"
-const HEAVY_SWING := "res://audio/sfx/sfx_kiem_vung_nang.tres"
-const SWING := "res://audio/sfx/sfx_dich_vung.tres"
+const DAO_SWING := "res://audio/sfx/sfx_dai_dao_vung.tres"
+const CON_SWING := "res://audio/sfx/sfx_con_vung.tres"
 const SWORD_SWING := "res://audio/sfx/sfx_kiem_vung.tres"
 const SWORD_QI := "res://audio/sfx/sfx_kiem_khi.wav"
 const CRACK := "res://audio/sfx/sfx_dat_nut.wav"
@@ -30,6 +30,7 @@ func _initialize() -> void:
 	_build_con()
 	_build_arts()
 	_build_spells()
+	_change_sound(&"ba_dao_tram", DAO_SWING)
 	print("%s: %s" % [LIBRARY, error_string(ResourceSaver.save(_library, LIBRARY))])
 	quit()
 
@@ -45,7 +46,7 @@ func _put(id: StringName, animation: Animation) -> void:
 
 
 ## Động tác của một đòn vung: tư thế, vùng chém, vệt chém, tiếng vung, cửa sổ nối đòn.
-func _strike(id: String, keys: Array[Dictionary], roll: float, pitch: float, height: float, sound := HEAVY_SWING) -> void:
+func _strike(id: String, keys: Array[Dictionary], roll: float, pitch: float, height: float, sound := DAO_SWING) -> void:
 	var attack := _attack(id)
 	var animation := _kit.build(attack.total_f(), keys)
 	_kit.add_hitbox(attack)
@@ -54,6 +55,15 @@ func _strike(id: String, keys: Array[Dictionary], roll: float, pitch: float, hei
 		_kit.add_combo_window(attack.combo_from_f)
 	_kit.add_sounds([attack.startup_f - 3], load(sound) as AudioStream)
 	_put(attack.animation, animation)
+
+
+## Động tác không dựng ở đây: chỉ thay mọi tiếng trong đó bằng tiếng này.
+func _change_sound(id: StringName, sound: String) -> void:
+	var animation := _library.get_animation(id)
+	for track: int in animation.get_track_count():
+		if animation.track_get_type(track) == Animation.TYPE_AUDIO:
+			for key: int in animation.track_get_key_count(track):
+				animation.audio_track_set_key_stream(track, key, load(sound) as AudioStream)
 
 
 func _end(frame: int, guard: Dictionary) -> Dictionary:
@@ -151,7 +161,7 @@ func _build_con() -> void:
 		{"f": 14, "ease": 0.5, "hips": Vector3(-0.02, 0.76, -0.07), "twist": 28.0, "spine": Vector3(-12.0, 32.0, 0.0), "grip": Vector3(-0.14, 1.03, -0.4), "aim": Vector3(-0.9, -0.03, -0.42)},
 		{"f": 19, "ease": -1.6, "twist": 34.0, "spine": Vector3(-10.0, 40.0, 0.0), "grip": Vector3(-0.2, 1.02, -0.3), "aim": Vector3(-0.98, -0.04, 0.1)},
 		_end(30, CON_GUARD),
-	], 6.0, 2.0, 1.08, SWING)
+	], 6.0, 2.0, 1.08, CON_SWING)
 	_strike("atk_con_2", [
 		{"f": 0, "ease": 0.6, "hips": Vector3(-0.02, 0.77, -0.05), "twist": 32.0, "spine": Vector3(-10.0, 36.0, 0.0), "grip": Vector3(-0.18, 1.03, -0.32), "aim": Vector3(-0.98, -0.02, 0.0), "off": 0.4,
 			"left": Vector3(-0.16, 0.06, -0.24)},
@@ -161,7 +171,7 @@ func _build_con() -> void:
 		{"f": 13, "ease": 0.5, "hips": Vector3(0.02, 0.76, -0.07), "twist": -24.0, "spine": Vector3(-6.0, -28.0, 0.0), "grip": Vector3(0.32, 1.08, -0.32), "aim": Vector3(0.9, 0.04, -0.42)},
 		{"f": 18, "ease": -1.6, "twist": -30.0, "spine": Vector3(-4.0, -36.0, 0.0), "grip": Vector3(0.38, 1.08, -0.18), "aim": Vector3(0.98, 0.04, 0.15)},
 		_end(29, CON_GUARD),
-	], 186.0, 2.0, 1.1, SWING)
+	], 186.0, 2.0, 1.1, CON_SWING)
 	# Quét tròn: cả người xoay đúng một vòng trong khung hiệu lực
 	_strike("atk_con_3", [
 		{"f": 0, "ease": 0.7, "hips": Vector3(0.0, 0.76, 0.0), "twist": -26.0, "spine": Vector3(-6.0, -30.0, 0.0), "grip": Vector3(0.34, 1.05, -0.2), "aim": Vector3(0.95, 0.0, 0.0), "off": 0.4},
@@ -171,7 +181,7 @@ func _build_con() -> void:
 		{"f": 23, "ease": 0.6, "hips": Vector3(0.0, 0.72, 0.0), "twist": 8.0, "spine": Vector3(-10.0, 10.0, 0.0), "turn": 340.0},
 		{"f": 29, "ease": -1.6, "twist": 14.0, "spine": Vector3(-10.0, 16.0, 0.0), "grip": Vector3(0.1, 1.02, -0.44), "aim": Vector3(-0.2, 0.0, -1.0), "turn": 360.0},
 		_end(47, CON_GUARD.merged({"turn": 360.0})),
-	], 0.0, 0.0, 1.05, SWING)
+	], 0.0, 0.0, 1.05, CON_SWING)
 	_put(&"con_charge", _looping(_kit.build(8, [
 		{"f": 0, "spine": Vector3(-6.0, -40.0, 0.0), "grip": Vector3(0.3, 1.02, 0.16), "aim": Vector3(-0.1, 0.1, -1.0), "off": -0.34},
 		{"f": 4, "grip": Vector3(0.3, 1.02, 0.175)},
@@ -185,7 +195,7 @@ func _build_con() -> void:
 		{"f": 11, "ease": 0.4, "hips": Vector3(0.0, 0.64, -0.2), "twist": 18.0, "spine": Vector3(-20.0, 22.0, 0.0), "grip": Vector3(0.08, 1.06, -0.66), "off": 0.38},
 		{"f": 22, "ease": -1.6},
 		_end(42, CON_GUARD),
-	], 90.0, 0.0, 1.1, HEAVY_SWING)
+	], 90.0, 0.0, 1.1, CON_SWING)
 	_strike("atk_con_phan_kich", [
 		{"f": 0, "ease": 1.4, "hips": Vector3(-0.03, 0.64, 0.03), "twist": 30.0, "spine": Vector3(-18.0, 34.0, 0.0), "grip": Vector3(-0.16, 0.8, -0.26), "aim": Vector3(-0.85, -0.35, 0.2), "off": 0.36,
 			"left": Vector3(-0.2, 0.06, -0.2), "right": Vector3(0.22, 0.06, 0.2)},
@@ -195,13 +205,13 @@ func _build_con() -> void:
 		{"f": 12, "ease": 0.5, "hips": Vector3(0.02, 0.82, -0.1), "twist": -28.0, "spine": Vector3(2.0, -30.0, 0.0), "grip": Vector3(0.36, 1.34, -0.24), "aim": Vector3(0.85, 0.5, -0.1)},
 		{"f": 18, "ease": -1.6},
 		_end(34, CON_GUARD),
-	], 204.0, 5.0, 1.1, HEAVY_SWING)
+	], 204.0, 5.0, 1.1, CON_SWING)
 	var smash := _overhead(3, 8, 12, 16, 30, 54)
 	for key: Dictionary in smash:
 		if key.has("grip"):
 			key["off"] = 0.34
 	smash[-1] = _end(54, CON_GUARD)
-	_strike("atk_con_doat_menh", smash, 84.0, 10.0, 1.1)
+	_strike("atk_con_doat_menh", smash, 84.0, 10.0, 1.1, CON_SWING)
 
 
 # --- Sáu Bí Kỹ mới ---
@@ -288,7 +298,7 @@ func _build_whirl() -> void:
 	var animation := _kit.build(attack.total_f(), keys)
 	_kit.add_hitbox(attack)
 	_kit.add_trail(frames, 0.0, 0.0, 1.0)
-	_kit.add_sounds(sounds, load(HEAVY_SWING) as AudioStream)
+	_kit.add_sounds(sounds, load(DAO_SWING) as AudioStream)
 	_put(attack.animation, animation)
 
 
@@ -309,7 +319,7 @@ func _build_leap() -> void:
 		{"f": 32, "hips": Vector3(0.0, 0.5, -0.08), "spine": Vector3(-36.0, 0.0, 0.0), "grip": Vector3(0.03, 0.57, -0.52)},
 		{"f": 40, "ease": -1.8},
 		_end(57, CON_GUARD),
-	], 0.0, 0.0, 0.25, HEAVY_SWING)
+	], 0.0, 0.0, 0.25, CON_SWING)
 	_kit.add_sounds([25], load(CRACK) as AudioStream)
 
 
@@ -338,7 +348,7 @@ func _build_spin_guard() -> void:
 	var animation := _kit.build(attack.total_f(), keys)
 	_kit.add_hitbox(attack)
 	_kit.add_trail(frames, 180.0, 24.0, 1.15)
-	_kit.add_sounds(frames, load(SWING) as AudioStream)
+	_kit.add_sounds(frames, load(CON_SWING) as AudioStream)
 	_put(attack.animation, animation)
 
 

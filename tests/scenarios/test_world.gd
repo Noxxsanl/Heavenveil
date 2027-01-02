@@ -89,7 +89,7 @@ func _test_books_placed() -> void:
 	for chest: Chest in _node("Persistent").find_children("*", "Chest", false, false):
 		for id: StringName in chest.items:
 			places[id] = places.get(id, 0) + 1
-	for table: StringName in [&"loot_thuy_tac_tinh_anh", &"loot_thuy_quy", &"loot_ha_ba"]:
+	for table: StringName in [&"loot_thuy_tac_tinh_anh", &"loot_thuy_quy_tinh_anh", &"loot_ha_ba"]:
 		for entry: LootEntry in (Database.get_data(table) as LootTableData).entries:
 			places[entry.item] = places.get(entry.item, 0) + 1
 	for goods: VendorEntry in (Database.get_data(&"vnd_cho_trai") as VendorData).entries:
@@ -161,7 +161,7 @@ func _test_spawners() -> void:
 	EventBus.area_entered.emit(&"area_test_bai_lau")
 	await ticks(3)
 	var demon := _enemy("ThuyQuy")
-	check(demon != null and demon.data.id == &"enm_thuy_quy", "vào bãi lau khi có nhiệm vụ: thủy quỷ hiện ra ngay")
+	check(demon != null and demon.data.id == &"enm_thuy_quy_tinh_anh", "vào bãi lau khi có nhiệm vụ: thủy quỷ thổi sáo hiện ra ngay")
 	await kill(demon)
 	check(QuestManager.is_at(&"qst_phu_h1_tieng_sao", &"s3") and (_node("Npcs/HonCoGai") as Npc).is_present(), "hạ nó: hồn cô gái hiện lên")
 	GameState.rest_at(&"")

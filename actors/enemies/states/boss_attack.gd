@@ -34,15 +34,7 @@ func physics_update(delta: float) -> void:
 	if _move != null:
 		_move.tick(frame, delta)
 		return
-	var speed := _attack.lunge_speed(frame, boss.balance.swing_lead_f)
-	if speed > 0.0 and not _landed:
-		if _attack.lunge_stop > 0.0:
-			# Hướng đã chốt, chỉ quãng lao là theo người chơi: tới sát thì dừng, không vọt qua
-			var ahead := boss.offset_to_target().dot(boss.facing) - _attack.lunge_stop
-			speed = minf(speed, maxf(ahead, 0.0) / delta)
-		boss.move(boss.facing * speed, delta)
-	else:
-		boss.brake(delta)
+	boss.lunge(_attack, frame, _landed, delta)
 
 
 func _begin(attack: AttackData) -> void:

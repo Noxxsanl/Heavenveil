@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_1rvvv"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_wcq8v"]
+
+[sub_resource type="Resource" id="Resource_8yy56"]
+script = ExtResource("1_1rvvv")
+item = &"mat_cuong_hoa_thach_ha"
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_at62x"]
+script = ExtResource("1_1rvvv")
+item = &"con_hoi_xuan_dan"
+chance = 0.25
+
+[sub_resource type="Resource" id="Resource_7omuu"]
+script = ExtResource("1_1rvvv")
+item = &"arm_chap_phap_dau"
+chance = 0.12
+group = &"giap"
+
+[sub_resource type="Resource" id="Resource_5ax0g"]
+script = ExtResource("1_1rvvv")
+item = &"arm_chap_phap_than"
+chance = 0.08
+group = &"giap"
+
+[sub_resource type="Resource" id="Resource_sybii"]
+script = ExtResource("1_1rvvv")
+item = &"arm_chap_phap_tay"
+chance = 0.12
+group = &"giap"
+
+[sub_resource type="Resource" id="Resource_cx4pm"]
+script = ExtResource("1_1rvvv")
+item = &"arm_chap_phap_chan"
+chance = 0.12
+group = &"giap"
+
+[resource]
+script = ExtResource("2_wcq8v")
+id = &"loot_linh_chap_phap_tinh_anh"
+entries = Array[ExtResource("1_1rvvv")]([SubResource("Resource_8yy56"), SubResource("Resource_at62x"), SubResource("Resource_7omuu"), SubResource("Resource_5ax0g"), SubResource("Resource_sybii"), SubResource("Resource_cx4pm")])

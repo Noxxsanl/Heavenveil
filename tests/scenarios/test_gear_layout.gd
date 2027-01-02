@@ -132,7 +132,8 @@ func _measure_rest_menus() -> void:
 ## Lò Rèn, Đan Phòng, cửa hàng, hồ lô, Vạn Thú Lục: đứng vào từng dòng, rồi sang cột phải.
 func _measure_crafting() -> void:
 	GameState.set_flag(&"f_hd_thiet_ty")
-	for id: StringName in [&"enm_thuy_tac", &"enm_linh_chap_phap", &"enm_thuy_tac_tinh_anh", &"boss_ha_ba"]:
+	# Mọi trang Vạn Thú Lục mở đủ ba mốc: trang chưa mở chỉ có "???" nên không đo được gì
+	for id: StringName in Database.ids("enm_") + Database.ids("boss_"):
 		GameState.add_kills(id, 1000)
 	GameState.give_item(&"wpn_song_doan_dao", 1, {"grade": 4, "enhance": 15, "affinity": Database.ids("aff_")[0]})
 	GameState.give_item(&"wpn_truy_hon_thuong", 1, {"grade": 3, "enhance": 12})

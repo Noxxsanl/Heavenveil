@@ -4,7 +4,7 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
 
 ![Góc đầm lau sậy ở cổng M0](docs/anh/ra-chat-m0.png)
 
-**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.2.0`. S3 đến S13 đã code xong, đang chờ bạn và người ngoài chơi thử cho cổng M1, M2 (bằng bản sau S12C). Mở game là tới màn hình chính, chọn:
+**Trạng thái:** Đã qua cổng M0 (25/12/2026), phiên bản `0.2.0`. S3 đến S14 đã code xong, đang chờ bạn và người ngoài chơi thử cho cổng M1, M2 (bằng bản sau S12C). Mở game là tới màn hình chính, chọn:
 
 - **Chơi mới:** chọn một trong ba ô lưu, xem phim mở đầu, tạo nhân vật (xuất thân, tín vật, bộ màu, tên, độ khó), thoát Trảm Tiên Đài, gặp Đao Phủ, thắp ngôi sao đầu tiên ở Phù Quan Trạch, rồi lên đò sang khu Gò Hoang (bản đồ thử). Ở đó có:
   - ba nhiệm vụ mẫu, hội thoại có lựa chọn đổi Đạo Tâm, rương, lối tắt, truyền tống giữa các Linh Đài;
@@ -13,9 +13,9 @@ Action RPG 2.5D pixel kiểu HD-2D về tu tiên cổ trang, với cách build n
   - biển chỉ đường sang trận Hà Bá.
 - **Khối xám Hồi 1:** sáu khu của Demo, đúng cỡ nhưng chưa có hình và lời thoại; vào từ biển cạnh bến đò ở Phù Quan Trạch, chỉ có trong bản debug ([docs/dac-ta/khu-hoi-1.md](docs/dac-ta/khu-hoi-1.md)).
 - **Tiếp tục, Tải:** game tự lưu khi nghỉ, sang khu, chết, xong nhiệm vụ và khi rời game; không có nút lưu tay.
-- **Thí Luyện, Đánh Hà Bá:** hai bài của cổng M1, dùng nhân vật mặc định, không lưu.
+- **Thí Luyện, Đánh Hà Bá:** hai bài của cổng M1, dùng nhân vật mặc định, không lưu. Từ S14, Thí Luyện gặp đủ sáu loài và sáu tinh anh của Hồi 1.
 
-Tiếp theo: 3–5 người chơi thử theo [docs/playtest.md](docs/playtest.md), chỉnh số theo kết quả, quyết định cổng M1 và M2, rồi mới làm S14.
+Tiếp theo: 3–5 người chơi thử theo [docs/playtest.md](docs/playtest.md), chỉnh số theo kết quả, quyết định cổng M1 và M2, rồi mới làm S15.
 
 ## Bắt đầu
 

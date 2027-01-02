@@ -240,10 +240,10 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `hitstop` | Cả hai | Giây |
 | `shake` | Cả hai | Mức rung 0–1 |
 | `knockback` | Cả hai | Quãng đẩy lùi mục tiêu (m) |
-| `hit_range`, `hit_arc` | Cả hai | Bán kính (m) và góc quét (độ) của vùng chém hình quạt: nhiều nhất 175, hoặc 360 là cả vòng tròn. `hit_range` bằng 0 thì dùng hình đặt sẵn trong scene. Với tia nước, `hit_arc` là góc tia quét qua |
+| `hit_range`, `hit_arc` | Cả hai | Bán kính (m) và góc quét (độ) của vùng chém hình quạt: nhiều nhất 175, hoặc 360 là cả vòng tròn. Từ 180 tới dưới 360 thì thành hình tròn cắt phẳng phía sau lưng, vì vùng chém phải là hình lồi (Quất Đuôi của Thủy Mãng, 220). `hit_range` bằng 0 thì dùng hình đặt sẵn trong scene. Với tia nước, `hit_arc` là góc tia quét qua |
 | `hit_step_f` | Cả hai | Chiêu kéo dài, trúng nhiều nhát: cứ chừng này khung một nhát. 0 là cả đòn chỉ trúng một nhát |
 | `lunge` | Cả hai | Bước tiến khi ra đòn (m) |
-| `lunge_stop` | Boss | Đang lao tới thì dừng khi người chơi còn ở trước mặt chừng này (m, giữa hai tâm), để đánh gần không vọt qua. 0 là luôn đi hết `lunge` |
+| `lunge_stop` | Quái, boss | Đang lao tới thì dừng khi người chơi còn ở trước mặt chừng này (m, giữa hai tâm), để đánh gần không vọt qua. 0 là luôn đi hết `lunge` |
 | `pull_speed` | Boss | Hút người chơi lại gần với tốc độ này trong lúc báo đòn (m/giây) |
 | `red` | Quái | `TRUE` là đòn chớp đỏ |
 | `flash_before_f` | Quái | Chớp báo trước khung hiệu lực bao nhiêu khung |
@@ -251,11 +251,11 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `range_min`, `range_max` | Quái | Khoảng cách dùng chiêu (m) |
 | `weight`, `cooldown` | Quái | Trọng số khi bốc chiêu; hồi chiêu (giây) |
 | `phase` | Boss | Phase dùng được, ví dụ `1;2`; trống là phase nào cũng dùng |
-| `chain_next` | Boss | ID đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo để `weight` bằng 0 cho khỏi bị bốc riêng |
+| `chain_next` | Quái, boss | ID đòn ra tiếp ngay khi hết khung hiệu lực, thành một chuỗi; phần hồi tính ở đòn cuối. Đòn nối theo để `weight` bằng 0 cho khỏi bị bốc riêng |
 | `projectile` | Cả hai | Đường dẫn scene đạn, nếu có. Đòn có đạn thì `hit_range` bằng 0 |
 | `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn, hoặc con sóng của boss (m/giây); bay hết quãng này thì mất (m) |
 | `pierce` | Cả hai | `TRUE` là đạn xuyên qua người, mỗi kẻ trúng một lần; chỉ dừng khi chạm vách hoặc hết quãng |
-| `projectile_count`, `projectile_spread` | Người chơi | Số viên mỗi lần bắn; góc xòe từ viên ngoài cùng bên này sang bên kia (độ) |
+| `projectile_count`, `projectile_spread` | Cả hai (quái từ S14) | Số viên mỗi lần bắn; góc xòe từ viên ngoài cùng bên này sang bên kia (độ) |
 | `element` | Cả hai | Hệ riêng của đòn (S13). Trống: đòn của người chơi theo Phú Linh của vũ khí hoặc hệ của phép, đòn của kẻ địch là vật lý |
 | `status` | Cả hai | ID hiệu ứng mà đòn dồn thanh tích, dù đòn mang hệ gì. Trống là hiệu ứng của hệ đó (S13) |
 | `status_mult` | Cả hai | Điểm tích của đòn nhân chừng này; trống là 1 (S13) |
@@ -615,6 +615,7 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `poise_decay_delay` | 2.0 | Không bị đánh trong khoảng này thì Thế bắt đầu giảm |
 | `poise_decay_rate` | 0.15 | Phần Thế tối đa giảm mỗi giây |
 | `stagger_time_boss`, `stagger_time_elite` | 3.0, 2.5 | Thời gian choáng khi Phá Thế |
+| `ma_thu_heal` | 0.06 | Ma thú đánh trúng người chơi thì hồi chừng này phần Khí Huyết tối đa của nó (thiết kế; con số là đề xuất S14) |
 | `poise_growth` | 1.15 | Thế tối đa của boss nhân thêm sau mỗi lần choáng |
 | `execution_range` | 2.0 | Tầm Đoạt Mệnh (m) |
 | `execution_gap` | 1.1 | Đoạt Mệnh bước tới cách địch chừng này (m, giữa hai tâm) |

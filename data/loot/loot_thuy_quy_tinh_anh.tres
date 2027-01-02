@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LootTableData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/loot_entry.gd" id="1_obd1l"]
+[ext_resource type="Script" path="res://data/classes/loot_table_data.gd" id="2_nwo2c"]
+
+[sub_resource type="Resource" id="Resource_1vife"]
+script = ExtResource("1_obd1l")
+item = &"mat_yeu_dan_ha"
+chance = 0.5
+
+[sub_resource type="Resource" id="Resource_aabb7"]
+script = ExtResource("1_obd1l")
+item = &"mat_cuong_hoa_thach_ha"
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_cujxi"]
+script = ExtResource("1_obd1l")
+item = &"bok_nhien_huyet"
+
+[resource]
+script = ExtResource("2_nwo2c")
+id = &"loot_thuy_quy_tinh_anh"
+entries = Array[ExtResource("1_obd1l")]([SubResource("Resource_1vife"), SubResource("Resource_aabb7"), SubResource("Resource_cujxi")])

@@ -58,7 +58,7 @@
 - **Viền ngoài** 1 px do hậu kỳ vẽ ở chỗ chênh độ sâu. Vật không muốn viền (lá mỏng, hạt) thì đặt `outline = false` hoặc dùng vật liệu có `ROUGHNESS` dưới 0,5.
 - Mỗi nhân vật khoảng 8–10 màu vật liệu. Vùng đổi màu được (tóc, da, áo) là vật liệu riêng ([dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 2).
 - **Kẻ địch nhận ra bằng dáng trước, màu sau:** hai loại quái cùng Hồi không trùng dáng. Quái đánh xa có điểm nhấn dễ thấy từ xa (mũ, cung).
-- Quái tinh anh: cùng mô hình, đổi màu vật liệu (thiết kế ghi đổi màu bằng shader) qua `HumanModel.materials`: tên vật liệu gốc (`robe`, `robe_dark`, `rope`, `skin`, `pants`, `hair`, `straw`) → vật liệu thay cho nó.
+- Quái tinh anh: cùng mô hình, to hơn 14–22%, đổi màu (thiết kế ghi đổi màu bằng shader), thêm một món đọc được từ xa: sừng, gai, cờ, cây sáo. Đổi màu bằng `ActorModel.tints`: tên vật liệu gốc → màu (S14). Thủy tặc tinh anh của S4 vẫn dùng `materials`: tên → vật liệu thay hẳn.
 
 **Người chơi** (S12A, QĐ-049): mỗi xuất thân một vẻ ngoài, bản nam và bản nữ; bảng tả từng người ở [dac-ta/nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 2.
 
@@ -102,6 +102,28 @@
 | Da | (0,76; 0,54; 0,41) | (0,70; 0,47; 0,35) | Viền giáp, đai | (0,76; 0,58; 0,33) |
 | Quần | (0,24; 0,35; 0,37) | (0,27; 0,27; 0,33) | Quần; giày | (0,20; 0,21; 0,25); (0,20; 0,16; 0,17) |
 
+**Bốn loài của S14** (đề xuất 02/01/2027). Ảnh so cả sáu loài và sáu tinh anh: [ke-dich-hoi-1.png](anh/ke-dich-hoi-1.png), vẽ bằng bộ xử lý nên màu và viền chỉ gần giống trong game.
+
+- **Lau Lang:** sói gầy, bờm và lưng cắm cọng lau khô, mõm dài, mắt hổ phách. Nhìn từ xa thấy lưng tua tủa và đuôi rậm trước.
+- **Độc Thiềm:** cóc bè, to ngang, họng phồng lên trước khi phun, lưng đầy nốt sần, vài nốt phát sáng xanh vàng. Đi bằng cách nhảy.
+- **Thủy Mãng:** cổ ngóc lên, thân dài uốn theo quãng đã trườn, vây đỏ gạch dọc cổ. Nhìn từ xa thấy cái thân dài trước.
+- **Thủy quỷ:** dáng người còng, tay dài thõng trước gối, tóc đen che mặt, áo rách màu rêu nhạt, rong bám vai. Đi như trôi, hơi dập dềnh.
+
+| Loài | Màu chính | Tinh anh đổi thành | Món thêm |
+|---|---|---|---|
+| Lau Lang | Lông (0,50; 0,44; 0,33), bờm (0,27; 0,24; 0,21), cọng lau (0,80; 0,68; 0,38) | Lông bạc (0,66; 0,68; 0,70), bờm (0,30; 0,33; 0,40), mắt đỏ cam | Ba gai xương trên lưng, to ×1,18 |
+| Độc Thiềm | Da (0,35; 0,40; 0,22), bụng (0,76; 0,70; 0,46), nốt (0,62; 0,36; 0,50) | Da tím (0,33; 0,20; 0,36), nốt vàng (0,72; 0,50; 0,18) | Sừng và gai, ×1,22 |
+| Thủy Mãng | Vảy (0,16; 0,34; 0,37), bụng (0,72; 0,74; 0,58), vây (0,72; 0,36; 0,25) | Vảy đen (0,13; 0,13; 0,17), vây vàng (0,86; 0,63; 0,20) | Một sừng, ×1,2 |
+| Thủy quỷ | Áo (0,50; 0,60; 0,57), da (0,55; 0,70; 0,62), tóc (0,07; 0,10; 0,11) | Áo đỏ sẫm (0,50; 0,13; 0,16), da nhợt (0,72; 0,78; 0,76) | Cây sáo xương trong tay, ×1,14 |
+| Lính Chấp Pháp | Bảng trên | Áo xanh đậm (0,13; 0,15; 0,34), giáp vàng (0,76; 0,60; 0,28), chòm lông đỏ | Lá cờ lệnh đỏ sau lưng, ×1,15 |
+
+- Mô hình dựng bằng `tools/art/build_beasts.gd`, động tác bằng `tools/art/build_beast_moves.gd`; chạy lại thì ghi đè, nên sửa tay trong editor rồi thì đừng chạy nữa. Màu tinh anh sửa trong scene tinh anh.
+- **Soát dáng không cần mở game:** `tools/art/pose_sheet.gd` vẽ dáng ra PNG bằng bộ xử lý. Mỗi ô ghi scene, dáng (`idle`, `walk`, `run` hoặc tên động tác), khung, góc nhìn:
+
+```text
+<godot> --headless --path . --script tools/art/pose_sheet.gd -- --out=dang.png --columns=3 "res://actors/enemies/lau_lang/lau_lang.tscn|run|40"
+```
+
 **Boss Hà Bá** (S5-08, đề xuất 26/12/2026), mô hình riêng `actors/enemies/ha_ba/ha_ba_model.tscn` (`HaBaModel`):
 
 - **Dáng:** thân người lưng gù, đầu cá sấu hàm mở được, hai râu dài, vây lưng, tay có vuốt, từ hông trở xuống là đuôi rắn bảy khúc. Cao khoảng 2,6 m, gấp rưỡi người chơi. Nhìn từ xa thấy đuôi và hàm trước.
@@ -129,6 +151,8 @@
 | `attack1`, `attack2`, `attack3`, `charge`, `charge_attack`, `counter_attack`, `execution`, `dodge`, `dodge_back`, `hurt`, `dead` | AnimationPlayer khóa góc khớp trong Godot (QĐ-026); thư viện `actors/player/player_animations.tres` | Bản tạm của S3-09 và S4, đủ để thử nhịp. Thời lượng theo bảng thông số đòn. `charge` chỉ khóa nửa người trên nên chân vẫn bước |
 | Kẻ địch: `hurt`, `stagger`, `executed`, `dead` | Như trên; thư viện chung `actors/enemies/enemy_animations.tres` | `executed` khớp từng khung với `execution` của người chơi |
 | Kẻ địch: `slash`, `stab` của Thủy tặc; `shoot`, `kick` của Lính Chấp Pháp | Như trên; mỗi loài một thư viện trong thư mục của nó | Tư thế chuẩn bị giữ tới lúc chớp báo rồi mới ra đòn |
+| Lau Lang, Độc Thiềm, Thủy Mãng: `idle`, `run` | Code trong `BeastModel`, `SerpentModel`: bàn chân khóa vào mặt đất rồi tính ngược góc khớp; thân rắn đi đúng vệt của đốt trước | S14. Bàn chân chạm đất dời 0 mm ở mọi tốc độ, cả lúc rẽ, lùi, bị đẩy; thân rắn lệch ngang 9–13% quãng trườn (`test_beasts`) |
+| Lau Lang, Độc Thiềm, Thủy Mãng: các đòn, `hurt`, `stagger`, `executed`, `dead` | AnimationPlayer khóa góc khớp; mỗi loài một thư viện riêng | S14. Bản tạm. Thủy quỷ dùng thư viện chung cho bốn động tác sau |
 | `drink`, `nhat_thiem`, `cast`, `rest` | Như trên, trong thư viện của người chơi | S5. Bí Kỹ mỗi chiêu một animation, tên theo Bí Kỹ. `drink` chỉ khóa nửa người trên nên vẫn bước được |
 | Hà Bá: `quat_duoi`, `vo`, `phun`, `lan`, `song`, `quat_duoi_nhanh`, `vo_nhanh`, `xoay`, `roar`, `stagger`, `executed`, `dead` | Như trên; thư viện `actors/enemies/ha_ba/ha_ba_animations.tres`, không dùng thư viện chung vì khác khớp | Bản tạm của S5. Hai cái có đuôi `_nhanh` là của combo |
 

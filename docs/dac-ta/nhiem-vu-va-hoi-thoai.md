@@ -225,7 +225,7 @@ Lính đã bị hạ từ trước thì đứng dậy lại lúc Lão Ngư giao 
 | Bước | Mục tiêu | Loại |
 |---|---|---|
 | `s1` | Tìm nơi phát ra tiếng sáo | `reach` `area_test_bai_lau` |
-| `s2` | Hạ thủy quỷ | `kill` `enm_thuy_quy` ×1 |
+| `s2` | Hạ thủy quỷ | `kill` `enm_thuy_quy_tinh_anh` ×1 |
 | `s3` | Quyết định số phận hồn cô gái | `choice` `tieng_sao_` → nhánh `s4` |
 | `s4` | Kể lại với dân chài (`npc_dan_chai`) | `talk` |
 
@@ -236,7 +236,7 @@ Lính đã bị hạ từ trước thì đứng dậy lại lúc Lão Ngư giao 
 
 Phần thưởng chung khi xong: 300 Linh Thạch.
 
-Thủy quỷ thật làm ở Giai đoạn 3. Bản tạm `enm_thuy_quy` dùng lại scene và đòn của Thủy tặc, đổi màu, vai tinh anh theo [ke-dich-va-boss.md](ke-dich-va-boss.md), mục 4: Khí Huyết 1.125, sức công 130, Thế 120, phòng ngự 40, bảng rơi `loot_thuy_quy`. Nó chỉ có mặt ở bước `s2`, hạ rồi thì không trở lại; hồn cô gái hiện lên ở bước `s3`.
+Con phải hạ là **Thủy quỷ thổi sáo** `enm_thuy_quy_tinh_anh` (S14), có mô hình và đòn riêng; bảng số ở [ke-dich-va-boss.md](ke-dich-va-boss.md), mục 4. Cuốn Nhiên Huyết nằm trong bảng rơi của nó, không còn ở Thủy quỷ thường. Nó chỉ có mặt ở bước `s2`, hạ rồi thì không trở lại; hồn cô gái hiện lên ở bước `s3`.
 
 **`qst_hd_thiet_ty` — Bàn Tay Sắt** (chiêu mộ huynh đệ Thiết Tý)
 

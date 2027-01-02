@@ -300,7 +300,7 @@ func _check_bestiary() -> void:
 	await _pad(JOY_BUTTON_A)
 	var book := _pause.get_node("%BestiaryMenu") as BestiaryMenu
 	var rows := book.get_node("%Rows")
-	check(book.visible and rows.get_child_count() == 7, "bảy loài có trang: %d" % rows.get_child_count())
+	check(book.visible and rows.get_child_count() == 15, "mười lăm loài có trang: %d" % rows.get_child_count())
 	var pages: Dictionary[String, String] = {}
 	for row: ItemRow in rows.get_children():
 		row.grab_focus()

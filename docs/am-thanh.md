@@ -131,6 +131,8 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 |---|---|---|---|---|
 | `sfx_kiem_vung` | Vung kiếm, đòn 1–2 | S3 | 3 | Tạm (25/12/2026) |
 | `sfx_kiem_vung_nang` | Đòn 3, xả tụ lực | S3 | 2 | Tạm (25/12/2026) |
+| `sfx_dai_dao_vung` | Vung đại đao, kể cả Bá Đao Trảm, Quyển Lãng Đao | S14 | 3 | Tạm (02/01/2027) |
+| `sfx_con_vung` | Vung côn, kể cả Lạc Nham Côn, Bát Phương Côn: hai tiếng vù sát nhau | S14 | 3 | Tạm (02/01/2027) |
 | `sfx_tu_luc`, `sfx_tu_luc_day` | Đang tụ lực (lặp); tiếng "ting" khi đầy | S3 | 1 + 1 | Tạm (25/12/2026) |
 | `sfx_ne` | Lướt né: gió, vạt áo | S3 | 2 | Tạm (25/12/2026) |
 | `sfx_buoc_chan_bun` | Bước chân trên bùn đất | S3 | 4 | Tạm (25/12/2026) |
@@ -150,6 +152,10 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_dich_vung` | Thủy tặc chém ngang, lao tới đâm | S4 | 2 | Tạm (26/12/2026) |
 | `sfx_ten_ban`, `sfx_ten_cam` | Lính Chấp Pháp bắn tên; tên cắm vào đất, vách | S4 | 2 + 1 | Tạm (26/12/2026) |
 | `sfx_cu_da` | Lính Chấp Pháp tung cú đá | S4 | 1 | Tạm (26/12/2026) |
+| `sfx_lau_lang_gam_gu`, `sfx_lau_lang_can`, `sfx_lau_lang_vo`, `sfx_lau_lang_chet` | Lau Lang: gầm gừ khi thấy người, cắn, vồ, chết | S14 | 2 + 1 + 1 + 2 | Tạm (02/01/2027) |
+| `sfx_doc_thiem_keu`, `_phong`, `_phun`, `_luoi`, `_nhay`, `_no`, `_chet`; `sfx_noc_doc_no` | Độc Thiềm: kêu, phồng họng, phun, quất lưỡi, nhảy, nổ độc, chết; nọc vỡ | S14 | `_keu` 2, `_nhay` 3, còn lại 1 | Tạm (02/01/2027) |
+| `sfx_thuy_mang_khe`, `_truon`, `_mo`, `_quat`, `_phun`, `_chet`; `sfx_han_thuy_no` | Thủy Mãng: khè, trườn, mổ, quất đuôi, phun, chết; hàn thủy vỡ | S14 | `_khe` 2, còn lại 1 | Tạm (02/01/2027) |
+| `sfx_thuy_quy_ren`, `_thet`, `_cao`, `_nhao`, `_sao`, `_chet` | Thủy quỷ: rên, thét khi thấy người, cào, nhào, tiếng sáo, chết | S14 | `_ren`, `_cao` 2, còn lại 1 | Tạm (02/01/2027) |
 | `sfx_dich_chet` | Địch ngã xuống bùn, nước | S4 | 2 | Tạm (26/12/2026) |
 | `sfx_ha_ba_gam` | Hà Bá gầm: mở trận và đổi phase (S5-09) | S5 | 2 | Tạm (26/12/2026) |
 | `sfx_ha_ba_dap` | Vồ, quật, trồi lên, đập xuống nước | S5 | 2 | Tạm (26/12/2026) |
@@ -248,6 +254,16 @@ Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 
 - **Dựng lại nhạc, âm nền** (cần `ffmpeg` trong PATH để nén OGG): `<godot> --headless --path . --script tools/audio/build_music.gd -- mus_boss_ha_ba`, bỏ tên thì dựng hết, rồi `--import`. Bản mới thêm phải đặt `loop=true` trong file `.import` của nó rồi nhập lại, trừ hai đoạn `mus_sting_*`.
 - Thêm file nào là ghi ngay vào [CREDITS.md](../CREDITS.md): tên file, tác giả, link, giấy phép, ngày thêm.
 - Lưu bản sao giấy phép trong `audio/licenses/` (file `.txt`, Godot không nhập).
+
+**Ba tiếng vung phải phân biệt được khi nhắm mắt** (S14-08). Đo trên file `.wav`, chưa thay cho tai nghe:
+
+| | Kiếm | Kiếm, đòn nặng | Côn | Đại đao |
+|---|---|---|---|---|
+| Trọng tâm phổ (kHz) | 5,0 | 2,8 | 2,0 | 1,5 |
+| Dài (giây) | 0,13 | 0,22 | 0,24 | 0,30 |
+| Nhịp | Một tiếng gọn | Một tiếng | Hai tiếng vù | Một tiếng trầm, kéo dài |
+
+Ngục Tốt và Đao Phủ vẫn dùng tiếng vung cũ.
 
 ## 14. Kiểm tra âm thanh
 

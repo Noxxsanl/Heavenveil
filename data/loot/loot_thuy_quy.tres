@@ -6,18 +6,14 @@
 [sub_resource type="Resource" id="Resource_e7np6"]
 script = ExtResource("1_e7np6")
 item = &"mat_yeu_dan_ha"
-chance = 0.5
+chance = 0.2
 
 [sub_resource type="Resource" id="Resource_r4ltb"]
 script = ExtResource("1_e7np6")
-item = &"mat_cuong_hoa_thach_ha"
-max_count = 2
-
-[sub_resource type="Resource" id="Resource_dr1ma"]
-script = ExtResource("1_e7np6")
-item = &"bok_nhien_huyet"
+item = &"mat_hon_thach_thuy"
+chance = 0.05
 
 [resource]
 script = ExtResource("2_r4ltb")
 id = &"loot_thuy_quy"
-entries = Array[ExtResource("1_e7np6")]([SubResource("Resource_e7np6"), SubResource("Resource_r4ltb"), SubResource("Resource_dr1ma")])
+entries = Array[ExtResource("1_e7np6")]([SubResource("Resource_e7np6"), SubResource("Resource_r4ltb")])

@@ -136,6 +136,8 @@ extends Resource
 @export_group("Kẻ địch")
 ## Quái thường trúng đòn thì khựng chừng này.
 @export var enemy_hitstun: float
+## Ma thú đánh trúng người chơi thì hồi chừng này phần Khí Huyết tối đa của nó.
+@export var ma_thu_heal: float
 ## Góc nhìn, độ.
 @export var enemy_view_angle: float
 ## Cả góc của hình nón trước mặt, độ: người chơi ở trong đó thì quái mới ra đòn.

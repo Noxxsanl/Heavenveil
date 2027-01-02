@@ -18,6 +18,8 @@ var red := false
 var is_counter := false
 ## Đòn này vừa làm đầy thanh Thế của mục tiêu; mục tiêu ghi khi nhận đòn.
 var broke_poise := false
+## Mục tiêu đỡ được: với kẻ đánh thì đòn đã trúng, nhưng không mất máu. Hurtbox ghi khi nhận đòn.
+var parried := false
 ## Quãng đẩy lùi, mét.
 var knockback := 0.0
 ## Hướng đẩy lùi trên mặt đất, độ dài 1.

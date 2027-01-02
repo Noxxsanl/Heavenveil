@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_2bdp2"]
+
+[resource]
+script = ExtResource("1_2bdp2")
+id = &"atk_lau_lang_vo"
+owner = &"enm_lau_lang"
+animation = &"vo"
+startup_f = 42
+active_f = 11
+recovery_f = 50
+motion_value = 1.3
+hit_range = 1.6
+hit_arc = 70.0
+lunge = 3.9
+lunge_stop = 1.1
+knockback = 1.0
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_min = 2.5
+range_max = 5.5
+weight = 2.0
+cooldown = 4.0

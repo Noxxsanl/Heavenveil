@@ -354,7 +354,7 @@ func _start() -> void:
 func _reach_ghost() -> void:
 	QuestManager.start(&"qst_phu_h1_tieng_sao")
 	EventBus.area_entered.emit(&"area_test_bai_lau")
-	EventBus.enemy_killed.emit(&"enm_thuy_quy", &"thuong")
+	EventBus.enemy_killed.emit(&"enm_thuy_quy_tinh_anh", &"tinh_anh")
 
 
 ## Quái đứng gần thì đánh vào giữa câu chuyện.

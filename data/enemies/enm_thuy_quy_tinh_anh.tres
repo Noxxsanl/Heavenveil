@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_oafp8"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_quy_cao.tres" id="2_43bpr"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_quy_nhao.tres" id="3_0dlqf"]
+[ext_resource type="Resource" path="res://data/attacks/atk_thuy_quy_sao.tres" id="4_6swwb"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_thuy_quy_tinh_anh.png" id="5_qps6p"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="6_8j6qt"]
+
+[resource]
+script = ExtResource("6_8j6qt")
+id = &"enm_thuy_quy_tinh_anh"
+name = "Thủy quỷ thổi sáo"
+icon = ExtResource("5_qps6p")
+family = &"ma_thu"
+role = &"tinh_anh"
+weakness = &"tho"
+loot_table = &"loot_thuy_quy_tinh_anh"
+bestiary_text = "Nó thổi sáo gọi người xuống nước, tiếng sáo ấy vốn là của ai khác. Nghe thấy thì đừng đứng gần."
+health = 1200.0
+defense = 30.0
+attack_power = 136.0
+poise = 120.0
+resists = Dictionary[StringName, float]({
+&"thuy": 0.5
+})
+walk_speed = 2.2
+run_speed = 4.4
+detect_range = 9.0
+leash_range = 20.0
+attacks = Array[ExtResource("1_oafp8")]([ExtResource("2_43bpr"), ExtResource("3_0dlqf"), ExtResource("4_6swwb")])

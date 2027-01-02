@@ -86,7 +86,7 @@ Bờ thoải, cỏ, lau, ván quay ngang hay dọc, góc rào đều do công c�
 
 `t` Thủy tặc · `c` Lính Chấp Pháp · `l` Lau Lang · `d` Độc Thiềm · `m` Thủy Mãng · `q` Thủy quỷ · `h` Chiến Hồn · `s` mỏ sắt · `i` linh chi · `u` huyết sâm · `o` đèn lồng · `w` liễu · `b` bụi lau · `v` thuyền
 
-Lau Lang, Độc Thiềm, Thủy Mãng, Chiến Hồn chưa có mô hình: loài gần giống đứng thay. Làm xong loài nào (S14, S18) thì sửa dòng của nó ở `ENEMY_SCENES` trong `tools/level/level_builder.gd` rồi dựng lại; sơ đồ không phải đổi.
+Chỉ còn Chiến Hồn chưa có mô hình: Ngục Tốt đứng thay. Làm xong (S18) thì sửa dòng của nó ở `ENEMY_SCENES` trong `tools/level/level_builder.gd` rồi dựng lại; sơ đồ không phải đổi.
 
 ### 2.4 Các loại vật trong `[places]`
 
@@ -283,7 +283,8 @@ Quái ở xa không chạy AI, nên khu 26 con không nặng hơn Gò Hoang 6 co
 
 | Việc | Sprint |
 |---|---|
-| Mô hình Lau Lang, Độc Thiềm, Thủy Mãng; đổi `ENEMY_SCENES` | S14 |
+| Mô hình Lau Lang, Độc Thiềm, Thủy Mãng; đổi `ENEMY_SCENES` | Xong ở S14 |
+| Đặt tinh anh của Hồi 1 vào sơ đồ (mới chỉ có trong Thí Luyện) | S16 |
 | Dựng đẹp Trảm Tiên Đài, Phù Quan Trạch; cách làm mờ công trình che người chơi | S15 |
 | Thoại, nhiệm vụ, NPC thật thay `nguoi`; đò Phù Quan Trạch sang Ngoại Trạch; Đạp Thủy qua lạch `-` | S16 |
 | Hà Bá bản cuối, Thiên Kiếp, hai Thú vương | S17 |

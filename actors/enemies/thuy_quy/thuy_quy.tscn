@@ -1,68 +1,40 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac.tscn" id="1_thuy_tac"]
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_base.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://data/enemies/enm_thuy_quy.tres" id="2_data"]
-[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="Script" path="res://actors/enemies/thuy_quy/ghoul_model.gd" id="3_model"]
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_quy/thuy_quy_ve_ngoai.tscn" id="4_outfit"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/enemy_animations.tres" id="5_common"]
+[ext_resource type="AnimationLibrary" path="res://actors/enemies/thuy_quy/thuy_quy_animations.tres" id="6_anims"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_thuy_quy_ren.tres" id="7_voice"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_buoc_chan_nuoc.tres" id="8_step"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vest"]
-resource_name = "ghoul_vest"
-render_priority = 0
-shader = ExtResource("3_toon")
-shader_parameter/albedo = Color(0.16, 0.33, 0.34, 1)
-shader_parameter/band_high = 0.45
-shader_parameter/rim_strength = 0.6
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dark"]
-resource_name = "ghoul_dark"
-render_priority = 0
-shader = ExtResource("3_toon")
-shader_parameter/albedo = Color(0.09, 0.15, 0.17, 1)
-shader_parameter/band_high = 0.45
-shader_parameter/rim_strength = 0.6
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sash"]
-resource_name = "ghoul_sash"
-render_priority = 0
-shader = ExtResource("3_toon")
-shader_parameter/albedo = Color(0.44, 0.52, 0.28, 1)
-shader_parameter/band_high = 0.45
-shader_parameter/rim_strength = 0.6
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_skin"]
-resource_name = "ghoul_skin"
-render_priority = 0
-shader = ExtResource("3_toon")
-shader_parameter/albedo = Color(0.46, 0.62, 0.5, 1)
-shader_parameter/band_high = 0.45
-shader_parameter/rim_strength = 0.6
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pants"]
-resource_name = "ghoul_pants"
-render_priority = 0
-shader = ExtResource("3_toon")
-shader_parameter/albedo = Color(0.13, 0.24, 0.27, 1)
-shader_parameter/band_high = 0.45
-shader_parameter/rim_strength = 0.6
-
-[node name="ThuyQuy" instance=ExtResource("1_thuy_tac")]
+[node name="ThuyQuy" instance=ExtResource("1_base")]
 data = ExtResource("2_data")
+flash_points = Dictionary[StringName, NodePath]({
+&"atk_thuy_quy_cao": NodePath("Model/Hips/Spine/ShoulderR/ElbowR/WristR"),
+&"atk_thuy_quy_nhao": NodePath("Model/Hips/Spine/Neck/Head"),
+&"atk_thuy_quy_sao": NodePath("Model/Hips/Spine/Neck/Head")
+})
+step_stream = ExtResource("8_step")
 
 [node name="Model" parent="."]
-transform = Transform3D(1.18, 0, 0, 0, 1.13, 0, 0, 0, 1.18, 0, 0, 0)
-materials = Dictionary[StringName, Material]({
-&"hair": SubResource("ShaderMaterial_dark"),
-&"pants": SubResource("ShaderMaterial_pants"),
-&"robe": SubResource("ShaderMaterial_vest"),
-&"robe_dark": SubResource("ShaderMaterial_dark"),
-&"rope": SubResource("ShaderMaterial_sash"),
-&"sash": SubResource("ShaderMaterial_sash"),
-&"skin": SubResource("ShaderMaterial_skin"),
-&"skin_tan": SubResource("ShaderMaterial_skin"),
-&"vest_dark": SubResource("ShaderMaterial_dark")
-})
+script = ExtResource("3_model")
+outfit = ExtResource("4_outfit")
+run_speed = 4.4
+arm_swing_deg = 9.0
+elbow_bend_deg = 18.0
+lean_deg = 12.0
+run_crouch = 0.1
+foot_lift = 0.16
+idle_look_deg = 16.0
 
-[node name="EnemyBars" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+[node name="Hurtbox" parent="."]
+surface = &"nuoc"
 
-[node name="DamageNumbers" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+[node name="ActionPlayer" parent="."]
+libraries/ = ExtResource("5_common")
+libraries/thuy_quy = ExtResource("6_anims")
+
+[node name="VoiceSound" parent="."]
+stream = ExtResource("7_voice")

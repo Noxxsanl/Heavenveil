@@ -339,8 +339,14 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Dòng: quái, yêu thú, ma thú, dị thú | `family` = `quai`, `yeu_thu`, `ma_thu`, `di_thu` |
 | Vai: thường, tinh anh, thú vương, boss | `role` = `thuong`, `tinh_anh`, `thu_vuong`, `boss` |
 | Kẻ địch thường | ID `enm_<tên>`, ví dụ `enm_thuy_tac` |
-| Thủy tặc (cướp sông, cận chiến); bản tinh anh | `enm_thuy_tac`, scene `thuy_tac.tscn`; `enm_thuy_tac_tinh_anh`, scene `thuy_tac_tinh_anh.tscn` |
+| Thủy tặc (cướp sông, cận chiến); bản tinh anh | `enm_thuy_tac`, scene `thuy_tac.tscn`; `enm_thuy_tac_tinh_anh`, scene `thuy_tac_tinh_anh.tscn`, chiêu Liên Hoàn Đao `atk_thuy_tac_lien_hoan` |
 | Lính Chấp Pháp (quân của Thiên Đạo, bắn tên) | `enm_linh_chap_phap`; scene `linh_chap_phap.tscn` |
+| Chấp Pháp Sứ (lính Chấp Pháp tinh anh, S14) | `enm_linh_chap_phap_tinh_anh`; chiêu Tam Liên Tiễn `atk_chap_phap_tam_tien` |
+| Lau Lang (sói bãi lau, yêu thú); Lau Lang đầu đàn | `enm_lau_lang`, `enm_lau_lang_tinh_anh`; chiêu Liên Vồ `atk_lau_lang_lien_vo` |
+| Độc Thiềm (cóc độc, yêu thú); Lão Độc Thiềm | `enm_doc_thiem`, `enm_doc_thiem_tinh_anh`; Phun Nọc `atk_doc_thiem_phun`, Nổ Độc `atk_doc_thiem_no_doc` |
+| Thủy Mãng (trăn nước, yêu thú); Thủy Mãng vảy đen | `enm_thuy_mang`, `enm_thuy_mang_tinh_anh`; Phun Hàn Thủy `atk_thuy_mang_han_thuy` |
+| Thủy quỷ (người chết đuối, ma thú); Thủy quỷ thổi sáo | `enm_thuy_quy`, `enm_thuy_quy_tinh_anh`; Tiếng Sáo Gọi Hồn `atk_thuy_quy_sao` |
+| Ma thú đánh trúng thì hồi máu | `ma_thu_heal` |
 | Boss | ID `boss_<tên>`; `BossBase` |
 | Ngục Tốt (lính canh thiên lao, cận chiến) | `enm_nguc_tot`; scene `nguc_tot.tscn` |
 | Đao Phủ Thiên Lao (boss Mở đầu, thua thì truyện vẫn đi tiếp) | `boss_dao_phu`; scene `dao_phu.tscn`; chiêu `atk_dao_phu_<tên>` |

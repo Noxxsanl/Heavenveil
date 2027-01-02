@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_83i4y"]
+[ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_ban.tres" id="2_054au"]
+[ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_da.tres" id="3_q1sah"]
+[ext_resource type="Resource" path="res://data/attacks/atk_chap_phap_tam_tien.tres" id="4_cv018"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_linh_chap_phap_tinh_anh.png" id="5_jc5vh"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="6_aw1v8"]
+
+[resource]
+script = ExtResource("6_aw1v8")
+id = &"enm_linh_chap_phap_tinh_anh"
+name = "Chấp Pháp Sứ"
+icon = ExtResource("5_jc5vh")
+family = &"quai"
+role = &"tinh_anh"
+loot_table = &"loot_linh_chap_phap_tinh_anh"
+bestiary_text = "Áo xanh viền vàng, ống tên đầy, ba mũi một lần. Hắn không đọc cáo trạng nữa; đọc mãi cũng chừng ấy tội."
+health = 750.0
+defense = 25.0
+attack_power = 117.0
+poise = 60.0
+walk_speed = 2.5
+run_speed = 4.0
+detect_range = 12.0
+leash_range = 20.0
+keep_min = 7.0
+keep_max = 10.0
+retreat_range = 4.0
+retreat_speed = 3.0
+retreat_time = 1.2
+retreat_limit = 2
+attacks = Array[ExtResource("1_83i4y")]([ExtResource("2_054au"), ExtResource("3_q1sah"), ExtResource("4_cv018")])

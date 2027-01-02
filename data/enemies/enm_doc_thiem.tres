@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_64dlf"]
+[ext_resource type="Resource" path="res://data/attacks/atk_doc_thiem_phun.tres" id="2_ybrjl"]
+[ext_resource type="Resource" path="res://data/attacks/atk_doc_thiem_luoi.tres" id="3_xayef"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_doc_thiem.png" id="4_epcwy"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="5_q2j7q"]
+
+[resource]
+script = ExtResource("5_q2j7q")
+id = &"enm_doc_thiem"
+name = "Độc Thiềm"
+icon = ExtResource("4_epcwy")
+family = &"yeu_thu"
+weakness = &"kim"
+loot_table = &"loot_doc_thiem"
+bestiary_text = "Họng phồng lên là sắp phun. Thầy lang Thảo Thị mua nọc của nó theo lạng, rồi bán thuốc giải cho chính người đi bắt."
+health = 420.0
+defense = 30.0
+attack_power = 90.0
+resists = Dictionary[StringName, float]({
+&"moc": 0.5
+})
+walk_speed = 1.6
+run_speed = 3.0
+detect_range = 10.0
+leash_range = 18.0
+keep_min = 5.0
+keep_max = 8.0
+retreat_range = 3.0
+retreat_speed = 3.2
+retreat_time = 1.0
+retreat_limit = 1
+attacks = Array[ExtResource("1_64dlf")]([ExtResource("2_ybrjl"), ExtResource("3_xayef")])

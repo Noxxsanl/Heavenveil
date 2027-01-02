@@ -66,3 +66,19 @@ atk_dao_phu_quet_nguoc,boss_dao_phu,dao_phu/quet_nguoc,32,8,56,,,1,,,,,,0.08,0.4
 atk_dao_phu_bo,boss_dao_phu,dao_phu/bo,50,8,84,,,1.15,,,,,,0.1,0.55,1.5,3.8,50,,1.6,1.8,,,15,12,,4.4,3,3,,,,,,,,,,,,"Bổ Đầu: đao cắm xuống đất, hở lâu"
 atk_dao_phu_xoay,boss_dao_phu,dao_phu/xoay,76,16,66,,,1.3,,,,,,0.1,0.6,2.5,3.6,360,,,,,TRUE,24,9,,4.5,2,9,,,,,,,,,,,,"Xoay Đao, quanh người"
 atk_dao_phu_nhay,boss_dao_phu,dao_phu/nhay,64,8,60,,,1.1,,,,,,0.1,0.6,2,2.4,360,,,,,,15,20,4.5,30,4,5,,,,,,,,,,,,Nhảy Chém: rơi xuống chỗ người chơi
+atk_lau_lang_can,enm_lau_lang,can,28,5,34,,,0.9,,,,,,0.06,0.35,0.3,1.9,80,,0.7,,,,15,9,,2.0,3,1.3,,,,,,,,,,,,Cắn. Mọi đòn từ dòng này xuống là đề xuất (S14)
+atk_lau_lang_vo,enm_lau_lang,vo,42,11,50,,,1.3,,,,,,0.06,0.35,1,1.6,70,,3.9,1.1,,,15,9,2.5,5.5,2,4,,,,,,,,,,,,Vồ: chồm lên từ xa
+atk_lau_lang_lien_vo,enm_lau_lang_tinh_anh,lien_vo,42,11,0,,,1.1,,,,,,0.06,0.35,0.5,1.7,80,,3.2,1.1,,,15,9,2.2,5.5,3,7,,atk_lau_lang_lien_vo_2,,,,,,,,,,"Tinh anh: Liên Vồ, hai cú vồ liền"
+atk_lau_lang_lien_vo_2,enm_lau_lang_tinh_anh,lien_vo_2,34,11,58,,,1.3,,,,,,0.06,0.35,1,1.7,80,,3.4,1.1,,,15,9,,5.5,0,,,,,,,,,,,,,"Cú vồ thứ hai, ra tiếp sau cú đầu"
+atk_doc_thiem_phun,enm_doc_thiem,phun,48,0,42,,,0.7,,,,,,0.06,0.35,0.3,,,,,,,,15,9,3.5,10,3,3,,,combat/noc_doc.tscn,11,13,,,,moc,,2,Phun Nọc: đạn độc
+atk_doc_thiem_luoi,enm_doc_thiem,luoi,30,6,44,,,0.8,,,,,,0.06,0.35,0.4,3.2,30,,,,,,15,9,,3.1,3,2,,,,,,,,,,,,Quất Lưỡi: dài mà hẹp
+atk_doc_thiem_no_doc,enm_doc_thiem_tinh_anh,no_doc,66,8,66,,,1.2,,,,,,0.06,0.35,1.5,3,360,,,,,TRUE,24,9,,3.2,5,9,,,,,,,,,moc,,2.5,Tinh anh: Nổ Độc quanh mình
+atk_thuy_mang_mo,enm_thuy_mang,mo,32,5,42,,,1.1,,,,,,0.06,0.35,0.5,2.1,50,,1.4,1.2,,,15,9,1.4,3.4,3,1.6,,,,,,,,,,,,Mổ: thu cổ lại rồi phóng tới
+atk_thuy_mang_quat,enm_thuy_mang,quat,44,10,46,,,0.9,,,,,,0.06,0.35,1.5,2.7,220,,,,,,15,9,,2.5,2,3.5,,,,,,,,,,,,Quất Đuôi: quét cả phía trước
+atk_thuy_mang_han_thuy,enm_thuy_mang_tinh_anh,han_thuy,46,0,44,,,0.8,,,,,,0.06,0.35,0.4,,,,,,,,15,9,3.6,9,4,6,,,combat/han_thuy.tscn,13,13,,,,thuy,,3,Tinh anh: Phun Hàn Thủy
+atk_thuy_quy_cao,enm_thuy_quy,thuy_quy/cao,30,6,36,,,0.9,,,,,,0.06,0.35,0.4,2.0,130,,0.5,,,,15,9,,2.1,3,1.5,,,,,,,,,,,,Cào
+atk_thuy_quy_nhao,enm_thuy_quy,thuy_quy/nhao,48,8,54,,,1.2,,,,,,0.06,0.35,0.8,1.7,70,,3.2,1.1,,,15,9,2.3,5,2,3.5,,,,,,,,,thuy,,,Nhào Tới: chìm người xuống rồi vươn hai tay
+atk_thuy_quy_sao,enm_thuy_quy_tinh_anh,thuy_quy/sao,72,6,62,,,1.1,,,,,,0.06,0.35,1,4,360,,,,,TRUE,24,9,,4.2,5,10,,,,,,,,,thuy,,2,"Tinh anh: Tiếng Sáo Gọi Hồn, vòng quanh mình"
+atk_thuy_tac_lien_hoan,enm_thuy_tac_tinh_anh,thuy_tac_tinh_anh/lien_hoan,34,6,0,,,0.9,,,,,,0.06,0.35,0.4,2.3,130,,0.9,1,,,15,9,,2.6,3,6,,atk_thuy_tac_lien_hoan_2,,,,,,,,,,"Tinh anh: Liên Hoàn Đao, hai nhát"
+atk_thuy_tac_lien_hoan_2,enm_thuy_tac_tinh_anh,thuy_tac_tinh_anh/lien_hoan_2,28,6,48,,,1.2,,,,,,0.06,0.35,1,2.4,140,,0.9,1,,,15,9,,2.6,0,,,,,,,,,,,,,"Nhát ngược, ra tiếp sau nhát đầu"
+atk_chap_phap_tam_tien,enm_linh_chap_phap_tinh_anh,linh_chap_phap_tinh_anh/tam_tien,48,0,30,,,0.8,,,,,,0.06,0.35,0.3,,,,,,,,15,9,4,12,4,6,,,combat/arrow.tscn,18,18,3,36,,,,,"Tinh anh: Tam Liên Tiễn, ba mũi xòe quạt"

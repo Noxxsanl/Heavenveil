@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_sudar"]
+
+[resource]
+script = ExtResource("1_sudar")
+id = &"atk_lau_lang_can"
+owner = &"enm_lau_lang"
+animation = &"can"
+startup_f = 28
+active_f = 5
+recovery_f = 34
+motion_value = 0.9
+hit_range = 1.9
+hit_arc = 80.0
+lunge = 0.7
+knockback = 0.3
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 2.0
+weight = 3.0
+cooldown = 1.3

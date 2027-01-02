@@ -118,7 +118,7 @@ func _test_choice() -> void:
 	check(QuestManager.start(FLUTE) and QuestManager.is_at(FLUTE, &"s1"), "nhận của Dân Chài")
 	check(not QuestManager.start(FLUTE), "nhận lần nữa thì không được")
 	EventBus.area_entered.emit(&"area_test_bai_lau")
-	EventBus.enemy_killed.emit(&"enm_thuy_quy", &"thuong")
+	EventBus.enemy_killed.emit(&"enm_thuy_quy_tinh_anh", &"tinh_anh")
 	check(QuestManager.is_at(FLUTE, &"s3"), "vào bãi, hạ thủy quỷ: chờ định đoạt")
 	GameState.record_choice(&"thiet_ty_moi_ve_trai")
 	check(QuestManager.is_at(FLUTE, &"s3"), "lựa chọn của chuyện khác: không tính")

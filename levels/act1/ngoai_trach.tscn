@@ -3,27 +3,29 @@
 [ext_resource type="Script" path="res://actors/enemies/enemy_spawner.gd" id="1_enemy_spawner"]
 [ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac.tscn" id="2_thuy_tac"]
 [ext_resource type="PackedScene" path="res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn" id="3_linh_chap_phap"]
-[ext_resource type="PackedScene" path="res://actors/enemies/thuy_quy/thuy_quy.tscn" id="4_thuy_quy"]
-[ext_resource type="PackedScene" path="res://objects/gather_point/mo_sat.tscn" id="5_mo_sat"]
-[ext_resource type="PackedScene" path="res://objects/gather_point/linh_chi.tscn" id="6_linh_chi"]
-[ext_resource type="PackedScene" path="res://objects/gather_point/huyet_sam.tscn" id="7_huyet_sam"]
-[ext_resource type="PackedScene" path="res://art/environment/marsh/den_long_01.tscn" id="8_den_long_01"]
-[ext_resource type="PackedScene" path="res://art/environment/marsh/lieu_01.tscn" id="9_lieu_01"]
-[ext_resource type="PackedScene" path="res://art/environment/marsh/bui_lau_01.tscn" id="10_bui_lau_01"]
-[ext_resource type="PackedScene" path="res://art/environment/marsh/thuyen_01.tscn" id="11_thuyen_01"]
-[ext_resource type="PackedScene" path="res://objects/signpost/signpost.tscn" id="12_signpost"]
-[ext_resource type="PackedScene" path="res://objects/linh_dai/linh_dai.tscn" id="13_linh_dai"]
-[ext_resource type="PackedScene" path="res://objects/greybox/greybox_prop.tscn" id="14_greybox_prop"]
-[ext_resource type="PackedScene" path="res://objects/chest/chest.tscn" id="15_chest"]
-[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn" id="16_thuy_tac_tinh_anh"]
-[ext_resource type="Script" path="res://levels/level.gd" id="17_level"]
-[ext_resource type="AudioStream" path="res://audio/ambient/amb_dam_sang.ogg" id="18_amb_dam_sang"]
-[ext_resource type="NavigationMesh" path="res://levels/act1/ngoai_trach_nav.tres" id="19_ngoai_trach_nav"]
-[ext_resource type="MeshLibrary" path="res://art/environment/marsh/marsh_blocks.tres" id="20_marsh_blocks"]
-[ext_resource type="Script" path="res://actors/enemies/enemy_director.gd" id="21_enemy_director"]
-[ext_resource type="Resource" path="res://data/balance.tres" id="22_balance"]
-[ext_resource type="Script" path="res://levels/level_look.gd" id="23_level_look"]
-[ext_resource type="Material" path="res://art/environment/marsh/nuoc_01.tres" id="24_nuoc_01"]
+[ext_resource type="PackedScene" path="res://actors/enemies/lau_lang/lau_lang.tscn" id="4_lau_lang"]
+[ext_resource type="PackedScene" path="res://actors/enemies/doc_thiem/doc_thiem.tscn" id="5_doc_thiem"]
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_quy/thuy_quy.tscn" id="6_thuy_quy"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/mo_sat.tscn" id="7_mo_sat"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/linh_chi.tscn" id="8_linh_chi"]
+[ext_resource type="PackedScene" path="res://objects/gather_point/huyet_sam.tscn" id="9_huyet_sam"]
+[ext_resource type="PackedScene" path="res://art/environment/marsh/den_long_01.tscn" id="10_den_long_01"]
+[ext_resource type="PackedScene" path="res://art/environment/marsh/lieu_01.tscn" id="11_lieu_01"]
+[ext_resource type="PackedScene" path="res://art/environment/marsh/bui_lau_01.tscn" id="12_bui_lau_01"]
+[ext_resource type="PackedScene" path="res://art/environment/marsh/thuyen_01.tscn" id="13_thuyen_01"]
+[ext_resource type="PackedScene" path="res://objects/signpost/signpost.tscn" id="14_signpost"]
+[ext_resource type="PackedScene" path="res://objects/linh_dai/linh_dai.tscn" id="15_linh_dai"]
+[ext_resource type="PackedScene" path="res://objects/greybox/greybox_prop.tscn" id="16_greybox_prop"]
+[ext_resource type="PackedScene" path="res://objects/chest/chest.tscn" id="17_chest"]
+[ext_resource type="PackedScene" path="res://actors/enemies/thuy_tac/thuy_tac_tinh_anh.tscn" id="18_thuy_tac_tinh_anh"]
+[ext_resource type="Script" path="res://levels/level.gd" id="19_level"]
+[ext_resource type="AudioStream" path="res://audio/ambient/amb_dam_sang.ogg" id="20_amb_dam_sang"]
+[ext_resource type="NavigationMesh" path="res://levels/act1/ngoai_trach_nav.tres" id="21_ngoai_trach_nav"]
+[ext_resource type="MeshLibrary" path="res://art/environment/marsh/marsh_blocks.tres" id="22_marsh_blocks"]
+[ext_resource type="Script" path="res://actors/enemies/enemy_director.gd" id="23_enemy_director"]
+[ext_resource type="Resource" path="res://data/balance.tres" id="24_balance"]
+[ext_resource type="Script" path="res://levels/level_look.gd" id="25_level_look"]
+[ext_resource type="Material" path="res://art/environment/marsh/nuoc_01.tres" id="26_nuoc_01"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -49,9 +51,9 @@ adjustment_contrast = 1.05
 adjustment_saturation = 1.05
 
 [node name="NgoaiTrach" type="Node3D" node_paths=PackedStringArray("look", "start")]
-script = ExtResource("17_level")
+script = ExtResource("19_level")
 area_id = &"h1_ngoai_trach"
-ambient = ExtResource("18_amb_dam_sang")
+ambient = ExtResource("20_amb_dam_sang")
 look = NodePath("LevelLook")
 start = NodePath("Markers/Start")
 
@@ -67,10 +69,10 @@ directional_shadow_mode = 0
 directional_shadow_max_distance = 40.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("19_ngoai_trach_nav")
+navigation_mesh = ExtResource("21_ngoai_trach_nav")
 
 [node name="GridMap" type="GridMap" parent="NavigationRegion3D" groups=["navmesh_source"]]
-mesh_library = ExtResource("20_marsh_blocks")
+mesh_library = ExtResource("22_marsh_blocks")
 cell_size = Vector3(1, 1, 1)
 collision_mask = 0
 data = {
@@ -93,38 +95,38 @@ transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 53.0, 0.02, -29.0)
 
 [node name="LinhDai" type="Node3D" parent="." groups=["navmesh_source"]]
 
-[node name="LinhDaiVanLau" parent="LinhDai" instance=ExtResource("13_linh_dai")]
+[node name="LinhDaiVanLau" parent="LinhDai" instance=ExtResource("15_linh_dai")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -13.0, 0, 27.0)
 linh_dai_id = &"ld_h1_01"
 display_name = "Linh Đài Vạn Lau"
 
 [node name="Persistent" type="Node3D" parent="."]
 
-[node name="BienGoHoang" parent="Persistent" instance=ExtResource("12_signpost")]
+[node name="BienGoHoang" parent="Persistent" instance=ExtResource("14_signpost")]
 transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -51.0, 0, 31.0)
 level_path = "res://levels/test/test_systems.tscn"
 place_name = "Gò Hoang"
 
-[node name="BienThaoThi" parent="Persistent" instance=ExtResource("12_signpost")]
+[node name="BienThaoThi" parent="Persistent" instance=ExtResource("14_signpost")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -49.0, 0, -33.0)
 level_path = "res://levels/act1/thao_thi.tscn"
 place_name = "Thảo Thị"
 spawn_id = &"TuNgoaiTrach"
 
-[node name="BienTuNghiaTrai" parent="Persistent" instance=ExtResource("12_signpost")]
+[node name="BienTuNghiaTrai" parent="Persistent" instance=ExtResource("14_signpost")]
 transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 55.0, 0, 1.0)
 level_path = "res://levels/act1/tu_nghia_trai.tscn"
 place_name = "Tụ Nghĩa Trại"
 spawn_id = &"TuNgoaiTrach"
 
-[node name="BienNoiTrach" parent="Persistent" instance=ExtResource("12_signpost")]
+[node name="BienNoiTrach" parent="Persistent" instance=ExtResource("14_signpost")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 53.0, 0, -31.0)
 level_path = "res://levels/act1/noi_trach.tscn"
 place_name = "Nội Trạch"
 spawn_id = &"TuNgoaiTrach"
 lock = &"shortcut_h1_noi_trach_01"
 
-[node name="Ruong01" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("15_chest")]
+[node name="Ruong01" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("17_chest")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -25.0, 1.0, -11.0)
 uid = &"chest_h1_ngoai_trach_01"
 items = Dictionary[StringName, int]({
@@ -133,14 +135,14 @@ items = Dictionary[StringName, int]({
 })
 linh_thach = 150
 
-[node name="Ruong02" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("15_chest")]
+[node name="Ruong02" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("17_chest")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 23.0, 0, -11.0)
 uid = &"chest_h1_ngoai_trach_02"
 items = Dictionary[StringName, int]({
 &"bok_phi_tieu_phu": 1
 })
 
-[node name="Ruong03" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("15_chest")]
+[node name="Ruong03" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("17_chest")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 49.0, 1.0, -37.0)
 uid = &"chest_h1_ngoai_trach_03"
 items = Dictionary[StringName, int]({
@@ -149,7 +151,7 @@ items = Dictionary[StringName, int]({
 })
 linh_thach = 200
 
-[node name="Ruong04" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("15_chest")]
+[node name="Ruong04" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("17_chest")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 9.0, 0, 43.0)
 uid = &"chest_h1_ngoai_trach_04"
 items = Dictionary[StringName, int]({
@@ -157,7 +159,7 @@ items = Dictionary[StringName, int]({
 &"mat_linh_chi": 2
 })
 
-[node name="Ruong05" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("15_chest")]
+[node name="Ruong05" parent="Persistent" groups=["navmesh_source"] instance=ExtResource("17_chest")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 35.0, 0, 21.0)
 uid = &"chest_h1_ngoai_trach_05"
 items = Dictionary[StringName, int]({
@@ -166,8 +168,8 @@ items = Dictionary[StringName, int]({
 linh_thach = 100
 
 [node name="EnemyDirector" type="Node" parent="."]
-script = ExtResource("21_enemy_director")
-balance = ExtResource("22_balance")
+script = ExtResource("23_enemy_director")
+balance = ExtResource("24_balance")
 
 [node name="Spawns" type="Node3D" parent="."]
 
@@ -239,364 +241,364 @@ enemy_scene = ExtResource("3_linh_chap_phap")
 [node name="LauLang" type="Node3D" parent="Spawns"]
 transform = Transform3D(-0.707107, 0, 0.707107, 0, 1.0, 0, -0.707107, 0, -0.707107, 45.0, 1.0, -39.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("4_lau_lang")
 
 [node name="LauLang02" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1.0, 0, 0.258819, 0, 0.965926, 39.0, 0, -31.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("4_lau_lang")
 
 [node name="LauLang03" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1.0, 0, -0.707107, 0, 0.707107, 43.0, 0, -29.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("4_lau_lang")
 
 [node name="LauLang04" type="Node3D" parent="Spawns"]
 transform = Transform3D(-0.866025, 0, -0.5, 0, 1.0, 0, 0.5, 0, -0.866025, 49.0, 0, -29.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("4_lau_lang")
 
 [node name="LauLang05" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1.0, 0, -0.5, 0, 0.866025, 21.0, 0, -21.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("4_lau_lang")
 
 [node name="LauLang06" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.5, 0, -0.866025, 0, 1.0, 0, 0.866025, 0, 0.5, 9.0, 0, -19.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("2_thuy_tac")
+enemy_scene = ExtResource("4_lau_lang")
 
 [node name="DocThiem" type="Node3D" parent="Spawns"]
 transform = Transform3D(-0.965926, 0, 0.258819, 0, 1.0, 0, -0.258819, 0, -0.965926, 5.0, 0, 41.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("3_linh_chap_phap")
+enemy_scene = ExtResource("5_doc_thiem")
 
 [node name="DocThiem02" type="Node3D" parent="Spawns"]
 transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -5.0, 0, 43.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("3_linh_chap_phap")
+enemy_scene = ExtResource("5_doc_thiem")
 
 [node name="ThuyQuy" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.5, 0, -0.866025, 0, 1.0, 0, 0.866025, 0, 0.5, 13.0, 0, -17.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("4_thuy_quy")
+enemy_scene = ExtResource("6_thuy_quy")
 
 [node name="ThuyTacTinhAnh" type="Node3D" parent="Spawns"]
 transform = Transform3D(0.866025, 0, -0.5, 0, 1.0, 0, 0.5, 0, 0.866025, -21.0, 1.0, -11.0)
 script = ExtResource("1_enemy_spawner")
-enemy_scene = ExtResource("16_thuy_tac_tinh_anh")
+enemy_scene = ExtResource("18_thuy_tac_tinh_anh")
 
 [node name="GatherPoints" type="Node3D" parent="."]
 
-[node name="MoSat" parent="GatherPoints" instance=ExtResource("5_mo_sat")]
+[node name="MoSat" parent="GatherPoints" instance=ExtResource("7_mo_sat")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1.0, 0, -0.258819, 0, 0.965926, -29.0, 0, -1.0)
 uid = &"gather_h1_ngoai_trach_01"
 
-[node name="MoSat02" parent="GatherPoints" instance=ExtResource("5_mo_sat")]
+[node name="MoSat02" parent="GatherPoints" instance=ExtResource("7_mo_sat")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 53.0, 0, 7.0)
 uid = &"gather_h1_ngoai_trach_02"
 
-[node name="MoSat03" parent="GatherPoints" instance=ExtResource("5_mo_sat")]
+[node name="MoSat03" parent="GatherPoints" instance=ExtResource("7_mo_sat")]
 transform = Transform3D(-0.258819, 0, -0.965926, 0, 1.0, 0, 0.965926, 0, -0.258819, 27.0, 0, 31.0)
 uid = &"gather_h1_ngoai_trach_03"
 
-[node name="LinhChi" parent="GatherPoints" instance=ExtResource("6_linh_chi")]
+[node name="LinhChi" parent="GatherPoints" instance=ExtResource("8_linh_chi")]
 transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -45.0, 0, -25.0)
 uid = &"gather_h1_ngoai_trach_04"
 
-[node name="LinhChi02" parent="GatherPoints" instance=ExtResource("6_linh_chi")]
+[node name="LinhChi02" parent="GatherPoints" instance=ExtResource("8_linh_chi")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1.0, 0, 0.707107, 0, 0.707107, 21.0, 0, -15.0)
 uid = &"gather_h1_ngoai_trach_05"
 
-[node name="LinhChi03" parent="GatherPoints" instance=ExtResource("6_linh_chi")]
+[node name="LinhChi03" parent="GatherPoints" instance=ExtResource("8_linh_chi")]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1.0, 0, -0.707107, 0, 0.707107, 9.0, 0, -11.0)
 uid = &"gather_h1_ngoai_trach_06"
 
-[node name="HuyetSam" parent="GatherPoints" instance=ExtResource("7_huyet_sam")]
+[node name="HuyetSam" parent="GatherPoints" instance=ExtResource("9_huyet_sam")]
 transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, -47.0, 0, -23.0)
 uid = &"gather_h1_ngoai_trach_07"
 
-[node name="HuyetSam02" parent="GatherPoints" instance=ExtResource("7_huyet_sam")]
+[node name="HuyetSam02" parent="GatherPoints" instance=ExtResource("9_huyet_sam")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1.0, 0, 0.707107, 0, 0.707107, -7.0, 0, 31.0)
 uid = &"gather_h1_ngoai_trach_08"
 
 [node name="Props" type="Node3D" parent="." groups=["navmesh_source"]]
 
-[node name="DenLong" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(-0.5, 0, -0.866025, 0, 1.0, 0, 0.866025, 0, -0.5, 49.0, 0, -19.0)
 
-[node name="DenLong02" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong02" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1.0, 0, 0.258819, 0, 0.965926, -35.0, 0, -15.0)
 
-[node name="DenLong03" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong03" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -3.0, 0, -11.0)
 
-[node name="DenLong04" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong04" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1.0, 0, 0.707107, 0, 0.707107, 51.0, 0, -9.0)
 
-[node name="DenLong05" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong05" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 21.0, 0, 3.0)
 
-[node name="DenLong06" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong06" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1.0, 0, -0.258819, 0, 0.965926, -11.0, 0, 7.0)
 
-[node name="DenLong07" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong07" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1.0, 0, 0.258819, 0, 0.965926, 39.0, 0, 15.0)
 
-[node name="DenLong08" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong08" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1.0, 0, -0.5, 0, 0.866025, -15.0, 0, 17.0)
 
-[node name="DenLong09" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong09" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(-0.866025, 0, -0.5, 0, 1.0, 0, 0.5, 0, -0.866025, 3.0, 0, 23.0)
 
-[node name="DenLong10" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong10" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(-0.707107, 0, 0.707107, 0, 1.0, 0, -0.707107, 0, -0.707107, -25.0, 0, 31.0)
 
-[node name="DenLong11" parent="Props" instance=ExtResource("8_den_long_01")]
+[node name="DenLong11" parent="Props" instance=ExtResource("10_den_long_01")]
 transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -35.0, 0, 35.0)
 
-[node name="Lieu" parent="Props" instance=ExtResource("9_lieu_01")]
+[node name="Lieu" parent="Props" instance=ExtResource("11_lieu_01")]
 transform = Transform3D(0.5, 0, -0.866025, 0, 1.0, 0, 0.866025, 0, 0.5, -37.0, 0, -31.0)
 
-[node name="Lieu02" parent="Props" instance=ExtResource("9_lieu_01")]
+[node name="Lieu02" parent="Props" instance=ExtResource("11_lieu_01")]
 transform = Transform3D(-0.5, 0, 0.866025, 0, 1.0, 0, -0.866025, 0, -0.5, 5.0, 0, -23.0)
 
-[node name="Lieu03" parent="Props" instance=ExtResource("9_lieu_01")]
+[node name="Lieu03" parent="Props" instance=ExtResource("11_lieu_01")]
 transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 55.0, 0, -5.0)
 
-[node name="Lieu04" parent="Props" instance=ExtResource("9_lieu_01")]
+[node name="Lieu04" parent="Props" instance=ExtResource("11_lieu_01")]
 transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, -3.0, 0, 19.0)
 
-[node name="Lieu05" parent="Props" instance=ExtResource("9_lieu_01")]
+[node name="Lieu05" parent="Props" instance=ExtResource("11_lieu_01")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1.0, 0, -0.258819, 0, 0.965926, 33.0, 0, 25.0)
 
-[node name="Lieu06" parent="Props" instance=ExtResource("9_lieu_01")]
+[node name="Lieu06" parent="Props" instance=ExtResource("11_lieu_01")]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1.0, 0, 0.258819, 0, 0.965926, -49.0, 0, 41.0)
 
-[node name="BuiLau" parent="Props" instance=ExtResource("10_bui_lau_01")]
+[node name="BuiLau" parent="Props" instance=ExtResource("12_bui_lau_01")]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1.0, 0, -0.5, 0, 0.866025, 19.0, 0, -19.0)
 
-[node name="BuiLau02" parent="Props" instance=ExtResource("10_bui_lau_01")]
+[node name="BuiLau02" parent="Props" instance=ExtResource("12_bui_lau_01")]
 transform = Transform3D(-0.5, 0, 0.866025, 0, 1.0, 0, -0.866025, 0, -0.5, 25.0, 0, -17.0)
 
-[node name="BuiLau03" parent="Props" instance=ExtResource("10_bui_lau_01")]
+[node name="BuiLau03" parent="Props" instance=ExtResource("12_bui_lau_01")]
 transform = Transform3D(-0.5, 0, -0.866025, 0, 1.0, 0, 0.866025, 0, -0.5, 11.0, 0, -13.0)
 
-[node name="BuiLau04" parent="Props" instance=ExtResource("10_bui_lau_01")]
+[node name="BuiLau04" parent="Props" instance=ExtResource("12_bui_lau_01")]
 transform = Transform3D(-0.866025, 0, -0.5, 0, 1.0, 0, 0.5, 0, -0.866025, 13.0, 0, -11.0)
 
-[node name="BuiLau05" parent="Props" instance=ExtResource("10_bui_lau_01")]
+[node name="BuiLau05" parent="Props" instance=ExtResource("12_bui_lau_01")]
 transform = Transform3D(-0.258819, 0, -0.965926, 0, 1.0, 0, 0.965926, 0, -0.258819, -11.0, 0, 33.0)
 
-[node name="BuiLau06" parent="Props" instance=ExtResource("10_bui_lau_01")]
+[node name="BuiLau06" parent="Props" instance=ExtResource("12_bui_lau_01")]
 transform = Transform3D(-0.866025, 0, 0.5, 0, 1.0, 0, -0.5, 0, -0.866025, -3.0, 0, 47.0)
 
-[node name="Thuyen" parent="Props" instance=ExtResource("11_thuyen_01")]
+[node name="Thuyen" parent="Props" instance=ExtResource("13_thuyen_01")]
 transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, -1.0, -0.35, 31.0)
 
-[node name="Thuyen02" parent="Props" instance=ExtResource("11_thuyen_01")]
+[node name="Thuyen02" parent="Props" instance=ExtResource("13_thuyen_01")]
 transform = Transform3D(-0.965926, 0, 0.258819, 0, 1.0, 0, -0.258819, 0, -0.965926, -53.0, -0.35, 37.0)
 
-[node name="Thuyen03" parent="Props" instance=ExtResource("11_thuyen_01")]
+[node name="Thuyen03" parent="Props" instance=ExtResource("13_thuyen_01")]
 transform = Transform3D(-0.258819, 0, -0.965926, 0, 1.0, 0, 0.965926, 0, -0.258819, -25.0, -0.35, 39.0)
 
-[node name="LaoNgu" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LaoNgu" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -7.0, 0, 21.0)
 shape = &"nguoi"
 label = "Lão Ngư"
 
-[node name="DanChai" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="DanChai" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 27.0, 0, 25.0)
 shape = &"nguoi"
 label = "Dân Chài"
 
-[node name="CotLuoiVanLau" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CotLuoiVanLau" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -19.0, 0, 27.0)
 shape = &"cot_luoi"
 label = "Cột lưới Vạn Lau"
 
-[node name="ChoiCanhKhanDo" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="ChoiCanhKhanDo" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -19.0, 1.0, -9.0)
 shape = &"choi_canh"
 label = "Chòi canh khăn đỏ"
 
-[node name="LangChay" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LangChay" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 27.0, 0, 13.0)
 shape = &"nha_chay"
 label = "Làng Cháy"
 
-[node name="LangChay02" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LangChay02" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 17.0, 0, 15.0)
 shape = &"nha_chay"
 label = "Làng Cháy"
 
-[node name="LangChay03" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LangChay03" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 19.0, 0, 25.0)
 shape = &"nha_chay"
 label = "Làng Cháy"
 
-[node name="HonVong" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="HonVong" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 15.0, 0, -23.0)
 shape = &"hon_da"
 label = "Hòn Vọng"
 
-[node name="BaiXuongSoi" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BaiXuongSoi" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 39.0, 0, -35.0)
 shape = &"xuong"
 label = "Bãi Xương Sói"
 
-[node name="LoiLenThaoThi" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LoiLenThaoThi" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -41.0, 0, -23.0)
 shape = &"cong"
 label = "Lối lên Thảo Thị"
 
-[node name="TramGacNgoaiTrai" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="TramGacNgoaiTrai" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 45.0, 0, -1.0)
 shape = &"choi_canh"
 label = "Trạm gác ngoài trại"
 
-[node name="DoChim" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="DoChim" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 1.0, 0, 45.0)
 shape = &"thuyen_lon"
 label = "Đò chìm"
 
-[node name="CayMacThuyen" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CayMacThuyen" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -39.0, 0, 31.0)
 shape = &"cay_kho"
 label = "Cây mắc thuyền"
 
-[node name="CoiDaVanLau" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CoiDaVanLau" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 9.0, 0, 21.0)
 shape = &"coi_da"
 label = "Cối đá Vạn Lau"
 
-[node name="BepDanChai" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BepDanChai" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -5.0, 0, 29.0)
 shape = &"bep"
 label = "Bếp dân chài"
 
-[node name="BuNhinRom" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BuNhinRom" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -31.0, 0, 33.0)
 shape = &"bu_nhin_rom"
 label = "Bù nhìn rơm"
 
-[node name="ChumNuoc" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="ChumNuoc" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -39.0, 0, -33.0)
 shape = &"chum"
 label = "Chum nước"
 
-[node name="GiengLang" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="GiengLang" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 33.0, 0, 13.0)
 shape = &"gieng"
 label = "Giếng làng"
 
-[node name="BeKhanDo" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BeKhanDo" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 45.0, 0, 9.0)
 shape = &"be"
 label = "Bè khăn đỏ"
 
-[node name="MoDanChai" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="MoDanChai" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 31.0, 0, -23.0)
 shape = &"mo"
 label = "Mộ dân chài"
 
-[node name="CocBuocThuyen" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CocBuocThuyen" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 51.0, 0, -17.0)
 shape = &"coc_te"
 label = "Cọc buộc thuyền"
 
-[node name="DenDa" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="DenDa" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 3.0, 0, -13.0)
 shape = &"den_da"
 label = "Đèn đá"
 
-[node name="BeCu" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BeCu" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -27.0, 0, -3.0)
 shape = &"be"
 label = "Bè cũ"
 
-[node name="ChumMam" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="ChumMam" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -9.0, 0, 17.0)
 shape = &"chum"
 label = "Chum mắm"
 
-[node name="CocLeGay" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CocLeGay" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 7.0, 0, -15.0)
 shape = &"coc_te"
 label = "Cọc lễ gãy"
 
-[node name="LoiSangNoiTrach" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LoiSangNoiTrach" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 55.0, 0, -27.0)
 shape = &"cong"
 label = "Lối sang Nội Trạch"
 
-[node name="ThuyenChay" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="ThuyenChay" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 17.0, 0, 31.0)
 shape = &"thuyen_lon"
 label = "Thuyền cháy"
 
-[node name="CocDenCau" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CocDenCau" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -7.0, 0, -7.0)
 shape = &"coc_te"
 label = "Cọc đèn cầu"
 
-[node name="CocDenCau02" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CocDenCau02" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 21.0, 0, -7.0)
 shape = &"coc_te"
 label = "Cọc đèn cầu"
 
-[node name="CocDenCau03" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CocDenCau03" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 21.0, 0, 5.0)
 shape = &"coc_te"
 label = "Cọc đèn cầu"
 
-[node name="CocDenCau04" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CocDenCau04" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -17.0, 0, 11.0)
 shape = &"coc_te"
 label = "Cọc đèn cầu"
 
-[node name="DenDaBenGo" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="DenDaBenGo" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -11.0, 0, 3.0)
 shape = &"den_da"
 label = "Đèn đá bến gò"
 
-[node name="GiengLap" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="GiengLap" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 29.0, 0, 29.0)
 shape = &"gieng"
 label = "Giếng lấp"
 
-[node name="GianPhoiLuoi" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="GianPhoiLuoi" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -45.0, 0, 41.0)
 shape = &"cot_luoi"
 label = "Giàn phơi lưới"
 
-[node name="BiaMocDam" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BiaMocDam" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -33.0, 0, -19.0)
 shape = &"bia"
 label = "Bia mốc đầm"
 
-[node name="BeCa" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="BeCa" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 9.0, 0, 39.0)
 shape = &"be"
 label = "Bè cá"
 
-[node name="LanKhanDo" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="LanKhanDo" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -13.0, 0, -17.0)
 shape = &"nha"
 label = "Lán khăn đỏ"
 
-[node name="DaMaiVuot" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="DaMaiVuot" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 49.0, 0, -41.0)
 shape = &"hon_da"
 label = "Đá mài vuốt"
 
-[node name="CayTreoChuong" parent="Props" instance=ExtResource("14_greybox_prop")]
+[node name="CayTreoChuong" parent="Props" instance=ExtResource("16_greybox_prop")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 43.0, 0, -25.0)
 shape = &"cay_kho"
 label = "Cây treo chuông"
 
 [node name="LevelLook" type="Node" parent="." node_paths=PackedStringArray("world_environment")]
-script = ExtResource("23_level_look")
+script = ExtResource("25_level_look")
 world_environment = NodePath("../WorldEnvironment")
-water_material = ExtResource("24_nuoc_01")
+water_material = ExtResource("26_nuoc_01")
 cloud_shadow = 0.35

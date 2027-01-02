@@ -1,18 +1,25 @@
 extends "res://tests/scenarios/test_duel.gd"
 ## Người chơi máy đánh Thí Luyện để đo độ khó từng đợt (S6-04; docs/can-bang.md, mục 6). Chết thật, hồi sinh ở
 ## Linh Đài rồi đánh lại đợt đó, như người chơi. Chạy thêm --fixed-fps 60. Ba số sau tên bài: tay nghề né đòn
-## 0–1, số nhát liền nhau rồi mới lùi, số ngẫu nhiên; số thứ tư là đánh tới hết đợt mấy, mặc định 12.
+## 0–1, số nhát liền nhau rồi mới lùi, số ngẫu nhiên; số thứ tư là đánh tới hết đợt mấy, mặc định 12; thứ năm là ID
+## xuất thân để đổi vũ khí: org_kiem_khach (kiếm), org_vo_phu (đại đao), org_tang_nhan (côn). Bỏ trống là đồ mặc định.
+## Thêm --wave=11 vào cuối thì đánh từ đợt 11; --set=<đường dẫn> thì đánh một bảng đợt khác, để so các cách xếp quái.
 
 const REST_BELOW := 0.7
 ## Kẻ ở gần trong chừng này mét thì chưa uống hồ lô.
 const DRINK_ROOM := 3.2
 const BACK_OFF := 0.8
 const GIVE_UP := 8
+## Thể Lực còn ít hơn chừng này lần giá một cú né thì thôi chém, để dành mà né: người chơi nào cũng học điều này sau
+## vài lần chết.
+const KEEP_DODGES := 2.0
 
 var _director: WaveDirector
 var _wave_time := 0.0
 var _back_off := 0.0
 var _swings := 0
+# Số lần cần né mà đang dở việc hoặc hết sức
+var _late := 0
 # Đòn đang bay tới: lúc cần né, kẻ ra đòn
 var _threats: Array[Dictionary] = []
 var _known: Dictionary[int, bool] = {}
@@ -26,6 +33,11 @@ func time_limit() -> int:
 	return 400
 
 
+## test_duel đọc số thứ tư làm phần tải trọng; ở bài này số đó là đợt cuối.
+func load_part() -> float:
+	return 0.5
+
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	_skill = float(args[1]) if args.size() > 1 else 0.6
@@ -33,15 +45,23 @@ func run() -> void:
 	seed(int(args[3]) if args.size() > 3 else 5)
 	var last := int(args[4]) if args.size() > 4 else 12
 	GameState.reset()
+	if args.size() > 5:
+		GameState.start_new(StringName(args[5]), &"", GameState.DEFAULT_PALETTE, "")
+		await ticks(2)
+		player.revive()
 	_director = arena.get_node("WaveDirector") as WaveDirector
+	for arg: String in args:
+		if arg.begins_with("--set="):
+			_director.wave_set = load(arg.trim_prefix("--set=")) as WaveSet
 	_director.keep_going()
 	player.hurtbox.hit_received.connect(func(hit: DamageInfo) -> void:
 		_hits_taken += 1
 		_taken[hit.attack.id] = _taken.get(hit.attack.id, 0.0) + roundf(hit.amount))
 	player.health.died.connect(func() -> void: _falls += 1)
-	print("tay nghề %.1f, %.0f nhát mỗi lượt" % [_skill, _greed])
+	print("tay nghề %.1f, %.0f nhát mỗi lượt, cầm %s" % [_skill, _greed, GameState.weapon_in_hand().data().name])
 	var whole := 0.0
-	for number: int in range(1, last + 1):
+	var first := _director.number + 1
+	for number: int in range(first, last + 1):
 		_director.rest_left = 0.1
 		var row := await _fight_wave(number)
 		whole += row[0]
@@ -49,7 +69,8 @@ func run() -> void:
 				number, row[0], row[1], row[2], row[3], "" if row[4] else " · KHÔNG QUA ĐƯỢC"])
 	var pause := _director.wave_set.rest_time
 	print("cả thảy %.1f phút đánh, thêm %d lần nghỉ %.0f giây là %.1f phút" % [
-			whole / 60.0, last, pause, (whole + last * pause) / 60.0])
+			whole / 60.0, last - first + 1, pause, (whole + (last - first + 1) * pause) / 60.0])
+	print("cần né mà không né nổi: %d lần" % _late)
 	print("máu mất theo chiêu: ", _taken)
 	check(true, "đo xong")
 
@@ -125,9 +146,12 @@ func _strike_at(offset: Vector3) -> void:
 		return
 	if offset.length() > ATTACK_REACH or player.buffer.pending() != &"" or state() == "Art":
 		return
+	if player.stamina.current < player.balance.dodge_stamina * KEEP_DODGES:
+		_back_off = BACK_OFF
+		return
 	if player.mana.has(60.0) and state() in ["Idle", "Move"]:
 		player.buffer.push(&"art", 0.2)
-	elif state() != "Attack" or player.action.frame() > 10:
+	elif state() != "Attack" or _can_chain():
 		player.buffer.push(&"attack", 0.2)
 		_swings += 1
 		if _swings >= maxi(roundi(randfn(_greed, 1.0)), 1):
@@ -142,14 +166,18 @@ func _watch() -> void:
 		var attacking := enemy.machine.current.name == &"Attack"
 		if attacking and not _known.get(id, false):
 			var attack := enemy.plan
-			if attack != null:
+			# Chiêu nhiều nhát thì mỗi nhát là một lần phải né
+			var lead := 0
+			while attack != null:
 				var travel := 0.0
 				if attack.projectile != null:
 					travel = enemy.global_position.distance_to(player.global_position) / attack.projectile_speed
 				var late := randfn(0.0, 0.08 * (1.4 - _skill)) + (0.35 if randf() > 0.35 + _skill * 0.6 else 0.0)
 				_threats.append({
-					"enemy": enemy, "at": _wave_time + attack.startup_f / 60.0 + travel - 0.11 + late,
+					"enemy": enemy, "at": _wave_time + (lead + attack.startup_f) / 60.0 + travel - 0.11 + late,
 					"reach": 99.0 if attack.projectile != null else maxf(attack.range_max, attack.hit_range) + 1.0})
+				lead += attack.startup_f + attack.active_f
+				attack = attack.chain_next
 		_known[id] = attacking
 
 
@@ -167,6 +195,8 @@ func _dodge_threats() -> bool:
 			continue
 		var side := -1.0 if randf() < 0.5 else 1.0
 		_steer(_direction(Vector3(side, 0, 0.3), offset))
+		if player.stamina.current < player.balance.dodge_stamina or state() in ["Art", "Dodge"]:
+			_late += 1
 		player.buffer.push(&"dodge", 0.15)
 		return true
 	return false

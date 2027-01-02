@@ -35,14 +35,16 @@ res://
 │     skills/ books/ inner_arts/ affinities/ statuses/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ npcs/ quests/ story/ (cảnh truyện: StoryReel)
 ├─ dialogue/         # file .dialogue theo khu vực: h0/ là Mở đầu, test/ là Gò Hoang
-├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
+├─ actors/           # ActorModel: phần chung của mọi mô hình: HumanModel, mô hình thú, mô hình boss
+│  ├─ beast_model/   # BeastModel: mô hình bốn chân (sói, cóc); SerpentModel: mô hình thân rắn (S14)
 │  ├─ human_model/   # HumanModel: mô hình người 3D toon dùng chung (QĐ-019); outfits/: vẻ ngoài của từng xuất thân (Outfit)
 │  ├─ player/        # player.tscn, player.gd, Loadout (đồ đang dùng), SkillUser (phép, pháp bảo),
 │  │                 # RadialSelector (vòng chọn), ArtSelector (nút Bí Kỹ), SwordOrbit, states/,
 │  │                 # movesets/ (bộ đòn kiếm, đại đao, côn, tay không)
 │  ├─ enemies/       # EnemyBase, BossBase, EnemyDirector (vé tấn công, báo tin), EnemySpawner (tạo quái,
 │  │                 # hồi sinh khi nghỉ), states/, mỗi loài một thư mục con: ha_ba/ là boss Hồi 1,
-│  │                 # dao_phu/ là boss Mở đầu
+│  │                 # dao_phu/ là boss Mở đầu; beast_base.tscn: gốc của quái không dùng mô hình người (S14);
+│  │                 # thuy_quy/ có GhoulModel: mô hình người đi còng lưng
 │  └─ npcs/          # Npc: người nói chuyện được; mỗi người một scene kế thừa npc.tscn
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
@@ -72,7 +74,7 @@ res://
 │                    # story/ (StoryPlayer: cảnh truyện, TitleCard: thẻ tên, Subtitle: lời nói dọc đường)
 ├─ vfx/              # dùng lại ở nhiều khu: bong_lau.tscn, suong_nuoc.tscn, Sway (đung đưa nhẹ);
 │                    # HitImpact (sao, hạt, tiếng khi trúng đòn), SlashTrail (vệt chém),
-│                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss),
+│                    # Telegraph (chớp báo đòn), WarningRing (vòng báo vùng gây đòn của boss và tinh anh),
 │                    # DodgeRing (vệt sáng khi Né Chuẩn)
 ├─ shaders/          # toon, foliage, water, mist, star_glow, slash_trail, impact_star,
 │                    # ground_ring (vòng báo trên đất), telegraph_glint (tia chớp báo đòn);
@@ -318,7 +320,7 @@ Code: `components/state.gd`, `components/state_machine.gd`.
 |---|---|
 | Player | Idle, Move, Attack, Charge, Dodge, Hurt, Drink, Art, Cast, SwapWeapon, UseItem, Gather, Execution, Rest, Talk, Held, Dead, Burrow |
 | Quái thường | Idle, Patrol, Chase, Attack, Recover, Hurt, Bound, Return, Dead |
-| Quái tinh anh | Như quái thường, thêm Stagger |
+| Quái tinh anh | Như quái thường, thêm Stagger; đòn có `chain_next` thì hết khung hiệu lực là sang đòn nối, vẫn trong Attack, giữ nguyên vé (S14) |
 | Boss | Idle, Roar, Chase, Attack, Recover, Bound, Stagger, Dead |
 
 Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 2.
@@ -331,13 +333,13 @@ Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chi
 4. `Hurtbox.receive(info)` quyết định: Né Chuẩn, bỏ qua vì đang bất tử (cả hai trả về `false`, chưa tính là trúng) hay nhận đòn (trả về `true`). Nhát vừa né chuẩn được nhớ bằng `attack_id`, nên không trúng lại dù còn hiệu lực thêm vài khung.
 5. Bên nhận đòn: `HealthComponent.apply_damage()`, rồi `PoiseComponent.add()`, cuối cùng `StatusEffectComponent.add(info.status, info.status_points)`; Thế vừa đầy thì ghi `info.broke_poise`, để người đánh khựng hình và rung mạnh hơn. Hiệu ứng trạng thái xét sau cùng, vì chấn động có thể phá nốt Thế và chảy máu có thể giết luôn. Phản hồi: hitstop qua `TimeScale`, rung màn hình (`Player.shaken` → `CameraRig.add_trauma()`), chớp trắng (`HitFlash`), sao, hạt và âm theo chất liệu của hurtbox (`HitImpact`).
 
-`DamageInfo` (`combat/damage_info.gd`) chở mọi thứ bên nhận cần: `amount` (sát thương sau công thức), `poise_damage`, `status` và `status_points` (điểm tích hiệu ứng trạng thái, `null` là không gây), `element`, `attack_id`, `red`, `is_counter`, `broke_poise`, `knockback`, `direction` (hướng đẩy lùi: ra xa kẻ ra đòn, hoặc `Hitbox.push_direction` nếu có, ví dụ sóng), `position` (chỗ trúng, để đặt hạt và số sát thương), `attack` (đọc `hitstop`, `shake`), `source`.
+`DamageInfo` (`combat/damage_info.gd`) chở mọi thứ bên nhận cần: `amount` (sát thương sau công thức), `poise_damage`, `status` và `status_points` (điểm tích hiệu ứng trạng thái, `null` là không gây), `element`, `attack_id`, `red`, `is_counter`, `broke_poise`, `parried` (mục tiêu đỡ được), `knockback`, `direction` (hướng đẩy lùi: ra xa kẻ ra đòn, hoặc `Hitbox.push_direction` nếu có, ví dụ sóng), `position` (chỗ trúng, để đặt hạt và số sát thương), `attack` (đọc `hitstop`, `shake`), `source`.
 
 `Hurtbox` (`components/hurtbox.gd`) có ba cờ. `perfect_window` xét trước: đang bật và đòn không phải chớp đỏ thì phát `perfect_dodged(info)`. Sau đó tới `iframes`; cả hai do trạng thái Dodge bật tắt theo thời gian. `invulnerable` cho lúc đã chết, Đoạt Mệnh, ngồi nghỉ, cảnh truyện, F4. Cái khác nhau: hurtbox đang `invulnerable` thì không tự nhắm và không khóa mục tiêu được, còn `iframes` thì vẫn khóa được, nên boss dùng `iframes` lúc gầm, lúc lặn.
 
-**Bước tiến:** `AttackData.lunge_speed(khung, swing_lead_f)` trả về vận tốc của từng khung, nhanh lúc đầu rồi chậm dần tới gần 0, cộng lại đúng bằng cột `lunge`. Quái lao tới mà trúng người thì dừng ngay; hết khung hiệu lực thì đứng hẳn, không trượt theo đà. Boss còn dừng khi đã tới sát người chơi (cột `lunge_stop`): hướng chốt từ trước, chỉ quãng lao là theo người chơi.
+**Bước tiến:** `AttackData.lunge_speed(khung, swing_lead_f)` trả về vận tốc của từng khung, nhanh lúc đầu rồi chậm dần tới gần 0, cộng lại đúng bằng cột `lunge`. Quái lao tới mà trúng người thì dừng ngay; hết khung hiệu lực thì đứng hẳn, không trượt theo đà. Đòn có cột `lunge_stop` còn dừng khi đã tới sát người chơi, kể cả lúc bị né: hướng chốt từ trước, chỉ quãng lao là theo người chơi.
 
-**Đạn** (`combat/projectile.gd`): đòn có cột `projectile` thì quái tạo scene đạn ở đầu khung hiệu lực và bắn theo hướng đang nhìn. Đạn mang `Hitbox` riêng, bay độc lập với người bắn, dò vách bằng một tia mỗi nhịp để không xuyên qua vách mỏng; tia đầu tiên đi từ thân người bắn, nên bắn sát vách cũng bị chặn. Trúng ai thì phát `struck`. Mỗi con giữ một viên và dùng lại. Phép của người chơi cũng là `Projectile`, bật `bursts` để chạm gì cũng nổ; niệm liên tiếp thì viên trước còn đang bay, nên Player giữ vài viên.
+**Đạn** (`combat/projectile.gd`): đòn có cột `projectile` thì quái tạo scene đạn ở đầu khung hiệu lực và bắn theo hướng đang nhìn. Đạn mang `Hitbox` riêng, bay độc lập với người bắn, dò vách bằng một tia mỗi nhịp để không xuyên qua vách mỏng; tia đầu tiên đi từ thân người bắn, nên bắn sát vách cũng bị chặn. Trúng ai thì phát `struck`. Mỗi con giữ một viên và dùng lại. Phép của người chơi cũng là `Projectile`, bật `bursts` để chạm gì cũng nổ; niệm liên tiếp thì viên trước còn đang bay, nên Player giữ vài viên. Từ S14 mỗi quái giữ một bể đạn riêng và bắn được nhiều viên một lần theo `projectile_count`, `projectile_spread`; cả loạt dùng chung danh sách kẻ đã trúng (`join_volley()`), nên chỉ tính một lần trúng. Đạn có `rises_from` thì xuất phát từ miệng rồi dần về độ cao ngang ngực.
 
 **Chiêu riêng của boss** (`combat/attack_move.gd`): chiêu có vùng gây đòn không phải hình quạt trước mặt (tia nước, sóng, xoáy, trồi lên từ dưới nước) là một node `AttackMove` trong scene của boss, nối với `AttackData` của nó. Trạng thái `Attack` của boss gọi `begin()`, `tick(frame, delta)` mỗi nhịp, rồi `finish()`, kể cả khi bị cắt ngang; `tick()` gọi `boss.move()` hoặc `boss.brake()` đúng một lần. Khựng hình làm số khung đứng yên vài nhịp, nên nhớ bằng cờ hay số thứ tự nhát, đừng so `frame == x` hay chia hết. Tiếng kéo dài của chiêu thì tắt bằng `fade_out()` trong `finish()`. Chiêu đánh thường, kể cả chuỗi (`chain_next`), không cần node này.
 
@@ -345,11 +347,12 @@ Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chi
 
 **Animation của mô hình 3D** (QĐ-019, QĐ-026)
 
-- Mô hình xoay theo hướng nhìn (`ActorModel.update_motion()`, `snap_facing()`), nên một animation dùng cho mọi hướng; không có bộ `_down`, `_up`, `_side`. `ActorModel` (`actors/actor_model.gd`) giữ phần quay người, chuyển dần giữa hai tư thế và nhường khớp cho animation; `HumanModel` và `HaBaModel` chỉ lo dáng riêng.
+- Mô hình xoay theo hướng nhìn (`ActorModel.update_motion()`, `snap_facing()`), nên một animation dùng cho mọi hướng; không có bộ `_down`, `_up`, `_side`. `ActorModel` (`actors/actor_model.gd`) giữ phần quay người, chuyển dần giữa hai tư thế và nhường khớp cho animation; `HumanModel`, `HaBaModel`, `BeastModel`, `SerpentModel` chỉ lo dáng riêng.
 - Dáng đứng và chạy do `HumanModel` tính bằng code mỗi nhịp vật lý. Đòn đánh, né, trúng đòn là animation khóa góc khớp, do `ActionPlayer` (`actors/human_model/action_player.gd`) chạy: khớp nào animation có track thì `HumanModel` nhường, khớp còn lại vẫn theo dáng đứng, đi. Nhờ vậy lúc tụ lực chân vẫn bước. Thuộc tính mà animation bật tắt (vùng chém, mũi tên cầm tay, dây cung) được `ActionPlayer` trả về giá trị ở khung 0 khi đòn bị cắt ngang.
 - Sửa tư thế: mở `player.tscn`, chọn `ActionPlayer`, chọn animation rồi xoay khớp trong `Model` (đã bật Editable Children cho việc này). Thêm animation mới phải có thư viện trong `actors/player/player_animations.tres`.
-- Quái có hai thư viện: `actors/enemies/enemy_animations.tres` (trúng đòn, choáng, bị Đoạt Mệnh, chết) dùng chung, và thư viện đòn riêng của loài, tên animation có tiền tố là tên thư viện, ví dụ `thuy_tac/slash`. Hà Bá khác khớp nên có một thư viện riêng đủ cả bốn động tác đó (`ha_ba_animations.tres`).
-- Vũ khí gắn vào khớp `WristR` của mô hình, cung gắn vào `ElbowL`. Đổi màu quần áo mà vẫn dùng chung mô hình: `HumanModel.materials`.
+- Quái có hai thư viện: `actors/enemies/enemy_animations.tres` (trúng đòn, choáng, bị Đoạt Mệnh, chết) dùng chung, và thư viện đòn riêng của loài, tên animation có tiền tố là tên thư viện, ví dụ `thuy_tac/slash`. Hà Bá khác khớp nên có một thư viện riêng đủ cả bốn động tác đó (`ha_ba_animations.tres`). Lau Lang, Độc Thiềm, Thủy Mãng cũng vậy (S14); Thủy quỷ khớp người nên vẫn dùng thư viện chung.
+- Mô hình bốn chân (S14): bàn chân đang chạm đất bị khóa vào một chỗ trên mặt đất, góc đùi và gối tính ngược từ đó, nên không trượt ở mọi tốc độ. Động tác đánh không khóa từng chân mà chỉ đặt `grip` (1 là chân bám đất, 0 là chân theo thân), `front_reach`, `hind_reach`; khung 0 luôn để 1, 0, 0. Thân rắn cũng thế với `tail_hold`, `tail_angle`, `tail_curl`.
+- Vũ khí gắn vào khớp `WristR` của mô hình, cung gắn vào `ElbowL`. Đổi màu mà vẫn dùng chung mô hình: `ActorModel.tints` (tên vật liệu → màu, từ S14), hoặc `materials` khi cần thay hẳn vật liệu.
 - Hitbox nằm dưới một node `HitboxPivot` xoay theo hướng nhìn, nên một bộ hitbox dùng cho mọi hướng.
 
 ## 9. TimeScale

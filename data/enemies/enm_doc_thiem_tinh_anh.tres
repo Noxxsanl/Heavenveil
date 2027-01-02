@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_3v5y3"]
+[ext_resource type="Resource" path="res://data/attacks/atk_doc_thiem_phun.tres" id="2_2wvy6"]
+[ext_resource type="Resource" path="res://data/attacks/atk_doc_thiem_luoi.tres" id="3_r8o3f"]
+[ext_resource type="Resource" path="res://data/attacks/atk_doc_thiem_no_doc.tres" id="4_7ax2t"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_doc_thiem_tinh_anh.png" id="5_apbu7"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="6_et41k"]
+
+[resource]
+script = ExtResource("6_et41k")
+id = &"enm_doc_thiem_tinh_anh"
+name = "Lão Độc Thiềm"
+icon = ExtResource("5_apbu7")
+family = &"yeu_thu"
+role = &"tinh_anh"
+weakness = &"kim"
+loot_table = &"loot_doc_thiem_tinh_anh"
+bestiary_text = "Lưng mọc thêm nốt độc mỗi năm một cái, đếm được ngót trăm. Đứng sát nó mà thấy cả người nó phồng lên thì chạy."
+health = 1050.0
+defense = 30.0
+attack_power = 117.0
+poise = 90.0
+resists = Dictionary[StringName, float]({
+&"moc": 0.5
+})
+walk_speed = 1.6
+run_speed = 3.0
+detect_range = 10.0
+leash_range = 18.0
+keep_min = 5.0
+keep_max = 8.0
+retreat_range = 3.0
+retreat_speed = 3.2
+retreat_time = 1.0
+retreat_limit = 1
+attacks = Array[ExtResource("1_3v5y3")]([ExtResource("2_2wvy6"), ExtResource("3_r8o3f"), ExtResource("4_7ax2t")])

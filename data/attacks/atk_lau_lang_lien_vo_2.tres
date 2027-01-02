@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_jijwx"]
+
+[resource]
+script = ExtResource("1_jijwx")
+id = &"atk_lau_lang_lien_vo_2"
+owner = &"enm_lau_lang_tinh_anh"
+animation = &"lien_vo_2"
+startup_f = 34
+active_f = 11
+recovery_f = 58
+motion_value = 1.3
+hit_range = 1.7
+hit_arc = 80.0
+lunge = 3.4
+lunge_stop = 1.1
+knockback = 1.0
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_max = 5.5
+weight = 0.0

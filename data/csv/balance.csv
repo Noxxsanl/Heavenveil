@@ -59,6 +59,7 @@ spell_lock_range,12,Tầm tự nhắm của phép (m)
 lock_on_range,15,Tầm khóa mục tiêu (m)
 lock_break_time,1.5,Mất tầm nhìn quá chừng này thì nhả khóa
 enemy_hitstun,0.3,Quái thường trúng đòn thì khựng chừng này
+ma_thu_heal,0.06,Ma thú đánh trúng người chơi thì hồi chừng này phần Khí Huyết tối đa của nó (thiết kế; con số là đề xuất S14)
 enemy_view_angle,120,Góc nhìn của quái (độ)
 enemy_aim_angle,70,Người chơi ở trong hình nón này trước mặt thì quái mới ra đòn (độ)
 enemy_patrol_rest,2.5,Đi tuần tới một điểm thì nghỉ chừng này rồi đi tiếp

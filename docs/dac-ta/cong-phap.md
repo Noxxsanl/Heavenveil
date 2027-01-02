@@ -88,7 +88,7 @@ Mỗi lúc dùng một, đổi ở Linh Đài, mục "Tâm Pháp". Cái nào cũ
 | Rương ven nước (`chest_test_03`) | Độn Thổ |
 | Thủy tặc tinh anh | Xuất Phong, Quyển Lãng Đao hoặc Bát Phương Côn: mỗi lần một cuốn, ưu tiên cuốn hợp vũ khí đang cầm |
 | Người bán ở chợ trại | Nghịch Triều Kiếm, Liệt Địa Trảm, Lạc Nham Côn (900 mỗi cuốn); Phục Địa Phù (1.200) |
-| Thủy quỷ | Nhiên Huyết |
+| Thủy quỷ thổi sáo (tinh anh, S14) | Nhiên Huyết |
 | Hà Bá | Tùy Phong, Ngự Kiếm Thuật |
 
 Chiêu và phép có từ S9 cũng có sách, đặt vào khu thật của Hồi 1 từ S13. Khi đó bảng này chia lại theo từng khu.

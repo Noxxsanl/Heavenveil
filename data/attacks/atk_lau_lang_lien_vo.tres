@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Resource" path="res://data/attacks/atk_lau_lang_lien_vo_2.tres" id="1_8l12y"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_w74jk"]
+
+[resource]
+script = ExtResource("2_w74jk")
+id = &"atk_lau_lang_lien_vo"
+owner = &"enm_lau_lang_tinh_anh"
+animation = &"lien_vo"
+startup_f = 42
+active_f = 11
+motion_value = 1.1
+hit_range = 1.7
+hit_arc = 80.0
+lunge = 3.2
+lunge_stop = 1.1
+knockback = 0.5
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_min = 2.2
+range_max = 5.5
+weight = 3.0
+cooldown = 7.0
+chain_next = ExtResource("1_8l12y")

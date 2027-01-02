@@ -10,6 +10,7 @@ signal noticed
 signal died
 
 const LOOT_DROP := preload("res://objects/loot_drop/loot_drop.tscn")
+const WARNING_RING := preload("res://vfx/warning_ring.tscn")
 const GROUP := &"enemies"
 ## Quái đang chạy AI. Bảng F10 đếm nhóm này (docs/kien-truc.md, mục 16).
 const ACTIVE_GROUP := &"active_enemies"
@@ -29,6 +30,15 @@ const MUZZLE_HEIGHT := 1.2
 const MUZZLE_AHEAD := 0.5
 ## Dấu chỉ đường của nhiệm vụ treo ở độ cao này.
 const MARK_HEIGHT := 2.2
+## Dòng kẻ địch hút máu khi đánh trúng, và màu lóe lên lúc đó.
+const MA_THU := &"ma_thu"
+const HEAL_COLOR := Color(0.55, 0.95, 0.75)
+## Vòng báo ôm theo mặt đất trong khoảng chừng này mét trên dưới bàn chân.
+const RING_REACH := 1.5
+## Điểm cao hơn bàn chân quá chừng này mét thì phải hỏi bản đồ đường đi: cách đường đi quá GROUND_GAP mét thì không
+## phải mặt đất.
+const RING_STEP := 0.3
+const GROUND_GAP := 0.5
 
 @export var balance: BalanceConfig
 @export var data: EnemyData
@@ -40,6 +50,8 @@ const MARK_HEIGHT := 2.2
 @export_range(0.0, 3.0, 0.05, "suffix:m") var extra_reach := 0.0
 ## ID chiêu → node ở chỗ cần lóe chớp báo, cho chiêu không đánh bằng vũ khí, ví dụ cú đá.
 @export var flash_points: Dictionary[StringName, NodePath] = {}
+## Tiếng di chuyển riêng của loài: cóc nhảy, rắn trườn. Bỏ trống thì là tiếng bước chân theo mặt đất.
+@export var step_stream: AudioStream
 
 ## Hướng nhìn trên mặt đất, độ dài 1.
 var facing := Vector3.BACK
@@ -68,8 +80,10 @@ var _listen_left := 0.0
 var _noise_at := Vector3.ZERO
 var _ai_on := false
 var _mark: MapMark
-# Đạn của mình, tạo ở lần bắn đầu rồi dùng lại
-var _projectile: Projectile
+# Đạn của mình, tạo khi thiếu rồi dùng lại
+var _projectiles: Array[Projectile] = []
+# Vòng báo của đòn đỏ quanh mình, tạo ở lần dùng đầu
+var _ring: WarningRing
 # Đòn đang xử lý: chấn động phát tác ngay vì đòn này thì vẫn bị chính nó đẩy lùi
 var _hit: DamageInfo
 
@@ -116,8 +130,14 @@ func _ready() -> void:
 	hurtbox.family = data.family
 	hurtbox.species = data.id
 	hurtbox.hit_received.connect(_on_hit_received)
+	if data.family == MA_THU:
+		hitbox.hit.connect(_drink)
 	poise.broken.connect(_on_poise_broken)
-	model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))
+	if step_stream == null:
+		model.foot_planted.connect(GroundSound.play_step.bind(_step_sound, self))
+	else:
+		_step_sound.stream = step_stream
+		model.foot_planted.connect(_step_sound.play)
 	EventBus.difficulty_changed.connect(_on_difficulty_changed)
 	if OS.is_debug_build():
 		for attack: AttackData in data.attacks:
@@ -262,7 +282,7 @@ func fits_range(attack: AttackData, distance: float) -> bool:
 
 ## Đã hồi xong; chiêu có đạn thì đạn lần trước cũng phải hết bay.
 func is_ready(attack: AttackData) -> bool:
-	if attack.projectile != null and _projectile != null and _projectile.is_flying():
+	if attack.projectile != null and _projectiles.any(func(shot: Projectile) -> bool: return shot.is_flying()):
 		return false
 	return cooldown_left(attack) <= 0.0
 
@@ -311,13 +331,53 @@ func commit_attack(attack: AttackData) -> void:
 		EnemyDirector.active.make_noise(global_position)
 
 
-## Bắn đạn của chiêu này theo hướng đang nhìn.
+## Bắn đạn của chiêu này theo hướng đang nhìn; nhiều viên thì xòe đều trong góc projectile_spread, và cả loạt chỉ
+## trúng mỗi người một lần: đứng sát thì mấy viên cùng chạm.
 func fire(attack: AttackData) -> void:
-	if _projectile == null:
-		_projectile = attack.projectile.instantiate() as Projectile
-		add_child(_projectile)
-	var from := global_position + Vector3.UP * MUZZLE_HEIGHT + facing * MUZZLE_AHEAD
-	_projectile.launch(attack, data.attack_power, self, from, facing, &"vat_ly", null, target)
+	var first: Projectile = null
+	for i: int in attack.projectile_count:
+		var turn := 0.0
+		if attack.projectile_count > 1:
+			turn = deg_to_rad(attack.projectile_spread) * (0.5 - float(i) / (attack.projectile_count - 1))
+		var direction := facing.rotated(Vector3.UP, turn)
+		var from := global_position + Vector3.UP * MUZZLE_HEIGHT + direction * MUZZLE_AHEAD
+		var shot := _free_projectile(attack.projectile)
+		shot.launch(attack, data.attack_power, self, from, direction, &"vat_ly", null, target)
+		if first == null:
+			first = shot
+		else:
+			shot.join_volley(first)
+
+
+## Bước tiến của đòn ở khung này: lao theo hướng đã chốt, trúng rồi (landed) thì thôi. Mỗi nhịp gọi một lần.
+func lunge(attack: AttackData, frame: int, landed: bool, delta: float) -> void:
+	var speed := attack.lunge_speed(frame, balance.swing_lead_f)
+	if speed <= 0.0 or landed:
+		brake(delta)
+		return
+	if attack.lunge_stop > 0.0:
+		# Hướng đã chốt, chỉ quãng lao là theo người chơi: tới sát thì dừng, không vọt qua
+		var ahead := offset_to_target().dot(facing) - attack.lunge_stop
+		speed = minf(speed, maxf(ahead, 0.0) / delta)
+	move(facing * speed, delta)
+
+
+## Đòn đỏ quét cả vòng quanh mình thì có vòng báo trên mặt đất, đầy dần tới lúc đánh. Gọi mỗi nhịp của đòn.
+func warn_around(attack: AttackData, frame: int) -> void:
+	if not attack.red or attack.hit_arc < 360.0:
+		return
+	if _ring == null:
+		_ring = WARNING_RING.instantiate() as WarningRing
+		add_child(_ring)
+	if frame >= attack.startup_f:
+		_ring.strike()
+		return
+	if not _ring.visible or _ring.is_striking():
+		# Không trượt theo đà chạy: vòng nằm yên một chỗ, còn vùng chém đi theo người
+		halt()
+		_ring.place(global_position, attack.hit_range, _ground_height)
+	_ring.show_progress(
+			float(frame) / attack.startup_f, frame >= attack.startup_f - attack.flash_before_f, 0.0)
 
 
 ## Hết khung hiệu lực, hoặc đòn bị cắt ngang.
@@ -325,6 +385,8 @@ func end_attack() -> void:
 	committed = false
 	hitbox.end()
 	telegraph.cancel()
+	if _ring != null and not _ring.is_striking():
+		_ring.visible = false
 	halt()
 
 
@@ -530,6 +592,41 @@ func _on_health_drained(status: StatusData, part: float) -> void:
 		machine.transition_to(&"Dead", {"info": loss})
 
 
+## Ma thú hồi Khí Huyết khi đánh trúng (docs/thiet-ke.md, "Ba dòng kẻ địch"); bị đỡ thì không lấy được máu.
+func _drink(_struck: Hurtbox, info: DamageInfo) -> void:
+	if info.parried:
+		return
+	health.heal(health.max_health * balance.ma_thu_heal)
+	hit_flash.flash(HEAL_COLOR)
+
+
+## Một viên đạn của scene này đang rảnh, không có thì tạo thêm.
+func _free_projectile(scene: PackedScene) -> Projectile:
+	for shot: Projectile in _projectiles:
+		if shot.is_idle() and shot.scene_file_path == scene.resource_path:
+			return shot
+	var created := scene.instantiate() as Projectile
+	add_child(created)
+	_projectiles.append(created)
+	return created
+
+
+## Độ cao mặt đất ở điểm này; không dò thấy thì lấy độ cao bàn chân. Nước sâu có khối vô hình cao hơn bờ để chặn
+## đường: chỗ cao hơn bàn chân mà không đứng được thì không phải mặt đất.
+func _ground_height(at: Vector3) -> float:
+	var top := Vector3(at.x, global_position.y + RING_REACH, at.z)
+	var query := PhysicsRayQueryParameters3D.create(top, top + Vector3.DOWN * RING_REACH * 2.0, WORLD_MASK)
+	var ground := get_world_3d().direct_space_state.intersect_ray(query)
+	if ground.is_empty():
+		return global_position.y
+	var point: Vector3 = ground["position"]
+	if point.y > global_position.y + RING_STEP:
+		var path := NavigationServer3D.map_get_closest_point(_navigation.get_navigation_map(), point)
+		if path.distance_to(point) > GROUND_GAP:
+			return global_position.y
+	return point.y
+
+
 func _refresh_defense() -> void:
 	hurtbox.defense = data.defense * statuses.defense_mult()
 
@@ -592,9 +689,11 @@ func _player() -> Player:
 	return get_tree().get_first_node_in_group(Player.GROUP) as Player
 
 
-## Báo khi animation lệch với bảng thông số của chiêu; chỉ gọi trong bản debug.
+## Báo khi animation lệch với bảng thông số của chiêu và các đòn nối theo; chỉ gọi trong bản debug.
 func _check_attack(attack: AttackData) -> void:
 	action.check_attack(attack, hitbox.shape_node)
+	if attack.chain_next != null:
+		_check_attack(attack.chain_next)
 
 
 static func _flat(offset: Vector3) -> Vector3:

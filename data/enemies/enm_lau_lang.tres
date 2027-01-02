@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_nakdg"]
+[ext_resource type="Resource" path="res://data/attacks/atk_lau_lang_can.tres" id="2_6yjpx"]
+[ext_resource type="Resource" path="res://data/attacks/atk_lau_lang_vo.tres" id="3_ux100"]
+[ext_resource type="Texture2D" path="res://art/ui/icon_lau_lang.png" id="4_7flsd"]
+[ext_resource type="Script" path="res://data/classes/enemy_data.gd" id="5_qnqt1"]
+
+[resource]
+script = ExtResource("5_qnqt1")
+id = &"enm_lau_lang"
+name = "Lau Lang"
+icon = ExtResource("4_7flsd")
+family = &"yeu_thu"
+weakness = &"kim"
+loot_table = &"loot_lau_lang"
+bestiary_text = "Sói đồng lầy, lông lẫn vào lau khô tới mức chỉ thấy khi nó đã chồm lên. Ngày trước chúng sợ người; từ khi thuyền thuế đổ xác xuống bãi thì thôi sợ."
+health = 380.0
+defense = 25.0
+attack_power = 100.0
+walk_speed = 2.8
+run_speed = 5.5
+detect_range = 10.0
+leash_range = 22.0
+attacks = Array[ExtResource("1_nakdg")]([ExtResource("2_6yjpx"), ExtResource("3_ux100")])

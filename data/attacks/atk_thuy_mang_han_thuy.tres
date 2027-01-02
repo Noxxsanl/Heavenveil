@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="PackedScene" path="res://combat/han_thuy.tscn" id="1_nqp7q"]
+[ext_resource type="Script" path="res://data/classes/attack_data.gd" id="2_s4lpn"]
+
+[resource]
+script = ExtResource("2_s4lpn")
+id = &"atk_thuy_mang_han_thuy"
+owner = &"enm_thuy_mang_tinh_anh"
+animation = &"han_thuy"
+startup_f = 46
+recovery_f = 44
+motion_value = 0.8
+element = &"thuy"
+status_mult = 3.0
+knockback = 0.4
+hitstop = 0.06
+shake = 0.35
+flash_before_f = 15
+tracking_stop_f = 9
+range_min = 3.6
+range_max = 9.0
+weight = 4.0
+cooldown = 6.0
+projectile = ExtResource("1_nqp7q")
+projectile_speed = 13.0
+projectile_range = 13.0

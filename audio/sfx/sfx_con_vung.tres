@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_con_vung_01.wav" id="1_kwb5s"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_con_vung_02.wav" id="2_ypxi7"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_con_vung_03.wav" id="3_f2jno"]
+
+[resource]
+random_pitch = 1.07
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_kwb5s")
+stream_1/stream = ExtResource("2_ypxi7")
+stream_2/stream = ExtResource("3_f2jno")

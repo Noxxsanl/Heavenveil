@@ -50,13 +50,13 @@ const FRAMES_PER_SECOND := 60.0
 ## Bán kính vùng chém, tính từ tâm người đánh; 0 là dùng hình đặt sẵn trong scene.
 @export_range(0.0, 20.0, 0.05, "suffix:m") var hit_range := 0.0
 ## Bề rộng vùng chém: góc quét chia đều hai bên hướng đánh, nhiều nhất 175. 360 là cả vòng tròn quanh
-## tâm. Với tia nước là góc tia quét qua.
+## tâm; từ 180 tới dưới 360 thì vùng chém là hình tròn đó cắt phẳng phía sau lưng, vì hình phải lồi. Với tia nước là góc tia quét qua.
 @export_range(0.0, 360.0, 1.0, "suffix:°") var hit_arc := 0.0
 ## Đòn kéo dài trúng nhiều nhát: cứ chừng này khung một nhát. 0 là cả đòn chỉ trúng một nhát.
 @export_range(0, 60, 1, "suffix:khung") var hit_step_f := 0
 ## Bước tiến khi ra đòn.
 @export_range(0.0, 20.0, 0.05, "suffix:m") var lunge := 0.0
-## Boss lao tới thì dừng khi người chơi còn ở trước mặt chừng này (giữa hai tâm), để đánh gần không vọt
+## Quái, boss lao tới thì dừng khi người chơi còn ở trước mặt chừng này (giữa hai tâm), để đánh gần không vọt
 ## qua người chơi; 0 là luôn đi hết bước tiến.
 @export_range(0.0, 20.0, 0.05, "suffix:m") var lunge_stop := 0.0
 ## Quãng đẩy lùi mục tiêu.
