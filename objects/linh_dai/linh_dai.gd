@@ -22,8 +22,13 @@ func _ready() -> void:
 		push_error("%s: chưa gán linh_dai_id" % get_path())
 	add_to_group(GROUP)
 	_interactable.interacted.connect(_on_interacted)
-	_mark = MapMark.attach(self, MapMark.LINH_DAI, [linh_dai_id], 2.2)
+	_mark = MapMark.attach(self, MapMark.LINH_DAI, map_targets(), 2.2)
 	_show_lit(GameState.discovered_linh_dai.has(linh_dai_id))
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây.
+func map_targets() -> Array[StringName]:
+	return [linh_dai_id]
 
 
 ## Tắt thì đứng gần cũng chưa nghỉ được; khu bật lại khi truyện tới lúc.

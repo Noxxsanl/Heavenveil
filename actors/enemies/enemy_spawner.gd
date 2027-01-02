@@ -49,6 +49,14 @@ func _physics_process(_delta: float) -> void:
 	_spawn()
 
 
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây. Chỉ công cụ dựng bảng đường hỏi: trong game thì chính con quái tự gắn dấu.
+func map_targets() -> Array[StringName]:
+	var sample := enemy_scene.instantiate() as EnemyBase
+	var id := sample.data.id
+	sample.free()
+	return [id]
+
+
 func _spawn() -> void:
 	if is_instance_valid(enemy):
 		enemy.queue_free()

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_chan_dong.png" id="1_5i7oy"]
+[ext_resource type="Script" path="res://data/classes/status_data.gd" id="2_gy6fq"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_chan_dong.wav" id="3_sda2g"]
+
+[resource]
+script = ExtResource("2_gy6fq")
+id = &"sta_chan_dong"
+name = "Chấn động"
+description = "Thế đầy thêm ngay; kẻ không có Thế thì choáng, người chơi thì mất Thể Lực."
+icon = ExtResource("1_5i7oy")
+element = &"tho"
+color = Color(0.72156864, 0.5882353, 0.42352942, 1)
+sound = ExtResource("3_sda2g")
+poise_part = 0.3
+stun_time = 1.2
+stamina_part = 0.3

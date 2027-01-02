@@ -25,8 +25,10 @@ const GROUP := &"hurtboxes"
 var defense := 0.0
 ## Hệ khắc nhân vật này; trống là không có.
 var weakness: StringName = &""
-## Hệ → phần sát thương giảm đi; 0,05 là 5%.
+## Hệ → phần sát thương giảm đi; 0,05 là 5%. Điểm tích hiệu ứng trạng thái của hệ đó cũng giảm theo.
 var resists: Dictionary[StringName, float] = {}
+## Hệ → phần điểm tích hiệu ứng trạng thái giảm thêm, như Căn Cốt với độc và bỏng.
+var status_resists: Dictionary[StringName, float] = {}
 ## Dòng kẻ địch (EnemyData.family); trống là người chơi, vật thể.
 var family: StringName
 ## Loài của nó, là EnemyData.id, để xét Vạn Thú Lục; trống như trên.
@@ -54,6 +56,11 @@ var _dodged_attack_id := 0
 
 func _ready() -> void:
 	add_to_group(GROUP)
+
+
+## Phần điểm tích hiệu ứng trạng thái của hệ này giảm đi, chưa chặn mức tối đa.
+func status_resist(element: StringName) -> float:
+	return resists.get(element, 0.0) + status_resists.get(element, 0.0)
 
 
 ## Trả về false khi né chuẩn hoặc đang bất tử: đòn chưa tính là trúng. Đòn chớp đỏ thì không né chuẩn,

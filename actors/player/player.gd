@@ -132,6 +132,7 @@ var _last_weapon: ItemInstance
 @onready var inner: InnerArtComponent = %InnerArt
 @onready var loadout: Loadout = %Loadout
 @onready var effects: EffectsComponent = %Effects
+@onready var statuses: StatusEffectComponent = %Statuses
 @onready var skills: SkillUser = %SkillUser
 @onready var orbit: SwordOrbit = %SwordOrbit
 @onready var dirt: DirtVfx = %DirtVfx
@@ -182,6 +183,9 @@ func _ready() -> void:
 	separate_heavy_button = Settings.is_on("gameplay", "heavy_attack_button")
 	safe_spot = global_position
 	hurtbox.hit_received.connect(_on_hit_received)
+	statuses.status_triggered.connect(_on_status_triggered)
+	statuses.status_ended.connect(_on_status_ended)
+	statuses.health_drained.connect(_on_health_drained)
 	hurtbox.perfect_dodged.connect(_on_perfect_dodged)
 	_hitbox.hit.connect(_on_hit_landed)
 	skills.struck.connect(_on_hit_landed)
@@ -253,10 +257,12 @@ func move_direction() -> Vector3:
 	return _view_basis() * Vector3(input.x, 0.0, input.y)
 
 
-## Tốc độ chạy ở chỗ đang đứng; quá tải thì chỉ đi bộ được.
+## Tốc độ chạy ở chỗ đang đứng; quá tải thì chỉ đi bộ được, bị hàn băng thì chậm lại.
 func run_speed() -> float:
 	var speed := balance.move_speed * ground_run_scale
-	return minf(speed, balance.overload_speed) if loadout.is_overloaded() else speed
+	if loadout.is_overloaded():
+		speed = minf(speed, balance.overload_speed)
+	return speed * statuses.speed_mult()
 
 
 ## Đứng, đi: đang khóa mục tiêu thì mặt luôn nhìn nó, không thì nhìn về direction.
@@ -368,7 +374,7 @@ func full_charge_time() -> float:
 ## Bắt đầu một đòn theo hướng facing. charge: phần tụ lực 0..1.
 func start_attack(attack: AttackData, charge: float) -> void:
 	_hitbox.is_counter = attack == counter_attack
-	_hitbox.element = loadout.element()
+	_hitbox.element = attack.element_or(loadout.element())
 	var kind := Loadout.BASIC if loadout.moveset.attacks().has(attack) else Loadout.SKILL
 	if attack == execution_attack:
 		kind = Loadout.EXECUTION
@@ -457,8 +463,8 @@ func start_spell(spell: SkillData) -> void:
 	var attack := spell.attack
 	if attack.hit_range > 0.0 and attack.projectile == null:
 		_hitbox.is_counter = false
-		_hitbox.element = spell.element
-		_hitbox.bonus = loadout.strike_bonus(spell.element, Loadout.SKILL, false, false)
+		_hitbox.element = attack.element_or(spell.element)
+		_hitbox.bonus = loadout.strike_bonus(_hitbox.element, Loadout.SKILL, false, false)
 		_hitbox.begin(attack, loadout.spell_power(spell))
 		_slash_trail.enabled = true
 		_slash_trail.prepare(attack)
@@ -548,8 +554,9 @@ func release() -> void:
 		machine.transition_to(&"Idle")
 
 
-## Hồi đầy Khí Huyết, Thể Lực, Linh Lực, nhận đòn lại như thường.
+## Hồi đầy Khí Huyết, Thể Lực, Linh Lực, hết mọi hiệu ứng trạng thái, nhận đòn lại như thường.
 func revive() -> void:
+	statuses.clear()
 	_refill()
 	_heal_left = 0.0
 	hurtbox.invulnerable = invincible
@@ -608,12 +615,13 @@ func _apply_stats() -> void:
 	health.set_maximum(stats.value(&"max_health"))
 	stamina.set_maximum(stats.value(&"max_stamina"))
 	mana.set_maximum(stats.value(&"max_mana"))
-	stamina.regen_mult = stats.value(&"stamina_regen_mult")
-	hurtbox.defense = stats.value(&"defense")
+	_apply_status_mults()
 	hurtbox.damage_taken_mult = (
 			stats.value(&"damage_taken_mult") * balance.difficulty_enemy_damage[GameState.difficulty])
 	for resist: StringName in StatNames.RESISTS:
 		hurtbox.resists[StringName(resist.trim_prefix("resist_"))] = stats.value(resist)
+	for resist: StringName in StatNames.STATUS_RESISTS:
+		hurtbox.status_resists[StringName(resist.trim_prefix("status_resist_"))] = stats.value(resist)
 	GameState.set_flask_bonus(roundi(stats.value(StatNames.FLASK_MAX)))
 
 
@@ -641,9 +649,38 @@ func _on_hit_received(info: DamageInfo) -> void:
 	_feel_impact(info)
 	if health.is_dead():
 		effects.clear()
+		statuses.clear()
 		machine.transition_to(&"Dead")
-	elif stun_immunity_left <= 0.0 and not _stands_firm(info):
+		return
+	if stun_immunity_left <= 0.0 and not _stands_firm(info):
 		machine.transition_to(&"Hurt", {"info": info})
+	statuses.add(info.status, info.status_points)
+
+
+## Hiệu ứng trạng thái phát tác (docs/dac-ta/chien-dau.md, mục 16). Chậm chân thì run_speed() lo.
+func _on_status_triggered(status: StatusData) -> void:
+	_apply_status_mults()
+	if status.stamina_part > 0.0:
+		stamina.lose(stamina.max_stamina * status.stamina_part)
+	hit_flash.flash(status.color)
+	if status.sound != null:
+		AudioManager.play_sfx_3d(status.sound, hurtbox.global_position)
+
+
+func _on_status_ended(_status: StatusData) -> void:
+	_apply_status_mults()
+
+
+## Phá giáp, hàn băng nhân vào số cuối, sau trang bị và buff: có đồ cộng thêm thì vẫn còn đúng một nửa.
+func _apply_status_mults() -> void:
+	hurtbox.defense = stats.value(&"defense") * statuses.defense_mult()
+	stamina.regen_mult = stats.value(&"stamina_regen_mult") * statuses.stamina_regen_mult()
+
+
+## Hiệu ứng lấy máu nhưng không giết: chết thì phải vì một đòn nhìn thấy được.
+func _on_health_drained(status: StatusData, part: float) -> void:
+	health.pay(health.max_health * part * balance.difficulty_enemy_damage[GameState.difficulty])
+	hit_flash.flash(status.color)
 
 
 ## Trúng đòn này mà không choáng: đang trụ vững, hoặc tâm pháp giữ cho lúc đang ra đòn.

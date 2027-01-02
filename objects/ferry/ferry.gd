@@ -20,9 +20,14 @@ extends Node3D
 func _ready() -> void:
 	if level_path == "" or flag == &"":
 		push_error("%s: chưa gán level_path, flag" % get_path())
-	MapMark.attach(self, MapMark.EXIT, [flag], 1.6)
+	MapMark.attach(self, MapMark.EXIT, map_targets(), 1.6).leads_to = level_path
 	_interactable.prompt = tr("Lên đò")
 	_interactable.interacted.connect(_on_interacted)
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây.
+func map_targets() -> Array[StringName]:
+	return [flag]
 
 
 func _on_interacted(by: Player) -> void:

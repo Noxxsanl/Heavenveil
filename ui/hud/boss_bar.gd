@@ -1,7 +1,8 @@
 class_name BossBar
 extends Control
-## Thanh lớn của boss ở đáy màn hình: tên, Khí Huyết, Thế (docs/dac-ta/ke-dich-va-boss.md, mục 5). Tự hiện
-## khi trận boss bắt đầu và ẩn khi kết thúc. Phần máu vừa mất còn hiện màu nhạt một lúc rồi mới tụt.
+## Thanh lớn của boss ở đáy màn hình: tên, Khí Huyết, Thế (docs/dac-ta/ke-dich-va-boss.md, mục 5), thanh tích
+## hiệu ứng trạng thái. Tự hiện khi trận boss bắt đầu và ẩn khi kết thúc. Phần máu vừa mất còn hiện màu nhạt
+## một lúc rồi mới tụt.
 
 const LAG_WAIT := 0.5
 const LAG_SPEED := 0.35
@@ -20,6 +21,7 @@ var _tween: Tween
 @onready var _health: ProgressBar = %BossHealth
 @onready var _lag: ProgressBar = %BossLag
 @onready var _poise: ProgressBar = %BossPoise
+@onready var _gauges: StatusGauges = %Gauges
 
 
 func _ready() -> void:
@@ -46,6 +48,7 @@ func _on_fight_started(boss: Node) -> void:
 	_boss.poise.changed.connect(_on_poise_changed)
 	_on_health_changed(_boss.health.current, _boss.health.max_health)
 	_on_poise_changed(_boss.poise.current, _boss.poise.max_poise)
+	_gauges.setup(_boss.statuses)
 	_lag.value = _health.value
 	_fade_to(1.0)
 
@@ -55,6 +58,7 @@ func _on_fight_ended(_boss_id: StringName) -> void:
 	if is_instance_valid(_boss):
 		_boss.health.changed.disconnect(_on_health_changed)
 		_boss.poise.changed.disconnect(_on_poise_changed)
+	_gauges.setup(null)
 	_boss = null
 	var beaten := _health.value <= 0.0
 	if beaten:

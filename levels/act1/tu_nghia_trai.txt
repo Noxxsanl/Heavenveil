@@ -1,0 +1,81 @@
+; Tụ Nghĩa Trại, trại hoang trên gò, sau là nhà (S13-02).
+; Sơ đồ gốc của khu: sửa ở đây rồi chạy tools/level/build_levels.gd, đừng sửa thẳng .tscn.
+; Ký hiệu và cách viết: docs/dac-ta/khu-hoi-1.md, mục 2.
+
+[level]
+scene = TuNghiaTrai
+title = Tụ Nghĩa Trại
+area_id = h1_tu_nghia_trai
+mood = sang
+edge = nuoc
+start = A
+route = A 6 B L 7 2
+
+[map]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~....~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~....2.~~~
+~~~~~~~~~~~~~~~~~~~~,......~~~~~~~~~.......~~~
+~~~~~~~~~~~~~~~~...|||||||i...~~~~.........~~~
+~~~~~~~~~~~~~...|||||...||||wI..~...==....~~~~
+~~~~~~~~~~~~..|||,^^^^^^^^^.||....==7=...~~~~~
+~~~~~~~~~~..|||^^^^^^^^^^^^^^^...====.,~~~~~~~
+~~~~~~~~~~.||.^^^^o^^^K^^^^^^^^.=o==..~~~~~~~~
+~~~~~~~~~.||w.^^^^^^^^^^^^^^^^^^===.~~~~~~~~~~
+~~~~~~~~.||../^^^^^^^^^^^^J^^C^^==||~~~~~~~~~~
+~~~~~~~~.||../^^H^^^^^^^^^^^^^^^=.||.~~~~~~~~~
+~~~~~~~.||..,.^^^^^^^^^Z^^^^^^^....||e~~~~~~~~
+~~~~~~~,||.N.,.^^^^^t^B^^t^^^^.N...||.~~~~~~~~
+~~~~~~~.|.........^^^^^^^^^==.......|..~~~~~~~
+~.1.,..6.........,...///====........|..~~~~~~~
+~..=========t...o......====.........|..~~~~~~~
+~..=A===ot========t=======.t..E...w.|.D~~~~~~~
+~.......|...========o===........P...|..~~~~~~~
+~v~~~~..||..5.,..L...====.o........||..~~~~~~~
+~~~~~~..||............=4===........||..~~~~~~~
+~~~~~~~..9|............======....e||..~~~~~~~~
+~~~~~~~..||........a...,.======...||.~~~~~~~~~
+~~~~~~~~..||..G.......,....=F====....~~~~~~~~~
+~~~~~~~~~..||.....,....,.....===o==....~~~~~~~
+~~~~~~~~~~..|||.....N.........|====8=...~~~~~~
+~~~~~~~~~~~~..|||........N,.|||..=====....~~~~
+~~~~~~~~~~~~~~.,w||||...|||||.a,~~.===.....~~~
+~~~~~~~~~~~~~~~~~..|||||||...~~~~~~s..v.....~~
+~~~~~~~~~~~~~~~~~~~~~~,...~~~~~~~~~~~.....3.~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~......~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~....~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[places]
+A start Start face=E
+1 exit "Ngoại Trạch" res://levels/act1/ngoai_trach.tscn spawn=TuTrai mark=TuNgoaiTrach face=E
+2 exit "Nội Trạch" res://levels/act1/noi_trach.tscn spawn=TuTrai mark=TuNoiTrach face=W
+3 exit "Hắc Thủy Vực" res://levels/act1/hac_thuy.tscn spawn=TuTrai mark=TuHacThuy face=W lock=shortcut_h1_hac_thuy_01
+K landmark sanh "Tụ Nghĩa Sảnh"
+B banner f_h1_tu_nghia_trai
+L linh_dai ld_h1_02 "Linh Đài Tụ Nghĩa"
+E station lo_ren
+F station dan_phong
+G station sap_hang vendor=vnd_cho_trai
+H landmark choi_canh "Chòi canh trại"
+N landmark nha "Nhà trại"
+C chest 01 items=mat_cuong_hoa_thach_ha:2,bok_bat_phuong_con:1 stones=200
+P prop nguoi "Thiết Tý"
+t enemy enm_thuy_tac unless=f_h1_tu_nghia_trai
+Z enemy enm_thuy_tac_tinh_anh unless=f_h1_tu_nghia_trai name=SeoCa
+4 landmark bep "Bếp lửa trại"
+5 landmark gieng "Giếng trại"
+6 landmark cong "Cổng tây" turn=90
+7 landmark cong "Cổng bắc" turn=45
+8 landmark cong "Thủy môn" turn=-45
+9 landmark chum "Chum gạo"
+a landmark bu_nhin_rom "Cọc tập võ"
+e landmark den_da "Đèn đá trại"
+D landmark chum "Chum nước mưa"
+I landmark cot_luoi "Giàn phơi lưới"
+J landmark bia "Bia kết nghĩa"

@@ -12,9 +12,13 @@ const CellParser := preload("res://tools/data/cell_parser.gd")
 const BalanceScript := preload("res://data/classes/balance_config.gd")
 const IndexScript := preload("res://data/classes/data_index.gd")
 
-## Tab → class, tiền tố ID, ô không được trống. Đòn đứng trước vì quái và chiêu trỏ tới đòn. Thêm loại dữ
-## liệu mới là thêm một dòng ở đây.
+## Tab → class, tiền tố ID, ô không được trống. Tab được trỏ tới thì đứng trước: đòn trỏ tới hiệu ứng trạng
+## thái, quái và chiêu trỏ tới đòn. Thêm loại dữ liệu mới là thêm một dòng ở đây.
 const TABS := {
+	"statuses": {
+		"script": preload("res://data/classes/status_data.gd"), "prefixes": ["sta_"],
+		"required": ["name", "description", "icon", "element", "color"],
+	},
 	"attacks": {
 		"script": preload("res://data/classes/attack_data.gd"), "prefixes": ["atk_"],
 		"required": ["owner", "startup_f", "active_f", "recovery_f", "motion_value"],

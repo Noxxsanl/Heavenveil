@@ -45,11 +45,16 @@ func _ready() -> void:
 	if not colors.is_empty():
 		_model.recolor(colors)
 	_interactable.interacted.connect(_on_interacted)
-	_mark = MapMark.attach(self, MapMark.NPC, [npc_id], HEAD_HEIGHT)
+	_mark = MapMark.attach(self, MapMark.NPC, map_targets(), HEAD_HEIGHT)
 	if appears == null:
 		return
 	EventBus.linh_dai_rested.connect(func(_id: StringName) -> void: _set_present(appears.is_met()))
 	_set_present(appears.is_met())
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây.
+func map_targets() -> Array[StringName]:
+	return [npc_id]
 
 
 func _physics_process(delta: float) -> void:

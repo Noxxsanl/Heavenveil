@@ -1,0 +1,7 @@
+id,name,description,icon,element,color,sound,duration,health_loss,defense_mult,speed_mult,stamina_regen_mult,poise_part,stun_time,stamina_part,_ghi_chu
+sta_pha_giap,Phá giáp,Giáp nứt: phòng ngự chỉ còn một nửa.,art/ui/icon_pha_giap.png,kim,#ffe0a0,audio/sfx/sfx_pha_giap.wav,12,,0.5,,,,,,Mọi con số của tab này là đề xuất (S13)
+sta_trung_doc,Trúng độc,Khí Huyết mất dần trong một lúc lâu.,art/ui/icon_trung_doc.png,moc,#98ae58,audio/sfx/sfx_trung_doc.wav,12,thuong:0.15;tinh_anh:0.1;thu_vuong:0.07;boss:0.05;nguoi_choi:0.12,,,,,,,"Lấy nhiều mà chậm, trong lúc đó không tích thêm được"
+sta_han_bang,Hàn băng,"Đi chậm, ra đòn thưa; người chơi còn hồi Thể Lực chậm.",art/ui/icon_han_bang.png,thuy,#76aea5,audio/sfx/sfx_han_bang.wav,8,,,0.7,0.5,,,,"Địch: đi, xoay, hồi chiêu đều chậm; boss nghỉ giữa hai chiêu lâu hơn"
+sta_thieu_dot,Thiêu đốt,Khí Huyết mất nhanh trong chốc lát.,art/ui/icon_thieu_dot.png,hoa,#d9573b,audio/sfx/sfx_thieu_dot.wav,4,thuong:0.1;tinh_anh:0.07;thu_vuong:0.05;boss:0.035;nguoi_choi:0.08,,,,,,,"Lấy ít hơn trúng độc mà xong sớm, nên tích lại sớm"
+sta_chan_dong,Chấn động,"Thế đầy thêm ngay; kẻ không có Thế thì choáng, người chơi thì mất Thể Lực.",art/ui/icon_chan_dong.png,tho,#b8966c,audio/sfx/sfx_chan_dong.wav,,,,,,0.3,1.2,0.3,
+sta_chay_mau,Chảy máu,Mất ngay một khoảng Khí Huyết.,art/ui/icon_chay_mau.png,huyet,#86302b,audio/sfx/sfx_chay_mau.wav,,thuong:0.15;tinh_anh:0.1;thu_vuong:0.06;boss:0.04;nguoi_choi:0.1,,,,,,,

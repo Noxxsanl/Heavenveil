@@ -35,6 +35,21 @@ static func apply_element(
 		info.poise_damage *= balance.element_bonus
 
 
+## Điểm đòn này cộng vào thanh tích của status (docs/du-lieu.md, mục 5.13): theo hệ số đòn, giảm vì kháng của
+## mục tiêu, tăng khi đúng hệ khắc. status null là đòn không gây hiệu ứng nào. Gọi trước apply_multipliers().
+static func apply_status(
+		info: DamageInfo, status: StatusData, charge: float, weakness: StringName, resist: float,
+		balance: BalanceConfig
+) -> void:
+	info.status = status
+	if status == null:
+		return
+	info.status_points = balance.status_build * info.attack.motion_value_at(charge) * info.attack.status_mult
+	info.status_points *= 1.0 - clampf(resist, 0.0, balance.resist_cap)
+	if status.element == weakness:
+		info.status_points *= balance.element_bonus
+
+
 ## Nhân hệ số của kẻ ra đòn (bonus, null là không có) và phần sát thương mục tiêu nhận vào.
 static func apply_multipliers(
 		info: DamageInfo, bonus: StrikeBonus, family: StringName, species: StringName, damage_taken_mult: float
@@ -43,3 +58,5 @@ static func apply_multipliers(
 	if bonus != null:
 		info.amount *= bonus.damage_against(family, species)
 		info.poise_damage *= bonus.poise_mult
+		if info.status != null:
+			info.status_points *= bonus.status_mults.get(info.status.element, 1.0)

@@ -46,6 +46,7 @@
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_lan.tres" id="a_lan"]
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_song.tres" id="a_song"]
 [ext_resource type="Resource" path="res://data/attacks/atk_ha_ba_xoay.tres" id="a_xoay"]
+[ext_resource type="Script" path="res://components/status_effect_component.gd" id="statuses"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.75
@@ -222,6 +223,12 @@ script = ExtResource("health")
 unique_name_in_owner = true
 script = ExtResource("poise")
 balance = ExtResource("balance")
+
+[node name="Statuses" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+unique_name_in_owner = true
+script = ExtResource("statuses")
+balance = ExtResource("balance")
+hurtbox = NodePath("../Hurtbox")
 
 [node name="Hurtbox" type="Area3D" parent="."]
 unique_name_in_owner = true
@@ -508,12 +515,13 @@ bus = &"SFX"
 [node name="Navigation" type="NavigationAgent3D" parent="."]
 unique_name_in_owner = true
 
-[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "poise") instance=ExtResource("bars")]
+[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "poise", "statuses") instance=ExtResource("bars")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 health = NodePath("../Health")
 hurtbox = NodePath("../Hurtbox")
 poise = NodePath("../Poise")
+statuses = NodePath("../Statuses")
 only_lock_mark = true
 
 [node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]

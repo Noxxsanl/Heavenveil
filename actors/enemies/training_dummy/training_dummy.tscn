@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://vfx/hit_impact.tscn" id="7_impact"]
 [ext_resource type="Script" path="res://tools/damage_numbers.gd" id="8_numbers"]
 [ext_resource type="PackedScene" path="res://ui/hud/enemy_bars.tscn" id="9_bars"]
+[ext_resource type="Script" path="res://components/status_effect_component.gd" id="10_statuses"]
+[ext_resource type="Resource" path="res://data/balance.tres" id="11_balance"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
 height = 1.8
@@ -175,6 +177,12 @@ shape = SubResource("CylinderShape3D_body")
 unique_name_in_owner = true
 script = ExtResource("4_health")
 
+[node name="Statuses" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+unique_name_in_owner = true
+script = ExtResource("10_statuses")
+balance = ExtResource("11_balance")
+hurtbox = NodePath("../Hurtbox")
+
 [node name="Hurtbox" type="Area3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
@@ -314,10 +322,11 @@ root = NodePath("../Body")
 [node name="HitImpact" parent="." node_paths=PackedStringArray("hurtbox") instance=ExtResource("7_impact")]
 hurtbox = NodePath("../Hurtbox")
 
-[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox") instance=ExtResource("9_bars")]
+[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "statuses") instance=ExtResource("9_bars")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
 health = NodePath("../Health")
 hurtbox = NodePath("../Hurtbox")
+statuses = NodePath("../Statuses")
 
 [node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)

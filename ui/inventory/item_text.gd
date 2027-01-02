@@ -201,6 +201,7 @@ static func _weapon_facts(
 	_add(result, "Công", StatText.decimal(player.loadout.power_of(weapon, item)))
 	var element := affinity.element if affinity != null and affinity.element != &"" else weapon.element
 	_add(result, "Hệ", _tr(StatText.ELEMENTS[element]))
+	_add_status(result, Database.status_of(element))
 	_add_scaling(result, StatScaling.weapon_scaling(weapon, grade, affinity))
 	_add_requirements(result, weapon.requirements, player)
 	if affinity != null:
@@ -258,7 +259,8 @@ static func _inner_facts(result: Array[Fact], inner: InnerArtData) -> void:
 
 static func _add_modifiers(result: Array[Fact], modifiers: Array[StatModifier]) -> void:
 	for modifier: StatModifier in modifiers:
-		var is_part := modifier.kind == StatModifier.Kind.PERCENT or StatText.RESISTS.has(modifier.stat)
+		var is_part := modifier.kind == StatModifier.Kind.PERCENT or (
+				StatText.RESISTS.has(modifier.stat) or StatText.STATUS_RESISTS.has(modifier.stat))
 		_add(result, StatText.title_of(modifier.stat), "%s%s" % [
 				"+" if modifier.value > 0.0 else "",
 				StatText.percent(modifier.value) if is_part else StatText.decimal(modifier.value)])
@@ -270,10 +272,12 @@ static func _skill_facts(result: Array[Fact], skill: SkillData, player: Player) 
 		_add(result, "Khí Huyết", StatText.percent(skill.health_cost))
 	if skill.kind == &"art":
 		_add(result, "Lắp cho", fitting(skill))
+		_add_status(result, skill.attack.status)
 		return
 	if skill.base_power > 0.0:
 		_add(result, "Công", StatText.decimal(player.loadout.spell_power(skill)))
 		_add(result, "Hệ", _tr(StatText.ELEMENTS[skill.element]))
+		_add_status(result, Database.status_of(skill.element))
 	_add(result, "Tâm Khiếu", str(skill.slots))
 	_add_requirements(result, skill.requirements, player)
 	if skill.dao_tam_min > -GameState.DAO_TAM_MAX or skill.dao_tam_max < GameState.DAO_TAM_MAX:
@@ -281,6 +285,12 @@ static func _skill_facts(result: Array[Fact], skill: SkillData, player: Player) 
 		var limit := _tr("từ %d trở lên") % skill.dao_tam_min if skill.dao_tam_min > -GameState.DAO_TAM_MAX else (
 				_tr("từ %d trở xuống") % skill.dao_tam_max)
 		_add(result, "Đạo Tâm", limit, not fits)
+
+
+## Hiệu ứng trạng thái mà đòn dồn thanh tích; null là đòn không gây hiệu ứng nào.
+static func _add_status(result: Array[Fact], status: StatusData) -> void:
+	if status != null:
+		_add(result, "Tích hiệu ứng", _tr(status.name))
 
 
 static func _add_scaling(result: Array[Fact], letters: Dictionary[StringName, StringName]) -> void:

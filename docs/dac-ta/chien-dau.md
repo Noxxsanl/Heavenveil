@@ -1,9 +1,9 @@
 # Đặc tả: Chiến đấu của người chơi
 
-> **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
+> **Phạm vi:** S3 (đòn cơ bản, cảm giác đánh), S4 (Né Chuẩn, Thế, nhắm mục tiêu), S5 (hồ lô, Linh Lực, Bí Kỹ, Pháp), S6 (trợ năng), S13 (hiệu ứng trạng thái). Kẻ địch và boss: [ke-dich-va-boss.md](ke-dich-va-boss.md).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Chiến đấu"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S3–S6.
 > **Số liệu:** v0 đề xuất, sẽ chỉnh qua playtest. Tên trong ngoặc là key của `BalanceConfig` ([du-lieu.md](../du-lieu.md), mục 7) hoặc cột của `AttackData`.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## 1. Nguyên tắc
 
@@ -189,7 +189,7 @@ Dòng thời gian một cú né thường:
 
 - Chỉ boss và quái tinh anh có thanh Thế, hiện dưới thanh máu (thiết kế).
 - **Thanh trên đầu địch** (`EnemyBars`): thanh máu hiện khi đang bị khóa mục tiêu và trong 4 giây sau khi mất máu; địch có Thế thì hiện cả hai thanh suốt lúc giao chiến. Đang choáng thì thanh Thế cạn dần, cạn hết là địch tỉnh.
-- Thế tăng theo `poise_damage` của đòn. Đòn nặng, Bí Kỹ, phản kích tăng nhiều; đúng hệ khắc ×1,25.
+- Thế tăng theo `poise_damage` của đòn. Đòn nặng, Bí Kỹ, phản kích tăng nhiều; đúng hệ khắc ×1,25. Chấn động (mục 16) đầy thêm 30%.
 - Không bị đánh 2,0 giây thì Thế giảm 15% mức tối đa mỗi giây.
 - Thế đầy → choáng: boss 3,0 giây, tinh anh 2,5 giây; Thế về 0. Sau mỗi lần choáng, Thế tối đa của boss ×1,15 để không khóa choáng liên tục.
 - Trong lúc địch choáng, người chơi đứng trong 2,0 m (`execution_range`, đo giữa hai tâm) và nhấn Đánh → **Đoạt Mệnh** (hệ số đòn 4,0; bất tử suốt đòn). Không bắt phải quay đúng mặt. Mỗi lần choáng được một Đoạt Mệnh; đang choáng thì đòn trúng không cộng Thế.
@@ -267,7 +267,7 @@ Dòng thời gian một cú né thường:
 
 ## 14. Độ khó và trợ năng
 
-- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Chọn lúc tạo nhân vật, đổi được bất cứ lúc nào trong Cài đặt (thiết kế); có tác dụng ngay, kể cả giữa trận. Màn hình ghi rõ mỗi mức đổi những gì, lấy số từ `BalanceConfig`. Thí Luyện và Đánh Hà Bá luôn là Tu Sĩ.
+- Ba mức độ khó: [du-lieu.md](../du-lieu.md), mục 5.11. Chọn lúc tạo nhân vật, đổi được bất cứ lúc nào trong Cài đặt (thiết kế); có tác dụng ngay, kể cả giữa trận. Màn hình ghi rõ mỗi mức đổi những gì, lấy số từ `BalanceConfig`. Khí Huyết mất vì hiệu ứng trạng thái cũng nhân theo mức này. Thí Luyện và Đánh Hà Bá luôn là Tu Sĩ.
 - **S6** (đã làm 26/12/2026): đổi phím mọi hành động (bàn phím và tay cầm riêng); tùy chọn đòn nặng ở nút riêng (`heavy_attack`, mặc định F và RT) — bật thì giữ Đánh không còn tụ lực; tắt rung màn hình.
 - **S9** (đã làm 27/12/2026): vòng chọn có chế độ nhấn: nhấn để mở, nhấn lần nữa để đóng và dùng, không phải giữ nút nào.
 - **S12** (đã làm 01/01/2027): tốc độ game 70–100%; rung tay cầm và nút tắt; ẩn gợi ý nút. Tay cầm rung cùng lúc và cùng độ mạnh với màn hình, chỉ khi đang chơi bằng tay cầm (đề xuất (S12)).
@@ -286,7 +286,62 @@ Ngoài checklist cuối S3, S4, S5 và cổng M1 trong [kế hoạch sprint](../
 - [ ] Uống hồ lô bị đánh sau mốc 0,3 giây vẫn hồi đủ (`test_flask`).
 - [ ] Bí Kỹ, phép tốn đúng Linh Lực; đánh trúng thì hồi; ngừng dùng 2 giây thì tự hồi; thiếu thì không ra chiêu và có báo (`test_skills`).
 - [ ] Đứng hai bên trụ 2 m không chém trúng nhau; hai bên vách 1 m thì trúng (`test_skills`).
+- [ ] Cả sáu hiệu ứng trạng thái phát tác đúng việc của nó trên quái thường, tinh anh và người chơi; thanh tích hiện trên đầu địch và trên HUD (`test_status`), trên thanh boss (`test_status_boss`).
+- [ ] Trúng độc còn 1 Khí Huyết thì người chơi vẫn sống (`test_status`).
 
-## 16. Câu hỏi mở
+## 16. Hiệu ứng trạng thái (S13)
+
+Mọi con số ở mục này là đề xuất (S13). Dữ liệu: [du-lieu.md](../du-lieu.md), mục 4.17; công thức: mục 5.13. Code: `StatusEffectComponent`, dùng chung cho người chơi, kẻ địch, bù nhìn.
+
+Đòn mang hệ nào thì dồn **thanh tích** của hiệu ứng hệ đó. Thanh đầy thì hiệu ứng **phát tác**.
+
+| Hiệu ứng | Hệ | Kéo dài | Kẻ địch trúng | Người chơi trúng |
+|---|---|---|---|---|
+| Phá giáp | Kim | 12 giây | Phòng ngự còn một nửa | Như kẻ địch |
+| Trúng độc | Mộc | 12 giây | Mất dần 15% Khí Huyết tối đa; tinh anh 10%, thú vương 7%, boss 5% | Mất dần 12% |
+| Hàn băng | Thủy | 8 giây | Đi, xoay người, hồi chiêu còn 70% tốc độ; boss nghỉ giữa hai chuỗi đòn lâu hơn 1,4 lần | Chạy còn 70% tốc độ, hồi Thể Lực còn một nửa |
+| Thiêu đốt | Hỏa | 4 giây | Mất dần 10%; 7%, 5%, 3,5% | Mất dần 8% |
+| Chấn động | Thổ | Tức thì | Thế đầy thêm 30%; quái thường không có Thế thì choáng 1,2 giây, vẫn bị đòn đó đẩy lùi | Mất ngay 30% Thể Lực |
+| Chảy máu | Huyết | Tức thì | Mất ngay 15%; 10%, 6%, 4% | Mất ngay 10% |
+
+**Đòn nào gây hiệu ứng**
+
+- Đòn của người chơi lấy hệ từ Phú Linh của vũ khí, phép lấy hệ của phép. Hệ vật lý và hệ Thánh không gây hiệu ứng nào.
+- Hai Bí Kỹ gây hiệu ứng dù vũ khí không mang hệ: **Huyết Ảnh** gây chảy máu, **Kim Cang Quyền** gây chấn động (theo thiết kế).
+- Đòn của mọi kẻ địch hiện có là vật lý. Cột `element` của tab `attacks` đã sẵn cho loài mới ở S14.
+
+**Thanh tích**
+
+- Mỗi nhát cộng 20 điểm × hệ số đòn × hệ số tích riêng của đòn. Đúng hệ khắc thì ×1,25.
+- Đầy ở 60 điểm với quái thường và người chơi, 120 với tinh anh, 180 với thú vương, 250 với boss. Kiếm đã phú linh chém thường: ba nhát đầy thanh quái thường, khoảng 12 nhát đầy thanh boss.
+- Ngừng trúng 3 giây thì thanh cạn dần, mỗi giây 10% ngưỡng.
+- Đang phát tác thì không tích thêm; hết rồi mới tích lại từ 0.
+- Kẻ địch phát tác xong một lần thì ngưỡng của hiệu ứng đó ×1,3, nên không giữ boss trong một hiệu ứng mãi được. Quái về chỗ hoặc đánh lại từ đầu thì ngưỡng trở về như cũ. Ngưỡng của người chơi không đổi.
+
+**Kháng**
+
+- Kháng hệ nào thì điểm tích của hiệu ứng hệ đó cũng giảm theo. Kháng riêng từng hiệu ứng (`status_resist_…`) cộng thêm vào. Hai phần cộng lại nhiều nhất 80%.
+- Mỗi điểm Căn Cốt trên 10: điểm tích trúng độc và thiêu đốt nhận vào giảm 1%, nhiều nhất 40%.
+- Mỗi điểm Cơ Duyên trên 10: chảy máu và trúng độc mình gây ra tích nhanh hơn 1%, nhiều nhất 50%.
+
+**Luật**
+
+- Mất máu vì hiệu ứng không làm khựng, không đẩy lùi, không cộng Thế. Nó giết được kẻ địch, nhưng **không giết người chơi**: còn lại ít nhất 1 Khí Huyết. Chết thì phải vì một đòn nhìn thấy được.
+- Phần người chơi mất nhân theo độ khó, như mọi sát thương khác.
+- Phá giáp, hàn băng nhân vào số cuối cùng, sau trang bị và buff: đồ cộng thêm phòng ngự hay tốc độ hồi thì vẫn còn đúng một nửa.
+- Trong trận boss, **ai gục trước thì người đó thua**: người chơi gục rồi thì boss không chết được nữa, dù nó đang cháy hay phép đã bắn ra còn đang bay.
+- Đang bất tử vì Đoạt Mệnh, cảnh truyện, boss gầm hoặc lặn thì hiệu ứng đứng yên: không mất máu, không trôi giờ. Khung bất tử của cú né thì không tính: lăn đi lửa vẫn cháy.
+- Nghỉ ở Linh Đài, chết, sống lại thì sạch mọi hiệu ứng.
+- Hàn băng không đụng vào khung ra đòn và báo đòn của kẻ địch: chiêu vẫn đọc như cũ, chỉ thưa hơn.
+
+**Trên màn hình**
+
+- Kẻ địch: biểu tượng và vạch màu ngay trên thanh máu trên đầu, nên thanh máu không nhảy chỗ khi vạch hiện ra. Boss: phía trên thanh lớn ở đáy màn hình. Người chơi: góc trái trên, dưới dòng hiệu ứng đang có, phát tác thì hiện thêm tên.
+- Đang tích thì mờ, vạch dài dần. Phát tác thì biểu tượng nảy lên, người chớp màu của hệ, kêu một tiếng riêng; vạch sáng rồi cạn theo giờ còn lại.
+- Lời mô tả vũ khí đã phú linh, Bí Kỹ, phép có dòng "Tích hiệu ứng". Hạt lửa, hơi băng riêng cho từng hiệu ứng để tới S19-05.
+- Thử nhanh: lệnh `status trung_doc` trong ô lệnh ([kiem-thu.md](../kiem-thu.md), mục 4).
+
+## 17. Câu hỏi mở
 
 - Người chơi có thanh Thế riêng (bị đánh ngã bởi đòn nặng) không? Đề xuất: chưa có ở Giai đoạn 1, xem lại ở Giai đoạn 3.
+- Chiêu nước của Hà Bá bản cuối (S17) có gây hàn băng không? Đề xuất: có ở phase 2, chỉ với phun nước và sóng, vì chạy chậm giữa nước sâu đã là luật của phase đó.

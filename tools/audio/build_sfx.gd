@@ -124,6 +124,13 @@ func _write_all() -> void:
 	_report(_ground_split().save(FOLDER + "sfx_dat_nut.wav", 0.85, 1.4, 0.15), "sfx_dat_nut")
 	_report(_flying_sword().save(FOLDER + "sfx_ngu_kiem.wav", 0.5, 0.0, 0.1), "sfx_ngu_kiem")
 	_report(_burrow().save(FOLDER + "sfx_don_tho.wav", 0.6, 0.8, 0.1), "sfx_don_tho")
+	# S13: hiệu ứng trạng thái phát tác
+	_report(_armor_crack().save(FOLDER + "sfx_pha_giap.wav", 0.7, 1.0, 0.1), "sfx_pha_giap")
+	_report(_venom().save(FOLDER + "sfx_trung_doc.wav", 0.55, 0.0, 0.1), "sfx_trung_doc")
+	_report(_freeze().save(FOLDER + "sfx_han_bang.wav", 0.55, 0.0, 0.2), "sfx_han_bang")
+	_report(_ignite().save(FOLDER + "sfx_thieu_dot.wav", 0.65, 0.9, 0.15), "sfx_thieu_dot")
+	_report(_quake().save(FOLDER + "sfx_chan_dong.wav", 0.85, 1.4, 0.15), "sfx_chan_dong")
+	_report(_bleed().save(FOLDER + "sfx_chay_mau.wav", 0.75, 1.3, 0.05), "sfx_chay_mau")
 	# S6: giao diện
 	_report(_menu_tap(1175.0, 0.03).save(FOLDER + "ui_di_chuyen.wav", 0.16), "ui_di_chuyen")
 	_report(_menu_notes([587.0, 880.0], 0.05).save(FOLDER + "ui_chon.wav", 0.34), "ui_chon")
@@ -909,6 +916,72 @@ func _burrow() -> SoundKit:
 	kit.add_whoosh(0.0, 0.45, Vector3(700, 380, 180), 1.1, 0.15, 1.0)
 	for pebble: int in 7:
 		kit.add_burst(0.08 + pebble * 0.05, 0.005, 1700.0 + (pebble % 3) * 700.0, 1.0, 0.3)
+	return kit
+
+
+## Phá giáp: tấm sắt nứt toác, mảnh vỡ rơi.
+func _armor_crack() -> SoundKit:
+	var kit := SoundKit.new(0.7, 770)
+	kit.add_burst(0.0, 0.02, 3200.0, 1.2, 1.1)
+	kit.add_partials(0.0, [
+		Vector3(740, 0.12, 0.8), Vector3(1130, 0.1, 0.6), Vector3(1870, 0.07, 0.5),
+	], 0.8)
+	for shard: int in 5:
+		kit.add_partials(0.12 + shard * 0.07, [Vector3(2300.0 + (shard * 3 % 5) * 420.0, 0.05, 0.4)], 0.5 - shard * 0.07)
+	return kit
+
+
+## Trúng độc: bọt sủi lên trong thứ gì đặc quánh.
+func _venom() -> SoundKit:
+	var kit := SoundKit.new(0.9, 771)
+	kit.add_tone(0.0, 110.0, 0.7, [0.5, 0.3, 0.2, 0.15], 0.02, 0.35)
+	for bubble: int in 9:
+		var pitch := 260.0 + (bubble * 4 % 7) * 70.0
+		kit.add_thump(0.04 + bubble * 0.075, pitch, pitch * 1.9, 0.03, 0.55)
+	return kit
+
+
+## Hàn băng: nước kêu răng rắc rồi đông lại, ngân lên như thủy tinh.
+func _freeze() -> SoundKit:
+	var kit := SoundKit.new(1.0, 772)
+	for crack: int in 8:
+		kit.add_burst(crack * 0.035, 0.004, 4200.0 + (crack * 3 % 5) * 700.0, 0.8, 0.7)
+	kit.add_partials(0.2, [
+		Vector3(2793, 0.3, 0.5), Vector3(3729, 0.22, 0.35), Vector3(5274, 0.14, 0.25),
+	], 0.6)
+	kit.add_whoosh(0.0, 0.6, Vector3(5200, 3000, 1600), 0.8, 0.15, 0.4)
+	return kit
+
+
+## Thiêu đốt: lửa bùng lên rồi cháy lách tách.
+func _ignite() -> SoundKit:
+	var kit := SoundKit.new(1.0, 773)
+	kit.add_whoosh(0.0, 0.6, Vector3(260, 1200, 500), 1.2, 0.12, 1.3)
+	kit.add_thump(0.0, 130.0, 60.0, 0.07, 0.6)
+	for crackle: int in 14:
+		kit.add_burst(0.1 + crackle * 0.055, 0.004, 1900.0 + (crackle * 5 % 6) * 560.0, 0.9, 0.45 - crackle * 0.02)
+	return kit
+
+
+## Chấn động: cú rung trầm chạy qua người, đá vụn nảy theo.
+func _quake() -> SoundKit:
+	var kit := SoundKit.new(0.9, 774)
+	for beat: int in 3:
+		kit.add_thump(beat * 0.11, 120.0 - beat * 14.0, 34.0, 0.14, 1.4 - beat * 0.35)
+	kit.add_burst(0.0, 0.05, 260.0, 1.0, 1.0)
+	for pebble: int in 6:
+		kit.add_burst(0.16 + pebble * 0.07, 0.006, 1400.0 + (pebble % 3) * 520.0, 1.0, 0.3)
+	return kit
+
+
+## Chảy máu: nhát rạch sắc, máu bắn ra.
+func _bleed() -> SoundKit:
+	var kit := SoundKit.new(0.6, 775)
+	kit.add_whoosh(0.0, 0.12, Vector3(2600, 5200, 3400), 0.6, 0.3, 1.0)
+	kit.add_burst(0.05, 0.03, 900.0, 1.2, 1.1)
+	kit.add_thump(0.05, 240.0, 70.0, 0.05, 0.9)
+	for drop: int in 6:
+		kit.add_burst(0.14 + drop * 0.05, 0.008, 1200.0 + (drop * 2 % 5) * 380.0, 1.0, 0.4 - drop * 0.05)
 	return kit
 
 

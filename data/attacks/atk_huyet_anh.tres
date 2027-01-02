@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
 [ext_resource type="Script" path="res://data/classes/attack_data.gd" id="1_kwtj5"]
+[ext_resource type="Resource" path="res://data/statuses/sta_chay_mau.tres" id="2_ltry4"]
 
 [resource]
 script = ExtResource("1_kwtj5")
@@ -13,6 +14,8 @@ recovery_f = 18
 cancel_from_f = 34
 motion_value = 0.5
 poise_damage = 10.0
+status = ExtResource("2_ltry4")
+status_mult = 2.0
 hit_range = 2.0
 hit_arc = 130.0
 hit_step_f = 6

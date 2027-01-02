@@ -1,9 +1,11 @@
 class_name QuestGuide
 extends Node
-## Tìm trong khu đang chơi những chỗ cần tới cho mục tiêu đầu tiên chưa xong của nhiệm vụ đang theo dõi (docs/dac-ta/
-## nhiem-vu-va-hoi-thoai.md, mục 12). Bản đồ nhỏ và dấu chỉ đường cùng hỏi ở đây. Đích ở khu khác, hoặc đồ
-## không hái được ở khu này, thì không có gì để chỉ.
+## Tìm trong khu đang chơi những chỗ cần tới cho mục tiêu đầu tiên chưa xong của nhiệm vụ đang theo dõi
+## (docs/dac-ta/nhiem-vu-va-hoi-thoai.md, mục 12). Bản đồ nhỏ và dấu chỉ đường cùng hỏi ở đây. Ở đây không có
+## đích thì chỉ tới biển sang khu có đích, theo bảng đường; không khu nào có, hoặc chưa có đường thông, thì
+## không có gì để chỉ.
 
+const WORLD: WorldMap = preload("res://data/world_map.tres")
 ## Tính lại mỗi chừng này giây: quái đi lại, người chơi đổi chỗ.
 const REFRESH_TIME := 0.25
 ## Đường đi phải tới được gần đích chừng này mét mới vẽ.
@@ -39,15 +41,12 @@ func refresh() -> void:
 	goals.clear()
 	nearest = null
 	var wanted := place_of(QuestManager.tracked)
-	var best := INF
-	for mark: MapMark in _marks():
-		if wanted == &"" or not mark.active or not mark.targets.has(wanted):
-			continue
-		goals.append(mark)
-		var distance := flat_distance(mark)
-		if distance < best:
-			best = distance
-			nearest = mark
+	if wanted != &"":
+		_gather_goals(func(mark: MapMark) -> bool: return mark.targets.has(wanted))
+		if goals.is_empty() and Level.active != null:
+			var next := WORLD.next_area(Level.active.scene_file_path, wanted, GameState.has_flag)
+			if next != "":
+				_gather_goals(func(mark: MapMark) -> bool: return mark.leads_to == next)
 	path = _find_path()
 	givers = _find_givers()
 
@@ -68,6 +67,19 @@ static func place_for(quest: QuestData, objective: QuestObjective) -> StringName
 func flat_distance(mark: MapMark) -> float:
 	var offset := mark.global_position - player.global_position
 	return Vector2(offset.x, offset.z).length()
+
+
+## Ghi mọi dấu đang có mặt mà hợp điều kiện này vào goals, dấu gần nhất vào nearest.
+func _gather_goals(fits: Callable) -> void:
+	var best := INF
+	for mark: MapMark in _marks():
+		if not mark.active or not fits.call(mark):
+			continue
+		goals.append(mark)
+		var distance := flat_distance(mark)
+		if distance < best:
+			best = distance
+			nearest = mark
 
 
 func _marks() -> Array[MapMark]:

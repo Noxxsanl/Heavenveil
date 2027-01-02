@@ -180,6 +180,7 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 | `sfx_do_don`, `sfx_kiem_khi` | Nghịch Triều Kiếm đỡ được đòn; luồng kiếm khí của Xuất Phong | S12B | 1 mỗi loại | Tạm (01/01/2027) |
 | `sfx_dat_nut` | Liệt Địa Trảm, Lạc Nham Côn | S12B | 1 | Tạm (01/01/2027) |
 | `sfx_ngu_kiem`, `sfx_don_tho` | Gọi kiếm và từng thanh kiếm lao đi; Độn Thổ, chôn Phục Địa Phù | S12B | 1 mỗi loại | Tạm (01/01/2027) |
+| `sfx_pha_giap`, `sfx_trung_doc`, `sfx_han_bang`, `sfx_thieu_dot`, `sfx_chan_dong`, `sfx_chay_mau` | Sáu hiệu ứng trạng thái phát tác: sắt nứt, bọt sủi, băng răng rắc, lửa bùng, đất rung, nhát rạch. Cột `sound` của tab `statuses` | S13 | 1 mỗi loại | Tạm (02/01/2027) |
 
 **Giao diện (S6–S12)**
 
@@ -195,7 +196,7 @@ Cột "Biến thể" là số file cần có. Lúc đầu dùng âm tạm: S3 t�
 
 ## 11. Âm nền và nhạc tới hết Giai đoạn 2
 
-Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 hoặc CC BY, hoặc tự làm). Các dòng của S5 đã có bản tạm (26/12/2026), tổng hợp bằng `tools/audio/build_music.gd` (mục 13). Nhạc thật cho Demo thuê hoặc mua giấy phép từ tuần 27 ([thiet-ke.md](thiet-ke.md), mục "Việc cần chuẩn bị trước"); moodboard ở mục 12 là thứ gửi cho người soạn nhạc.
+Nhạc trong Giai đoạn 2 là **nhạc tạm** (miễn phí, giấy phép CC0 hoặc CC BY, hoặc tự làm). Các dòng của S5 đã có bản tạm (26/12/2026), tổng hợp bằng `tools/audio/build_music.gd` (mục 13). Nhạc thật cho Demo, gồm năm bài cần có, giá thuê và mua, thư hỏi giá: [nhac-demo.md](nhac-demo.md) (S13-09); moodboard ở mục 12.
 
 | ID | Dùng ở | Sprint | Ghi chú |
 |---|---|---|---|

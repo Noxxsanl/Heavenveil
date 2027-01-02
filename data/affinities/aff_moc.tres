@@ -6,7 +6,7 @@
 script = ExtResource("1_niv32")
 id = &"aff_moc"
 name = "Mộc"
-description = "Sát thương thành hệ Mộc, ăn theo Ngộ Tính."
+description = "Sát thương thành hệ Mộc, tích trúng độc; ăn theo Ngộ Tính."
 element = &"moc"
 attribute = &"ngo_tinh"
 letter = &"C"

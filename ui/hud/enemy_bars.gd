@@ -1,8 +1,8 @@
 class_name EnemyBars
 extends Node3D
-## Thanh Khí Huyết và Thế nổi trên đầu kẻ địch (docs/dac-ta/chien-dau.md, mục 8 và 11). Hiện khi
-## đang bị khóa mục tiêu (kèm dấu ▼), khi vừa mất máu, và với địch có thanh Thế thì suốt lúc giao
-## chiến. Vẽ trên lớp UI nên vẫn nét khi cảnh dựng ở ảnh thấp.
+## Thanh Khí Huyết, Thế và thanh tích hiệu ứng trạng thái nổi trên đầu kẻ địch (docs/dac-ta/chien-dau.md, mục
+## 8, 11 và 16). Hiện khi đang bị khóa mục tiêu (kèm dấu ▼), khi vừa mất máu, khi đang dính hiệu ứng, và với
+## địch có thanh Thế thì suốt lúc giao chiến. Vẽ trên lớp UI nên vẫn nét khi cảnh dựng ở ảnh thấp.
 
 ## Ngừng mất máu chừng này giây thì ẩn.
 const SHOW_TIME := 4.0
@@ -14,6 +14,8 @@ const BLINK_RATE := 6.0
 @export var hurtbox: Hurtbox
 ## Bỏ trống thì không có thanh Thế.
 @export var poise: PoiseComponent
+## Bỏ trống thì không có thanh tích hiệu ứng.
+@export var statuses: StatusEffectComponent
 ## Boss đã có thanh lớn ở đáy màn hình, nên trên đầu chỉ cần dấu khóa mục tiêu.
 @export var only_lock_mark := false
 
@@ -27,6 +29,7 @@ var _blink := 0.0
 @onready var _health_bar: ProgressBar = %HealthBar
 @onready var _poise_bar: ProgressBar = %PoiseBar
 @onready var _lock_mark: Control = %LockMark
+@onready var _gauges: StatusGauges = %Gauges
 
 
 func _ready() -> void:
@@ -38,12 +41,15 @@ func _ready() -> void:
 	hurtbox.locked_changed.connect(_lock_mark.set_visible)
 	if poise != null:
 		poise.changed.connect(_on_poise_changed)
+	if statuses != null and not only_lock_mark:
+		_gauges.setup(statuses)
 
 
 func _process(delta: float) -> void:
 	_show_left = maxf(_show_left - delta, 0.0)
 	var camera := get_viewport().get_camera_3d()
-	var with_bars := not only_lock_mark and (_show_left > 0.0 or (in_fight and _has_poise()))
+	var with_bars := not only_lock_mark and (
+			_show_left > 0.0 or (in_fight and _has_poise()) or not _gauges.shown().is_empty())
 	_box.visible = camera != null and not health.is_dead() and (hurtbox.locked or with_bars)
 	if not _box.visible:
 		return

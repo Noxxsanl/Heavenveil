@@ -8,6 +8,8 @@ const INDEX_PATH := "res://data/index.tres"
 # ID → đường dẫn, theo thứ tự trong bảng tính
 var _paths: Dictionary[StringName, String] = {}
 var _cache: Dictionary[StringName, Resource] = {}
+# Hệ → hiệu ứng trạng thái của nó
+var _statuses: Dictionary[StringName, StatusData] = {}
 
 
 func _ready() -> void:
@@ -22,8 +24,13 @@ func _ready() -> void:
 func use_index(index: DataIndex) -> void:
 	_paths.clear()
 	_cache.clear()
+	_statuses.clear()
 	for path: String in index.paths:
 		_paths[StringName(path.get_file().get_basename())] = path
+	# Nạp sẵn: đợi tới nhát chém đầu tiên mới nạp thì nhát đó khựng mất một khung hình
+	for id: StringName in ids("sta_"):
+		var status := get_data(id) as StatusData
+		_statuses[status.element] = status
 
 
 func has_data(id: StringName) -> bool:
@@ -51,3 +58,8 @@ func ids(prefix: String) -> Array[StringName]:
 		if id.begins_with(prefix):
 			result.append(id)
 	return result
+
+
+## Hiệu ứng trạng thái mà đòn hệ này gây ra; null là hệ không gây hiệu ứng nào (vật lý, Thánh).
+func status_of(element: StringName) -> StatusData:
+	return _statuses.get(element)

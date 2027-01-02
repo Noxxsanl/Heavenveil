@@ -6,7 +6,7 @@
 script = ExtResource("1_nsptd")
 id = &"aff_tho"
 name = "Thổ"
-description = "Sát thương thành hệ Thổ, ăn theo Ngộ Tính."
+description = "Sát thương thành hệ Thổ, tích chấn động; ăn theo Ngộ Tính."
 element = &"tho"
 attribute = &"ngo_tinh"
 letter = &"C"

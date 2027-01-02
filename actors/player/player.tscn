@@ -68,6 +68,7 @@
 [ext_resource type="PackedScene" path="res://art/weapons/con_go.tscn" id="56_con"]
 [ext_resource type="PackedScene" path="res://art/weapons/truy_hon_thuong.tscn" id="57_thuong"]
 [ext_resource type="PackedScene" path="res://art/weapons/doan_dao.tscn" id="58_doan"]
+[ext_resource type="Script" path="res://components/status_effect_component.gd" id="9_statuses"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15y17"]
 radius = 0.3
@@ -179,6 +180,12 @@ script = ExtResource("9_effects")
 stats = NodePath("../Stats")
 health = NodePath("../Health")
 mana = NodePath("../Mana")
+
+[node name="Statuses" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+unique_name_in_owner = true
+script = ExtResource("9_statuses")
+balance = ExtResource("2_lsqbn")
+hurtbox = NodePath("../Hurtbox")
 
 [node name="SkillUser" type="Node" parent="."]
 unique_name_in_owner = true

@@ -11,11 +11,16 @@ var _player_inside := false
 func _ready() -> void:
 	if area_id == &"":
 		push_error("%s: chưa gán area_id" % get_path())
-	MapMark.attach(self, MapMark.HIDDEN, [area_id], 0.0)
+	MapMark.attach(self, MapMark.HIDDEN, map_targets(), 0.0)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	EventBus.quest_started.connect(_on_quest_moved)
 	EventBus.quest_updated.connect(_on_quest_moved)
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây.
+func map_targets() -> Array[StringName]:
+	return [area_id]
 
 
 func _on_body_entered(body: Node3D) -> void:

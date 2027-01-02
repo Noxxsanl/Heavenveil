@@ -35,9 +35,9 @@ static func base_stats(
 		attributes: Dictionary[StringName, int], character_level: int, balance: BalanceConfig
 ) -> Dictionary[StringName, float]:
 	var result: Dictionary[StringName, float] = {}
-	for stat: StringName in StatNames.RESISTS:
+	for stat: StringName in StatNames.RESISTS + StatNames.STATUS_RESISTS:
 		result[stat] = 0.0
-	for stat: StringName in StatNames.MULTIPLIERS:
+	for stat: StringName in StatNames.MULTIPLIERS + StatNames.STATUS_BUILDS:
 		result[stat] = 1.0
 	result[StatNames.FLASK_MAX] = 0.0
 	var caps := balance.attr_soft_caps
@@ -50,6 +50,14 @@ static func base_stats(
 	result[&"cast_speed_mult"] += minf(agile * balance.cast_speed_growth, balance.cast_speed_growth_cap)
 	var lucky := maxi(attributes[&"co_duyen"] - balance.attribute_neutral, 0)
 	result[&"item_drop_mult"] += lucky * balance.item_drop_growth
+	# Căn Cốt chịu được độc và bỏng; Cơ Duyên làm vết chảy máu và độc mình gây ra dồn nhanh hơn
+	var sturdy := maxi(attributes[&"can_cot"] - balance.attribute_neutral, 0)
+	var resist := minf(sturdy * balance.status_resist_growth, balance.status_resist_growth_cap)
+	result[&"status_resist_moc"] = resist
+	result[&"status_resist_hoa"] = resist
+	var build := minf(lucky * balance.status_build_growth, balance.status_build_growth_cap)
+	result[&"status_build_moc"] += build
+	result[&"status_build_huyet"] += build
 	return result
 
 

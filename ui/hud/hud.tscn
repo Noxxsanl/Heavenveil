@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://ui/hud/minimap.gd" id="18_map"]
 [ext_resource type="Script" path="res://ui/hud/goal_marker.gd" id="19_goal"]
 [ext_resource type="Theme" path="res://ui/theme/scroll_theme.tres" id="20_scroll"]
+[ext_resource type="Script" path="res://ui/hud/status_gauges.gd" id="21_gauges"]
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
 offsets = PackedFloat32Array(0.45, 0.72, 1)
@@ -203,6 +204,17 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 script = ExtResource("5_buffs")
+
+[node name="Gauges" type="Control" parent="Status/Bars"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("21_gauges")
+icon_size = 32.0
+bar_size = Vector2(120, 14)
+stacked = true
 
 [node name="FlaskSlot" parent="Status" instance=ExtResource("3_slot")]
 unique_name_in_owner = true

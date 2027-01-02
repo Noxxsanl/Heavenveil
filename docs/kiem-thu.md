@@ -84,6 +84,12 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_story` (nhanh) | Cảnh truyện: bỏ qua ở mọi lúc, tự chạy hết, game dừng và nhả đúng; phụ đề, thẻ tên; hỏi "Bắt đầu từ đâu" rồi đi thẳng tới Gò Hoang |
 | `test_prologue` (nhanh) | Trọn Mở đầu như người chơi, đường thua: Trảm Tiên Đài, từng bài dạy nút, sáu Ngục Tốt, gục trước Đao Phủ, cảnh sao rơi, Phù Quan Trạch, Đăng Nhi, Linh Đài đầu tiên, lên đò tới Gò Hoang |
 | `test_prologue_ends` (nhanh) | Các ngả khác của Mở đầu: thắng Đao Phủ, tắt ngang lúc gục và lúc thắng, chết dọc đường, tải lại ở từng mốc, sáu xuất thân |
+| `test_act1` (nhanh) | Khối xám Hồi 1: scene khớp sơ đồ chữ, đổi một ký tự thì khu đổi theo, gõ sai thì báo; biển hai đầu khớp nhau; từ đầu khu tới được mọi vật; camera không bị vách che; dấu chỉ đường dẫn sang khu có đích |
+| `test_act1_walk` (nhanh) | Đi bộ thật hết sáu khu, không lọt sàn, không kẹt; in số mét, số phút, quãng dài nhất không gặp gì. Kèm tên khu thì chỉ đi khu đó: `-- test_act1_walk ngoai_trach`; muốn nhanh thì chạy mỗi khu một tiến trình |
+| `test_act1_flow` (nhanh) | Đường demo của Hồi 1 bằng nút bấm: mở hai lối tắt từ phía có then, đánh Hà Bá ở Hắc Thủy Vực, gục thì sống lại ở trại rồi quay lại nhặt Tàn Niệm, hạ nó thì qua Cổng Cờ |
+| `test_status` (nhanh) | Sáu hiệu ứng trạng thái: dồn thanh tích, phát tác, tác dụng lên quái thường, tinh anh, người chơi; kháng, hệ khắc, cạn thanh, chỗ hiện trên màn hình |
+| `test_status_boss` (nhanh) | Hiệu ứng trong trận Hà Bá: ngưỡng của boss, mất máu qua mốc đổi phase, chết vì độc, người chơi gục trước thì thua, đánh lại từ đầu; lệnh `status` |
+| `test_photos` (nhanh) | Lệnh chụp ảnh (mục 4): mỗi khu đủ góc mà không thừa, vật đáng xem nào cũng nằm trong một ảnh, đi chụp không làm truyện hay trận nào bắt đầu |
 | `test_loop` (nhanh) | Trọn một vòng của cổng M2 bằng nút bấm: tạo nhân vật, nhận việc, đánh, dựng cờ, báo tin, lên cấp, mua đá, cường hóa, thoát, Tiếp tục, chết, tắt ngang, mở lại, nhặt Tàn Niệm |
 | `test_quest_log` (nhanh) | Nhật ký nhiệm vụ, màn truyền tống bấm bằng tay cầm và chuột; bố cục ở 1600×1080 và 1920×1080, cả khung thoại dài nhất |
 | `test_guide` (nhanh) | Dấu chỉ đường và bản đồ nhỏ ở Gò Hoang: đích đúng cho từng loại mục tiêu, dấu đổi thành mũi tên khi ra ngoài khung hình, số mét, ký hiệu của người, Linh Đài, trạm, Tàn Niệm; sang khu khác thì đổi bản đồ |
@@ -99,7 +105,7 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `test_enemies` (nhanh) | Tầm nhìn, nghe, báo tin; tắt AI khi ở xa; mốc chớp báo, hitbox và sát thương của Thủy tặc; khựng; vé tấn công với ba con; mất dấu, quay về, chết, dựng lại |
 | `test_archer` (nhanh) | Mũi tên: tốc độ, sát thương, né chuẩn, vách; lính Chấp Pháp giữ khoảng cách, lùi, đá, tìm đường bắn |
 | `test_poise` (nhanh) | Thế tăng giảm, choáng, Đoạt Mệnh từ mọi phía, chết vì Đoạt Mệnh; hạ tinh anh từ đầy máu; chớp đỏ |
-| `test_navigation` (nhanh) | Hơn 100 đường đi trên navmesh của `test_arena` và `test_marsh` không quẹt vách; quái chạy qua, đánh tới người chơi ở các góc khó; có người đứng chắn đường về, đường tuần; người chơi ở bên kia nước |
+| `test_navigation` (nhanh) | Hơn 100 đường đi trên navmesh của `test_arena`, `test_marsh` và từng khu Hồi 1 không quẹt vách; quái chạy qua, đánh tới người chơi ở các góc khó; có người đứng chắn đường về, đường tuần; người chơi ở bên kia nước |
 | `test_flask` (nhanh) | Hồ lô: mốc trừ lượt, hồi máu, hủy bằng né, bị đánh giữa chừng, hết lượt, nạp đầy |
 | `test_skills` (nhanh) | Linh Lực, Nhất Thiểm, Hỏa Phù: tiêu, hồi khi đánh trúng, tự hồi, thiếu; quãng lướt, xuyên qua địch, vướng vách thì tự lách ra, đạn, niệm sát vách; vách 1 m và trụ 2 m (QĐ-031) |
 | `test_linh_dai` (nhanh) | Thắp, nghỉ, menu, quái hồi sinh; chết, hồi sinh, Tàn Niệm cả ba trường hợp. Dùng cảnh `test_boss_ha_ba` |
@@ -145,6 +151,8 @@ Mỗi bài trong `tests/scenarios/` nạp một cảnh thử (mặc định `tes
 | `levels/test/test_boss_ha_ba.tscn` | Lối đi qua đầm có Linh Đài "Bến Lau" và hai Thủy tặc (hồi sinh khi nghỉ), rồi cửa sương và đấu trường Hà Bá. Từ S10, bên phải chỗ vào có sạp hàng, Lò Rèn, Đan Phòng; dọc lối đi có chín điểm hái và mỏ (`GatherPoints`). Gốc cảnh là `Level`: chết thì rơi Tàn Niệm, hồi sinh ở Linh Đài. Boss đã hạ thì không hiện lại tới khi tắt game. Hạ được boss thì 6 giây sau hiện bảng kết quả (S6); chọn "Ở lại" để nhặt đồ và chế tạo tiếp (S10). Đủ phím F1 đến F4, F6, F7, F10, F11, F12, console | S5 |
 | `levels/test/test_thi_luyen.tscn` | **Thí Luyện**, đấu trường 10 phút của cổng M1 (S6-02): sân 22×22 m, quái ra theo đợt từ 8 chỗ quanh sân, 12 đợt rồi quay vòng từ đợt 7; bảng đợt ở `data/waves/thi_luyen.tres`. Có Linh Đài "Sân Luyện": nghỉ hoặc chết giữa đợt thì đánh lại đợt đó. Hết giờ thì đánh nốt đợt đang dở rồi hiện bảng kết quả. Bản debug vào thẳng một đợt bằng `--wave=12` sau dấu `--`. Vào từ màn hình chính | S6 |
 | `levels/test/test_systems.tscn` | Khu **Gò Hoang**, bản đồ thử của S12-05, dựng từ S11. Hai Linh Đài (Bến Nước, Gò Hoang), sạp hàng, Lò Rèn, Đan Phòng, tám điểm hái, bốn người nói chuyện được, ba nhiệm vụ mẫu, bảy chỗ quái (ba lính Chấp Pháp trên gò, hai Thủy tặc, một tinh anh, thủy quỷ theo nhiệm vụ), rương, lối tắt, cột cờ, biển chỉ đường sang Bến Lau. Bấm F6 trên cảnh này thì nó tự chuyển vào `main.tscn` | S11 |
+
+Sáu khu khối xám của Hồi 1 (S13) là khu thật, không phải cảnh thử: có gì, vào bằng cách nào xem [khu-hoi-1.md](dac-ta/khu-hoi-1.md), mục 1. Đừng mở thẳng từng cảnh; vào game rồi gõ `area ngoai_trach` trong console.
 
 ## 4. Công cụ debug
 
@@ -194,6 +202,8 @@ Phím debug chỉ chạy khi `OS.is_debug_build()` là `true` (chạy trong edit
 | `di_hoa <n>` | `di_hoa 10` | Tăng Dị Hóa | S11 |
 | `rep [<faction_id> <bậc>]` | `rep fac_tan_tu 2` | Đặt danh vọng 0–4; không kèm gì thì liệt kê đủ chín phe, hội | S11 |
 | `tp [<linh_dai_id>]` | `tp ld_test_03` | Truyền tống tới Linh Đài đã thắp; không kèm gì thì liệt kê | S11 |
+| `area [<khu>]` | `area thao_thi` | Tới đầu một khu. Không kèm gì thì in mỗi khu đã chơi bao lâu, chạy bao xa, hạ mấy con từ lúc mở game; `area reset` đếm lại từ đầu | S13 |
+| `status [<hiệu ứng>]` | `status trung_doc` | Gây hiệu ứng trạng thái cho kẻ đang khóa, kể cả bù nhìn; không khóa ai thì cho mình. Không kèm gì thì liệt kê sáu hiệu ứng. Đang bật bất tử (F4) thì hiệu ứng lên mình đứng yên | S13 |
 | `save`, `load` | | Như F5, F9 | S12 |
 
 **Báo lỗi bằng F8**
@@ -212,6 +222,20 @@ Autoload `BugReport` (`tools/bug_report.tscn`), dùng được ở mọi màn h�
 4. Báo đã ghi ở đâu, có nút "Mở thư mục" và "Chơi tiếp". Không tự mở Explorer, vì cửa sổ đó che mất game giữa trận.
 
 Đường dẫn thư mục cá nhân trong hai file cuối thay bằng `~`, vì trong đó có tên người dùng Windows.
+
+**Chụp ảnh mọi khu** (S13-05)
+
+Một lệnh mở lần lượt từng khu, tới từng góc đáng xem, cho quái đứng yên rồi lưu PNG. Dùng để soát hình cả Demo mà không phải chạy bộ, và để trợ lý mở ảnh ra xem.
+
+```text
+<godot> --path . res://tools/level/photo_tour.tscn                            mọi khu, chừng 1,5 phút
+<godot> --path . res://tools/level/photo_tour.tscn -- ngoai_trach thao_thi    vài khu
+```
+
+- **Lệnh này mở cửa sổ game** 960 × 540. Lưu hết việc khác trước khi chạy, đừng thu nhỏ cửa sổ. Cửa sổ không nhận phím, không có tiếng, tự đóng khi xong.
+- Ảnh nằm ở `build/photos/` (git bỏ qua), khoảng 160 ảnh, 100 MB: `<khu>_tat_ca.png` gom mọi góc của khu vào một tờ, xem tờ này trước; `<khu>_00_toan_canh.png` nhìn cả khu từ trên; `<khu>_NN_<tên góc>.png` là từng góc. Chụp lại khu nào thì ảnh cũ của khu đó bị thay.
+- Góc chụp tự tìm: đầu khu, Linh Đài, sân boss, biển chỉ đường, trạm, người, rồi vật mốc, rương, chỗ quái. Muốn thêm góc thì đặt một `Marker3D` trong nhóm `photo`; tên node thành tên ảnh.
+- Thêm `--headless` thì không mở cửa sổ và không có ảnh, chỉ in danh sách góc.
 
 ## 5. Smoke test (tối đa 10 phút)
 
@@ -247,8 +271,9 @@ Mỗi đặc tả có mục "Chỉ tiêu chấp nhận". Cuối sprint, chạy l
 - [ ] Bật Embed PCK để bản build chỉ là một file `.exe`.
 - [ ] Hoặc xuất bằng dòng lệnh từ thư mục dự án, không cần mở editor: `<godot> --headless --path . --export-debug "Windows Desktop" build/windows/Heavenveil.exe` (`--export-release` cho bản người chơi thử). `<godot>` là file `Godot_v4.8-stable_win64_console.exe` đã cài; tạo thư mục `build/windows/` trước nếu chưa có. Preset `Windows Desktop` nằm trong `export_presets.cfg` (đã bật Embed PCK); máy cần export templates đúng phiên bản Godot ([SETUP.md](SETUP.md), mục 5).
 - [ ] Tab Resources của preset, ô lọc file kèm thêm: `art/licenses/*, addons/*/LICENSE` (đã đặt), để giấy phép của font và addon đi cùng bản build như [CREDITS.md](../CREDITS.md) yêu cầu; Godot không tự xuất file `.txt`. Có `audio/licenses/` thì thêm vào đây.
-- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tools/data/*, tests/*` (đã đặt), để công cụ và test không nằm trong bản build.
+- [ ] Cũng ở tab đó, ô lọc file loại trừ: `tools/art/*, tools/audio/*, tools/data/*, tools/level/*, tests/*` (đã đặt), để công cụ và test không nằm trong bản build.
 - [ ] Dữ liệu vào đủ bản build: đổi class trong `data/classes/` thì mở bản vừa xuất, đánh thử một trận. Lỗi đã gặp: [kien-truc.md](kien-truc.md), mục 10.
+- [ ] Chạy bài thử của sprint ngay trên dữ liệu đã đóng gói, không cần mở cửa sổ: `<godot> --headless --main-pack Heavenveil.exe --fixed-fps 60 --script <thư mục dự án>/tests/scenarios/run_scenario.gd -- test_act1_flow`. **Đứng ở thư mục chứa bản build mà gọi**: đứng ở thư mục dự án thì Godot đọc lẫn file của dự án, che mất thứ bị thiếu trong gói. Bài nào đọc `tests/fixtures/` hay công cụ thì không chạy kiểu này được.
 - [ ] Chạy file `.exe` vừa xuất (không phải trong editor) và làm smoke test lại — một việc chỉ tính là xong khi chạy được trong bản build.
 - [ ] Save và log nằm trong `%APPDATA%\Heavenveil\`.
 - [ ] Nén thành `Heavenveil_v<phiên bản>_windows.zip`, kèm [huong-dan-choi-thu.txt](huong-dan-choi-thu.txt) và văn bản giấy phép của Godot (`Engine.get_license_text()`) tới khi có màn Ghi công (S12). Không commit bản build (`build/` và `export/` đã nằm trong `.gitignore`).

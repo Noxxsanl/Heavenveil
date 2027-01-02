@@ -1,6 +1,7 @@
 extends SceneTree
 ## Vẽ icon 16×16 của vật phẩm, Bí Kỹ, phép, kiểu né (S9-06, S9-07), nguyên liệu và mặt kẻ địch (S10-07),
-## loại nhiệm vụ (S11-02), vừa lưu game (S12-01), sách và công pháp (S12B) thành PNG trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
+## loại nhiệm vụ (S11-02), vừa lưu game (S12-01), sách và công pháp (S12B), hiệu ứng trạng thái (S13) thành PNG
+## trong art/ui/. Cách vẽ và bảng ký hiệu giống tools/art/build_star_chart.gd.
 ## Muốn sửa tay thì sửa thẳng file PNG và đừng chạy lại script này. Từ thư mục gốc dự án:
 ##   <godot> --headless --path . --script tools/art/build_items.gd
 
@@ -346,6 +347,37 @@ const ICONS: Dictionary[StringName, Array] = {
 		"......R.......", "......RR......", "...R..RRR.....", "...RR.RyRR..R.", "..RRR.RyyR.RR.",
 		"..RyRRRyYyRRR.", ".RRyyRyyYYyyR.", ".RyYyyyYYYYyRR", ".RyYYYYYYYYyR.", ".RRyYYrrYYyRR.",
 		"..RyYrrrrYyR..", "..RRyrrrryRR..", "...RRRrrRRR...", ".....RRRR.....",
+	],
+	# --- Hiệu ứng trạng thái (S13)
+	&"pha_giap": [
+		"..............", ".yyyyyy.yyyyy.", ".ySSSSy.ySSSy.", ".ySSSSSy.ySSy.", ".ySSSSSy.ySSy.",
+		".ySSSSy.ySSSy.", ".ySSSy.ySSSSy.", ".ySSSSy.ySSsy.", "..ySSSSy.ysy..", "..ySSSy.yssy..",
+		"...ySSSy.yy...", "....ySy.yy....", ".....y.yy.....", "..............",
+	],
+	&"trung_doc": [
+		".......", "...ggGG", "..gGGGG", ".gGGGGG", ".gGGGGG",
+		".gGuuGG", ".gGuuGG", ".gGGGGu", "..gGGGG", "...gGGG",
+		"...gGuG", "...gGuG", "....ggg", ".......",
+	],
+	&"han_bang": [
+		"......B", "...b..B", "....b.B", ".b...bB", "..b...B",
+		"b..b..B", ".bBBBBB", ".bBBBBB", "b..b..B", "..b...B",
+		".b...bB", "....b.B", "...b..B", "......B",
+	],
+	&"thieu_dot": [
+		"......R.......", "......RR......", ".....RRR......", "..R..RRyR.....", "..RR.RyyR..R..",
+		".RRRRRyyRR.RR.", ".RyRRyyyyRRRR.", "RRyyRyYyyyRyRR", "RyyyyyYYyyyyyR", "RyyyYYYYYyyyyR",
+		"RyyYYYYYYYyyyR", ".RyyYYYYYYyyR.", "..RRyyYYyyRR..", "....RRRRRR....",
+	],
+	&"chan_dong": [
+		"..............", "..W...oo...W..", ".W...oooo...W.", ".W..oOoooo..W.", "W...oOOooo...W",
+		"W....oOOo....W", "......OO......", "..............", "sssss...ssssss", "SSSSSs.sSSSSSS",
+		"dddddd..dddddd", ".ddddd..ddddd.", "...dddd..dd...", "..............",
+	],
+	&"chay_mau": [
+		".......", "......R", "......R", ".....RR", ".....RR",
+		"....RRr", "....Rrr", "...RRrr", "...Rrrr", "..RRrrr",
+		"..Rrrrr", "..RRrrr", "...RRrr", "....RRR",
 	],
 	# --- Vừa lưu game: ngọc giản
 	&"luu": [

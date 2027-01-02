@@ -4,6 +4,9 @@ extends RefCounted
 
 const StatModifierScript := preload("res://data/classes/stat_modifier.gd")
 const AttackScript := preload("res://data/classes/attack_data.gd")
+const StatusScript := preload("res://data/classes/status_data.gd")
+## Vai của người trúng đòn: vai của kẻ địch, thêm người chơi.
+const VICTIMS: Array[StringName] = [&"thuong", &"tinh_anh", &"thu_vuong", &"boss", &"nguoi_choi"]
 
 ## Khóa được dùng trong ô từ điển, theo tên cột. Có dòng riêng cho tab.cột thì theo dòng đó.
 const DICTIONARY_KEYS := {
@@ -16,6 +19,8 @@ const DICTIONARY_KEYS := {
 	"start_equipment": StatNames.EQUIP_SLOTS,
 	"scaling_letters": StatNames.LETTERS,
 	"role_mult": [&"thuong", &"tinh_anh", &"thu_vuong", &"boss"],
+	"status_threshold": VICTIMS,
+	"health_loss": VICTIMS,
 	"difficulty_enemy_damage": StatNames.DIFFICULTIES,
 	"difficulty_enemy_health": StatNames.DIFFICULTIES,
 	"difficulty_perfect_window": StatNames.DIFFICULTIES,
@@ -36,6 +41,7 @@ const PART_RANGES := {
 	"start_items": [1, 999],
 	"inputs": [1, 999],
 	"phase_thresholds": [0, 1],
+	"health_loss": [0, 1],
 }
 ## Chữ mà bảng tính ghi ra CSV khi công thức hỏng.
 const SHEET_ERRORS: Array[String] = [
@@ -98,6 +104,10 @@ func _scalar(text: String, type: int) -> Variant:
 			return text
 		TYPE_STRING_NAME:
 			return StringName(text)
+		TYPE_COLOR:
+			if Color.html_is_valid(text):
+				return Color.html(text)
+			error = "phải là mã màu như #98ae58: %s" % text
 		_:
 			error = "importer chưa biết đọc kiểu %s" % type_string(type)
 	return null
@@ -150,6 +160,8 @@ func _dictionary(text: String, column: String, sample: Dictionary) -> Dictionary
 func _object(text: String, type: StringName) -> Resource:
 	if type == &"AttackData":
 		return _resource(StringName(text), AttackScript)
+	if type == &"StatusData":
+		return _resource(StringName(text), StatusScript)
 	# Còn lại là đường dẫn tới ảnh, scene, tính từ res://
 	var path := "res://" + text.trim_prefix("res://")
 	if not ResourceLoader.exists(path):
@@ -183,10 +195,10 @@ func _modifier(text: String) -> Resource:
 		error = "không có chỉ số %s (docs/du-lieu.md, mục 6)" % stat
 		return null
 	var percent := not found.get_string(3).is_empty()
-	if percent and (StatNames.RESISTS.has(stat) or stat == StatNames.FLASK_MAX):
+	if percent and StatNames.starts_at_zero(stat):
 		error = "%s có giá trị gốc bằng 0 nên phải cộng phẳng, không dùng %%" % stat
 		return null
-	if not percent and StatNames.MULTIPLIERS.has(stat):
+	if not percent and StatNames.is_multiplier(stat):
 		error = "%s có giá trị gốc 1,0 nên phải viết phần trăm, như %s:+10%%" % [stat, stat]
 		return null
 	var modifier: Resource = StatModifierScript.new()

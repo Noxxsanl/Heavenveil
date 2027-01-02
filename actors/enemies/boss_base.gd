@@ -71,6 +71,7 @@ func restore() -> void:
 	_breaks = 0
 	health.setup(full_health())
 	poise.setup(data.poise, balance.stagger_time_boss)
+	statuses.setup(data.role)
 
 
 ## Boss luôn biết người chơi ở đâu trong lúc đánh.
@@ -92,10 +93,10 @@ func enter_next_phase() -> void:
 	phase_changed.emit(current_phase)
 
 
-## Nghỉ bao lâu giữa hai chiêu, để người chơi đánh trả.
+## Nghỉ bao lâu giữa hai chiêu, để người chơi đánh trả; đang bị hàn băng thì nghỉ lâu hơn.
 func roll_rest() -> float:
 	var i := mini(current_phase, balance.boss_rest_min.size()) - 1
-	return randf_range(balance.boss_rest_min[i], balance.boss_rest_max[i])
+	return randf_range(balance.boss_rest_min[i], balance.boss_rest_max[i]) / statuses.speed_mult()
 
 
 # --- Chiêu ---

@@ -145,6 +145,8 @@ func strike_bonus(
 	bonus.poise_mult = stats.value(&"poise_damage_mult")
 	bonus.mastered = GameState.mastered_species()
 	bonus.mastery_mult = 1.0 + balance.bestiary_bonus
+	for stat: StringName in StatNames.STATUS_BUILDS:
+		bonus.status_mults[StringName(stat.trim_prefix("status_build_"))] = stats.value(stat)
 	if strike_element == &"vat_ly":
 		bonus.damage_mult *= stats.value(&"physical_damage_mult")
 	if is_counter:

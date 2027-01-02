@@ -6,7 +6,7 @@
 script = ExtResource("1_pit5e")
 id = &"aff_kim"
 name = "Kim"
-description = "Sát thương thành hệ Kim, ăn theo Ngộ Tính."
+description = "Sát thương thành hệ Kim, tích phá giáp; ăn theo Ngộ Tính."
 element = &"kim"
 attribute = &"ngo_tinh"
 letter = &"C"

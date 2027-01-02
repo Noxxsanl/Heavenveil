@@ -3,7 +3,7 @@
 > **Mục đích:** một bảng duy nhất nối thuật ngữ trong game với tên tiếng Anh (để tra cứu, dịch sau này) và tên dùng trong code, dữ liệu.
 > **Dùng khi:** đặt tên biến, class, ID dữ liệu; viết chữ hiển thị trong game; viết thoại.
 > **Quy tắc:** thuật ngữ chưa có trong bảng thì thêm vào bảng **trước**, rồi mới đặt tên trong code.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 ## 1. Quy tắc đặt tên trong code
 
@@ -138,6 +138,16 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Thánh (chỉ có ở Phú Linh) | — | Mạnh với ma vật | Holy | `thanh` | — |
 
 Đánh đúng hệ khắc: sát thương ×1,25. Lôi pháp tính là hệ Kim (theo Lôi Thú trong tài liệu thiết kế).
+
+**Cách tích** (S13), luật ở [chien-dau.md](dac-ta/chien-dau.md), mục 16:
+
+| Tên | Nghĩa | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Hiệu ứng trạng thái | Sáu thứ ở cột "Hiệu ứng" bảng trên | Status effect | `StatusData`, ID `sta_…` (`sta_pha_giap`), `StatusEffectComponent` |
+| Điểm tích | Mỗi đòn có hệ dồn thêm bao nhiêu vào thanh | Status points | `status_points`, `status_build` |
+| Thanh tích | Đang tích tới đâu, mỗi hiệu ứng một thanh | Status gauge | `StatusEffectComponent.Gauge`, `StatusGauges` (chỗ hiện trên màn hình) |
+| Ngưỡng | Đầy tới đây thì phát tác; tăng sau mỗi lần | Threshold | `status_threshold` |
+| Phát tác | Hiệu ứng bắt đầu có tác dụng | Trigger | `trigger()`, signal `status_triggered` |
 
 ## 6. Tiến triển nhân vật
 
@@ -283,6 +293,30 @@ Thứ tự chuẩn của 8 thuộc tính (dùng cho cột bảng tính, UI, file
 | Bản đồ thử | Nội dung chơi thử, không thuộc Hồi nào | Trial map | `QuestData.is_trial` |
 | Trảm Tiên Đài | Đài chém người tu luyện không phép; khu đầu của Mở đầu | Immortal Execution Platform | `tram_tien_dai`, khu `h0_tram_tien_dai` |
 | Phù Quan Trạch | Đầm quan tài nổi; khu sau của Mở đầu | Floating Coffin Marsh | `phu_quan_trach`, khu `h0_phu_quan_trach` |
+| Sơ đồ khu | Bản vẽ khu bằng chữ, mỗi ký tự một ô 2 × 2 m | Level sketch | `levels/act1/<khu>.txt`, `tools/level/level_sketch.gd` |
+| Khối xám | Khu dựng bằng khối trơn để đi thử trước khi làm đẹp | Greybox | `GreyboxProp`, `objects/greybox/` |
+| Vật mốc | Vật cao, dễ nhận, nhìn vào biết mình đang ở đâu | Landmark | loại `landmark` trong sơ đồ khu |
+| Bảng đường | Khu nào thông sang khu nào; ai, cái gì ở khu nào | World map | `WorldMap`, `data/world_map.tres` |
+
+**Khu, chỗ, người của Hồi 1.** Đề xuất (S13), chờ bạn duyệt; vì sao đặt tên thế và tên thay thế ở [hoi-1.md](dac-ta/hoi-1.md), mục 8.
+
+| Trong game | Là gì | Tiếng Anh | Trong code |
+|---|---|---|---|
+| Ngoại Trạch | Đầm ngoài, khu đầu của Hồi 1 | Outer Marsh | khu `h1_ngoai_trach` |
+| Nội Trạch | Đầm trong, có miếu, trạm gác, hang nước | Inner Marsh | khu `h1_noi_trach` |
+| Thảo Thị | Chợ tán tu ở đầu đầm | Grass Market | khu `h1_thao_thi` |
+| Hắc Thủy Vực | Chỗ của Hà Bá | Blackwater Deep | khu `h1_hac_thuy` |
+| Tàn Kỳ Nguyên | Chiến trường ba nghìn năm trước | Torn Banner Plain | khu `h1_tan_ky_nguyen` |
+| Long Tức Động | Hang nước có trứng rồng, trong Nội Trạch | Dragon's Breath Cave | trong khu `h1_noi_trach` |
+| Linh Đài Vạn Lau, Tụ Nghĩa, Gốc Hòe | Ba Linh Đài của Hồi 1 | | `ld_h1_01`, `ld_h1_02`, `ld_h1_03` |
+| Vạn Lau | Làng chài đã cháy, và những người còn sống | Reed Hamlet | — |
+| Làng Cháy, Bãi Sáo, Bãi Xương Sói | Chỗ trong Ngoại Trạch | | — |
+| Đê Gãy, Miếu Hà Bá, Rừng Đước, Bãi Bè, Đầm Vảy Đen, Trạm Tuần Hà | Chỗ trong Nội Trạch | | — |
+| Cổng Cờ | Lối từ Hắc Thủy Vực sang Tàn Kỳ Nguyên, mở khi Hà Bá đã hạ | | cờ `boss_ha_ba` |
+| Quan Tuần Hà | Viên quan thu thuế cá, ở Trạm Tuần Hà | | — |
+| Sẹo Cả | Đầu lĩnh thủy tặc khăn đỏ, con rể Lão Ngư | | `npc_seo_ca` |
+| Mận | Con của Sẹo Cả | | — |
+| Mụ Cân | Người giữ cái cân của Thảo Thị | | `npc_mu_can` |
 
 ## 9. Phe và hội
 

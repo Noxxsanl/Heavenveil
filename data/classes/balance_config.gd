@@ -258,6 +258,23 @@ extends Resource
 ## Kháng hệ nhiều nhất chừng này phần.
 @export_range(0.0, 1.0, 0.01) var resist_cap: float
 
+@export_group("Hiệu ứng trạng thái")
+## Đòn hệ số 1 cộng chừng này điểm vào thanh tích.
+@export var status_build: float
+## Vai của người trúng → đầy thanh ở chừng này điểm.
+@export var status_threshold: Dictionary[StringName, float]
+## Mỗi lần phát tác thì ngưỡng lần sau của kẻ địch nhân chừng này; của người chơi giữ nguyên.
+@export var status_growth: float
+## Ngừng trúng chừng này giây thì thanh tích bắt đầu cạn, mỗi giây chừng này phần ngưỡng.
+@export var status_decay_delay: float
+@export_range(0.0, 1.0, 0.01) var status_decay_rate: float
+## Mỗi điểm Căn Cốt trên attribute_neutral: điểm tích trúng độc, thiêu đốt nhận vào giảm chừng này phần.
+@export var status_resist_growth: float
+@export_range(0.0, 1.0, 0.01) var status_resist_growth_cap: float
+## Mỗi điểm Cơ Duyên trên attribute_neutral: điểm tích chảy máu, trúng độc gây ra tăng chừng này phần.
+@export var status_build_growth: float
+@export var status_build_growth_cap: float
+
 @export_group("Kinh tế")
 ## Bán lại được chừng này phần giá mua.
 @export_range(0.0, 1.0, 0.01) var sell_ratio: float

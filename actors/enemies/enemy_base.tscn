@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://actors/enemies/states/return.gd" id="28_return"]
 [ext_resource type="Script" path="res://actors/enemies/states/bound.gd" id="30_bound"]
 [ext_resource type="Script" path="res://actors/enemies/states/dead.gd" id="29_dead"]
+[ext_resource type="Script" path="res://components/status_effect_component.gd" id="31_statuses"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.3
@@ -75,6 +76,12 @@ script = ExtResource("4_health")
 unique_name_in_owner = true
 script = ExtResource("5_poise")
 balance = ExtResource("2_balance")
+
+[node name="Statuses" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+unique_name_in_owner = true
+script = ExtResource("31_statuses")
+balance = ExtResource("2_balance")
+hurtbox = NodePath("../Hurtbox")
 
 [node name="Hurtbox" type="Area3D" parent="."]
 unique_name_in_owner = true
@@ -159,12 +166,13 @@ path_desired_distance = 0.4
 target_desired_distance = 0.25
 path_height_offset = 0.2
 
-[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "poise") instance=ExtResource("18_bars")]
+[node name="EnemyBars" parent="." node_paths=PackedStringArray("health", "hurtbox", "poise", "statuses") instance=ExtResource("18_bars")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
 health = NodePath("../Health")
 hurtbox = NodePath("../Hurtbox")
 poise = NodePath("../Poise")
+statuses = NodePath("../Statuses")
 
 [node name="DamageNumbers" type="Node3D" parent="." node_paths=PackedStringArray("health")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)

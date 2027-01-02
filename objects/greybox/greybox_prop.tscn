@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/greybox/greybox_prop.gd" id="1_prop"]
+
+[node name="GreyboxProp" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_prop")
+shape = &"hon_da"

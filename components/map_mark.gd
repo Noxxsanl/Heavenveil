@@ -2,7 +2,8 @@ class_name MapMark
 extends Node3D
 ## Một chỗ đáng biết trong khu: bản đồ nhỏ vẽ nó, và QuestGuide tìm đích của nhiệm vụ trong số này (docs/dac-ta/
 ## nhiem-vu-va-hoi-thoai.md, mục 12). NPC, Linh Đài, trạm, quái… tự gắn lúc sẵn sàng bằng attach(), rồi đổi
-## active khi mình có mặt hay vắng mặt.
+## active khi mình có mặt hay vắng mặt. Node nào làm đích được thì có hàm map_targets(), để bảng đường giữa các khu
+## (WorldMap) biết nó ở khu nào mà không cần mở khu đó ra.
 
 const GROUP := &"map_marks"
 const NPC := &"npc"
@@ -20,6 +21,8 @@ var targets: Array[StringName] = []
 var active := true
 ## Linh Đài đã thắp.
 var is_lit := false
+## Lối sang khu khác: đường dẫn của khu đó.
+var leads_to := ""
 
 
 ## Gắn một dấu vào node này; height là chỗ treo dấu chỉ đường, tính từ gốc của node.

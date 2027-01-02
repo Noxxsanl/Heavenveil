@@ -24,11 +24,16 @@ func _ready() -> void:
 	if flag == &"":
 		push_error("%s: chưa gán flag" % get_path())
 	_interactable.interacted.connect(_on_interacted)
-	_mark = MapMark.attach(self, MapMark.HIDDEN, [flag], HIGH)
+	_mark = MapMark.attach(self, MapMark.HIDDEN, map_targets(), HIGH)
 	if allowed != null:
 		allowed.watch(_refresh)
 	EventBus.flag_changed.connect(_on_flag_changed)
 	_refresh()
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây.
+func map_targets() -> Array[StringName]:
+	return [flag]
 
 
 func _on_interacted(_by: Player) -> void:

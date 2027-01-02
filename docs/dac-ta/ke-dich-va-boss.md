@@ -16,7 +16,7 @@
 
 ## 2. EnemyBase (S4-04)
 
-**Thành phần:** `CharacterBody3D`, mô hình 3D toon (QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)), `AnimationPlayer`, `HealthComponent`, `PoiseComponent` (chỉ tinh anh và boss), `Hitbox`, `Hurtbox`, `NavigationAgent3D`, `StateMachine`. Chỉ số lấy từ `EnemyData`, đòn từ `AttackData`.
+**Thành phần:** `CharacterBody3D`, mô hình 3D toon (QĐ-019 trong [quyet-dinh.md](../quyet-dinh.md)), `AnimationPlayer`, `HealthComponent`, `PoiseComponent` (chỉ tinh anh và boss), `StatusEffectComponent` (S13, luật ở [chien-dau.md](chien-dau.md), mục 16), `Hitbox`, `Hurtbox`, `NavigationAgent3D`, `StateMachine`. Chỉ số lấy từ `EnemyData`, đòn từ `AttackData`.
 
 | Trạng thái | Làm gì | Chuyển đi |
 |---|---|---|
@@ -25,9 +25,9 @@
 | Chase | Đuổi bằng `NavigationAgent3D`, mất dấu thì tới chỗ thấy lần cuối rồi nhìn quanh | Trong tầm một chiêu và có vé → Attack; mất dấu 6 giây, xa chỗ đứng quá `leash_range`, hoặc người chơi đã chết → Return |
 | Attack | Chọn chiêu (mục 5), chạy animation | Hết đòn → Recover |
 | Recover | Đứng hở, trả vé tấn công | Hết thời gian hồi của đòn → Chase |
-| Hurt | Khựng 0,3 giây, bị đẩy lùi. Không vào Hurt từ lúc chớp báo tới hết khung hiệu lực (QĐ-029), và khi có thanh Thế | Hết → Chase |
+| Hurt | Khựng 0,3 giây, bị đẩy lùi. Không vào Hurt từ lúc chớp báo tới hết khung hiệu lực (QĐ-029), và khi có thanh Thế. Chấn động phát tác thì choáng 1,2 giây, kể cả đang ra đòn (S13) | Hết → Chase |
 | Stagger | Chỉ tinh anh và boss: choáng khi Thế đầy | Hết → Chase |
-| Return | Chạy về chỗ đứng ban đầu, không để ý người chơi; có người đứng chắn thì lách qua | Tới nơi, hoặc tới sát bên khi có người đứng đúng chỗ đó → hồi đầy máu, Thế về 0 → Idle; bị đánh → Chase |
+| Return | Chạy về chỗ đứng ban đầu, không để ý người chơi; có người đứng chắn thì lách qua | Tới nơi, hoặc tới sát bên khi có người đứng đúng chỗ đó → hồi đầy máu, Thế về 0, hết hiệu ứng trạng thái → Idle; bị đánh → Chase |
 | Dead | Phát `enemy_killed`, cộng Linh Thạch, tắt va chạm; rơi đồ từ S10 | Nằm 2 giây rồi chìm xuống đất, biến mất; boss ngã xong còn nằm 0,8 giây |
 
 **Nhận biết người chơi**
@@ -112,7 +112,7 @@ Kế thừa EnemyBase, thêm:
 - **Khoảng thở:** sau mỗi chuỗi, boss đứng nhìn hoặc đi vòng quanh người chơi 1,2–2,0 giây (phase 1), 0,8–1,5 giây (phase 2), không kể phần hồi của chiêu. Không tấn công liên tục quá 4 giây, tính từ khung hiệu lực đầu tới khung hiệu lực cuối của chuỗi.
 - **Chuyển phase:** boss bất tử 2,0 giây, gầm (ai trong 8 m bị đẩy lùi 2 m, không gây sát thương), đấu trường đổi, xóa hồi chiêu.
 - **Đấu trường:** vào thì cửa sương đóng; thanh máu lớn ở đáy màn hình cùng thanh Thế (S5-03). Mở cửa khi boss chết. Khung hình lệch về phía boss ([chien-dau.md](chien-dau.md), mục 11).
-- **Người chơi chết:** boss đứng lại, rồi lúc người chơi hồi sinh thì về chỗ cũ, hồi đầy, nước rút. Tàn Niệm đặt trước cửa sương thay vì trong đấu trường, để nhặt lại không phải đánh nhau (đề xuất).
+- **Người chơi chết:** trận đó thua, từ lúc ấy không gì hạ được boss nữa ([chien-dau.md](chien-dau.md), mục 16). Boss đứng lại, rồi lúc người chơi hồi sinh thì về chỗ cũ, hồi đầy, nước rút. Tàn Niệm đặt trước cửa sương thay vì trong đấu trường, để nhặt lại không phải đánh nhau (đề xuất).
 
 **Boss đơn giản** (S12C): Đao Phủ Thiên Lao chỉ có một phase, không có ngưỡng đổi phase nên không gầm giữa trận, đấu trường phẳng không có nước. Chết trong trận này không theo luật trên: truyện đi tiếp ([mo-dau.md](mo-dau.md), mục 4).
 

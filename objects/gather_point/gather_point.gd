@@ -22,9 +22,14 @@ func _ready() -> void:
 		push_error("%s: chưa gán uid, hoặc bảng rơi đồ không có" % get_path())
 		return
 	_interactable.interacted.connect(func(by: Player) -> void: by.start_gather(self))
-	_mark = MapMark.attach(self, MapMark.HIDDEN, (Database.get_data(loot_table) as LootTableData).item_ids(), 1.2)
+	_mark = MapMark.attach(self, MapMark.HIDDEN, map_targets(), 1.2)
 	EventBus.linh_dai_rested.connect(func(_id: StringName) -> void: _refresh())
 	_refresh()
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây: các món hái được.
+func map_targets() -> Array[StringName]:
+	return (Database.get_data(loot_table) as LootTableData).item_ids()
 
 
 ## Hái xong: đồ vào túi. Trạng thái Gather của người chơi gọi.

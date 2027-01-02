@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="WorldMap" format=3]
+
+[ext_resource type="Script" path="res://data/classes/world_map.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ways = Dictionary[String, Array]({
+"res://levels/act1/hac_thuy.tscn": Array[String](["res://levels/act1/noi_trach.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/act1/tan_ky_nguyen.tscn"]),
+"res://levels/act1/ngoai_trach.tscn": Array[String](["res://levels/test/test_systems.tscn", "res://levels/act1/thao_thi.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/act1/noi_trach.tscn"]),
+"res://levels/act1/noi_trach.tscn": Array[String](["res://levels/act1/tu_nghia_trai.tscn", "res://levels/act1/hac_thuy.tscn", "res://levels/act1/ngoai_trach.tscn"]),
+"res://levels/act1/tan_ky_nguyen.tscn": Array[String](["res://levels/act1/hac_thuy.tscn"]),
+"res://levels/act1/thao_thi.tscn": Array[String](["res://levels/act1/ngoai_trach.tscn"]),
+"res://levels/act1/tu_nghia_trai.tscn": Array[String](["res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/hac_thuy.tscn"]),
+"res://levels/prologue/phu_quan_trach.tscn": Array[String](["res://levels/test/test_systems.tscn"]),
+"res://levels/prologue/tram_tien_dai.tscn": Array[String]([]),
+"res://levels/test/test_boss_ha_ba.tscn": Array[String](["res://levels/test/test_systems.tscn"]),
+"res://levels/test/test_systems.tscn": Array[String](["res://levels/test/test_boss_ha_ba.tscn"])
+})
+locks = Dictionary[String, StringName]({
+"res://levels/act1/hac_thuy.tscn>res://levels/act1/tan_ky_nguyen.tscn": &"boss_ha_ba",
+"res://levels/act1/ngoai_trach.tscn>res://levels/act1/noi_trach.tscn": &"shortcut_h1_noi_trach_01",
+"res://levels/act1/tu_nghia_trai.tscn>res://levels/act1/hac_thuy.tscn": &"shortcut_h1_hac_thuy_01"
+})
+homes = Dictionary[StringName, Array]({
+&"alchemy": Array[String](["res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"area_h0_dai_tren": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"area_test_bai_lau": Array[String](["res://levels/test/test_systems.tscn"]),
+&"area_test_go_hoang": Array[String](["res://levels/test/test_systems.tscn"]),
+&"boss_dao_phu": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"boss_ha_ba": Array[String](["res://levels/act1/hac_thuy.tscn", "res://levels/test/test_boss_ha_ba.tscn"]),
+&"enm_linh_chap_phap": Array[String](["res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/prologue/tram_tien_dai.tscn", "res://levels/test/test_systems.tscn"]),
+&"enm_nguc_tot": Array[String](["res://levels/act1/tan_ky_nguyen.tscn", "res://levels/prologue/tram_tien_dai.tscn"]),
+&"enm_thuy_quy": Array[String](["res://levels/act1/hac_thuy.tscn", "res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/test/test_systems.tscn"]),
+&"enm_thuy_tac": Array[String](["res://levels/act1/hac_thuy.tscn", "res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"enm_thuy_tac_tinh_anh": Array[String](["res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_systems.tscn"]),
+&"f_h0_doan_kiem": Array[String](["res://levels/prologue/phu_quan_trach.tscn"]),
+&"f_h0_ho_lo": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"f_h0_lay_vu_khi": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"f_h0_ngoi_sao_dau": Array[String](["res://levels/prologue/phu_quan_trach.tscn"]),
+&"f_h0_qua_dao_phu": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"f_h0_xong": Array[String](["res://levels/prologue/phu_quan_trach.tscn"]),
+&"f_h1_trai_da_chiem": Array[String](["res://levels/test/test_systems.tscn"]),
+&"f_h1_tu_nghia_trai": Array[String](["res://levels/act1/tu_nghia_trai.tscn"]),
+&"forge": Array[String](["res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"h0_phu_quan_trach": Array[String](["res://levels/prologue/phu_quan_trach.tscn"]),
+&"h0_tram_tien_dai": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"h1_hac_thuy": Array[String](["res://levels/act1/hac_thuy.tscn"]),
+&"h1_ngoai_trach": Array[String](["res://levels/act1/ngoai_trach.tscn"]),
+&"h1_noi_trach": Array[String](["res://levels/act1/noi_trach.tscn"]),
+&"h1_tan_ky_nguyen": Array[String](["res://levels/act1/tan_ky_nguyen.tscn"]),
+&"h1_thao_thi": Array[String](["res://levels/act1/thao_thi.tscn"]),
+&"h1_tu_nghia_trai": Array[String](["res://levels/act1/tu_nghia_trai.tscn"]),
+&"ld_h0_01": Array[String](["res://levels/prologue/phu_quan_trach.tscn"]),
+&"ld_h1_01": Array[String](["res://levels/act1/ngoai_trach.tscn"]),
+&"ld_h1_02": Array[String](["res://levels/act1/tu_nghia_trai.tscn"]),
+&"ld_h1_03": Array[String](["res://levels/act1/tan_ky_nguyen.tscn"]),
+&"ld_test_01": Array[String](["res://levels/test/test_boss_ha_ba.tscn"]),
+&"ld_test_02": Array[String](["res://levels/test/test_systems.tscn"]),
+&"ld_test_03": Array[String](["res://levels/test/test_systems.tscn"]),
+&"mat_cuong_hoa_thach_ha": Array[String](["res://levels/act1/hac_thuy.tscn", "res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/tan_ky_nguyen.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"mat_hac_thiet": Array[String](["res://levels/act1/hac_thuy.tscn", "res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/tan_ky_nguyen.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"mat_huyet_sam": Array[String](["res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/tan_ky_nguyen.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"mat_linh_chi": Array[String](["res://levels/act1/hac_thuy.tscn", "res://levels/act1/ngoai_trach.tscn", "res://levels/act1/noi_trach.tscn", "res://levels/act1/tan_ky_nguyen.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"]),
+&"mat_tay_tuy_thao": Array[String](["res://levels/test/test_boss_ha_ba.tscn"]),
+&"npc_dan_chai": Array[String](["res://levels/test/test_systems.tscn"]),
+&"npc_dang_nhi": Array[String](["res://levels/prologue/phu_quan_trach.tscn"]),
+&"npc_hon_co_gai": Array[String](["res://levels/test/test_systems.tscn"]),
+&"npc_lao_ngu": Array[String](["res://levels/test/test_systems.tscn"]),
+&"npc_lao_tu": Array[String](["res://levels/prologue/tram_tien_dai.tscn"]),
+&"npc_thiet_ty": Array[String](["res://levels/test/test_systems.tscn"]),
+&"test_boss_ha_ba": Array[String](["res://levels/test/test_boss_ha_ba.tscn"]),
+&"test_systems": Array[String](["res://levels/test/test_systems.tscn"]),
+&"vnd_cho_trai": Array[String](["res://levels/act1/thao_thi.tscn", "res://levels/act1/tu_nghia_trai.tscn", "res://levels/test/test_boss_ha_ba.tscn", "res://levels/test/test_systems.tscn"])
+})

@@ -68,7 +68,7 @@ func refusal(item: ItemData) -> String:
 
 ## Bí Kỹ bắn đạn: kiếm khí mang công, hệ và Phú Linh của vũ khí.
 func fire_art(attack: AttackData) -> void:
-	var element := _player.loadout.element()
+	var element := attack.element_or(_player.loadout.element())
 	_fire(attack, _player.attack_power(), element, _player.loadout.strike_bonus(element, Loadout.SKILL, false, true))
 
 
@@ -108,11 +108,12 @@ func release_spell(spell: SkillData) -> void:
 		_plant(spell)
 	elif spell.effect != EffectsComponent.ORBIT and attack.projectile != null:
 		var power := _player.loadout.spell_power(spell)
-		var bonus := _player.loadout.strike_bonus(spell.element, Loadout.SKILL, false, false)
+		var element := attack.element_or(spell.element)
+		var bonus := _player.loadout.strike_bonus(element, Loadout.SKILL, false, false)
 		if spell.effect == &"strike":
-			_blast(attack, power, spell.element, bonus)
+			_blast(attack, power, element, bonus)
 		else:
-			_fire(attack, power, spell.element, bonus)
+			_fire(attack, power, element, bonus)
 	_player.effects.apply(spell, spell.effect, spell.magnitude, spell.duration, spell.modifiers)
 	if spell.effect == EffectsComponent.ORBIT:
 		_player.orbit.start(spell)
@@ -124,9 +125,10 @@ func send_blade(spell: SkillData, from: Vector3, target: Hurtbox) -> void:
 	var direction := target.global_position - from
 	direction.y = 0.0
 	direction = _player.facing if direction.is_zero_approx() else direction.normalized()
-	var bonus := _player.loadout.strike_bonus(spell.element, Loadout.SKILL, false, false)
+	var element := spell.attack.element_or(spell.element)
+	var bonus := _player.loadout.strike_bonus(element, Loadout.SKILL, false, false)
 	_free_projectile(spell.attack.projectile).launch(
-			spell.attack, _player.loadout.spell_power(spell), _player, from, direction, spell.element, bonus,
+			spell.attack, _player.loadout.spell_power(spell), _player, from, direction, element, bonus,
 			target.owner as Node3D)
 	AudioManager.play_sfx_3d(BLADE_SOUND, from)
 
@@ -151,9 +153,10 @@ func _forget_mines() -> void:
 
 
 func _on_mine_exploded(at: Vector3, spell: SkillData) -> void:
+	var element := spell.attack.element_or(spell.element)
 	_free_blast(spell.attack.projectile).strike(
-			spell.attack, _player.loadout.spell_power(spell), _player, at, spell.element,
-			_player.loadout.strike_bonus(spell.element, Loadout.SKILL, false, false))
+			spell.attack, _player.loadout.spell_power(spell), _player, at, element,
+			_player.loadout.strike_bonus(element, Loadout.SKILL, false, false))
 
 
 # --- Đan, pháp bảo ---

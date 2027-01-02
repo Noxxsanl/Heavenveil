@@ -53,6 +53,8 @@ var last_seen := Vector3.ZERO
 var lost_time := 0.0
 ## Từ lúc chớp báo tới hết khung hiệu lực: trúng đòn không khựng (QĐ-029).
 var committed := false
+## Còn choáng vì chấn động bao lâu; trạng thái Hurt đọc lúc vào.
+var stun_left := 0.0
 ## Lần choáng này đã bị Đoạt Mệnh; mỗi lần choáng chỉ được một lần. Trạng thái Stagger xóa khi vào.
 var executed := false
 ## Chiêu định ra, để phím F3 hiện.
@@ -68,12 +70,15 @@ var _ai_on := false
 var _mark: MapMark
 # Đạn của mình, tạo ở lần bắn đầu rồi dùng lại
 var _projectile: Projectile
+# Đòn đang xử lý: chấn động phát tác ngay vì đòn này thì vẫn bị chính nó đẩy lùi
+var _hit: DamageInfo
 
 @onready var model: ActorModel = %Model
 @onready var action: ActionPlayer = %ActionPlayer
 @onready var machine: StateMachine = %StateMachine
 @onready var health: HealthComponent = %Health
 @onready var poise: PoiseComponent = %Poise
+@onready var statuses: StatusEffectComponent = %Statuses
 @onready var hurtbox: Hurtbox = %Hurtbox
 @onready var hitbox: Hitbox = %Hitbox
 @onready var hit_flash: HitFlash = %HitFlash
@@ -101,6 +106,9 @@ func _ready() -> void:
 	global_rotation = Vector3.ZERO
 	reset_physics_interpolation()
 	model.snap_facing(facing)
+	statuses.status_triggered.connect(_on_status_triggered)
+	statuses.status_ended.connect(_on_status_ended)
+	statuses.health_drained.connect(_on_health_drained)
 	restore()
 	hurtbox.defense = data.defense
 	hurtbox.weakness = data.weakness
@@ -124,8 +132,11 @@ func _physics_process(delta: float) -> void:
 	_update_activity()
 	if not _ai_on:
 		return
+	# Hàn băng thì hồi chiêu cũng chậm lại
+	var recovery := delta * statuses.speed_mult()
 	for id: StringName in _cooldowns:
-		_cooldowns[id] = maxf(_cooldowns[id] - delta, 0.0)
+		_cooldowns[id] = maxf(_cooldowns[id] - recovery, 0.0)
+	stun_left = maxf(stun_left - delta, 0.0)
 	_listen_left = maxf(_listen_left - delta, 0.0)
 	_repath_left = maxf(_repath_left - delta, 0.0)
 	if target == null:
@@ -361,14 +372,16 @@ func turn_toward(direction: Vector3, delta: float) -> void:
 	if _flat(direction).length() < 0.05:
 		return
 	var yaw := rotate_toward(
-			atan2(-facing.x, -facing.z), atan2(-direction.x, -direction.z), turn_speed * delta)
+			atan2(-facing.x, -facing.z), atan2(-direction.x, -direction.z),
+			turn_speed * statuses.speed_mult() * delta)
 	facing = Vector3(-sin(yaw), 0.0, -cos(yaw))
 
 
-## Đi với vận tốc nằm ngang này, đổi tốc độ từ từ. Mỗi nhịp, trạng thái gọi đúng một trong ba
-## hàm walk(), brake(), move().
+## Đi với vận tốc nằm ngang này, đổi tốc độ từ từ; bị hàn băng thì chậm lại. Cú lao của chiêu thì đi bằng
+## move() nên vẫn đủ nhanh, báo đòn sao thì đánh vậy. Mỗi nhịp, trạng thái gọi đúng một trong ba hàm walk(),
+## brake(), move().
 func walk(flat_velocity: Vector3, delta: float) -> void:
-	move(_flat(velocity).move_toward(flat_velocity, ACCELERATION * delta), delta)
+	move(_flat(velocity).move_toward(flat_velocity * statuses.speed_mult(), ACCELERATION * delta), delta)
 
 
 func brake(delta: float) -> void:
@@ -400,10 +413,12 @@ func full_health() -> float:
 	return data.health * GameState.BALANCE.difficulty_enemy_health[GameState.difficulty]
 
 
-## Hồi đầy Khí Huyết, Thế về 0: lúc vào cảnh và khi về tới chỗ đứng.
+## Hồi đầy Khí Huyết, Thế về 0, hết mọi hiệu ứng: lúc vào cảnh và khi về tới chỗ đứng.
 func restore() -> void:
 	health.setup(full_health())
 	poise.setup(data.poise, balance.stagger_time_elite)
+	statuses.setup(data.role)
+	stun_left = 0.0
 
 
 ## Đang choáng và lần choáng này chưa bị Đoạt Mệnh.
@@ -435,6 +450,7 @@ func bind(seconds: float, player: Player) -> bool:
 ## Chết: không nhận đòn, không cản đường, trả vé. Trạng thái Dead gọi.
 func die() -> void:
 	forget()
+	statuses.clear()
 	# Bị hạ khi đang ở xa, AI đang tắt, thì vẫn phải ngã rồi biến mất
 	_set_ai(true)
 	hurtbox.invulnerable = true
@@ -473,11 +489,49 @@ func _on_hit_received(info: DamageInfo) -> void:
 		_join_fight(attacker)
 	if EnemyDirector.active != null:
 		EnemyDirector.active.make_noise(global_position)
+	var was_staggered := poise.is_broken()
 	if poise.add(info.poise_damage):
-		info.broke_poise = true
 		machine.transition_to(&"Stagger")
 	elif data.poise <= 0.0 and not committed and machine.current.name != &"Bound":
 		machine.transition_to(&"Hurt", {"info": info})
+	# Sau cùng, vì chấn động có thể phá nốt Thế hoặc làm choáng lâu hơn, chảy máu có thể giết luôn
+	_hit = info
+	statuses.add(info.status, info.status_points)
+	_hit = null
+	info.broke_poise = poise.is_broken() and not was_staggered
+
+
+## Hiệu ứng trạng thái phát tác (docs/dac-ta/chien-dau.md, mục 16). Trạng thái còn lại do speed_mult() và
+## defense_mult() của StatusEffectComponent lo.
+func _on_status_triggered(status: StatusData) -> void:
+	_refresh_defense()
+	hit_flash.flash(status.color)
+	if status.sound != null:
+		AudioManager.play_sfx_3d(status.sound, hurtbox.global_position)
+	if poise.add(poise.max_poise * status.poise_part):
+		machine.transition_to(&"Stagger")
+	elif status.stun_time > 0.0 and data.poise <= 0.0 and machine.current.name != &"Bound":
+		stun_left = status.stun_time
+		machine.transition_to(&"Hurt", {"info": _hit if _hit != null else DamageInfo.new()})
+
+
+func _on_status_ended(_status: StatusData) -> void:
+	_refresh_defense()
+
+
+## Trúng độc, thiêu đốt, chảy máu lấy máu: không khựng, không đầy Thế, nhưng giết được.
+func _on_health_drained(status: StatusData, part: float) -> void:
+	var loss := DamageInfo.new()
+	loss.amount = health.max_health * part
+	loss.status = status
+	health.apply_damage(loss)
+	hit_flash.flash(status.color)
+	if health.is_dead():
+		machine.transition_to(&"Dead", {"info": loss})
+
+
+func _refresh_defense() -> void:
+	hurtbox.defense = data.defense * statuses.defense_mult()
 
 
 func _on_poise_broken() -> void:

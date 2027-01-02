@@ -3,9 +3,10 @@ extends GroundBody
 ## Mặt sàn đấu trường Hà Bá: đảo giữa lát đá, vòng ngoài trũng xuống thành lòng nước, mép ngoài lên lại
 ## bằng mặt đất. Mặt tròn xoay quanh trục đứng; mesh và va chạm dựng sẵn đúng theo height_at().
 
-## Bán kính → độ cao, mét, nối mềm giữa các mốc.
+## Bán kính → độ cao, mét, nối mềm giữa các mốc. Phải lên gần bằng mặt đất trước bán kính 11,7: nền đất xung quanh bắt
+## đầu từ 12, người chơi rộng 0,3 chạm mép đó lúc còn đứng thấp hơn 0,1 m thì bị chặn lại, không đi ra được.
 const PROFILE: Array[Vector2] = [
-	Vector2(0.0, 0.0), Vector2(5.0, 0.0), Vector2(8.2, -0.72), Vector2(10.6, -0.72), Vector2(12.2, -0.04),
+	Vector2(0.0, 0.0), Vector2(5.0, 0.0), Vector2(8.2, -0.72), Vector2(10.0, -0.72), Vector2(11.5, -0.04),
 ]
 ## Trong chừng này mét là đá lát, ra ngoài là bùn.
 const PAVED_RADIUS := 4.9

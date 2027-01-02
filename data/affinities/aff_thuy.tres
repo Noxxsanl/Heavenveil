@@ -6,7 +6,7 @@
 script = ExtResource("1_cwpyx")
 id = &"aff_thuy"
 name = "Thủy"
-description = "Sát thương thành hệ Thủy, ăn theo Ngộ Tính."
+description = "Sát thương thành hệ Thủy, tích hàn băng; ăn theo Ngộ Tính."
 element = &"thuy"
 attribute = &"ngo_tinh"
 letter = &"C"

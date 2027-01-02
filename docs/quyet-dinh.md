@@ -71,6 +71,9 @@
 | QĐ-055 | Chơi thử hai cổng M1 và M2 bằng bản sau S12C, không dùng bản 0.1.0 đã đóng gói | S12B đổi cách đánh, nên số đo trên bản cũ không còn nói được gì về game đang làm | Đã chốt (01/01/2027) | [sprint-gd3-gd4.md](sprint-gd3-gd4.md), mục 2; [playtest.md](playtest.md), mục 1 |
 | QĐ-056 | Tên và con số của S12B: ba loại sách **Võ Phổ, Pháp Quyển, Tâm Quyết**; sáu Bí Kỹ, ba phép, bốn tâm pháp; bộ đòn đại đao và côn; chỗ nhặt ở Gò Hoang. Nghịch Triều Kiếm là đỡ đòn nhưng là một chiêu tốn Linh Lực, game vẫn không có nút đỡ. Giữ nút Bí Kỹ 0,25 giây ra chiêu 2; ai không giữ được thì bật nút riêng (C, LT). Đọc sách xong dùng được ngay | Bạn muốn chiêu thức đa dạng hơn. Mỗi chiêu một công dụng khác nhau, mỗi tâm pháp có một cái giá, nên không có bộ nào "đúng nhất" | Đã chốt (01/01/2027), làm ở S12B | [cong-phap.md](dac-ta/cong-phap.md) |
 | QĐ-057 | Nội dung và số của Mở đầu: kịch bản phim sáu tranh; Trảm Tiên Đài năm chặng, mỗi chặng dạy một nút; **Đao Phủ Thiên Lao** Khí Huyết 4.000, công 200 (đo xong đề xuất 160, mục 4), thua hay thắng đều đi tiếp; **Phù Quan Trạch**, Đăng Nhi, Linh Đài đầu tiên. Tên mới: Ngục Tốt, Giám Trảm Quan, Lão Tù, Phù Quan Trạch, Nghịch Mệnh Bội, "Thoát Trảm Tiên Đài". Vào game tay không, lấy lại vũ khí ở chặng 2. Nhân vật mới bắt đầu ở Phàm Thai; ô lưu cũ và cảnh chơi thử giữ nguyên. Đã qua Mở đầu một lần thì nhân vật sau được đi thẳng tới Gò Hoang, không có thưởng Đao Phủ. Phim không nói người cầm cờ nay là ai | Vào chơi mà biết mình là ai, vừa chơi vừa học nút. Đi thẳng được thì chơi lại không phải xem lần hai | Đã chốt (01/01/2027), làm ở S12C | [mo-dau.md](dac-ta/mo-dau.md) |
+| QĐ-058 | Kịch bản Hồi 1 và tám khu của Demo: chủ tuyến "Tụ nghĩa" bảy bước, ba huynh đệ mỗi người hai nhiệm vụ, tổng cộng 18 nhiệm vụ; tên mới (Ngoại Trạch, Nội Trạch, Thảo Thị, Hắc Thủy Vực, Vạn Lau, Sẹo Cả, Mụ Cân…) ở mục 8 của kịch bản; sáu khu nối nhau bằng biển, ba lối khóa: hai lối tắt cài then, Cổng Cờ mở khi đã hạ Hà Bá | Có kịch bản trước thì mỗi chỗ trên bản đồ có lý do để tới. Hồi 1 chưa bắt chọn phe, chỉ cho thấy ai cũng bị bức, khác nhau ở chỗ bị bức rồi thì làm gì | Đề xuất (02/01/2027), đã dựng khối xám ở S13; bạn duyệt ở S13-10 | [hoi-1.md](dac-ta/hoi-1.md); [khu-hoi-1.md](dac-ta/khu-hoi-1.md) |
+| QĐ-059 | Khu mới dựng từ **sơ đồ chữ**, mỗi ký tự một ô 2 × 2 m: sửa sơ đồ rồi chạy công cụ, không sửa thẳng `.tscn`. Khu nào đã dựng đẹp bằng tay thì bỏ sơ đồ, từ đó sửa bằng editor | Đi thử thấy dài, trống hay lạc thì sửa vài ký tự là xong; công cụ tự soát chỗ không tới được, chỗ không thấy vật mốc | Đề xuất (02/01/2027), đã làm ở S13-03 | [khu-hoi-1.md](dac-ta/khu-hoi-1.md), mục 2 |
+| QĐ-060 | Sáu hiệu ứng trạng thái dùng chung một luật cho người chơi và kẻ địch: đòn mang hệ nào thì dồn thanh tích của hiệu ứng hệ đó, đầy thì phát tác; đang phát tác thì không tích thêm; kẻ địch phát tác xong một lần thì ngưỡng ×1,3. Không giết được người chơi. Sát thương tính theo phần trăm Khí Huyết tối đa, boss chịu ít hơn quái thường | Phú Linh và phép có hệ mà trước đây chỉ khác nhau ở hệ khắc. Ngưỡng tăng dần để không giữ boss trong một hiệu ứng mãi | Đề xuất (02/01/2027), đã làm ở S13-07 | [chien-dau.md](dac-ta/chien-dau.md), mục 16; [du-lieu.md](du-lieu.md), mục 5.13 |
 
 ### QĐ-019 · Nhân vật 3D toon, dựng hình pixel
 
@@ -138,6 +141,7 @@ Số đo lấy ở `test_camera` ngày 25/12/2026, đã dời khớp hai khung h
 | S8-01 | Năm bước nối nhau: xuất thân, tín vật, bảng màu, tên, xác nhận | Một trang (QĐ-048) |
 | S13-06, S14-05, S14-06; một phần của S13-01 và S15 | Khung cảnh truyện ở S13, bộ đòn đại đao và côn ở S14, Mở đầu ở S15 | Kéo lên S12B và S12C (QĐ-052, QĐ-053). Kế hoạch đã sửa thẳng |
 | [thiet-ke.md](thiet-ke.md), mục "Chiến đấu", "Mở đầu", "UI / UX" | Linh Lực chỉ hồi khi đánh trúng; tạo nhân vật chọn bảng màu; HUD không có bản đồ | Đã sửa thẳng theo QĐ-048 đến QĐ-051 |
+| S13-03, ghi chú kỹ thuật | Mỗi ký tự một khối, đặt thẳng vào GridMap | Mỗi ký tự là một ô 2 × 2 m; công cụ tự ghép bờ, dốc, rào, hướng ván (QĐ-059) |
 | S4 đến S12 | Nghỉ Tết 01/02 – 07/02; M1 14/03/2027, M2 06/06/2027 | Nghỉ Tết 01/02 – 14/02, S5–S12 lùi 1 tuần; M1 21/03/2027, M2 13/06/2027 (QĐ-025). Riêng ngày tháng đã sửa thẳng trong kế hoạch |
 | [thiet-ke.md](thiet-ke.md), mục "Tóm tắt một trang", "Hướng nghệ thuật & cách làm 2.5D", "Chiến đấu" (sprite chớp trắng), "Kiến trúc kỹ thuật trên Godot 4" (Sprite3D, chọn hướng sprite, nhập sprite) | Nhân vật sprite pixel billboard, 32 px = 1 m, 4 hướng | Mô hình 3D toon, dựng hình 540 px, 48 px = 1 m (QĐ-019) |
 
@@ -153,7 +157,7 @@ Kế hoạch sprint giữ nguyên văn để đối chiếu; khi làm, theo cộ
 | CQ-04 | Aseprite hay Pixelorama | Xem bảng ở [SETUP.md](SETUP.md), mục 8 | Aseprite nếu ngân sách cho phép. Từ QĐ-019 chỉ dùng cho ảnh khối, icon, UI, nên lợi thế nhập sprite của Aseprite Wizard không còn. S1–S2 không cần tới vì ảnh khối vẽ bằng script (QĐ-023) | Trước ảnh vẽ tay đầu tiên (icon, UI) |
 | CQ-05 | Board Kanban: Trello hay GitHub Projects | | **Đã chốt (24/12/2026):** không dùng board (QĐ-017) | Đã chốt |
 | CQ-06 | Tên chính thức của game | | **Đã chốt (23/12/2026):** Thiên Mạc / Heavenveil (QĐ-015). Vẫn kiểm tra trùng tên trên Steam và nhãn hiệu trước khi làm trang Steam | Đã chốt |
-| CQ-07 | Bán thương mại hay làm portfolio, miễn phí | | Cứ giả định **có thể bán**: không dùng asset giấy phép phi thương mại (CC BY-NC) ngay từ đầu, tránh phải thay sau | Trước khi đưa asset ngoài đầu tiên vào dự án (S1–S2) |
+| CQ-07 | Bán thương mại hay làm portfolio, miễn phí | | Cứ giả định **có thể bán**: không dùng asset giấy phép phi thương mại (CC BY-NC) ngay từ đầu, tránh phải thay sau. **Còn mở.** Giờ quyết định này kéo theo phí Steam 100 USD không hoàn lại và giấy phép nhạc | Trước khi nộp phí Steamworks ([phat-hanh-demo.md](phat-hanh-demo.md), mục 1) |
 | CQ-08 | Giấy phép của repo | Giữ mọi quyền (mặc định khi không ghi giấy phép), hoặc mở mã nguồn một phần | Giữ mọi quyền khi repo còn private | Khi định công khai repo |
 | CQ-09 | Animation đòn đánh của mô hình 3D làm bằng gì | (a) AnimationPlayer khóa góc các khớp ngay trong Godot; (b) Blender: rig xương, xuất glTF; (c) dáng tính bằng code như dáng chạy | (a): mô hình đã có khớp đặt tên sẵn (`%ShoulderL`, `%ElbowL`…), làm và chỉnh ngay trong editor, AnimationPlayer vẫn khóa hitbox, âm thanh cùng dòng thời gian; sang (b) nếu cần dáng mềm hơn. **Đã chốt (25/12/2026):** (a) (QĐ-026) | Đã chốt |
 | CQ-10 | Đòn cận chiến có xuyên vách không. Hiện nay có, cả của người chơi lẫn của quái: đứng hai bên trụ đá cao 2 m, dày 1 m vẫn chém trúng nhau. Tên, tự nhắm, khóa mục tiêu và Đoạt Mệnh thì bị vách chặn | (a) Vách cao quá ngực chặn đòn, vách thấp 1 m thì không; (b) giữ như hiện nay | (a): nấp sau trụ có tác dụng với mọi loại đòn; dò bằng một tia ngang ngực như mũi tên. **Đã chốt (26/12/2026):** (a), bạn cho làm theo đề xuất (QĐ-031); đổi lại được ở `Hitbox.blocked_by_walls` | Đã chốt |
@@ -193,7 +197,7 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 
 | Đặc tả | Đề xuất | Phương án còn lại |
 |---|---|---|
-| [chien-dau.md](dac-ta/chien-dau.md), mục 16 | Người chơi chưa có thanh Thế riêng ở Giai đoạn 1 | Có ngay |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 17 | Người chơi chưa có thanh Thế riêng ở Giai đoạn 1 | Có ngay |
 | [chien-dau.md](dac-ta/chien-dau.md), mục 2 (S3) | Nhấn Đánh là vào đòn ngay; chưa nhả nút thì đứng lại ở tư thế lấy đà, quá 0,35 giây mới tụ lực; đứng chờ như vậy thì né được | Luôn chém trọn đòn 1 rồi mới tụ; hoặc chờ nhả nút mới ra đòn |
 | [chien-dau.md](dac-ta/chien-dau.md), mục 3 (S3) | Giữ sẵn nút Đánh từ giữa đòn trước thì vừa rảnh tay là tụ lực | Nhấn sớm quá 0,2 giây là bỏ, phải nhấn lại |
 | [chien-dau.md](dac-ta/chien-dau.md), mục 4 (S3) | Tầm, góc quét, bước tiến, đẩy lùi của bốn đòn kiếm (v0) | Chỉnh sau khi đánh thử |
@@ -305,7 +309,7 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [nhan-vat-va-tien-trien.md](dac-ta/nhan-vat-va-tien-trien.md), mục 1 (S12A) | Con trỏ tới xuất thân nào là chọn luôn người đó; bấm Enter hoặc A thì nhảy tới nút Bắt đầu | Phải bấm mới chọn; bấm thì sang cột bên phải |
 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 (S12A) | Bản đồ nhỏ xoay theo camera, không có phím phóng to; không hiện quái trừ con đang phải hạ. Chưa có bản đồ cả khu (S16-07) | Luôn để hướng bắc ở trên; hiện mọi quái gần |
 | [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 (S12A) | Người đang có nhiệm vụ mới thì có dấu chấm than trên bản đồ nhỏ, nhưng không có mũi tên chỉ tới | Có thêm dấu trên đầu người đó ngoài thế giới |
-| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 (S12A) | Đích ở khu khác thì chưa chỉ gì. Mọi nhiệm vụ hiện có đều nằm trong một khu | Chỉ tới biển sang khu đó; làm khi có khu thật (S13-04) |
+| [nhiem-vu-va-hoi-thoai.md](dac-ta/nhiem-vu-va-hoi-thoai.md), mục 12 (S13) | Đích ở khu khác thì dấu chỉ tới biển sang khu đó, theo đường qua ít khu nhất; lối tắt còn cài then thì không dẫn vào | Dẫn theo đường ít mét nhất |
 | [phong-cach-art.md](phong-cach-art.md), mục 7 (S12A) | Bản đồ nhỏ ở góc phải trên; Linh Thạch và nhiệm vụ dời xuống ngay dưới; bảng gợi ý phím sang mép trái | Bản đồ ở góc phải dưới |
 | [du-lieu.md](du-lieu.md), mục 5 và 7 | Mọi con số không có trong tài liệu thiết kế là bản v0, chỉnh qua playtest | — |
 | [chien-dau.md](dac-ta/chien-dau.md), mục 4 (S12B) | Khung hình, góc quét, bước tiến, đẩy lùi, khựng hình của hai bộ đòn mới và sáu chiêu mới | Chỉnh sau khi đánh thử, sửa trong `data/csv/attacks.csv` |
@@ -325,6 +329,16 @@ Mỗi dòng là một chỗ đặc tả đã chọn sẵn phương án để là
 | [mo-dau.md](dac-ta/mo-dau.md), mục 3, 4 (S12C) | Lời giới thiệu Ngục Tốt, Đao Phủ trong Vạn Thú Lục; mô tả Lão Tù, Đăng Nhi; lời từng bước của nhiệm vụ Mở đầu | Sửa thẳng trong `data/csv/` và file nhiệm vụ |
 | [mo-dau.md](dac-ta/mo-dau.md), mục 5 (S12C) | Đoạn Kiếm nhặt lên thì vào ô vũ khí thứ hai; vũ khí khởi đầu vẫn ở ô đầu. Riêng Võ Phu thì tải trọng lên 31%, vượt mốc 30%, nên từ né nhanh thành né thường | Chỉ cho vào túi; hoặc hạ cân nặng Đoạn Kiếm từ 3,5 xuống 2,5 để Võ Phu vẫn né nhanh |
 | [mo-dau.md](dac-ta/mo-dau.md), mục 6 (S12C) | Nhiệm vụ Mở đầu sáu bước, bước cuối là lên đò, để dấu chỉ đường dẫn tới tận bến | Năm bước, hết ở ngôi sao đầu tiên |
+| [hoi-1.md](dac-ta/hoi-1.md), mục 2–6 (S13) | Trọn kịch bản: chuyện đằng sau, mười hai cảnh, lựa chọn và thưởng của từng nhiệm vụ | Sửa thẳng trong file; chưa có dòng thoại nào được chép vào game |
+| [hoi-1.md](dac-ta/hoi-1.md), mục 8 (S13) | Tên mới của Hồi 1 | Cột "Cách khác" ở mục đó |
+| [hoi-1.md](dac-ta/hoi-1.md), mục 5 (S13) | Phi Ngư chưa nói giới tính; thoại tránh "chàng", "nàng" | Chốt khi làm chân dung (S19) |
+| [khu-hoi-1.md](dac-ta/khu-hoi-1.md), mục 4 (S13) | Bố cục sáu khu, chỗ đặt quái, rương, chỗ hái | Đi thử rồi nói chỗ nào dài, trống, lạc |
+| [khu-hoi-1.md](dac-ta/khu-hoi-1.md), mục 5 (S13) | Sáu khu có 74 con quái, kinh tế Hồi 1 cần khoảng 250. Để nguyên tới S16 | Thêm quái; hoặc nâng Linh Thạch mỗi con; hoặc dồn vào thưởng nhiệm vụ |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 16 (S13) | Mọi con số của sáu hiệu ứng: điểm tích 20 mỗi nhát, ngưỡng 60/120/180/250, thời gian, phần trăm Khí Huyết | Chỉnh sau khi đánh thử, sửa ở tab `statuses` và các khóa `status_*` của tab `balance` |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 16 (S13) | Trúng độc, thiêu đốt không giết được người chơi, còn lại ít nhất 1 Khí Huyết | Chết được như mọi sát thương |
+| [chien-dau.md](dac-ta/chien-dau.md), mục 16 (S13) | Trong trận boss, người chơi gục trước thì thua, dù boss sắp chết cháy. Để boss chết lúc người chơi đang nằm thì đồ nó rơi ra mất theo khi đổi khu | Cùng chết thì tính thắng, và giữ lại đồ rơi |
+| [nhac-demo.md](nhac-demo.md), mục 5 (S13) | CQ-21: nghe thử, hợp ít nhất ba trong năm chỗ thì mua gói 17 USD; gửi thư hỏi giá ba người viết; quyết thuê hay không sau cổng M3 | Thuê cả năm bài ngay; giữ bản tổng hợp |
+| [phat-hanh-demo.md](phat-hanh-demo.md), mục 5 (S13) | Không làm trang cửa hàng riêng cho Demo, để nút tải nằm trên trang game | Làm trang riêng, phải có trailer và năm ảnh riêng |
 
 ## 5. Thêm một quyết định
 

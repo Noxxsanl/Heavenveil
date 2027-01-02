@@ -6,7 +6,7 @@
 script = ExtResource("1_nogo6")
 id = &"aff_hoa"
 name = "Hỏa"
-description = "Sát thương thành hệ Hỏa, ăn theo Ngộ Tính."
+description = "Sát thương thành hệ Hỏa, tích thiêu đốt; ăn theo Ngộ Tính."
 element = &"hoa"
 attribute = &"ngo_tinh"
 letter = &"C"

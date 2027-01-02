@@ -1,12 +1,12 @@
 class_name Hud
 extends CanvasLayer
-## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên, dưới đó là kiểu né, cảnh báo thiếu yêu cầu, hiệu ứng
-## đang có; hồ lô và món đang chọn ở góc trái dưới; vũ khí, Bí Kỹ ở góc phải dưới; bản đồ nhỏ và Linh Thạch
-## ở góc phải trên; chữ nhắc tương tác; viền tối khi trúng đòn (docs/dac-ta/chien-dau.md, mục 7, 9, 10 và 12;
-## docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo lên cấp, đột phá, Vạn Thú Lục, nhiệm vụ, Đạo
-## Tâm, danh vọng, không lưu được; biểu tượng vừa lưu game ở góc phải dưới. Đồ vừa nhặt là PickupList, nhiệm vụ
-## đang theo dõi là QuestTracker, bản đồ nhỏ là Minimap, dấu chỉ đường là GoalMarker, thanh của boss là BossBar, số
-## FPS là FpsLabel.
+## HUD: Khí Huyết, Linh Lực, Thể Lực ở góc trái trên, dưới đó là kiểu né, cảnh báo thiếu yêu cầu, hiệu ứng đang
+## có, thanh tích hiệu ứng trạng thái; hồ lô và món đang chọn ở góc trái dưới; vũ khí, Bí Kỹ ở góc phải dưới;
+## bản đồ nhỏ và Linh Thạch ở góc phải trên; chữ nhắc tương tác; viền tối khi trúng đòn
+## (docs/dac-ta/chien-dau.md, mục 7, 9, 10 và 12; docs/dac-ta/trang-bi-va-che-tao.md, mục 3, 4 và 6); dòng báo
+## lên cấp, đột phá, Vạn Thú Lục, nhiệm vụ, Đạo Tâm, danh vọng, không lưu được; biểu tượng vừa lưu game ở góc
+## phải dưới. Đồ vừa nhặt là PickupList, nhiệm vụ đang theo dõi là QuestTracker, bản đồ nhỏ là Minimap, dấu chỉ
+## đường là GoalMarker, thanh của boss là BossBar, số FPS là FpsLabel.
 
 ## Thiếu Thể Lực, Linh Lực thì thanh nháy trong BLINK_TIME giây, cứ BLINK_STEP giây đổi một lần.
 const BLINK_TIME := 0.5
@@ -63,6 +63,7 @@ var _item: ItemData
 @onready var _load_icon: TextureRect = %LoadIcon
 @onready var _warning: Label = %Warning
 @onready var _buffs: BuffRow = %Buffs
+@onready var _gauges: StatusGauges = %Gauges
 @onready var _refusal: Label = %Refusal
 @onready var _pickups: PickupList = %Pickups
 @onready var _radial_menu: RadialMenu = %RadialMenu
@@ -125,6 +126,7 @@ func _ready() -> void:
 	player.stats.stats_changed.connect(_show_loadout)
 	_name_keys()
 	_buffs.setup(player.effects)
+	_gauges.setup(player.statuses)
 	_radial_menu.setup(player)
 	_guide.player = player
 	_minimap.player = player

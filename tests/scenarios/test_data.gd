@@ -79,9 +79,20 @@ func _check_classes() -> void:
 		if file.get_extension() != "gd":
 			continue
 		for property: Dictionary in (load("res://data/classes/" + file) as Script).get_script_property_list():
-			if property["type"] >= TYPE_PACKED_BYTE_ARRAY:
+			if _holds_packed(property):
 				packed.append("%s.%s" % [file, property["name"]])
 	check(packed.is_empty(), "không biến nào là mảng Packed %s" % str(packed))
+
+
+## Biến là mảng Packed, hoặc Array, Dictionary chứa mảng Packed: khi đó kiểu phần tử nằm trong hint_string, dạng
+## "4:;34:" là khóa kiểu 4, giá trị kiểu 34.
+func _holds_packed(property: Dictionary) -> bool:
+	if property["type"] >= TYPE_PACKED_BYTE_ARRAY:
+		return true
+	if property["hint"] != PROPERTY_HINT_TYPE_STRING:
+		return false
+	return Array(String(property["hint_string"]).split(";")).any(func(part: String) -> bool:
+		return part.get_slice("/", 0).get_slice(":", 0).to_int() >= TYPE_PACKED_BYTE_ARRAY)
 
 
 func _check_database() -> void:

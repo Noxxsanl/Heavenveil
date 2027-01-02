@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/hud/enemy_bars.gd" id="1_bars"]
+[ext_resource type="Script" path="res://ui/hud/status_gauges.gd" id="2_gauges"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_empty"]
 bg_color = Color(0.122, 0.094, 0.114, 0.85)
@@ -52,10 +53,21 @@ theme_override_constants/outline_size = 8
 text = "▼"
 horizontal_alignment = 1
 
+[node name="Gauges" type="Control" parent="Layer/Box"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_gauges")
+centered = true
+
 [node name="HealthBar" type="ProgressBar" parent="Layer/Box"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 12)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_empty")
 theme_override_styles/fill = SubResource("StyleBoxFlat_health")
@@ -66,6 +78,7 @@ unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(120, 10)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_empty")
 theme_override_styles/fill = SubResource("StyleBoxFlat_poise")

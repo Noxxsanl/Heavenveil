@@ -12,6 +12,7 @@ startup_f = 14
 recovery_f = 18
 cancel_from_f = 16
 poise_damage = 30.0
+status_mult = 2.0
 hit_range = 2.0
 hit_arc = 360.0
 knockback = 1.0

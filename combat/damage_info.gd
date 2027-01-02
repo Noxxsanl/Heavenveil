@@ -7,6 +7,9 @@ var amount := 0.0
 var poise_damage := 0.0
 ## Hệ của đòn.
 var element: StringName = &"vat_ly"
+## Hiệu ứng trạng thái mà đòn dồn thanh tích, và cộng bao nhiêu điểm; null là không gây hiệu ứng nào.
+var status: StatusData
+var status_points := 0.0
 ## Mỗi lần vung một số: một mục tiêu không trúng hai lần trong cùng một lần vung.
 var attack_id := 0
 ## Đòn chớp đỏ: không kích hoạt Né Chuẩn.

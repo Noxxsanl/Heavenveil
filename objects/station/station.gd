@@ -23,12 +23,17 @@ func _ready() -> void:
 	if kind == SHOP and not Database.has_data(vendor_id):
 		push_error("%s: chưa gán vendor_id" % get_path())
 	_interactable.interacted.connect(func(by: Player) -> void: by.open_station(self))
-	MapMark.attach(self, MapMark.STATION, [vendor_id if kind == SHOP else kind], 2.0)
+	MapMark.attach(self, MapMark.STATION, map_targets(), 2.0)
 	set_physics_process(keeper != null)
 	if keeper != null:
 		keeper.snap_facing(keeper.global_basis * Vector3.FORWARD)
 		if keeper_palette != null:
 			keeper.recolor(keeper_palette.colors)
+
+
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây.
+func map_targets() -> Array[StringName]:
+	return [vendor_id if kind == SHOP else kind]
 
 
 ## Người bán đứng thở, đảo mắt nhìn quanh.

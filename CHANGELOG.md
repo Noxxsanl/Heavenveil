@@ -4,10 +4,17 @@ Mọi thay đổi đáng kể của dự án ghi ở đây, bản mới nhất �
 
 ## [Chưa phát hành]
 
-Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B) và Mở đầu (S12C).
+Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B), Mở đầu (S12C), khối xám Hồi 1 và hiệu ứng trạng thái (S13).
 
 ### Thêm
 
+- 02/01/2027: sáu hiệu ứng trạng thái (S13-07): phá giáp, trúng độc, hàn băng, thiêu đốt, chấn động, chảy máu. Vũ khí đã phú linh, phép, Huyết Ảnh và Kim Cang Quyền dồn thanh tích, đầy thì phát tác; thanh hiện trên đầu quái, cạnh thanh máu boss và ở góc HUD.
+- 02/01/2027: sáu khu khối xám của Hồi 1 (S13-04): Ngoại Trạch, Thảo Thị, Tụ Nghĩa Trại, Nội Trạch, Hắc Thủy Vực, Tàn Kỳ Nguyên; chỉ vào được ở bản debug.
+- 02/01/2027: dấu chỉ đường dẫn tới biển sang khu khác khi mục tiêu không nằm trong khu đang đứng (S13-04).
+- 02/01/2027: kịch bản và sơ đồ Hồi 1 (S13-01, S13-02): [hoi-1.md](docs/dac-ta/hoi-1.md), [khu-hoi-1.md](docs/dac-ta/khu-hoi-1.md).
+- 02/01/2027: công cụ dựng khu từ sơ đồ chữ (S13-03), lệnh chụp ảnh mọi khu (S13-05), lệnh console `area`, `status`.
+- 02/01/2027: các bước phát hành Demo (S13-08) và giá nhạc kèm thư hỏi giá (S13-09): [phat-hanh-demo.md](docs/phat-hanh-demo.md), [nhac-demo.md](docs/nhac-demo.md).
+- 02/01/2027: sáu bài thử `test_act1`, `test_act1_walk`, `test_act1_flow`, `test_status`, `test_status_boss`, `test_photos`.
 - 02/01/2027: phim mở đầu sáu tranh, bỏ qua được ở mọi lúc (S12C-02, S12C-03).
 - 02/01/2027: Trảm Tiên Đài (S12C-04): học đi, đánh, né, uống hồ lô ngay trong lúc thoát lính canh; mỗi lúc một dòng gợi ý, đúng nút của thiết bị đang dùng. Quái mới: Ngục Tốt.
 - 02/01/2027: boss Đao Phủ Thiên Lao (S12C-05): thua hay thắng truyện đều đi tiếp; thắng thì được Nghịch Mệnh Bội.
@@ -27,6 +34,7 @@ Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B)
 
 ### Đổi
 
+- 02/01/2027: trong trận boss, người chơi gục trước thì trận đó thua: lửa, độc trên mình boss hay phép còn đang bay không hạ được nó nữa (S13-07).
 - 02/01/2027: Chơi mới vào thẳng Mở đầu, nhân vật mới bắt đầu ở Phàm Thai, tay không. Đã qua Mở đầu một lần thì nhân vật sau được chọn đi thẳng tới Gò Hoang (S12C-09). Nhân vật cũ giữ nguyên.
 - 02/01/2027: nhật ký ghi ba nhiệm vụ ở Gò Hoang là "Bản đồ thử", không tính vào Hồi 1 (S12C-09).
 - 01/01/2027: file lưu lên bản 2; nhân vật cũ tự chuyển, ô Bí Kỹ thứ hai và tâm pháp để trống (S12B-02).
@@ -34,6 +42,10 @@ Sửa nền sau buổi chơi thử 01/01/2027 (S12A), thêm chiêu thức (S12B)
 - 01/01/2027: mọi người thêm 50 Linh Lực; ngừng dùng chiêu 2 giây thì tự hồi 4 mỗi giây (S12A-01).
 - 01/01/2027: bảng gợi ý phím sang mép trái; Linh Thạch và nhiệm vụ nằm dưới bản đồ nhỏ. Bộ màu "Vải Thô" đổi tên thành "Màu gốc".
 - 01/01/2027: kế hoạch thêm S12B (chiêu thức) và S12C (Mở đầu) trước S13; cổng M3 dời từ 18/04 sang 25/04.
+
+### Sửa
+
+- 02/01/2027: hạ Hà Bá xong không đi bộ ra khỏi đấu trường được, vì mép sàn thấp hơn nền đất.
 
 ## [0.2.0] — 01/01/2027
 

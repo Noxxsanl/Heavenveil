@@ -1594,7 +1594,7 @@ Số nối tiếp bảng ở [quyet-dinh.md](quyet-dinh.md), mục 2. Khi bạn 
 
 | Mã | Câu hỏi | Đề xuất | Hạn |
 |---|---|---|---|
-| CQ-07 | Bán hay làm portfolio (câu cũ, còn mở) | Có thể bán: quyết định này kéo theo phí Steam và giấy phép nhạc | Trước S13 |
+| CQ-07 | Bán hay làm portfolio (câu cũ, còn mở) | Có thể bán: quyết định này kéo theo phí Steam và giấy phép nhạc | Trước khi nộp phí Steamworks ([phat-hanh-demo.md](phat-hanh-demo.md), mục 1) |
 | CQ-12 | 1 hay 2 tuần mỗi sprint | 1 tuần, xét lại sau ba sprint đầu | S15 |
 | CQ-13 | Demo có bản macOS không | Không. Cần máy Mac để thử, cần tài khoản Apple để ký; thiết kế cũng xếp đây là thứ cắt đầu tiên | S19 |
 | CQ-14 | Vào Steam Next Fest đợt nào; mỗi game chỉ được một lần | Bỏ đợt tháng 6/2027. Chọn đợt gần ngày phát hành, khi đã biết ngày | 25/04/2027 |
@@ -1604,7 +1604,7 @@ Số nối tiếp bảng ở [quyet-dinh.md](quyet-dinh.md), mục 2. Khi bạn 
 | CQ-18 | Tên và tính cách 4 Thiên tướng; tên 5 trong 8 boss phụ (Kiếm Trủng 2, Hồi 4 một, Hồi 5 hai) | Trợ lý đưa 3 phương án mỗi người, bạn chọn | Boss phụ: S33, S40, S46; Thiên tướng: S43 |
 | CQ-19 | Nhánh nhận chiêu an: huynh đệ nào tử trận, 2 hay 3 người; Huyết Lang có gia nhập ở nhánh này không | Chọn người có nhiều thoại nhất, không giữ dịch vụ cốt lõi | S29 |
 | CQ-20 | Kết C cần bao nhiêu huynh đệ; thiết kế chỉ ghi "tùy số huynh đệ" và ít nhất 72 Tinh Phách | 10 trên 12 người | S29 |
-| CQ-21 | Nhạc: thuê viết riêng, mua giấy phép, hay giữ bản tổng hợp | Thuê hoặc mua cho 5 bài của Demo; quyết 17 bài còn lại sau M3 | S14 |
+| CQ-21 | Nhạc: thuê viết riêng, mua giấy phép, hay giữ bản tổng hợp | Thuê hoặc mua cho 5 bài của Demo; quyết 17 bài còn lại sau M3. Bốn phương án kèm giá (S13-09): [nhac-demo.md](nhac-demo.md), mục 4, 5 | S14 |
 | CQ-22 | Kinh tế Hồi 4 chỉ dư 640 Linh Thạch sau lên cấp và rèn ([can-bang.md](can-bang.md), mục 5) | Tăng nguồn thu Hồi 4 trước, giữ nguyên giá | S35 |
 
 ---
@@ -1647,8 +1647,8 @@ Nếu cả game trễ quá 3 tháng thì theo danh sách "Phương án cắt gi�
 | Việc | Bắt đầu | Cần có trước | Ghi chú |
 |---|---|---|---|
 | Người chơi thử M1, M2 | 04/01/2027 | 17/01/2027 | 3–5 người, đừng dùng lại người đã chơi |
-| Tài khoản Steamworks | S13 | S20 | Phí 100 USD mỗi game ([Steam Direct Fee](https://partner.steamgames.com/doc/gettingstarted/appfee)) |
-| Nhạc Demo | S13 | S19 | Mỗi Hồi sau đặt hàng ở sprint đầu của Hồi |
+| Tài khoản Steamworks | S13 | S20 | Phí 100 USD mỗi game ([Steam Direct Fee](https://partner.steamgames.com/doc/gettingstarted/appfee)). Từng bước, mốc tính ngược, thuế: [phat-hanh-demo.md](phat-hanh-demo.md) |
+| Nhạc Demo | S13 | S19 | Thư hỏi giá soạn sẵn: [nhac-demo.md](nhac-demo.md), mục 6. Mỗi Hồi sau đặt hàng ở sprint đầu của Hồi |
 | Người chơi thử Demo | S20 | Đệm M3 | 8–10 người |
 | Duyệt trang Steam | S20 | Đệm M3 | Thường 3–5 ngày làm việc; gửi trước ít nhất 7 ngày. Trang cần ở trạng thái "coming soon" ít nhất 2 tuần trước ngày phát hành game; hỏi lại trong Steamworks xem Demo có bị tính như vậy không. Nếu có, Demo lên itch.io trước, Steam sau khoảng một tuần |
 | Steam Next Fest | Đăng ký trước 25/04/2027 | 14/06 – 21/06/2027 | Đợt tháng 2/2027 đã hủy. Đợt tháng 6 cần demo và trang cửa hàng khoảng 10/05. Đợt sau dự kiến tháng 10/2027, chưa có ngày ([đợt tháng 6](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027), [lịch sự kiện](https://partner.steamgames.com/doc/marketing/upcoming_events)) |

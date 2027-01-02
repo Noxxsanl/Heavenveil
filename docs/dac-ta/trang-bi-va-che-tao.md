@@ -3,7 +3,7 @@
 > **Phạm vi:** S9 (túi đồ, ô trang bị, tải trọng, yêu cầu thuộc tính, Bí Kỹ, Phú Linh, vòng chọn 8 ô), S10 (Lò Rèn, Đan Phòng, cửa hàng, rơi đồ, điểm thu thập, Vạn Thú Lục).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Vật phẩm & trang bị", "Luyện đan, luyện khí & Thương Minh", "Bí kỹ, pháp thuật & thiên phú"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S9–S10.
 > **Số liệu:** công thức ở [du-lieu.md](../du-lieu.md), mục 5; mục 13 dưới đây là dữ liệu thử v0 cho việc S9-08 và S10-08. Tên vật phẩm là tên tạm.
-> **Cập nhật:** 27/12/2026
+> **Cập nhật:** 02/01/2027
 
 ## 1. Túi Càn Khôn (S9-01)
 
@@ -77,9 +77,9 @@ Thời lượng, quãng né, khung bất tử của từng kiểu: [chien-dau.md
 | Không (mặc định) | Theo vũ khí | Theo vũ khí | — |
 | Cương `cuong` | `vat_ly` | Lực Đạo +1 nấc (ít nhất D); thuộc tính khác −1 nấc | Thế × 1,15 |
 | Linh `linh` | `vat_ly` | Thân Pháp +1 nấc (ít nhất D); thuộc tính khác −1 nấc | Tốc độ đánh × 1,05 |
-| Kim, Mộc, Thủy, Hỏa, Thổ | Hệ tương ứng | Ngộ Tính C; thuộc tính khác −1 nấc | Hiệu ứng ngũ hành ở Giai đoạn 3 |
+| Kim, Mộc, Thủy, Hỏa, Thổ | Hệ tương ứng | Ngộ Tính C; thuộc tính khác −1 nấc | Tích hiệu ứng của hệ: phá giáp, trúng độc, hàn băng, thiêu đốt, chấn động (S13; [chien-dau.md](chien-dau.md), mục 16) |
 | Thánh `thanh` | `thanh` | Tín Niệm C; thuộc tính khác −1 nấc | × 1,2 với ma thú (`family = ma_thu`) |
-| Huyết `huyet` | `huyet` | Cơ Duyên C; thuộc tính khác −1 nấc | Chảy máu ở Giai đoạn 3 |
+| Huyết `huyet` | `huyet` | Cơ Duyên C; thuộc tính khác −1 nấc | Tích chảy máu (S13) |
 
 - **Thứ tự tính bậc ăn theo:** bậc trong dữ liệu → +1 nấc cho mỗi lần thăng phẩm (tối đa S) → đổi theo Phú Linh. Giảm dưới E thì bỏ thuộc tính đó.
 - Giai đoạn 2: Phú Linh đổi **toàn bộ** sát thương sang một hệ, không chia đôi vật lý và hệ. Chia đôi xem lại ở Giai đoạn 4a.
@@ -223,8 +223,8 @@ Nhập vào bảng tính theo cột ở [du-lieu.md](../du-lieu.md), mục 4. T�
 |---|---|---|---|---|---|
 | `art_nhat_thiem` | Nhất Thiểm | `kiem;song_doan` | 20 | `atk_nhat_thiem` | Lướt 4 m chém xuyên ([chien-dau.md](chien-dau.md), mục 4) |
 | `art_ba_dao_tram` | Bá Đao Trảm | `dai_dao;con` | 25 | `atk_ba_dao_tram` | Bổ dọc: hệ số đòn 2,0, Thế 60 |
-| `art_huyet_anh` | Huyết Ảnh | `song_doan;kiem` | 18 | `atk_huyet_anh` | 4 nhát nhanh, mỗi nhát hệ số 0,5; chảy máu ở Giai đoạn 3 |
-| `art_kim_cang_quyen` | Kim Cang Quyền | `con;thuong` | 22 | `atk_kim_cang_quyen` | Đấm chấn vùng 2 m, Thế 70 |
+| `art_huyet_anh` | Huyết Ảnh | `song_doan;kiem` | 18 | `atk_huyet_anh` | 4 nhát nhanh, mỗi nhát hệ số 0,5; mỗi nhát tích chảy máu gấp đôi (S13) |
+| `art_kim_cang_quyen` | Kim Cang Quyền | `con;thuong` | 22 | `atk_kim_cang_quyen` | Đấm chấn vùng 2 m, Thế 70; tích chấn động gấp 2,5, một đòn đủ làm quái thường choáng (S13) |
 | `art_phong_bo` | Phong Bộ | (mọi loại) | 10 | `atk_phong_bo` | Lùi nhanh 3 m, bất tử 0,25 giây |
 | `art_luu_van_kiem_y` | Lưu Vân Kiếm Ý | `kiem` | 30 | `atk_luu_van_kiem_y` | 3 luồng kiếm khí bay 8 m, mỗi luồng hệ số 0,8 |
 

@@ -58,6 +58,10 @@ func _ready() -> void:
 	_show_shackles()
 
 
+func map_targets() -> Array[StringName]:
+	return super() + [DONE_FLAG]
+
+
 func _physics_process(delta: float) -> void:
 	if _act == Act.NONE:
 		return

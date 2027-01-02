@@ -6,7 +6,7 @@
 script = ExtResource("1_i13ca")
 id = &"aff_huyet"
 name = "Huyết"
-description = "Sát thương thành hệ Huyết, ăn theo Cơ Duyên."
+description = "Sát thương thành hệ Huyết, tích chảy máu; ăn theo Cơ Duyên."
 element = &"huyet"
 attribute = &"co_duyen"
 letter = &"C"

@@ -1,13 +1,16 @@
 extends "kit.gd"
-## Đường đi của quái (S4-07): đường trên navmesh không quẹt vật cản ở cả hai cảnh; quái chạy về chỗ, đi
-## tuần, đuổi người chơi mà không kẹt, kể cả khi có người đứng chắn hoặc người chơi ở bên kia nước. Chạy thêm
-## --fixed-fps 60.
+## Đường đi của quái (S4-07): đường trên navmesh không quẹt vật cản ở cả hai cảnh thử và mọi khu của Hồi 1; quái chạy
+## về chỗ, đi tuần, đuổi người chơi mà không kẹt, kể cả khi có người đứng chắn hoặc người chơi ở bên kia nước. Chạy
+## thêm --fixed-fps 60.
 
 const THUY_TAC := preload("res://actors/enemies/thuy_tac/thuy_tac.tscn")
 const ARCHER := preload("res://actors/enemies/linh_chap_phap/linh_chap_phap.tscn")
 const MARSH := "res://levels/test/test_marsh.tscn"
+const ACT1 := "res://levels/act1/"
 ## Thân quái cộng một chút hở.
 const BODY_RADIUS := 0.35
+## Đúng bằng thân quái. Ở góc rào, navmesh chỉ chừa vừa chừng này cộng vài xăng-ti-mét.
+const TIGHT_RADIUS := 0.3
 const PAIRS := 250
 
 
@@ -27,6 +30,93 @@ func run() -> void:
 	await _check_across_water()
 	arena.queue_free()
 	await ticks(2)
+	for file: String in DirAccess.get_files_at(ACT1):
+		if file.get_extension() == "tscn":
+			await _check_area(ACT1 + file)
+	# Khung bài thử còn đọc cảnh này lúc kết thúc
+	arena = Node3D.new()
+	root.add_child(arena)
+
+
+## Khu rộng, có gò cao 1 m: nối các mảnh navmesh bất kỳ trong cả khu. Cửa, cổng coi như đã mở.
+func _check_area(path: String) -> void:
+	print("Đường đi trong %s" % path.get_file())
+	var level := (load(path) as PackedScene).instantiate() as Node3D
+	# Chỉ cần khối và vật chắn: phần chạy của khu, của đấu trường đòi có người chơi
+	level.set_script(null)
+	for node: Node in level.find_children("*", "", true, false):
+		if node is BossArena:
+			node.set_script(null)
+	for group: String in ["Spawns", "Persistent", "EnemyDirector", "LevelLook"]:
+		if level.has_node(group):
+			level.get_node(group).free()
+	root.add_child(level)
+	var region := level.get_node("NavigationRegion3D") as NavigationRegion3D
+	var map := region.get_navigation_map()
+	var mesh := region.navigation_mesh
+	var random := RandomNumberGenerator.new()
+	random.seed = 13
+	var start := (level.get_node("Markers/Start") as Node3D).global_position
+	var corner := _center_of(mesh, 0)
+	# Bản đồ đường đi dựng ở luồng khác, khu rộng thì mất nhiều nhịp hơn
+	for i: int in 600:
+		if NavigationServer3D.map_get_closest_point(map, corner).distance_to(corner) < 0.01:
+			break
+		await physics_frame
+	await ticks(5)
+	var total := 0
+	var blocked: Array[Vector3] = []
+	var cut_off: Array[Vector3] = []
+	for i: int in PAIRS:
+		var a := _center_of(mesh, random.randi_range(0, mesh.get_polygon_count() - 1))
+		var b := _center_of(mesh, random.randi_range(0, mesh.get_polygon_count() - 1))
+		if not _arrives(map, start, a) or not _arrives(map, start, b):
+			cut_off.append(a if not _arrives(map, start, a) else b)
+			continue
+		total += 1
+		var hit := _first_hit(level, NavigationServer3D.map_get_path(map, a, b, true))
+		if hit != Vector3.INF:
+			blocked.append(hit)
+	check(total == PAIRS, "đo được %d đường, không tới được: %s" % [total, _list(cut_off)])
+	check(blocked.is_empty(), "quẹt vật cản: %s" % _list(blocked))
+	level.queue_free()
+	await ticks(2)
+
+
+func _list(spots: Array[Vector3]) -> String:
+	return "%d %s" % [spots.size(), " ".join(spots.slice(0, 5).map(func(at: Vector3) -> String: return "%.1v" % at))]
+
+
+func _center_of(mesh: NavigationMesh, polygon: int) -> Vector3:
+	var corners := mesh.get_polygon(polygon)
+	var vertices := mesh.get_vertices()
+	var sum := Vector3.ZERO
+	for corner: int in corners:
+		sum += vertices[corner]
+	return sum / corners.size()
+
+
+func _arrives(map: RID, from: Vector3, to: Vector3) -> bool:
+	var route := NavigationServer3D.map_get_path(map, from, to, true)
+	return not route.is_empty() and route[-1].distance_to(to) < 0.4
+
+
+## Chỗ đầu tiên mà khối trụ to bằng thân quái, đi dọc đường này, chạm vật cản; INF là không chạm. Đáy trụ cao hơn mặt
+## đất 0,6 m để không quẹt dốc.
+func _first_hit(level: Node3D, route: PackedVector3Array) -> Vector3:
+	var shape := CylinderShape3D.new()
+	shape.radius = TIGHT_RADIUS
+	shape.height = 1.0
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.collision_mask = 1
+	for k: int in route.size() - 1:
+		query.transform.origin = route[k] + Vector3.UP * 1.1
+		query.motion = route[k + 1] - route[k]
+		var part := level.get_world_3d().direct_space_state.cast_motion(query)[0]
+		if part < 0.999:
+			return route[k].lerp(route[k + 1], part)
+	return Vector3.INF
 
 
 ## Đường nối các cặp điểm bất kỳ: một khối trụ to bằng thân quái đi dọc theo không chạm vật cản nào.

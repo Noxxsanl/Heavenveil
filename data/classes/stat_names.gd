@@ -25,6 +25,17 @@ const DIFFICULTIES: Array[StringName] = [&"pham_nhan", &"tu_si", &"nghich_thien"
 const RESISTS: Array[StringName] = [
 	&"resist_kim", &"resist_moc", &"resist_thuy", &"resist_hoa", &"resist_tho", &"resist_huyet",
 ]
+## Kháng hiệu ứng trạng thái theo hệ: điểm tích nhận vào giảm chừng này phần. Gốc bằng 0 như RESISTS; kháng
+## hệ cũng giảm điểm tích, hai phần cộng lại.
+const STATUS_RESISTS: Array[StringName] = [
+	&"status_resist_kim", &"status_resist_moc", &"status_resist_thuy", &"status_resist_hoa",
+	&"status_resist_tho", &"status_resist_huyet",
+]
+## Điểm tích hiệu ứng trạng thái gây ra theo hệ; gốc 1,0.
+const STATUS_BUILDS: Array[StringName] = [
+	&"status_build_kim", &"status_build_moc", &"status_build_thuy", &"status_build_hoa",
+	&"status_build_tho", &"status_build_huyet",
+]
 ## Giá trị tính từ thuộc tính, cấp và giáp.
 const DERIVED: Array[StringName] = [
 	&"max_health", &"max_mana", &"max_stamina", &"max_equip_load", &"defense",
@@ -44,7 +55,19 @@ const FLASK_MAX := &"flask_max"
 ## Mọi chỉ số nhận được modifier.
 static func all_stats() -> Array[StringName]:
 	var result: Array[StringName] = []
-	for group: Array[StringName] in [ATTRIBUTES, DERIVED, RESISTS, MULTIPLIERS]:
+	for group: Array[StringName] in [
+		ATTRIBUTES, DERIVED, RESISTS, MULTIPLIERS, STATUS_RESISTS, STATUS_BUILDS,
+	]:
 		result.append_array(group)
 	result.append(FLASK_MAX)
 	return result
+
+
+## Chỉ số có gốc bằng 0: modifier phải cộng phẳng, vì phần trăm của 0 vẫn là 0.
+static func starts_at_zero(stat: StringName) -> bool:
+	return RESISTS.has(stat) or STATUS_RESISTS.has(stat) or stat == FLASK_MAX
+
+
+## Hệ số có gốc 1,0: modifier phải viết phần trăm.
+static func is_multiplier(stat: StringName) -> bool:
+	return MULTIPLIERS.has(stat) or STATUS_BUILDS.has(stat)

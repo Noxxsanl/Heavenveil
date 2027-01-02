@@ -37,6 +37,10 @@ func _ready() -> void:
 	lid.rotation.x = deg_to_rad(LID_OPEN_DEGREES)
 
 
+func map_targets() -> Array[StringName]:
+	return super() + [STAR_FLAG]
+
+
 func place_player(spawn_id: StringName) -> void:
 	# Ai chạy qua bàn rượu mà không nhặt thì vẫn phải có hồ lô: không có đường quay lại Trảm Tiên Đài
 	GameState.receive_flask()

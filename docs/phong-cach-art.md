@@ -180,7 +180,7 @@
 | 19 | `co_vien_02` | Viền cỏ phủ hai cạnh kề | Trên nền | Cỏ ở phía +x và +z |
 | 20 | `co_vien_03` | Viền cỏ ở một góc | Trên nền | Cỏ ở góc +x +z |
 
-- **Sàn đấu trường Hà Bá** (`san_ha_ba.tres`, va chạm `san_ha_ba_va_cham.tres`): một mesh tròn xoay bán kính 12 m, đảo đá lát ở giữa, vòng ngoài trũng thành lòng nước. Dựng bằng `tools/art/build_arena_floor.gd` theo `ArenaFloor.PROFILE`; ghi đè cả hai file:
+- **Sàn đấu trường Hà Bá** (`san_ha_ba.tres`, va chạm `san_ha_ba_va_cham.tres`): một mesh tròn xoay bán kính 12 m, đảo đá lát ở giữa, vòng ngoài trũng thành lòng nước. Dựng bằng `tools/art/build_arena_floor.gd` theo `ArenaFloor.PROFILE`; ghi đè cả hai file. Mép sàn phải lên gần bằng mặt đất trước bán kính 11,7 m: thấp hơn 0,1 m là nền đất quanh đó chặn người chơi lại, đánh xong không đi ra được (đã vấp, sửa ở S13). `test_boss_flow` kiểm:
 
 ```text
 <godot> --headless --path . --script tools/art/build_arena_floor.gd
@@ -232,9 +232,10 @@ Cảm giác cần đạt: trời sáng trên đầm (bạn chọn 24/12/2026, th
 - **Icon món đồ** (S9, đề xuất): 36 icon 16×16 vẽ bằng `tools/art/build_items.gd`, màu lấy từ bảng màu. Phép, Bí Kỹ, pháp bảo, đan mỗi món một hình; vũ khí theo loại, giáp theo ô, ngọc bội và pháp khí dùng chung một hình. Vẽ riêng từng món ở Giai đoạn 3.
   - S10 thêm 17 icon: nguyên liệu, các đan mới, dược dẫn, vật phẩm nâng cấp hồ lô, bốn loài quái cho Vạn Thú Lục; nguyên liệu cùng loại khác phẩm dùng chung một hình.
   - S11 thêm 4 icon: ba loại nhiệm vụ (chủ tuyến, huynh đệ, phụ tuyến) và thủy quỷ.
+  - S13 thêm 6 icon hiệu ứng trạng thái, mỗi cái một hình và một màu: khiên nứt đôi (phá giáp), đầu lâu xanh (trúng độc), bông tuyết (hàn băng), ngọn lửa (thiêu đốt), tảng đá nảy trên đất nứt (chấn động), giọt máu (chảy máu).
 - **Chân dung** (S11-09, đề xuất): sáu ảnh 48×48 trong `art/portraits/` (S12C thêm Đăng Nhi, Lão Tù), vẽ bằng `tools/art/build_portraits.gd`, màu lấy từ bảng màu; khung thoại phóng 4 lần. Bản tạm, chỉ để phân biệt người nói.
 - **Vũ khí trên tay** (S9, đề xuất): năm mô hình theo loại (kiếm, đại đao, côn, thương, song đoản đao) trong `art/weapons/`; tay không thì không cầm gì. Bản tạm bằng khối đơn giản.
-- **HUD** (S5, S9, S12A, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới; bảng gợi ý phím ở mép trái; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; bản đồ nhỏ ở góc phải trên, rồi tới Linh Thạch, nhiệm vụ đang theo dõi, đồ vừa nhặt; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
+- **HUD** (S5, S9, S12A, đề xuất): ba thanh ở góc trái trên, biểu tượng kiểu né cạnh thanh Thể Lực, hàng buff ngay dưới, rồi thanh tích hiệu ứng trạng thái mỗi hiệu ứng một dòng (S13); bảng gợi ý phím ở mép trái; ô hồ lô và ô Pháp ở góc trái dưới, vũ khí và Bí Kỹ ở góc phải dưới, mỗi ô có tên phím và con số; bản đồ nhỏ ở góc phải trên, rồi tới Linh Thạch, nhiệm vụ đang theo dõi, đồ vừa nhặt; thanh boss ở giữa đáy; vòng chọn hiện giữa màn hình khi giữ Pháp. Icon là PNG 16×16 trong `art/ui/`, bản tạm; sửa thẳng file PNG.
 - **Bản đồ nhỏ và dấu chỉ đường** (S12A, đề xuất): hình học đơn giản viền mực, vẽ bằng code. Vàng là việc phải làm, xanh ngọc là Linh Đài, cam là trạm, xanh da trời là lối đi, tím là Tàn Niệm; mỗi loại còn khác nhau ở hình, để không chỉ dựa vào màu. Nền lấy màu từ vật liệu của khối.
 
 - **Tranh truyện** (S12C, đề xuất): chín tranh 528×298 trong `art/story/` (sáu của phim mở đầu, ba của cảnh sao rơi), vẽ bằng `tools/art/build_story.gd`, màu lấy từ bảng màu, rộng hơn khung hình một chút để lia chậm. Bản tạm, thay bằng tranh vẽ ở S15-02.

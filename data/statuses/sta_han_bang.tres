@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_han_bang.png" id="1_tu3ar"]
+[ext_resource type="Script" path="res://data/classes/status_data.gd" id="2_q47p6"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_han_bang.wav" id="3_nuyvj"]
+
+[resource]
+script = ExtResource("2_q47p6")
+id = &"sta_han_bang"
+name = "Hàn băng"
+description = "Đi chậm, ra đòn thưa; người chơi còn hồi Thể Lực chậm."
+icon = ExtResource("1_tu3ar")
+element = &"thuy"
+color = Color(0.4627451, 0.68235296, 0.64705884, 1)
+sound = ExtResource("3_nuyvj")
+duration = 8.0
+speed_mult = 0.7
+stamina_regen_mult = 0.5

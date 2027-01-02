@@ -30,8 +30,9 @@ res://
 │  ├─ balance.tres   # hằng số cân bằng chung
 │  ├─ graphics/      # mức đồ họa thap.tres, chuan.tres (GraphicsPreset, mục 16)
 │  ├─ waves/         # các đợt quái của Thí Luyện (WaveSet, WaveData)
+│  ├─ world_map.tres # bảng đường giữa các khu (WorldMap), do tools/level/ tính từ chính các khu
 │  └─ weapons/ armors/ talismans/ catalysts/ tools/ consumables/ materials/ key_items/
-│     skills/ books/ inner_arts/ affinities/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
+│     skills/ books/ inner_arts/ affinities/ statuses/ attacks/ enemies/ origins/ talents/ realms/ recipes/ loot/ vendors/
 │     factions/ npcs/ quests/ story/ (cảnh truyện: StoryReel)
 ├─ dialogue/         # file .dialogue theo khu vực: h0/ là Mở đầu, test/ là Gò Hoang
 ├─ actors/           # ActorModel: phần chung của HumanModel và mô hình boss
@@ -45,22 +46,24 @@ res://
 │  └─ npcs/          # Npc: người nói chuyện được; mỗi người một scene kế thừa npc.tscn
 ├─ camera/           # CameraRig: camera 3/4 bám Player, đổi orthographic ↔ perspective (S1-05);
 │                    # PixelView: dựng 3D ở ảnh cao 540 px rồi phóng lên màn hình (QĐ-019)
-├─ components/       # Health, Stamina, Mana, Poise, Stats, Talents, Effects, Hitbox, Hurtbox, HitFlash,
+├─ components/       # Health, Stamina, Mana, Poise, Stats, Talents, Effects, StatusEffect, Hitbox, Hurtbox, HitFlash,
 │                    # StateMachine, Interactable, Interactor, PersistentObject, MapMark…
 ├─ combat/           # DamageInfo, DamageCalculator, StatScaling (công thức thuộc tính), Targeting (nhắm mục tiêu), Projectile (đạn; hoa_phu.tscn
 │                    # là phép Hỏa Phù), TalismanMine (bùa chôn), AttackMove (phần riêng của một chiêu boss)
 ├─ objects/          # linh_dai/, tan_niem/, fog_gate/ (cửa sương của đấu trường), loot_drop/ (đồ rơi),
 │                    # gather_point/ (điểm hái, mỗi loại cây và mỏ một scene), station/ (Lò Rèn, Đan Phòng, sạp hàng);
 │                    # chest/ (rương), shortcut/ (cửa lối tắt), banner/ (cột cờ), signpost/ (biển sang khu khác);
-│                    # flag_gate/ (cổng mở theo cờ), story_item/ (đồ nhặt của truyện), story_note/ (chữ đọc được)
+│                    # flag_gate/ (cổng mở theo cờ), story_item/ (đồ nhặt của truyện), story_note/ (chữ đọc được);
+│                    # greybox/ (GreyboxProp: khối xám có tên, thay cho vật chưa có hình)
 ├─ levels/           # Level: gốc của một khu (âm nền, chết, hồi sinh); LevelLook: không khí và mức đồ họa;
 │                    # GroundBody, GroundSound: mặt đất dưới chân và tiếng bước; BossArena, ArenaFloor,
 │                    # DeepWater; AreaTrigger (vùng có tên), WorldCondition (có mặt theo truyện);
 │                    # WaveDirector (thả quái theo đợt); arenas/ (đấu trường boss), test/
 │                    # (EnemyPost: chỗ đứng của quái trong sân thử, tự dựng lại không cần nghỉ; Trial: ghi
 │                    # lại một buổi chơi thử), prologue/ (Mở đầu); StoryTrigger (vùng phát lời nói, bài học, cờ),
-│                    # Checkpoint (mốc đứng dậy); sau này ch1_lac_thuy/, hub_tu_nghia/
-├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints, Minimap, GoalMarker, QuestGuide), menus/
+│                    # Checkpoint (mốc đứng dậy); act1/ (sáu khu Hồi 1, mỗi khu một sơ đồ .txt, mục 3)
+├─ ui/               # theme/ (main_theme, scroll_theme), hud/ (Hud, ActionSlot, BossBar, EnemyBars, WaveHud, ControlHints, Minimap, GoalMarker, QuestGuide,
+│                    # StatusGauges: thanh tích hiệu ứng), menus/
 │                    # (GameMenu: phần chung; MainMenu, PauseMenu, SettingsMenu, KeyBindMenu, ResultMenu;
 │                    # RestMenu: menu Linh Đài; UiSound: âm của nút),
 │                    # Fader (màn đen), InputPrompt (tên phím theo Input Map); star_chart/ (Tinh Đồ),
@@ -80,7 +83,9 @@ res://
 │                    # palette/, licenses/
 ├─ tools/            # data/ importer CSV và script bảng tính (du-lieu.md, mục 1), console (DebugConsole), phím debug (DebugKeys) và các bảng của nó, đo
 │                    # FPS, BugReport (F8 báo lỗi); art/ dựng ảnh khối và mesh (phong-cach-art.md, mục 5), audio/ tổng hợp SFX và
-│                    # nhạc tạm (am-thanh.md, mục 13): ba thư mục này không vào bản build
+│                    # nhạc tạm (am-thanh.md, mục 13), level/ dựng khu từ sơ đồ chữ, vẽ bản đồ, chụp ảnh
+│                    # (dac-ta/khu-hoi-1.md, mục 2): data/, art/, audio/, level/ không vào bản build;
+│                    # AreaClock (lệnh area: số phút từng khu)
 ├─ tests/            # scenarios/: test công thức và bài thử trong sân (kiem-thu.md, mục 2). Không vào bản build
 └─ docs/             # tài liệu (.gdignore)
 ```
@@ -154,6 +159,17 @@ TestSystems (Node3D)          level.gd — export: area_id, start, look, âm n�
 
 - Trảm Tiên Đài và Phù Quan Trạch có script kế thừa `Level` (`levels/prologue/`), vì cái chết và lối ra ở đó khác mọi khu: chết thì đứng dậy ở `Checkpoint` có cờ mới nhất, thua boss thì sang khu sau. Phần còn lại vẫn theo quy ước: script level không viết gameplay, lời nói và bài học do `StoryTrigger` đặt trong cảnh phát ra.
 - `Level.settle_death()` viết lại được: khu không lấy Linh Thạch thì bỏ trống. `SaveManager` gọi nó khi game tắt giữa lúc gục, nên chỗ thức dậy tiếp theo cũng phải chốt ở đó.
+
+**Khu dựng từ sơ đồ chữ** (S13)
+
+- Sáu khu Hồi 1 sinh ra từ `levels/act1/<khu>.txt` bằng `tools/level/build_levels.gd`. Sửa sơ đồ rồi chạy lại, **không sửa thẳng** `.tscn` và `_nav.tres` của chúng. Cách viết sơ đồ, khi nào thì bỏ sơ đồ để sửa bằng editor: [dac-ta/khu-hoi-1.md](dac-ta/khu-hoi-1.md), mục 2.
+- Cảnh sinh ra theo đúng khung ở trên và dùng lại các scene có sẵn (Linh Đài, rương, trạm, `EnemySpawner`, đấu trường). Vật chưa có hình là `GreyboxProp`: một khối màu có tên nổi.
+
+**Nối các khu** (S13)
+
+- `Signpost` là lối sang khu khác. `lock` là cờ của lối tắt hoặc cổng đứng trước nó: chưa bật thì dấu chỉ đường không dẫn vào. `debug_only` là lối chỉ có ở bản debug, cho khu còn là khối xám.
+- `data/world_map.tres` (`WorldMap`) ghi khu nào sang được khu nào, và người, quái, món hái, trạm nào ở khu nào. `QuestGuide` không thấy đích trong khu thì hỏi `WorldMap.next_area()` rồi chỉ tới biển sang khu đó. Bảng do `build_levels.gd` tính từ scene của mọi khu: thêm vật, thêm biển ở khu nào thì chạy lại. Biển `debug_only` không được ghi vào bảng, vì bản phát hành không có lối đó.
+- Vật nào làm đích nhiệm vụ được thì có hàm `map_targets()` trả về các ID của nó. `MapMark` và bảng đường cùng hỏi hàm này, nên chỉ khai một chỗ.
 
 **Navmesh** (S4-07)
 
@@ -261,7 +277,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `ManaComponent` | Player | Linh Lực, tốc độ hồi, độ trễ hồi; hồi thêm khi đánh trúng, đầy khi nghỉ | `changed`, `refused` (muốn tiêu mà thiếu) | S5 |
 | `StatsComponent` | Player | 8 thuộc tính, modifier theo nguồn, chỉ số dẫn xuất; `value(tên)` cho giá trị cuối | `stats_changed` | S7 |
 | `TalentsComponent` | Player | Thiên Phú đang có: modifier đưa vào `StatsComponent`, hook thì nghe `EventBus` rồi tự làm; `apply(danh_sách)` thay cả danh sách | — | S8 |
-| `EffectsComponent` | Player | Hiệu ứng có thời hạn từ phép, đan, pháp bảo: buff chỉ số (modifier nguồn `buff:<id>`), hồi dần, ẩn thân, đỡ chết. Dùng lại thì tính lại giờ, không cộng dồn | `changed` | S9 |
+| `EffectsComponent` | Player | Hiệu ứng có thời hạn mình tự dùng, từ phép, đan, pháp bảo: buff chỉ số (modifier nguồn `buff:<id>`), hồi dần, ẩn thân, đỡ chết. Dùng lại thì tính lại giờ, không cộng dồn | `changed` | S9 |
 | `Loadout` (`actors/player/`) | Player | Vũ khí, Bí Kỹ, pháp khí, bộ đòn đang dùng, tải trọng; đọc từ `GameState`, trả lời công, tốc độ đánh, sức phép, thiếu yêu cầu gì | `changed` | S9 |
 | `SkillUser` (`actors/player/`) | Player | Bắn đạn, gọi sét của phép và Bí Kỹ; dùng đan, pháp bảo; hồi chiêu; `refusal(món)` nói vì sao chưa dùng được | `struck(target, info)` | S9 |
 | `ArtSelector` (`actors/player/`) | Player | Nút Bí Kỹ: bấm ra chiêu 1, giữ ra chiêu 2, hoặc hai nút riêng; đẩy phím vào bộ đệm | — | S12B |
@@ -272,7 +288,7 @@ Godot cảnh báo `unused_signal` vì signal được phát ở script khác; ch
 | `Interactor` (Area3D) | Player | Vật tương tác được đang ở gần nhất; `enabled` tắt lúc đã chết. Vật bị xóa lúc đang đứng cạnh cũng báo `target_changed(null)` | `target_changed(target)` | S5 |
 | `PersistentObject` | Rương, lối tắt, Tinh Phách | `uid`, cũng là tên cờ trong `GameState`; `is_done()`, `mark_done()`. Hai vật trùng `uid` thì báo lỗi | `changed(done)` | S11 |
 | `MapMark` (Node3D) | NPC, Linh Đài, trạm, biển chỉ đường, Tàn Niệm, cột cờ, điểm hái, vùng, quái | Loại ký hiệu trên bản đồ nhỏ, các ID mà mục tiêu nhiệm vụ nhắm tới, `active`. Vật tự gắn bằng `MapMark.attach()`; nhóm `map_marks` | — | S12A |
-| `StatusEffectComponent` | Player, Enemy | Thanh tích hiệu ứng ngũ hành | `status_triggered(id)` | Giai đoạn 3 |
+| `StatusEffectComponent` | Player, Enemy, bù nhìn | Thanh tích và giờ còn lại của sáu hiệu ứng trạng thái ([dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 16); `speed_mult()`, `defense_mult()`, `stamina_regen_mult()` cho nhân vật tự nhân vào số cuối của mình. `setup(vai)` lúc vào cảnh, `add(hiệu ứng, điểm)` mỗi lần trúng đòn | `status_triggered(status)`, `status_ended(status)`, `health_drained(status, part)` | S13 |
 
 **Quy tắc**
 
@@ -311,11 +327,11 @@ Chi tiết chuyển trạng thái của Player: [dac-ta/chien-dau.md](dac-ta/chi
 
 1. Trạng thái `Attack` chọn hướng đánh (người chơi: `Player.strike_direction()`, gồm Phản kích, khóa mục tiêu, tự nhắm mềm; quái: đang nhìn đâu đánh đó), gọi `Hitbox.begin(attack, attack_power, charge)` rồi chạy animation của đòn bằng `ActionPlayer`. Các track: góc khớp của mô hình (QĐ-026), bật `CollisionShape3D` của `Hitbox` trong khung hiệu lực, tiếng vung, vệt chém, method `open_combo_window()`. Bản debug so các mốc trong animation với `AttackData` lúc vào cảnh, lệch thì cảnh báo.
 2. `begin()` lấy một `attack_id` mới và dựng vùng chém hình quạt theo `hit_range`, `hit_arc` (360 là cả vòng tròn). Trong khung hiệu lực, `Hitbox` quét `get_overlapping_areas()` mỗi nhịp và bỏ qua hurtbox đã trúng trong lần vung này. Quét mỗi nhịp thay cho nghe `area_entered`, vì mục tiêu có thể hết bất tử khi vẫn đứng trong vùng. Vách cao quá ngực đứng giữa kẻ ra đòn và mục tiêu thì chặn đòn (`blocked_by_walls`, một tia ở độ cao 1,2 m, QĐ-031); đạn, sóng, tia nước của boss tắt cờ này.
-3. `DamageCalculator.compute()` tạo `DamageInfo` theo công thức ở [du-lieu.md](du-lieu.md), mục 5.
+3. `DamageCalculator.compute()` tạo `DamageInfo` theo công thức ở [du-lieu.md](du-lieu.md), mục 5. Hệ của đòn là `AttackData.element_or(hệ của vũ khí hoặc phép)`; hệ số của người đánh (`Loadout.strike_bonus()`) phải tính theo đúng hệ đó.
 4. `Hurtbox.receive(info)` quyết định: Né Chuẩn, bỏ qua vì đang bất tử (cả hai trả về `false`, chưa tính là trúng) hay nhận đòn (trả về `true`). Nhát vừa né chuẩn được nhớ bằng `attack_id`, nên không trúng lại dù còn hiệu lực thêm vài khung.
-5. Bên nhận đòn: `HealthComponent.apply_damage()`, rồi `PoiseComponent.add()`; Thế vừa đầy thì ghi `info.broke_poise`, để người đánh khựng hình và rung mạnh hơn. Phản hồi: hitstop qua `TimeScale`, rung màn hình (`Player.shaken` → `CameraRig.add_trauma()`), chớp trắng (`HitFlash`), sao, hạt và âm theo chất liệu của hurtbox (`HitImpact`).
+5. Bên nhận đòn: `HealthComponent.apply_damage()`, rồi `PoiseComponent.add()`, cuối cùng `StatusEffectComponent.add(info.status, info.status_points)`; Thế vừa đầy thì ghi `info.broke_poise`, để người đánh khựng hình và rung mạnh hơn. Hiệu ứng trạng thái xét sau cùng, vì chấn động có thể phá nốt Thế và chảy máu có thể giết luôn. Phản hồi: hitstop qua `TimeScale`, rung màn hình (`Player.shaken` → `CameraRig.add_trauma()`), chớp trắng (`HitFlash`), sao, hạt và âm theo chất liệu của hurtbox (`HitImpact`).
 
-`DamageInfo` (`combat/damage_info.gd`) chở mọi thứ bên nhận cần: `amount` (sát thương sau công thức), `poise_damage`, `element`, `attack_id`, `red`, `is_counter`, `broke_poise`, `knockback`, `direction` (hướng đẩy lùi: ra xa kẻ ra đòn, hoặc `Hitbox.push_direction` nếu có, ví dụ sóng), `position` (chỗ trúng, để đặt hạt và số sát thương), `attack` (đọc `hitstop`, `shake`), `source`.
+`DamageInfo` (`combat/damage_info.gd`) chở mọi thứ bên nhận cần: `amount` (sát thương sau công thức), `poise_damage`, `status` và `status_points` (điểm tích hiệu ứng trạng thái, `null` là không gây), `element`, `attack_id`, `red`, `is_counter`, `broke_poise`, `knockback`, `direction` (hướng đẩy lùi: ra xa kẻ ra đòn, hoặc `Hitbox.push_direction` nếu có, ví dụ sóng), `position` (chỗ trúng, để đặt hạt và số sát thương), `attack` (đọc `hitstop`, `shake`), `source`.
 
 `Hurtbox` (`components/hurtbox.gd`) có ba cờ. `perfect_window` xét trước: đang bật và đòn không phải chớp đỏ thì phát `perfect_dodged(info)`. Sau đó tới `iframes`; cả hai do trạng thái Dodge bật tắt theo thời gian. `invulnerable` cho lúc đã chết, Đoạt Mệnh, ngồi nghỉ, cảnh truyện, F4. Cái khác nhau: hurtbox đang `invulnerable` thì không tự nhắm và không khóa mục tiêu được, còn `iframes` thì vẫn khóa được, nên boss dùng `iframes` lúc gầm, lúc lặn.
 
@@ -365,9 +381,9 @@ Code: `autoload/time_scale.gd`.
 - **`ItemInstance`** là một món cụ thể người chơi đang có (`RefCounted`, lưu được): `uid`, `data_id`, `count`, `grade`, `enhance`, `affinity`, `art_id`, cùng hàm `to_dict()` và `from_dict()`.
 - **`Inventory`** là túi đồ: danh sách `ItemInstance`, gộp chồng, phân loại, sắp xếp; cũng có `to_dict()`, `from_dict()`. Chỉ `GameState` được thêm bớt, nơi khác đọc. Đồ đang mặc lưu bằng `uid`, phép trong Tâm Khiếu và tám ô vòng chọn lưu bằng ID.
 - Không sửa Resource dùng chung khi đang chạy, vì mọi nơi dùng chung một bản. Cần sửa thì `duplicate()`.
-- **`Database`** đọc `data/index.tres` khi khởi động, `load()` khi cần rồi giữ cache; ID là tên file không đuôi. Gọi: `Database.get_data(&"wpn_thanh_phong_kiem") as WeaponData`. `Database.ids("org_")` cho mọi ID có tiền tố đó, theo thứ tự trong bảng tính.
+- **`Database`** đọc `data/index.tres` khi khởi động, `load()` khi cần rồi giữ cache; riêng sáu hiệu ứng trạng thái nạp ngay lúc mở game, vì nhát chém nào cũng hỏi tới (`Database.status_of(hệ)`). ID là tên file không đuôi. Gọi: `Database.get_data(&"wpn_thanh_phong_kiem") as WeaponData`. `Database.ids("org_")` cho mọi ID có tiền tố đó, theo thứ tự trong bảng tính.
 - **Vì sao dùng index thay vì quét thư mục:** trong bản build xuất ra, file `.tres` có thể thành `.tres.remap`, nên quét bằng `DirAccess` sẽ ra tên khác với khi chạy trong editor. Importer tạo sẵn index nên không cần quét.
-- **Class dữ liệu mà importer ghi phải có `@tool`, và không có biến kiểu mảng Packed** (`PackedStringArray`…; dùng `Array[String]`). Thiếu `@tool` thì lúc nhập trong editor và lúc xuất build, Godot chỉ tạo bản giữ chỗ của Resource, và mảng Packed bị mất mà không báo gì: ở S7, `index.tres` chạy từ dự án thì đủ, trong bản xuất ra thì trống. `test_data` kiểm cả hai điều. Đổi class dữ liệu xong thì thử lại trong bản xuất.
+- **Class dữ liệu mà importer ghi phải có `@tool`, và không có biến kiểu mảng Packed** (`PackedStringArray`…; dùng `Array[String]`), kể cả nằm trong Dictionary. Thiếu `@tool` thì lúc nhập trong editor và lúc xuất build, Godot chỉ tạo bản giữ chỗ của Resource, và mảng Packed bị mất mà không báo gì: ở S7, `index.tres` chạy từ dự án thì đủ, trong bản xuất ra thì trống. `test_data` kiểm cả hai điều. Đổi class dữ liệu xong thì thử lại trong bản xuất.
 
 | Class | Kế thừa | Thư mục | Tab bảng tính | Từ sprint |
 |---|---|---|---|---|
@@ -380,6 +396,7 @@ Code: `autoload/time_scale.gd`.
 | `ConsumableData` | ItemData | `consumables/` | `consumables` | S9 |
 | `SkillData` | ItemData, vì phép và Bí Kỹ cũng nằm trong túi | `skills/` | `skills` | S7 |
 | `AffinityData` | Resource | `affinities/` | `affinities` | S9 |
+| `StatusData` | Resource | `statuses/` | `statuses` | S13 |
 | `MovesetData` | Resource | `actors/player/movesets/` | Tạo trong editor: bộ đòn của một loại vũ khí, và tay không | S9 |
 | `AttackData` | Resource | `attacks/` | `attacks` | S7 |
 | `EnemyData` | Resource | `enemies/` | `enemies` | S7 |
@@ -394,6 +411,7 @@ Code: `autoload/time_scale.gd`.
 | `QuestData` | Resource | `quests/` | Tạo trong editor | S11 |
 | `BalanceConfig` | Resource | `balance.tres` | `balance` và các bảng chi phí | S1; nhập từ bảng tính từ S7 |
 | `DataIndex` | Resource | `index.tres` | Importer tạo | S7 |
+| `WorldMap` | Resource | `world_map.tres` | `tools/level/build_levels.gd` tính | S13 |
 | `StatModifier` | Resource | Nằm trong món đồ | Ô dạng modifier | S7 |
 
 `CraftCost` (`RefCounted`) là giá của một lần cường hóa, thăng phẩm, luyện: nguyên liệu và Linh Thạch. Màn hình dùng nó để hiện "có / cần", `GameState` dùng chính nó để trừ, nên hai bên không lệch nhau.
@@ -495,7 +513,8 @@ Project Settings → Input Map. Tên hành động theo [thuat-ngu.md](thuat-ngu
 - **Trạm** (`objects/station/`): tương tác thì `Station` gọi `player.open_station()`, người chơi phát `station_opened(station)`; node `CraftingMenus` trong level nghe, mở đúng màn và dừng game. Trạm không biết màn nào, nên level nào cũng đặt được. Màn hồ lô là menu con của menu Linh Đài, Vạn Thú Lục là menu con của menu tạm dừng.
 - **Món đồ trên màn hình** (`ui/inventory/`): `ItemSlot` là ô vuông có hình, số lượng, dấu đang mặc; `ItemRow` là một dòng trong danh sách; `ItemDetails` là phần xem kỹ. Chữ của món đồ (loại, phẩm, yêu cầu, bậc ăn theo) lấy từ `ItemText`, của chỉ số từ `StatText`; màn mới dùng lại chứ không tự viết.
 - **Khung thoại** (S11, `ui/dialogue/dialogue_box.tscn`): nghe `player.talk_started`, chạy file thoại bằng `DialogueManager.get_next_dialogue_line()`, hết lời thì gọi `player.end_talk()`. Không dùng khung mẫu của addon. Game không dừng; HUD ẩn phần góc và để dành thông báo tới khi nói xong.
-- **Bản đồ nhỏ và dấu chỉ đường** (S12A): `QuestGuide` trong HUD, mỗi 0,25 giây dò nhóm `map_marks` tìm đích của mục tiêu đang theo dõi, hỏi navmesh lấy đường đi; `Minimap` và `GoalMarker` chỉ vẽ lại kết quả đó. Nền bản đồ là `MapImage.of(level)`, vẽ một lần khi vào khu. Không có signal hay autoload mới. Dấu của khu vừa bỏ còn sót một nhịp, nên hỏi `MapMark.is_here()` trước khi dùng.
+- **Bản đồ nhỏ và dấu chỉ đường** (S12A): `QuestGuide` trong HUD, mỗi 0,25 giây dò nhóm `map_marks` tìm đích của mục tiêu đang theo dõi, hỏi navmesh lấy đường đi; `Minimap` và `GoalMarker` chỉ vẽ lại kết quả đó. Nền bản đồ là `MapImage.of(level)`, vẽ một lần khi vào khu. Không có signal hay autoload mới. Dấu của khu vừa bỏ còn sót một nhịp, nên hỏi `MapMark.is_here()` trước khi dùng. Đích ở khu khác thì chỉ tới biển sang khu đó (mục 3, S13).
+- **Thanh tích hiệu ứng trạng thái** (S13): `StatusGauges` tự vẽ từ `StatusEffectComponent`, đặt ở ba chỗ: `EnemyBars`, `BossBar`, góc trái HUD. Nơi đặt gọi `setup(statuses)`, `null` là thôi.
 - So sánh chỉ số: tăng màu xanh kèm ↑, giảm màu đỏ kèm ↓, không chỉ dựa vào màu.
 
 ## 16. Ngân sách hiệu năng

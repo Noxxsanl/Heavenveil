@@ -35,6 +35,16 @@ const RESISTS: Dictionary[StringName, String] = {
 	&"resist_kim": "Kháng Kim", &"resist_moc": "Kháng Mộc", &"resist_thuy": "Kháng Thủy",
 	&"resist_hoa": "Kháng Hỏa", &"resist_tho": "Kháng Thổ", &"resist_huyet": "Kháng Huyết",
 }
+const STATUS_RESISTS: Dictionary[StringName, String] = {
+	&"status_resist_kim": "Kháng phá giáp", &"status_resist_moc": "Kháng trúng độc",
+	&"status_resist_thuy": "Kháng hàn băng", &"status_resist_hoa": "Kháng thiêu đốt",
+	&"status_resist_tho": "Kháng chấn động", &"status_resist_huyet": "Kháng chảy máu",
+}
+const STATUS_BUILDS: Dictionary[StringName, String] = {
+	&"status_build_kim": "Tích phá giáp", &"status_build_moc": "Tích trúng độc",
+	&"status_build_thuy": "Tích hàn băng", &"status_build_hoa": "Tích thiêu đốt",
+	&"status_build_tho": "Tích chấn động", &"status_build_huyet": "Tích chảy máu",
+}
 const MULTIPLIERS: Dictionary[StringName, String] = {
 	&"damage_mult": "Sát thương", &"physical_damage_mult": "Sát thương vật lý",
 	&"counter_damage_mult": "Phản kích", &"poise_damage_mult": "Thế gây ra",
@@ -64,7 +74,9 @@ const DOWN_COLOR := Color(0.525, 0.188, 0.169)
 
 ## Tên của một chỉ số bất kỳ, chưa dịch.
 static func title_of(stat: StringName) -> String:
-	for names: Dictionary[StringName, String] in [ATTRIBUTES, DERIVED, RESISTS, MULTIPLIERS]:
+	for names: Dictionary[StringName, String] in [
+		ATTRIBUTES, DERIVED, RESISTS, MULTIPLIERS, STATUS_RESISTS, STATUS_BUILDS,
+	]:
 		if names.has(stat):
 			return names[stat]
 	return stat

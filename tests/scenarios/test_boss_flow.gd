@@ -8,6 +8,8 @@ const SIDE_ENTRY := Vector3(5.5, 0.0, 9.0)
 const BOSS_ID := &"boss_ha_ba"
 const EXECUTION := preload("res://data/attacks/atk_doat_menh.tres")
 const STEP := 1.0 / 60.0
+## Khoảng cách đo trước nhịp boss ra chiêu, lúc đó cả hai còn nhích thêm một bước.
+const RANGE_SLACK := 0.2
 
 var _boss: BossBase
 var _arena: BossArena
@@ -131,7 +133,7 @@ func _check_choices(phase: int, seconds: float, close := false) -> void:
 			idle_for += STEP
 		if now == &"Attack" and state_before != &"Attack":
 			used.append(_boss.plan)
-			if not _boss.fits_range(_boss.plan, distance):
+			if absf(distance - clampf(distance, _boss.plan.range_min, _boss.plan.range_max)) > RANGE_SLACK:
 				off_range += 1
 			if not rests.is_empty() or used.size() > 1:
 				gaps.append(idle_for)
@@ -149,8 +151,11 @@ func _check_choices(phase: int, seconds: float, close := false) -> void:
 		if not used[i].phase.is_empty() and not used[i].phase.has(phase):
 			wrong_phase += 1
 	check(used.size() >= 7, "ra %d chiêu: %s" % [used.size(), str(counts)])
-	check(counts.size() >= (3 if phase == 1 else 4), "%d chiêu khác nhau" % counts.size())
-	check(repeats == 0 and wrong_phase == 0 and off_range == 0, "không lặp quá hai lần, đúng phase, đúng khoảng cách")
+	# Áp sát ở phase 1 thì ngoài vồ và quật đuôi chỉ còn lặn, hiếm khi bốc trúng
+	var kinds := 4 if phase == 2 else 2 if close else 3
+	check(counts.size() >= kinds, "%d chiêu khác nhau" % counts.size())
+	check(repeats == 0 and wrong_phase == 0 and off_range == 0, "không lặp quá hai lần (%d), đúng phase (%d), đúng khoảng cách (%d)" % [
+			repeats, wrong_phase, off_range])
 	var shortest: float = gaps.min()
 	check(shortest >= player.balance.boss_rest_min[phase - 1] - 0.05, "khoảng thở ngắn nhất %.2f giây, dài nhất %.2f" % [shortest, gaps.max()])
 	# Áp sát thì lúc nào cũng có chiêu dùng được; chạy ra xa thì boss còn phải đuổi theo
@@ -349,6 +354,9 @@ func _check_victory() -> void:
 	first.pressed.emit()
 	await ticks(5)
 	check(not table.visible and not get_tree().paused and get_tree().current_scene == arena, "chọn thì chơi tiếp trong cảnh, còn đi nhặt đồ và chế tạo")
+	for from: Vector3 in [Vector3(0, 0.05, 4), Vector3(-5, 0.05, 6)]:
+		await reset_player(from)
+		check(await walk_to(Vector3(0, 0, 15)), "từ %.0v đi bộ ra khỏi đấu trường (tới %.1v)" % [from, player.global_position])
 
 
 func _check_gone() -> void:

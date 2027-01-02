@@ -1,6 +1,6 @@
 # Đặc tả: Nhiệm vụ, hội thoại và thế giới
 
-> **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu), S12A (bản đồ nhỏ, dấu chỉ đường), S12C (số bước, "Bản đồ thử").
+> **Phạm vi:** S11 (QuestManager, nhật ký, Dialogue Manager, cờ thế giới, danh vọng, truyền tống, NPC, 3 nhiệm vụ mẫu), S12A (bản đồ nhỏ, dấu chỉ đường), S12C (số bước, "Bản đồ thử"), S13 (chỉ đường sang khu khác).
 > **Nguồn:** [thiet-ke.md](../thiet-ke.md), mục "Nhiệm vụ ngoài & đạo lộ sức mạnh" và "Đạo Tâm, Dị Hóa & các lựa chọn lớn"; [sprint-gd0-gd2.md](../sprint-gd0-gd2.md), S11.
 > **Số liệu:** tên NPC, lời thoại và phần thưởng trong tài liệu này là tạm, chỉ để thử cơ chế; nội dung thật viết ở Giai đoạn 3.
 > **Cập nhật:** 02/01/2027. Chỗ ghi "đề xuất (S11)", "đề xuất (S12A)" là mình tự chọn lúc làm, chờ bạn duyệt; danh sách gom ở [quyet-dinh.md](../quyet-dinh.md), mục 4.
@@ -283,7 +283,8 @@ Trả lời câu "nhận việc xong thì đi đâu" (QĐ-051 trong [quyet-dinh.
 | `deliver`, `choice` | Người ghi ở `place`; không ghi thì là người giao nhiệm vụ (`giver`) |
 
 - Đích ở chỗ khác với cách suy này thì ghi `place` cho mục tiêu, như `s3` của "Tiếng Sáo Trong Lau" chỉ tới hồn cô gái.
-- Không tìm thấy trong khu đang chơi thì không chỉ gì, chỉ còn dòng chữ trên HUD.
+- Không có trong khu đang chơi thì chỉ tới biển (hoặc đò) sang khu có đích, theo đường qua ít khu nhất (S13). Lối tắt còn cài then, cổng chưa mở thì không dẫn vào. Không khu nào có đích thì chỉ còn dòng chữ trên HUD.
+- Quái đã chết, món đã hái ở khu này thì không chỉ sang khu khác: nghỉ ở Linh Đài là có lại. Người thì có, vì người dời chỗ theo truyện.
 
 **Dấu chỉ đường** (`GoalMarker`)
 
@@ -307,7 +308,7 @@ Trả lời câu "nhận việc xong thì đi đâu" (QĐ-051 trong [quyet-dinh.
 - Không hiện quái, trừ con đang phải hạ (đề xuất (S12A)).
 - Nền là ảnh vẽ từ GridMap lúc vào khu, mỗi ô khối một điểm ảnh, nên khu mới không phải vẽ bản đồ riêng. Khu không có GridMap thì bản đồ ẩn.
 
-**Muốn một vật hiện trên bản đồ hoặc làm đích được:** gắn `MapMark.attach(vật, loại, [các ID], chiều cao)` lúc `_ready()`. Người nói chuyện, Linh Đài, trạm, biển chỉ đường, Tàn Niệm, cột cờ, điểm hái, vùng, quái đã tự gắn. Vật chỉ làm đích, không có ký hiệu riêng, thì dùng loại `MapMark.HIDDEN`.
+**Muốn một vật hiện trên bản đồ hoặc làm đích được:** gắn `MapMark.attach(vật, loại, [các ID], chiều cao)` lúc `_ready()`. Người nói chuyện, Linh Đài, trạm, biển chỉ đường, Tàn Niệm, cột cờ, điểm hái, vùng, quái đã tự gắn. Vật chỉ làm đích, không có ký hiệu riêng, thì dùng loại `MapMark.HIDDEN`. Viết các ID đó trong hàm `map_targets()` của vật, rồi chạy lại `tools/level/build_levels.gd` để bảng đường giữa các khu (`data/world_map.tres`) biết nó ở khu nào (S13; [kien-truc.md](../kien-truc.md), mục 3).
 
 ## 13. Chỉ tiêu chấp nhận
 

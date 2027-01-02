@@ -1,7 +1,8 @@
 class_name TrainingDummy
 extends StaticBody3D
 ## Bù nhìn rơm để thử mọi đòn (S3-08): trúng đòn thì lắc theo chiều đòn và hiện số sát thương; một lúc
-## không bị đánh thì hồi đầy; hết Khí Huyết thì đổ rồi tự dựng lại. Không đánh trả, không di chuyển.
+## không bị đánh thì hồi đầy; hết Khí Huyết thì đổ rồi tự dựng lại. Không đánh trả, không di chuyển. Dính được
+## hiệu ứng trạng thái như quái thường.
 
 ## Ngừng bị đánh chừng này giây thì hồi đầy Khí Huyết.
 const RECOVER_TIME := 3.0
@@ -30,6 +31,7 @@ var _last_hit := Vector2.DOWN
 
 @onready var _body: Node3D = %Body
 @onready var _health: HealthComponent = %Health
+@onready var _statuses: StatusEffectComponent = %Statuses
 @onready var _hurtbox: Hurtbox = %Hurtbox
 @onready var _hit_flash: HitFlash = %HitFlash
 
@@ -48,6 +50,10 @@ func _ready() -> void:
 	_hurtbox.species = data.id
 	_health.setup(data.health)
 	_health.died.connect(_fall)
+	_statuses.setup(data.role)
+	_statuses.status_triggered.connect(_on_status_triggered)
+	_statuses.status_ended.connect(_on_status_ended)
+	_statuses.health_drained.connect(_on_health_drained)
 	_hurtbox.hit_received.connect(_on_hit_received)
 
 
@@ -74,12 +80,35 @@ func _on_hit_received(info: DamageInfo) -> void:
 	_recover_left = RECOVER_TIME
 	_hit_flash.flash()
 	_health.apply_damage(info)
+	if not _health.is_dead():
+		_statuses.add(info.status, info.status_points)
+
+
+func _on_status_triggered(status: StatusData) -> void:
+	_hurtbox.defense = data.defense * _statuses.defense_mult()
+	_hit_flash.flash(status.color)
+	if status.sound != null:
+		AudioManager.play_sfx_3d(status.sound, _hurtbox.global_position)
+
+
+func _on_status_ended(_status: StatusData) -> void:
+	_hurtbox.defense = data.defense * _statuses.defense_mult()
+
+
+func _on_health_drained(status: StatusData, part: float) -> void:
+	var loss := DamageInfo.new()
+	loss.amount = _health.max_health * part
+	loss.status = status
+	_recover_left = RECOVER_TIME
+	_hit_flash.flash(status.color)
+	_health.apply_damage(loss)
 
 
 func _fall() -> void:
 	_rest = _last_hit * deg_to_rad(FALL_DEG)
 	_down_left = DOWN_TIME
 	_hurtbox.invulnerable = true
+	_statuses.setup(data.role)
 
 
 func _stand_up() -> void:

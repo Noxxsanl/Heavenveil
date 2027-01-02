@@ -28,6 +28,8 @@ const HELP: Dictionary[String, String] = {
 	"quest": "xem nhiệm vụ, hoặc nhận, làm xong, làm lại: quest qst_hd_thiet_ty start (complete, reset)",
 	"rep": "xem danh vọng, hoặc đặt bậc 0 tới 4: rep fac_tan_tu 2",
 	"tp": "xem các Linh Đài đã thắp, hoặc tới một nơi: tp ld_test_01",
+	"area": "xem mỗi khu đã chơi bao lâu, chạy bao xa; tới đầu một khu: area thao_thi; đếm lại từ đầu: area reset",
+	"status": "xem hiệu ứng trạng thái, hoặc gây ra cho kẻ đang khóa, không khóa ai thì cho mình: status trung_doc",
 	"kills": "xem Vạn Thú Lục, hoặc cộng số con đã hạ: kills enm_thuy_tac 10",
 	"save": "lưu nhanh vào file riêng, như F5; không đụng tới ba ô lưu",
 	"load": "tải lại bản lưu nhanh, như F9",
@@ -165,6 +167,10 @@ func _run(command: String, argument: String, second: String) -> String:
 			return _set_reputation(StringName(argument), second)
 		"tp":
 			return _travel(StringName(argument))
+		"area":
+			return _visit_area(argument)
+		"status":
+			return _trigger_status(argument)
 		"kills":
 			return _add_kills(StringName(argument), second)
 		"save":
@@ -236,6 +242,28 @@ func _spawn(id: StringName) -> String:
 	enemy.basis = Basis.looking_at(-player.facing)
 	level.add_child(enemy)
 	return "Đã tạo %s" % enemy.data.name
+
+
+func _trigger_status(argument: String) -> String:
+	if not is_instance_valid(player):
+		return "Cảnh này không có người chơi"
+	var id := StringName("sta_" + argument.trim_prefix("sta_"))
+	if not Database.has_data(id):
+		var lines: PackedStringArray = []
+		for known: StringName in Database.ids("sta_"):
+			var effect := Database.get_data(known) as StatusData
+			lines.append("%s — %s, hệ %s: %s" % [
+					known.trim_prefix("sta_"), effect.name, StatText.ELEMENTS[effect.element], effect.description])
+		return "\n".join(lines)
+	var status := Database.get_data(id) as StatusData
+	if not player.targeting.is_locked():
+		player.statuses.trigger(status)
+		return "Người chơi: %s" % status.name
+	# Kẻ khóa được là quái, boss hoặc bù nhìn; cả ba đều có node này
+	var victim := player.targeting.target.owner
+	(victim.get_node(^"%Statuses") as StatusEffectComponent).trigger(status)
+	var data := (victim as EnemyBase).data if victim is EnemyBase else (victim as TrainingDummy).data
+	return "%s: %s" % [data.name, status.name]
 
 
 func _set_attribute(attribute: StringName, points: String) -> String:
@@ -417,6 +445,25 @@ func _travel(id: StringName) -> String:
 	for known: StringName in GameState.discovered_linh_dai:
 		lines.append("%s — %s" % [known, GameState.discovered_linh_dai[known]["name"]])
 	return "\n".join(lines)
+
+
+## Khu gọi bằng tên file của nó.
+func _visit_area(area: String) -> String:
+	if area == "reset":
+		AreaClock.totals.clear()
+	if area == "" or area == "reset":
+		return AreaClock.report()
+	var paths: Dictionary[String, String] = {}
+	for path: String in QuestGuide.WORLD.ways:
+		paths[path.get_file().get_basename()] = path
+	if not paths.has(area):
+		return "Cần tên khu: %s" % ", ".join(PackedStringArray(paths.keys()))
+	if not SceneManager.in_main():
+		return "Cảnh thử đứng riêng không đổi khu được, phải chơi trong main.tscn"
+	close()
+	player.end_rest()
+	SceneManager.load_level(paths[area])
+	return "Đang tới %s" % area
 
 
 func _add_kills(id: StringName, amount: String) -> String:

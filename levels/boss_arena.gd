@@ -2,8 +2,9 @@ class_name BossArena
 extends Node3D
 ## Đấu trường boss (docs/dac-ta/ke-dich-va-boss.md, mục 5): tạo boss, bước qua cửa sương thì đóng cửa và mở
 ## trận, sang phase 2 thì nước dâng và nhạc thêm lớp trống; người chơi chết thì mọi thứ về như cũ, boss
-## chết thì mở cửa. Boss đã hạ rồi thì không hiện lại. Đặt node này ở tâm đấu trường. Đấu trường phẳng, không nước
-## thì bỏ hai node ArenaFloor và DeepWater; boss một phase thì nhạc có lớp trống ngay từ đầu.
+## chết thì mở cửa. Ai gục trước thì người đó thua. Boss đã hạ rồi thì không hiện lại. Đặt node này ở tâm
+## đấu trường. Đấu trường phẳng, không nước thì bỏ hai node ArenaFloor và DeepWater; boss một phase thì nhạc
+## có lớp trống ngay từ đầu.
 
 const PHASE_WATER_TIME := 2.5
 const RESET_WATER_TIME := 0.2
@@ -53,6 +54,14 @@ func _exit_tree() -> void:
 	_end_fight()
 
 
+## ID mà mục tiêu nhiệm vụ nhắm tới ở đây. Chỉ công cụ dựng bảng đường hỏi: trong game thì chính boss tự gắn dấu.
+func map_targets() -> Array[StringName]:
+	var sample := boss_scene.instantiate() as BossBase
+	var id := sample.data.id
+	sample.free()
+	return [id]
+
+
 ## Kéo một điểm vào trong đấu trường, cách mép ít nhất margin mét.
 func clamp_inside(point: Vector3, margin: float) -> Vector3:
 	var offset := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
@@ -91,6 +100,8 @@ func _on_entered(body: Node3D) -> void:
 		Level.active.camera_rig.partner = boss
 	_set_drums(0.0 if boss.data.phase_thresholds.is_empty() else SILENT_DB)
 	AudioManager.play_music(music, 1.0)
+	if not player.health.died.is_connected(_on_player_fell):
+		player.health.died.connect(_on_player_fell)
 	boss.start_fight(player)
 	EventBus.boss_fight_started.emit(boss)
 
@@ -111,6 +122,13 @@ func _on_boss_died() -> void:
 	AudioManager.play_sting(victory)
 	_end_fight()
 	boss = null
+
+
+## Người chơi gục trước thì trận này thua: lửa, độc còn trên mình boss hay phép đã bắn ra không hạ được nó nữa.
+## reset_fight() đưa nó về như cũ.
+func _on_player_fell() -> void:
+	if in_fight:
+		boss.hurtbox.invulnerable = true
 
 
 ## Người chơi đứng dậy ở Linh Đài: trận đang đánh dở coi như chưa có.

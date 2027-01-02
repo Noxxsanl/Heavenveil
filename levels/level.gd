@@ -73,6 +73,11 @@ func adopt(new_player: Player, rig: CameraRig, new_fader: Fader) -> void:
 		look.camera_rig = rig
 
 
+## ID mà mục tiêu nhiệm vụ nhắm tới ở cả khu này.
+func map_targets() -> Array[StringName]:
+	return [area_id]
+
+
 ## Đặt người chơi ở spawn_id: một Linh Đài hoặc một Marker3D của khu. Rỗng thì ở đầu khu.
 func place_player(spawn_id: StringName) -> void:
 	var linh_dai := _find_linh_dai(spawn_id)

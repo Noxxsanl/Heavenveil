@@ -57,6 +57,12 @@ func restore(amount: float) -> void:
 	_set_current(current + amount)
 
 
+## Bị lấy mất (chấn động), không phải tự tiêu: có bao nhiêu thì mất bấy nhiêu, không báo thiếu.
+func lose(amount: float) -> void:
+	_set_current(current - amount)
+	_regen_wait = balance.stamina_regen_delay
+
+
 func has(amount: float) -> bool:
 	return current >= amount
 

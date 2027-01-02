@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_thieu_dot.png" id="1_tf6c8"]
+[ext_resource type="Script" path="res://data/classes/status_data.gd" id="2_khxww"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_thieu_dot.wav" id="3_em7pb"]
+
+[resource]
+script = ExtResource("2_khxww")
+id = &"sta_thieu_dot"
+name = "Thiêu đốt"
+description = "Khí Huyết mất nhanh trong chốc lát."
+icon = ExtResource("1_tf6c8")
+element = &"hoa"
+color = Color(0.8509804, 0.34117648, 0.23137255, 1)
+sound = ExtResource("3_em7pb")
+duration = 4.0
+health_loss = Dictionary[StringName, float]({
+&"boss": 0.035,
+&"nguoi_choi": 0.08,
+&"thu_vuong": 0.05,
+&"thuong": 0.1,
+&"tinh_anh": 0.07
+})

@@ -33,6 +33,14 @@ const FRAMES_PER_SECOND := 60.0
 @export_range(0.0, 20.0, 0.01) var motion_value_max := 0.0
 @export_range(0.0, 1000.0, 0.5) var poise_damage_max := 0.0
 
+@export_group("Hệ và hiệu ứng trạng thái")
+## Hệ riêng của đòn. Trống thì đòn của người chơi theo vũ khí, Phú Linh hoặc phép; của kẻ địch là vật lý.
+@export_custom(PROPERTY_HINT_ENUM, "vat_ly,kim,moc,thuy,hoa,tho,thanh,huyet") var element: StringName = &""
+## Hiệu ứng mà đòn dồn thanh tích, dù đòn mang hệ gì; trống thì là hiệu ứng của hệ đó.
+@export var status: StatusData
+## Điểm tích nhân chừng này.
+@export_range(0.0, 10.0, 0.05) var status_mult := 1.0
+
 @export_group("Tiêu hao và hồi")
 @export_range(0.0, 1000.0, 0.5) var stamina_cost := 0.0
 ## Linh Lực hồi khi trúng (ManaComponent).
@@ -125,6 +133,11 @@ static func speed_over(distance: float, step: int, count: int) -> float:
 	if step < 0 or step >= count:
 		return 0.0
 	return distance * 2.0 * (count - step - 0.5) / (count * count) * FRAMES_PER_SECOND
+
+
+## Hệ riêng của đòn; không có thì là hệ này, của vũ khí, Phú Linh hoặc phép.
+func element_or(fallback: StringName) -> StringName:
+	return element if element != &"" else fallback
 
 
 ## charge: phần tụ lực 0..1. Đòn không tụ lực được thì luôn trả về motion_value.

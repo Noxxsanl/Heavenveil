@@ -141,3 +141,12 @@ difficulty_flask_cap,pham_nhan:10;tu_si:10;nghich_thien:6,Độ khó: lượt h�
 difficulty_death_loss,pham_nhan:0;tu_si:1;nghich_thien:1,"Độ khó: chết thì rơi chừng này phần Linh Thạch đang mang; 0 là không rơi, Tàn Niệm cũ cũng còn (thiết kế)"
 mine_reach,1.2,Phục Địa Phù: địch tới gần chừng này thì nổ
 mine_arm_time,0.5,Phục Địa Phù: chôn xong chừng này giây mới có tác dụng
+status_build,20,Hiệu ứng trạng thái: đòn hệ số 1 cộng chừng này điểm vào thanh tích. Đề xuất (S13)
+status_threshold,thuong:60;tinh_anh:120;thu_vuong:180;boss:250;nguoi_choi:60,Hiệu ứng trạng thái: đầy thanh ở chừng này điểm theo vai của người trúng. Đề xuất (S13)
+status_growth,1.3,Hiệu ứng trạng thái: mỗi lần phát tác thì ngưỡng lần sau của kẻ địch nhân chừng này. Đề xuất (S13)
+status_decay_delay,3,Hiệu ứng trạng thái: ngừng trúng chừng này giây thì thanh tích bắt đầu cạn. Đề xuất (S13)
+status_decay_rate,0.1,Hiệu ứng trạng thái: thanh tích cạn chừng này phần ngưỡng mỗi giây. Đề xuất (S13)
+status_resist_growth,0.01,"Mỗi điểm Căn Cốt trên attribute_neutral: điểm tích trúng độc, thiêu đốt nhận vào giảm chừng này phần. Đề xuất (S13)"
+status_resist_growth_cap,0.4,"Căn Cốt giảm điểm tích trúng độc, thiêu đốt nhiều nhất chừng này phần. Đề xuất (S13)"
+status_build_growth,0.01,"Mỗi điểm Cơ Duyên trên attribute_neutral: điểm tích chảy máu, trúng độc gây ra tăng chừng này phần. Đề xuất (S13)"
+status_build_growth_cap,0.5,"Cơ Duyên tăng điểm tích chảy máu, trúng độc nhiều nhất chừng này phần. Đề xuất (S13)"

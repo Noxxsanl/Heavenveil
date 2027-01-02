@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://vfx/bong_lau.tscn" id="21_bong_lau"]
 [ext_resource type="Script" path="res://levels/level_look.gd" id="22_level_look"]
 [ext_resource type="Material" path="res://art/environment/marsh/nuoc_01.tres" id="23_nuoc_01"]
+[ext_resource type="PackedScene" path="res://objects/signpost/signpost.tscn" id="signpost"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -150,6 +151,12 @@ requires = &"f_h0_ngoi_sao_dau"
 refusal = "Chưa thắp ngôi sao nào. Linh Đài ở phía sau."
 title = "Hết Mở đầu"
 text = "Hồi 1 đang được viết. Từ đây là Gò Hoang, bản đồ thử."
+
+[node name="BienKhoiXam" parent="Persistent" instance=ExtResource("signpost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 0, -2.5)
+level_path = "res://levels/act1/ngoai_trach.tscn"
+place_name = "Ngoại Trạch (khối xám)"
+debug_only = true
 
 [node name="LinhDaiPhuQuan" parent="." instance=ExtResource("12_linh_dai")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, -0.8)

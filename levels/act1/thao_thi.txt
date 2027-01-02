@@ -1,0 +1,63 @@
+; Thảo Thị, chợ tán tu ở đầu đầm (S13-02).
+; Sơ đồ gốc của khu: sửa ở đây rồi chạy tools/level/build_levels.gd, đừng sửa thẳng .tscn.
+; Ký hiệu và cách viết: docs/dac-ta/khu-hoi-1.md, mục 2.
+
+[level]
+scene = ThaoThi
+title = Thảo Thị
+area_id = h1_thao_thi
+mood = chieu
+edge = nuoc
+start = A
+route = A N Q P
+
+[map]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~___P___~~~~~~~~~~~~~~~
+~~~~~~~~~~~~v~_o_____~v~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~___~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~___~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~4___~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~___~~~~~~~~~~~~~~~~~
+~~~~~~~~~~____o_____o____~~~~~~~~~~~
+~~~~~~~~~~___________S___~~~~~~~~~~~
+~~~~~~~______S______________~~~~~~~~
+~~~~~~~__C%%___......_~~_R__~~~~~~~~
+~~~~~~~__%%%/_......o.~~____~~~~~~~~
+~~~~~~~__%8%/....K....______~~~~~~~~
+~~~~~~~B_%%%..........______~~~~~~~~
+~~~~~v~______E.....Nw.__S___~~~~~~~~
+~~~~~~~______........._____5~~~~~~~~
+~~~~~~~___Q___o.....________.~~~~~~~
+~~~~~~~_____~~__S____S____o_..~~~~~~
+~~~~~~~__F__~~______________...~~~~~
+~~~~~~~~~___~~___________7__.A..~~~~
+~~~~~~~~~___~~______________...6..~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~......~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.w.1.~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[places]
+A start Start face=W
+1 exit "Ngoại Trạch" res://levels/act1/ngoai_trach.tscn spawn=TuThaoThi mark=TuNgoaiTrach face=N
+K landmark can "Cái cân Thảo Thị"
+N prop nguoi "Mụ Cân"
+S landmark sap "Sạp"
+Q landmark nguoi "Bách Thảo Ông"
+P landmark nguoi "Phi Ngư"
+R prop nguoi "Người bán nước thánh"
+E station sap_hang vendor=vnd_cho_trai
+F landmark chum "Nồi thuốc"
+C chest 01 items=mat_linh_chi:2 stones=120
+4 landmark be "Bến thuyền"
+5 landmark cong "Cổng chợ"
+6 landmark den_da "Đèn đá đầu chợ"
+7 landmark chum "Vò nước thánh"
+8 prop nguoi "Chủ hàng Bách Gia"
+B landmark cot_luoi "Giàn phơi thuốc"

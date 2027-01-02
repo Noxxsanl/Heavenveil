@@ -2,7 +2,7 @@
 
 > **Mục đích:** một chỗ duy nhất mô tả bảng tính cân bằng, định dạng CSV, cách nhập vào Godot và các công thức. Đây cũng là việc "chốt tên cột CSV" của sprint S7.
 > **Dùng khi:** thêm vật phẩm, kẻ địch, đòn đánh; chỉnh cân bằng; sửa importer.
-> **Cập nhật:** 01/01/2027
+> **Cập nhật:** 02/01/2027
 
 **Về các con số:** số nào đã có trong [tài liệu thiết kế](thiet-ke.md) thì ghi "(thiết kế)". Các số còn lại là **v0 đề xuất**: điểm khởi đầu để có thứ chạy được, sẽ chỉnh qua playtest. Từ S7, giá trị trong `data/csv/` là đúng; tài liệu này chỉ cập nhật khi đổi cấu trúc hoặc công thức.
 
@@ -54,6 +54,7 @@ Sửa thẳng CSV rồi muốn bảng tính theo kịp: `py -3.12 tools/data/she
 | Từ điển | `khóa:giá trị`, ngăn bằng `;` | `than_phap:D;luc_dao:E` |
 | Modifier | `chỉ_số:+giá trị` (cộng phẳng) hoặc `chỉ_số:+giá trị%` (phần trăm) | `max_health:+5%;flask_max:+1` |
 | Đường dẫn | Tính từ `res://` | `art/icons/wpn_thanh_phong_kiem.png` |
+| Màu | `#rrggbb` | `#98ae58` |
 | Ô trống | Về giá trị mặc định của biến trong class | |
 
 Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `assign()` thay vì gán thẳng, vì Godot không cho gán mảng không kiểu vào biến mảng có kiểu.
@@ -72,6 +73,7 @@ Với biến kiểu mảng có kiểu (`Array[StringName]`…), importer dùng `
 | `cat_` | Pháp khí | `cat_phat_tran` |
 | `tool_` | Pháp bảo | `tool_dinh_than_phu` |
 | `aff_` | Phú Linh | `aff_cuong` |
+| `sta_` | Hiệu ứng trạng thái | `sta_trung_doc` |
 | `con_` | Đồ tiêu hao (đan, phù ném, dầu, túi Linh Thạch) | `con_hoi_xuan_dan` |
 | `add_` | Dược Dẫn | `add_cuong_luc` |
 | `mat_` | Nguyên liệu | `mat_hac_thiet` |
@@ -254,6 +256,9 @@ Mọi thời gian tính bằng **khung hình ở 60 FPS**, hậu tố `_f` (30 k
 | `projectile_speed`, `projectile_range` | Cả hai | Tốc độ đạn, hoặc con sóng của boss (m/giây); bay hết quãng này thì mất (m) |
 | `pierce` | Cả hai | `TRUE` là đạn xuyên qua người, mỗi kẻ trúng một lần; chỉ dừng khi chạm vách hoặc hết quãng |
 | `projectile_count`, `projectile_spread` | Người chơi | Số viên mỗi lần bắn; góc xòe từ viên ngoài cùng bên này sang bên kia (độ) |
+| `element` | Cả hai | Hệ riêng của đòn (S13). Trống: đòn của người chơi theo Phú Linh của vũ khí hoặc hệ của phép, đòn của kẻ địch là vật lý |
+| `status` | Cả hai | ID hiệu ứng mà đòn dồn thanh tích, dù đòn mang hệ gì. Trống là hiệu ứng của hệ đó (S13) |
+| `status_mult` | Cả hai | Điểm tích của đòn nhân chừng này; trống là 1 (S13) |
 
 ### 4.12 `enemies` → EnemyData (S7)
 
@@ -324,6 +329,21 @@ Là vật phẩm: có trong túi là đã học. Cột riêng:
 
 Cột riêng: `teaches`, ID của Bí Kỹ, phép hoặc tâm pháp mà cuốn sách dạy. Loại sách (Võ Phổ, Pháp Quyển, Tâm Quyết) suy ra từ đó, `name` viết sẵn cả hai phần.
 
+### 4.17 `statuses` → StatusData: hiệu ứng trạng thái (S13)
+
+Sáu dòng, mỗi hệ một dòng; luật ở [dac-ta/chien-dau.md](dac-ta/chien-dau.md), mục 16. Ngoài `id`, `name`, `description`, `icon`:
+
+| Cột | Ý nghĩa |
+|---|---|
+| `element` | Đòn hệ này thì dồn thanh tích của hiệu ứng. Mỗi hệ nhiều nhất một hiệu ứng |
+| `color`, `sound` | Màu của vạch và của lần chớp trên người, viết `#rrggbb`; tiếng lúc phát tác |
+| `duration` | Kéo dài bao lâu (giây); trống là xảy ra rồi hết ngay |
+| `health_loss` | Vai của người trúng → phần Khí Huyết tối đa bị lấy, tính cho cả thời gian kéo dài |
+| `defense_mult`, `speed_mult`, `stamina_regen_mult` | Trong lúc kéo dài: phòng ngự, tốc độ, tốc độ hồi Thể Lực còn chừng này phần; nhân vào số cuối, sau mọi modifier |
+| `poise_part`, `stun_time`, `stamina_part` | Xảy ra một lần: phần Thế tối đa cộng ngay; kẻ không có Thế thì choáng chừng này giây; người chơi mất chừng này phần Thể Lực |
+
+Vai: `thuong`, `tinh_anh`, `thu_vuong`, `boss` như cột `role` của `enemies`, thêm `nguoi_choi`.
+
 ## 5. Công thức
 
 ### 5.1 Cấp (thiết kế)
@@ -378,7 +398,8 @@ Chỉ số phụ (v0):
 
 - Tốc độ niệm phép: +1% mỗi điểm Thân Pháp trên 10, tối đa +40%.
 - Tỉ lệ rơi đồ: × (1 + 0,01 × (Cơ Duyên − 10)), không dưới ×1.
-- Kháng hệ, kháng hiệu ứng theo thuộc tính: làm ở Giai đoạn 3 cùng hiệu ứng trạng thái.
+- Hiệu ứng trạng thái (S13, đề xuất): mỗi điểm Căn Cốt trên 10 kháng trúng độc, thiêu đốt thêm 1%, tối đa 40%; mỗi điểm Cơ Duyên trên 10 làm chảy máu, trúng độc mình gây ra tích nhanh hơn 1%, tối đa 50%.
+- Kháng hệ (giảm sát thương) chưa ăn theo thuộc tính nào, chỉ có từ ngọc bội, đan, tâm pháp.
 
 ### 5.4 Sức công vũ khí (thiết kế và S7)
 
@@ -415,7 +436,7 @@ cuối      = sau phòng × (1 − kháng hệ) × khắc hệ × hệ số đ�
 ```
 
 - Phòng ngự bằng sát thương thô thì còn một nửa; gấp đôi thì còn một phần ba; không bao giờ về 0.
-- Khắc hệ: ×1,25 (thiết kế), gồm cả Thế. Kháng hệ tối đa 0,8. Đã làm ở S7: `DamageCalculator.apply_element()`, hệ của đòn lấy từ vũ khí hoặc phép.
+- Khắc hệ: ×1,25 (thiết kế), gồm cả Thế. Kháng hệ tối đa 0,8. Đã làm ở S7: `DamageCalculator.apply_element()`. Hệ của đòn lấy từ cột `element` của đòn; trống thì theo vũ khí hoặc phép (S13).
 
 | Thô | Phòng ngự | Sau phòng |
 |---|---|---|
@@ -431,7 +452,7 @@ cuối      = sau phòng × (1 − kháng hệ) × khắc hệ × hệ số đ�
 
 ### 5.6 Thế
 
-Thế mỗi đòn = `poise_damage` của đòn × modifier `poise_damage_mult` × 1,25 nếu đúng hệ khắc. Giảm dần, thời gian choáng, tăng ngưỡng sau mỗi lần choáng: mục 7.
+Thế mỗi đòn = `poise_damage` của đòn × modifier `poise_damage_mult` × 1,25 nếu đúng hệ khắc. Chấn động phát tác thì cộng thêm 30% Thế tối đa (S13). Giảm dần, thời gian choáng, tăng ngưỡng sau mỗi lần choáng: mục 7.
 
 ### 5.7 Cường hóa (v0)
 
@@ -506,6 +527,23 @@ Lên cấp chiếm khoảng 64% thu nhập, còn 36% cho mua sắm và chế t�
 
 Giá bán lại = 1/4 giá của vật phẩm (`sell_ratio`), làm tròn xuống; món giá 0 không bán được. Giá riêng của người bán chỉ đổi giá mua, không đổi giá bán lại.
 
+### 5.13 Điểm tích hiệu ứng trạng thái (S13, đề xuất)
+
+```text
+điểm tích = 20 × hệ số đòn × status_mult
+          × (1 − min(kháng hệ + kháng hiệu ứng; 0,8))
+          × 1,25 nếu đúng hệ khắc
+          × status_build_<hệ> của người đánh
+ngưỡng    = status_threshold[vai] × 1,3 ^ số lần hiệu ứng này đã phát tác   (người chơi luôn là 60)
+```
+
+Hệ số đòn là số đang tụ tới, nên đòn tụ lực đầy tích nhiều hơn. Phòng ngự và các modifier sát thương không đụng tới điểm tích. `DamageCalculator.apply_status()`, rồi `StatusEffectComponent.add()`.
+
+| Kiếm đã phú linh, đánh đủ chuỗi (hệ số 1; 1,05; 1,4) | Quái thường 60 | Tinh anh 120 | Thú vương 180 | Boss 250 |
+|---|---|---|---|---|
+| Cộng dồn 20, 41, 69… | nhát 3 | nhát 6 | nhát 9 | nhát 12; lần sau 15, rồi 19 |
+| Đúng hệ khắc | nhát 3 | nhát 5 | nhát 7 | nhát 9 |
+
 ## 6. Tên chỉ số dùng cho modifier
 
 Chỉ số có đuôi `_mult` có giá trị gốc 1,0 nên trong bảng tính phải viết phần trăm: `damage_mult:+10%` cho ra 1,1. Quên dấu `%` thì importer báo lỗi, vì `+10` sẽ thành gấp 11 lần.
@@ -515,7 +553,9 @@ Chỉ số có đuôi `_mult` có giá trị gốc 1,0 nên trong bảng tính p
 | `can_cot` … `co_duyen` | 8 thuộc tính (ví dụ thức tỉnh huyết mạch +2) |
 | `max_health`, `max_mana`, `max_stamina`, `max_equip_load` | Giá trị tối đa |
 | `defense` | Phòng ngự |
-| `resist_kim` … `resist_tho`, `resist_huyet` | Kháng theo hệ |
+| `resist_kim` … `resist_tho`, `resist_huyet` | Kháng theo hệ: giảm sát thương, và giảm cả điểm tích hiệu ứng của hệ đó |
+| `status_resist_kim` … `status_resist_huyet` | Kháng riêng hiệu ứng của hệ đó; gốc 0, viết số phẳng như `+0.1` (S13) |
+| `status_build_kim` … `status_build_huyet` | Điểm tích hiệu ứng của hệ đó mà mình gây ra; gốc 1,0, viết phần trăm (S13) |
 | `damage_mult` | Sát thương gây ra, mọi loại |
 | `basic_damage_mult` | Sát thương đòn thường: combo, tụ lực, Phản kích (S12B) |
 | `skill_damage_mult` | Sát thương Bí Kỹ và phép (S12B) |
@@ -637,6 +677,12 @@ Thời gian tính bằng giây thời gian game, trừ khi ghi "giây thực". L
 | `resist_cap` | 0.8 | Kháng hệ nhiều nhất |
 | `base_defense` | 20 | Phòng ngự gốc |
 | `element_bonus` | 1.25 | Hệ số khắc hệ (thiết kế) |
+| `status_build` | 20 | Điểm tích của một đòn hệ số 1 (mục 5.13). Mọi khóa `status_*` là đề xuất (S13) |
+| `status_threshold` | thuong:60;tinh_anh:120;thu_vuong:180;boss:250;nguoi_choi:60 | Đầy thanh ở chừng này điểm, theo vai của người trúng |
+| `status_growth` | 1.3 | Mỗi lần phát tác thì ngưỡng lần sau của kẻ địch nhân chừng này |
+| `status_decay_delay`, `status_decay_rate` | 3, 0.1 | Ngừng trúng chừng này giây thì thanh cạn dần; mỗi giây chừng này phần ngưỡng |
+| `status_resist_growth`, `status_resist_growth_cap` | 0.01, 0.4 | Mỗi điểm Căn Cốt trên `attribute_neutral` kháng thêm trúng độc, thiêu đốt; nhiều nhất |
+| `status_build_growth`, `status_build_growth_cap` | 0.01, 0.5 | Mỗi điểm Cơ Duyên trên `attribute_neutral` tích nhanh thêm chảy máu, trúng độc; nhiều nhất |
 | `enhance_bonus` | 0.08 | Mỗi cấp cường hóa (thiết kế) |
 | `difficulty_enemy_damage` | 0.7 / 1 / 1.4 | Theo độ khó, mục 5.11 (thiết kế) |
 | `difficulty_enemy_health` | 1 / 1 / 1.4 | Như trên |

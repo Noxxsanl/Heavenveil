@@ -39,7 +39,7 @@ const CHEST_HEIGHT := 1.2
 var is_counter := false
 ## Đòn đẩy mục tiêu theo hướng này thay vì ra xa kẻ ra đòn, ví dụ sóng; bằng 0 là không dùng.
 var push_direction := Vector3.ZERO
-## Hệ của đòn; ghi vào DamageInfo.
+## Hệ của đòn, khi AttackData không ghi hệ riêng.
 var element: StringName = &"vat_ly"
 ## Hệ số của trang bị, Thiên Phú nhân thêm vào đòn; null là không có (kẻ địch).
 var bonus: StrikeBonus
@@ -98,8 +98,12 @@ func _strike_overlaps() -> void:
 		info.attack_id = _attack_id
 		info.is_counter = is_counter
 		info.source = source
-		info.element = element
+		info.element = _attack.element_or(element)
 		DamageCalculator.apply_element(info, hurtbox.weakness, hurtbox.resists, GameState.BALANCE)
+		var status := _attack.status if _attack.status != null else Database.status_of(info.element)
+		DamageCalculator.apply_status(
+				info, status, _charge, hurtbox.weakness,
+				0.0 if status == null else hurtbox.status_resist(status.element), GameState.BALANCE)
 		DamageCalculator.apply_multipliers(
 				info, bonus, hurtbox.family, hurtbox.species, hurtbox.damage_taken_mult)
 		var away := push_direction

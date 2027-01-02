@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icon_chay_mau.png" id="1_tvhnm"]
+[ext_resource type="Script" path="res://data/classes/status_data.gd" id="2_n7lt1"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sfx_chay_mau.wav" id="3_dg8om"]
+
+[resource]
+script = ExtResource("2_n7lt1")
+id = &"sta_chay_mau"
+name = "Chảy máu"
+description = "Mất ngay một khoảng Khí Huyết."
+icon = ExtResource("1_tvhnm")
+element = &"huyet"
+color = Color(0.5254902, 0.1882353, 0.16862746, 1)
+sound = ExtResource("3_dg8om")
+health_loss = Dictionary[StringName, float]({
+&"boss": 0.04,
+&"nguoi_choi": 0.1,
+&"thu_vuong": 0.06,
+&"thuong": 0.15,
+&"tinh_anh": 0.1
+})
